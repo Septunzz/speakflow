@@ -1,0 +1,431 @@
+/* Halaman Hari ini, Speaking, Listening, Verb, Dasar, dan Progres. Soalnya dimainkan oleh play.js dan exam.js. */
+const createLearn = (ctx) => {
+  "use strict";
+  const { state, save, esc, toast, player, exam, goTab, talkDay, name, addRawXp } = ctx;
+  const L = LearnCore;
+  const $ = (id) => document.getElementById(id);
+  const learn = () => state.learn;
+  const today = () => L.dayKey();
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+  const on = (root, sel, act) => root.querySelectorAll(sel).forEach((b) => b.addEventListener("click", () => act(b)));
+  const opts = () => ({ name: name() });
+  const en = (t) => `<span lang="en">${esc(t)}</span>`;
+  const DONE = '<svg class="ico tick" viewBox="0 0 24 24" role="img" aria-label="selesai"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+
+  // ---------- Lembar catatan ----------
+  let sheetFrom = null;
+  function sheet(html, buttons = []) {
+    const s = $("lnSheet");
+    if (s.classList.contains("hidden")) sheetFrom = document.activeElement;
+    const box = el("div", "ln-sheet-in", `<button class="link-btn ln-x">Tutup</button>${html}`);
+    const row = el("div", "ln-sheet-row");
+    buttons.forEach(([label, cls, act]) => { const b = el("button", `btn ${cls}`, esc(label)); b.addEventListener("click", () => { closeSheet(); act(); }); row.append(b); });
+    if (buttons.length) box.append(row);
+    s.replaceChildren(box);
+    s.classList.remove("hidden");
+    box.querySelector(".ln-x").addEventListener("click", closeSheet);
+    on(box, "[data-say]", (b) => player.say(b.dataset.say));
+    (row.querySelector("button") || box.querySelector(".ln-x")).focus();
+    return box;
+  }
+  function closeSheet() { $("lnSheet").classList.add("hidden"); if (sheetFrom && sheetFrom.isConnected) sheetFrom.focus(); }
+
+  // ---------- Pencatatan ----------
+  /** Tugas harian, pencapaian, dan rekor. Dipanggil setiap satu latihan selesai, dari halaman mana pun. */
+  function settle() {
+    const l = learn();
+    const notes = [];
+    const before = L.quests(l).every((q) => q.claimed);
+    const c = L.claim(l);
+    c.fresh.forEach((q) => notes.push(`Tugas hari ini selesai: ${q.text.toLowerCase()}.`));
+    if (c.xp) addRawXp(c.xp);
+    if (!before && L.quests(l).every((q) => q.claimed)) notes.push("Ketiga tugas hari ini sudah beres.");
+    l.best = Math.max(l.best, L.streak(l));
+    L.newBadges(l).forEach((b) => notes.push(`${b.name}: target ${b.reached} ${b.unit} tercapai.`));
+    save();
+    return notes;
+  }
+  function award(r, base) {
+    const l = learn();
+    let xp = r.failed ? 5 : base + (r.perfect ? 10 : 0);
+    if (r.broke) xp = Math.round(xp / 2);
+    if (!r.failed) { L.count(l, "lessons"); l.totals.sessions += 1; if (r.perfect) l.totals.perfect += 1; }
+    addRawXp(xp);
+    return { notes: settle() };
+  }
+
+  // ---------- Memulai latihan ----------
+  function review(refill = false) {
+    const l = learn();
+    const items = L.makeReview(l, state.fixes, opts());
+    if (!items.length) {
+      if (refill) { l.hearts = L.FULL; save(); ctx.refresh(); return toast("Belum ada yang perlu diulang, jadi nyawamu langsung diisi penuh."); }
+      return toast("Belum ada yang perlu diulang. Pelajari beberapa kata dulu.");
+    }
+    player.start({ mode: "review", items, onFinish: (r) => {
+      l.hearts = L.FULL; l.totals.review += 1; L.count(l, "review");
+      const left = L.dueWords(l).length;
+      return { ...award(r, 20), title: "Ulangan selesai", text: left ? `Masih ada ${left} kata yang perlu diulang.` : "Tidak ada lagi kata yang perlu diulang hari ini.", next: left >= 4 ? { label: "Ulang lagi", act: () => review() } : null };
+    } });
+  }
+  function lesson(node, hard) {
+    const l = learn();
+    player.start({ mode: "lesson", hearts: true, onReview: () => review(true), items: L.makeLesson(node.lesson, { ...opts(), gold: hard }), onFinish: (r) => {
+      l.done[node.id] = hard ? 2 : Math.max(1, l.done[node.id] || 0);
+      const n = L.map(l, state.campDone).current;
+      return { ...award(r, hard ? 40 : 30), title: `${node.title} selesai`, next: n && n.type === "lesson" && n.id !== node.id ? { label: `Lanjut: ${n.title}`, act: () => lesson(n, false) } : null };
+    } });
+  }
+  function unitExam(node) {
+    player.start({ mode: "exam", maxWrong: 3, items: L.makeExam([node.unit], opts()), onFinish: (r) => {
+      if (r.failed) return { ...award(r, 0), text: "Boleh salah paling banyak 3. Ulangi pelajarannya, lalu coba lagi." };
+      L.passExam(learn(), node.unit.id);
+      return { ...award(r, 50), title: "Lulus ujian unit ini", text: node.unit.title };
+    } });
+  }
+  function story(s, ai) {
+    player.story(s, { onFinish: (r) => {
+      const l = learn();
+      if (ai) { const x = l.aiStories.find((a) => a.id === s.id); if (x) x.done = (x.done || 0) + 1; } else l.stories[s.id] = (l.stories[s.id] || 0) + 1;
+      L.count(l, "listenset");
+      return { ...award(r, 30), title: "Cerita selesai", text: s.title };
+    } });
+  }
+
+  // ---------- Verb ----------
+  const known = () => { const l = learn(); return [...new Set([...L.vocabToday(l).list, ...Object.keys(l.vocab).slice(-60).map((x) => L.wordByEn[x])])].filter((w) => w && l.vocab[w.en]); };
+  function verbs() {
+    const l = learn();
+    const v = L.vocabToday(l);
+    if (!v.next.length) return verbTest();
+    player.start({ mode: "vocab", items: L.makeVerbs(v.next, { ...opts(), known: known() }), onFinish: (r) => {
+      L.learnVocab(l, v.next);
+      const now = L.vocabToday(l);
+      return {
+        ...award(r, 25), title: `${now.learned} dari ${now.list.length} verb hari ini`, text: now.done ? "Semua verb hari ini sudah dipelajari." : "",
+        next: now.done ? { label: "Uji semua verb hari ini", act: verbTest } : { label: `Lanjut ${now.next.length} verb`, act: verbs }
+      };
+    } });
+  }
+  function verbTest() {
+    const l = learn();
+    const list = L.vocabToday(l).list.filter((w) => l.vocab[w.en]);
+    if (!list.length) return toast("Belum ada verb untuk diuji hari ini.");
+    player.start({ mode: "vocab", items: L.makeVerbTest(list, opts()), onFinish: (r) => { l.vocabDay.tested = true; return { ...award(r, 30), title: "Ujian verb selesai" }; } });
+  }
+  function basicWords(i) {
+    const l = learn();
+    const t = L.basicTheme(l, i);
+    const list = t.next.length ? t.next : L.shuffle(t.words).slice(0, 5);
+    player.start({ mode: "vocab", items: L.makeVocab(list, opts()), onFinish: (r) => {
+      L.learnBasic(l, list);
+      const now = L.basicTheme(l, i);
+      return { ...award(r, 20), title: L.VOCAB[i].title, text: `${now.learned} dari ${now.words.length} kata sudah dipelajari.`, next: now.next.length ? { label: `Lanjut ${now.next.length} kata`, act: () => basicWords(i) } : null };
+    } });
+  }
+
+  // ---------- Listening ----------
+  function toefl(id) {
+    const part = L.PARTS.find((p) => p.sets.some((s) => s.id === id));
+    const no = part.sets.findIndex((s) => s.id === id) + 1;
+    exam.practice({ groups: L.SETS[id].groups, title: `${part.title}, latihan ${no}`, onFinish: (answers) => {
+      const l = learn();
+      L.saveToefl(l, id, answers);
+      const n = L.nextToefl(l);
+      return { ...award({}, 30), next: n && n.set.id !== id ? { label: `Lanjut: ${n.part.title}`, act: () => toefl(n.set.id) } : null };
+    } });
+  }
+  function simulate(id) { exam.simulate({ test: L.SETS[id], onFinish: (answers) => { L.saveToefl(learn(), id, answers); return award({}, 60); } }); }
+  function missed() {
+    const groups = L.missGroups(learn()).slice(0, 8);
+    exam.practice({ groups, title: "Soal yang pernah salah", onFinish: (answers) => { L.saveToefl(learn(), "", answers); return award({}, 30); } });
+  }
+
+  // ---------- Potongan halaman ----------
+  /** Satu baris tugas: nama, keterangan, keadaan, tombol. */
+  const row = ({ title, text, state: st = "", done = false, act, label, main = false }) => `<li class="row${done ? " done" : ""}"><div class="row-t"><h3>${title}</h3>${text ? `<p>${text}</p>` : ""}</div>${st || done ? `<span class="row-s">${done ? DONE : ""}${st}</span>` : ""}${act ? `<button class="btn ${main ? "btn-primary" : "btn-ghost"}" data-act="${act}">${label}</button>` : ""}</li>`;
+  const page = (id, html) => { const p = $(`tab-${id}`); p.innerHTML = html; return p; };
+  const wire = (root, map) => on(root, "[data-act]", (b) => { const [k, v] = b.dataset.act.split(":"); map[k](v); });
+  const go = { verbs, test: verbTest, review: () => review(), toefl, sim: simulate, tab: goTab, missed, talk: (n) => talkDay(+n), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
+
+  const entry = (w) => { const [b, c] = L.v23(w); return `<p class="entry-w" lang="en">${esc(w.en)}</p><p class="entry-f" lang="en">${esc(w.en)}, ${esc(b)}, ${esc(c)}</p><p class="entry-id">${esc(w.id)}</p><p class="entry-x"><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><button class="btn btn-ghost" data-say="${esc(`${w.en}. ${w.ex}`)}">${SPEAKER}Dengar</button>`; };
+  const nextDay = () => Math.min(30, [...Array(30)].findIndex((_, i) => !state.campDone.includes(i + 1)) + 1 || 30);
+
+  // ---------- Hari ini ----------
+  function renderToday() {
+    const l = learn();
+    const v = L.vocabToday(l);
+    const q = Object.fromEntries(L.quests(l).map((x) => [x.kind, x]));
+    const n = L.nextToefl(l);
+    const due = L.dueWords(l).length;
+    const fixes = L.pendingFixes(l, state.fixes).length;
+    const day = nextDay();
+    const first = [q.verb, q.listening, q.speaking].find((x) => x && !x.done);
+    const cur = L.map(l, state.campDone).current;
+    const fresh = !Object.keys(l.words).length && !Object.keys(l.toefl).length;
+    const show = v.next[0] || v.list[0];
+    const root = page("today", `<div class="two"><div>
+      ${state.greeted ? "" : `<form id="hello" class="hello"><h2>Baru pertama ke sini?</h2><p>SpeakFlow melatih tiga hal setiap hari: verb, listening seperti TOEFL, dan speaking. Gratis dan tanpa daftar. Kemajuanmu disimpan di browser ini saja.</p>
+        <label for="helloName">Alex memanggilmu siapa?</label><div class="hello-row"><input id="helloName" class="text-input" maxlength="20" autocomplete="given-name" placeholder="Nama panggilan" /><button class="btn btn-ghost">Simpan</button><button type="button" id="helloSkip" class="link-btn">Lewati</button></div></form>`}
+      <h1>${new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })}</h1>
+      <p class="lead">${!first ? "Tiga tugas hari ini sudah beres. Sisanya bebas, atau istirahat." : fresh ? "Setiap hari ada tiga tugas. Kerjakan dari atas, dan boleh dicicil." : "Tiga tugas untuk hari ini."}</p>
+      <ul class="rows">
+        ${q.verb ? row({ title: "Verb", text: v.next.length ? `Berikutnya: ${v.next.map((w) => en(w.en)).join(", ")}` : "Semua verb hari ini sudah dipelajari. Uji semuanya supaya lebih melekat.", state: `${v.learned} dari ${v.list.length}`, done: v.done, act: v.next.length ? "verbs" : "test", label: v.next.length ? `Pelajari ${v.next.length} verb` : "Uji semua", main: first === q.verb }) : ""}
+        ${row({ title: "Listening", text: `${esc(n.part.title)}, latihan ${n.no}. ${L.QCOUNT(n.set)} soal.`, state: q.listening.done ? "" : "belum", done: q.listening.done, act: `toefl:${n.set.id}`, label: q.listening.done ? "Latihan lagi" : "Mulai latihan", main: first === q.listening })}
+        ${row({ title: "Speaking", text: `Ngobrol dengan Alex: ${esc(CAMP_DAYS[day - 1].t)}`, state: `${q.speaking.have} dari ${q.speaking.need} kalimat`, done: q.speaking.done, act: `talk:${day}`, label: "Ngobrol", main: first === q.speaking })}
+      </ul>
+      <h2>Supaya tidak lupa</h2>
+      <ul class="rows">
+        ${row({ title: "Ulangan", text: due || fixes ? "Kata yang waktunya diulang dan kalimat yang pernah salah." : Object.keys(l.words).length ? "Belum ada yang perlu diulang. Kata baru muncul di sini setelah beberapa jam." : "Kata yang sudah kamu pelajari akan diulang di sini.", state: due ? `${due} kata` : "", act: due || fixes ? "review" : "", label: "Ulangi" })}
+        ${cur ? row({ title: "Pelajaran dasar", text: `Kalau masih pemula, mulai dari sini. ${Object.keys(l.done).length ? "Lanjut" : "Pertama"}: ${esc(cur.title)}`, act: "basic", label: Object.keys(l.done).length ? "Lanjut" : "Mulai" }) : ""}
+      </ul></div>
+      ${show ? `<aside class="entry" aria-label="Verb berikutnya">${entry(show)}</aside>` : ""}</div>`);
+    wire(root, go);
+    on(root, "[data-say]", (b) => player.say(b.dataset.say));
+    if (!state.greeted) {
+      const done = () => { state.greeted = true; save(); renderToday(); $("tab-today").querySelector("h1").scrollIntoView({ block: "center" }); };
+      $("hello").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nm = cleanName($("helloName").value);
+        if (!nm) { toast("Tulis nama panggilanmu, atau tekan Lewati."); return $("helloName").focus(); }
+        state.userName = nm;
+        done();
+        toast(`Salam kenal, ${nm}.`);
+      });
+      $("helloSkip").addEventListener("click", done);
+    }
+  }
+  const cleanName = (t) => t.replace(/[^\p{L}' -]/gu, "").replace(/\s+/g, " ").trim().slice(0, 20);
+
+  // ---------- Speaking ----------
+  function renderSpeaking() {
+    const day = nextDay();
+    const n = state.campDone.length;
+    const root = page("speaking", `<h1>Speaking</h1><p class="lead">${Ears.web ? "Alex bertanya, mendengar jawabanmu, dan membetulkan kesalahan yang umum." : "Alex mendengar, menjawab, dan membetulkan kalimatmu."}</p>
+      <ul class="rows">
+        ${row({ title: "Ngobrol dengan Alex", text: `30 topik, dari kenalan sampai wawancara. Berikutnya hari ${day}: ${esc(CAMP_DAYS[day - 1].t)}`, state: n ? `${n} dari 30` : "", act: `talk:${day}`, label: "Ngobrol", main: true })}
+        ${row({ title: "Pengucapan", text: "Dengar satu kalimat, tirukan, lalu lihat kata mana yang belum jelas.", act: "tab:shadowing", label: "Buka" })}
+        ${row({ title: "Obrolan harian", text: "Delapan situasi: kenalan, pesan kopi, belanja, sampai wawancara kerja.", act: "tab:daily", label: "Buka" })}
+        ${row({ title: "Kalimat dasar", text: "Kalimat wajib untuk pemula, lengkap dengan cara bacanya.", state: state.masteredLessons.length ? `${state.masteredLessons.length} bisa` : "", act: "tab:basics", label: "Buka" })}
+        ${row({ title: "Bicara spontan dan frasa", text: "Bicara 30 detik sampai 2 menit tanpa teks, dan daftar frasa.", act: "tab:extra", label: "Buka" })}
+      </ul>`);
+    wire(root, go);
+  }
+
+  // ---------- Listening ----------
+  const LV = ["", "mudah", "sedang", "sulit"];
+  const heardSents = () => { const l = learn(); const open = L.LESSONS.filter((x) => l.done[x.id]); return (open.length >= 2 ? open : L.LESSONS.slice(0, 4)).flatMap((x) => x.sents); };
+  function renderListen() {
+    const l = learn();
+    const miss = L.missGroups(l).reduce((n, g) => n + g.qs.length, 0);
+    const nx = L.nextToefl(l).set.id;
+    const sets = (p) => `<div class="sets">${p.sets.map((s, i) => { const r = l.toefl[s.id]; return `<button class="set${s.id === nx ? " next" : ""}" data-act="toefl:${s.id}" aria-label="${esc(p.title)}, latihan ${i + 1}${r ? `, terbaik ${r.best} dari ${r.of}` : ", belum dikerjakan"}"><b>${i + 1}</b><span>${r ? `${r.best}/${r.of}` : "baru"}</span></button>`; }).join("")}</div>`;
+    const sim = (t) => { const r = l.toefl[t.id]; const itp = /^itp/.test(t.id); const s = r && itp ? L.itpScore(r.last) : null; return row({ title: esc(t.title), text: esc(t.about), state: r ? (s ? `${r.last} dari ${r.of}<br>skor ${s.low} sampai ${s.high}` : `${r.last} dari ${r.of}`) : "", act: `sim:${t.id}`, label: r ? "Ulangi" : "Mulai" }); };
+    const root = page("listening", `<h1>Listening</h1><p class="lead">Bentuk soalnya mengikuti TOEFL. Kerjakan latihan per bagian dulu, lalu ukur dengan simulasi.</p>
+      <h2>Latihan per bagian</h2>
+      <p class="note">Rekaman boleh diulang. Setelah menjawab, ada pembahasan, teks, dan artinya.</p>
+      <ul class="rows">${L.PARTS.map((p) => `<li class="row"><div class="row-t"><h3>${esc(p.title)}</h3><p>${esc(p.about)}</p></div>${sets(p)}</li>`).join("")}
+        ${miss ? row({ title: "Soal yang pernah salah", text: "Ulangi sampai benar, lalu soalnya hilang dari daftar ini.", state: `${miss} soal`, act: "missed", label: "Ulangi" }) : ""}</ul>
+      <h2>Simulasi</h2>
+      <p class="note">Rekaman hanya diputar sekali dan waktunya berjalan, seperti di ruang ujian.</p>
+      <ul class="rows">${L.TESTS.map(sim).join("")}</ul>
+      <h2>Pemanasan telinga</h2>
+      <p class="note">Lebih ringan, cocok kalau soal di atas masih terlalu cepat.</p>
+      <ul class="rows">
+        ${row({ title: "Dikte", text: "Dengar kalimat pendek, lalu tulis.", act: "dikte", label: "Mulai" })}
+        ${row({ title: "Angka, jam, dan harga", text: `Bedakan ${en("thirteen")} dan ${en("thirty")}, lalu tangkap jam dan harga.`, act: "angka", label: "Mulai" })}
+        ${row({ title: "Dengar santai", text: "Kalimat diputar normal, pelan, lalu normal lagi. Kamu tinggal menirukan.", act: "santai", label: "Putar" })}
+      </ul>
+      <details class="fold"><summary>Cerita pendek <span>${L.STORIES.filter((s) => l.stories[s.id]).length} dari ${L.STORIES.length} selesai</span></summary><ul class="rows">${L.STORIES.map((s) => row({ title: esc(s.title), text: esc(s.about), state: LV[s.level], done: !!l.stories[s.id], act: `story:${s.id}`, label: "Dengar" })).join("")}</ul></details>
+      <details class="fold"><summary>Bunyi yang mirip <span>${SOUND_PAIRS.length} pasangan</span></summary><ul class="rows">${SOUND_PAIRS.map((g) => row({ title: en(g.title), text: `${esc(g.tip)}<br>${g.pairs.slice(0, 2).map((p) => `<button class="link-btn" lang="en" data-say="${esc(p[0])}">${esc(p[0])}</button> <button class="link-btn" lang="en" data-say="${esc(p[2])}">${esc(p[2])}</button>`).join(" ")}`, state: l.pairs[g.id] ? `${l.pairs[g.id]} dari 10` : "", act: `pair:${g.id}`, label: "Mulai" })).join("")}</ul></details>
+      ${Ears.web ? "" : `<details class="fold" id="aiFold"><summary>Cerita buatan Alex <span>pilih topikmu sendiri</span></summary><p class="note" id="aiNote"></p>
+        <form id="aiForm" class="ai-form"><input id="aiTopic" class="text-input" maxlength="80" placeholder="Topiknya apa? Misalnya: main futsal" aria-label="Topik cerita" /><button class="btn btn-primary" id="aiMake">Buatkan cerita</button></form>
+        <ul id="aiList" class="rows"></ul></details>`}
+      <p class="fine">Semua soal di sini ditulis sendiri mengikuti susunan yang dijelaskan ETS, jadi bukan soal resmi. TOEFL, TOEFL ITP, dan TOEFL iBT adalah merek dagang ETS. Tanpa kerja sama atau persetujuan ETS.</p>`);
+    const light = (items, base, title) => player.start({ mode: "listen", items, onFinish: (r) => { L.count(learn(), "listenset"); return { ...award(r, base), title }; } });
+    wire(root, {
+      ...go,
+      story: (id) => story(L.STORIES.find((s) => s.id === id)),
+      pair: (id) => { const g = SOUND_PAIRS.find((x) => x.id === id); player.start({ mode: "listen", again: false, items: L.makePairs(g), onFinish: (r) => { l.pairs[g.id] = Math.max(l.pairs[g.id] || 0, r.first); return { ...award(r, 20), title: "Bunyi yang mirip", text: g.tip }; } }); },
+      dikte: () => light(L.makeDictation(heardSents(), opts()), 25, "Dikte selesai"),
+      angka: () => player.start({ mode: "listen", again: false, items: L.makeNumbers({ few: !!Ears.web }), onFinish: (r) => ({ ...award(r, 25), title: "Angka, jam, dan harga" }) }),
+      santai: () => player.relax(L.shuffle(heardSents()).slice(0, 12).map((s, i) => ({ en: L.fill(s.en, name()), id: L.fill(s.id, name()), voice: i % 2 ? "f" : "m" })), { onFinish: (r) => ({ ...award({ ...r, perfect: false }, r.seconds > 60 ? 15 : 0), title: "Selesai mendengar" }) })
+    });
+    on(root, "[data-say]", (b) => player.say(b.dataset.say, { voice: "f" }));
+    if (Ears.web) return;
+    $("aiForm").addEventListener("submit", (e) => { e.preventDefault(); aiStory($("aiTopic").value.trim()); });
+    $("aiFold").open = making || aiOpen;
+    $("aiFold").addEventListener("toggle", (e) => { aiOpen = e.target.open; });
+    renderAi();
+  }
+
+  // ---------- Cerita buatan Alex ----------
+  let making = false, aiOpen = false;
+  function renderAi() {
+    if (!$("aiNote")) return;
+    const okay = Ears.ready("llm");
+    const s = Ears.status.llm || "";
+    $("aiNote").textContent = making ? "Alex sedang menulis ceritanya, biasanya sekitar 10 detik." : okay ? "Alex membuat percakapan baru sesuai levelmu, lengkap dengan suara dan soalnya. Karena dikarang AI, jalan ceritanya kadang agak aneh." : `Otak Alex belum siap${s && s !== "memuat" ? `: ${s}` : ". Tunggu sebentar."}`;
+    $("aiMake").disabled = !okay || making;
+    $("aiMake").textContent = making ? "Menulis..." : "Buatkan cerita";
+    $("aiList").innerHTML = learn().aiStories.map((x) => row({ title: esc(x.title), text: esc(x.about), done: !!x.done, act: `ai:${x.id}`, label: "Dengar" })).join("");
+    wire($("aiList"), { ai: (id) => { const x = learn().aiStories.find((a) => a.id === id); story({ ...x, steps: x.lines }, true); } });
+  }
+  const LEVEL = {
+    beginner: "Very easy, correct, complete English (A1-A2): short sentences of 4 to 10 words, common words only.",
+    intermediate: "Easy, natural, correct English (A2-B1): sentences of 6 to 12 words, everyday words, some past and future.",
+    advanced: "Natural, correct spoken English (B1-B2): sentences of 8 to 14 words, contractions and common phrasal verbs."
+  };
+  const STORY_SCHEMA = { type: "object", properties: { problem: { type: "string" }, twist: { type: "string" }, title: { type: "string" }, lines: { type: "array", minItems: 8, maxItems: 8, items: { type: "object", properties: { en: { type: "string" }, id: { type: "string" } }, required: ["en", "id"], additionalProperties: false } } }, required: ["problem", "twist", "title", "lines"], additionalProperties: false };
+  // Satu contoh lebih manjur daripada banyak aturan untuk model kecil. Pemeriksaan ulang oleh AI pernah dicoba dan malah merusak kalimat.
+  const EXAMPLE = { problem: "Maya cannot find her umbrella and it is raining.", twist: "The umbrella is on her arm.", title: "Payung yang Hilang", lines: [
+    ["Alex, I can't find my umbrella.", "Alex, aku tidak bisa menemukan payungku."], ["Oh no. Where did you put it?", "Aduh. Kamu taruh di mana?"],
+    ["I put it near the door this morning.", "Tadi pagi aku taruh di dekat pintu."], ["What color is it?", "Warnanya apa?"],
+    ["It's blue, with a white handle.", "Biru, gagangnya putih."], ["Maya, look at your left arm.", "Maya, lihat lengan kirimu."],
+    ["Oh! It was with me the whole time.", "Oh! Ternyata dari tadi kubawa."], ["Let's go before the rain stops!", "Ayo berangkat sebelum hujannya berhenti!"]
+  ].map(([en, id]) => ({ en, id })) };
+  const storyPrompt = (topic) => [
+    { role: "system", content: `You write short spoken dialogues for an Indonesian learner of English. Two friends talk: Maya has a problem, and Alex helps her. Line 1 is Maya, line 2 is Alex, and they take turns, 8 lines in total. ${LEVEL[state.aiLevel] || LEVEL.beginner}\nFirst decide "problem" (what happened to Maya) and "twist" (the funny, simple reason at the end). Every line must answer or react to the line before it, and the last two lines must show the twist.\n"en" is only the spoken line, without the speaker's name. "id" is its natural everyday Indonesian translation (aku/kamu). "title" is a short Indonesian title.` },
+    { role: "user", content: "Topic: Payung" }, { role: "assistant", content: JSON.stringify(EXAMPLE) }, { role: "user", content: `Topic: ${topic}` }
+  ];
+  function cleanLines(r) {
+    const tidy = (t) => String(t || "").replace(/[’‘]/g, "'").replace(/[“”"*]/g, "").replace(/\s*[—–]\s*/g, ", ").replace(/…/g, "...").replace(/\s+/g, " ").replace(/^(Maya|Alex)\s*:\s*/i, "").trim();
+    const fixed = (t) => { const g = CoachCore.checkGrammar(t); return g && g.better ? g.better : t; };
+    const lines = (r.lines || []).map((l, i) => ({ en: fixed(tidy(l.en)), id: tidy(l.id).replace(/May-ya/g, "Maya"), voice: i % 2 ? "m" : "f", who: i % 2 ? "Alex" : "Maya" }))
+      .filter((l) => /^[\x20-\x7e]+$/.test(l.en) && L.words(l.en).length >= 2 && L.words(l.en).length <= 20 && l.id && l.id.toLowerCase() !== l.en.toLowerCase());
+    return lines.filter((l, i) => lines.findIndex((x) => x.en === l.en) === i);
+  }
+  async function aiStory(topic) {
+    if (making || !Ears.ready("llm")) return;
+    if (!topic) { toast("Tulis dulu topiknya."); return $("aiTopic").focus(); }
+    making = true; renderAi();
+    try {
+      let lines = [], r = null;
+      for (let i = 0; i < 2 && lines.length < 6; i++) {
+        r = await Ears.think(storyPrompt(topic), STORY_SCHEMA, undefined, 0.7);
+        lines = cleanLines(r);
+      }
+      if (lines.length < 6) throw new Error("Ceritanya belum jadi dengan baik. Coba sekali lagi atau ganti topiknya.");
+      const x = { id: `ai${Date.now()}`, title: String(r.title || topic).slice(0, 60), about: `Topik: ${topic}`, lines };
+      learn().aiStories = [x, ...learn().aiStories].slice(0, 12);
+      save();
+      toast("Ceritanya sudah jadi. Tekan judulnya untuk mendengar.");
+    } catch (e) { toast(e.message || "Alex belum bisa menulis cerita."); }
+    making = false; renderAi();
+  }
+
+  // ---------- Verb ----------
+  let vFilter = "semua", vQuery = "";
+  const verbRow = (w, got) => {
+    const [b, c] = L.v23(w);
+    return `<details class="vb${b !== c ? " irr" : ""}"><summary><span class="v1" lang="en">${esc(w.en)}</span><span class="v2" lang="en">${esc(b)}</span><span class="v3" lang="en">${esc(c)}</span><span class="vi">${esc(w.id)}</span><span class="vd">${got ? DONE : ""}</span></summary>
+      <div class="vb-in"><p><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><p>Arti yang dekat: ${en(w.syn.join(", "))}</p><button class="btn btn-ghost btn-sm" data-say="${esc(`${w.en}. ${b.split(" / ")[0]}. ${c.split(" / ")[0]}. ${w.ex}`)}">${SPEAKER}Dengar</button></div></details>`;
+  };
+  const VHEAD = '<div class="vb-head" aria-hidden="true"><span>V1</span><span>V2</span><span>V3</span><span>Arti</span></div>';
+  function renderVerb() {
+    const l = learn();
+    const v = L.vocabToday(l);
+    const due = L.dueWords(l).length;
+    const root = page("verb", `<div class="head"><div><h1>${v.list.length ? `${v.list.length} verb hari ini` : "Semua verb sudah dipelajari"}</h1>
+        <p class="lead">${v.list.length ? `${v.learned} sudah dipelajari hari ini. ` : ""}Seluruhnya ${v.known} dari ${v.total}.</p></div>
+        <label class="pick">Per hari <select id="vcGoal" class="select-input">${L.GOALS.map((n) => `<option value="${n}"${n === l.vocabGoal ? " selected" : ""}>${n} verb</option>`).join("")}</select></label></div>
+      <div class="acts">${v.next.length ? `<button class="btn btn-primary" data-act="verbs">Pelajari ${v.next.length} verb berikutnya</button>` : ""}
+        ${v.learned ? `<button class="btn ${v.next.length ? "btn-ghost" : "btn-primary"}" data-act="test">Uji ${v.learned} verb hari ini${l.vocabDay.tested ? " lagi" : ""}</button>` : ""}
+        ${due ? `<button class="btn btn-ghost" data-act="review">Ulangi ${due} kata</button>` : ""}
+        ${v.done && v.known < v.total ? '<button class="btn btn-ghost" data-act="more">Tambah 5 verb</button>' : ""}</div>
+      <p class="note">Tekan satu baris untuk melihat contoh dan mendengar suaranya. Setiap hari topiknya campur, karena verb yang artinya mirip gampang tertukar kalau dipelajari bersamaan.</p>
+      ${v.list.length ? `<div class="vbs">${VHEAD}${v.list.map((w) => verbRow(w, l.vocab[w.en])).join("")}</div>` : ""}
+      <h2>Kata yang sudah dipelajari</h2>
+      <div class="vc-tools"><div id="vcFilter" class="filter-pills"><button class="pill" data-f="semua"></button><button class="pill" data-f="ulang"></button><button class="pill" data-f="kuat"></button></div>
+        <input id="vcSearch" type="search" class="text-input" placeholder="Cari kata atau arti" aria-label="Cari kata" value="${esc(vQuery)}" /></div>
+      <div id="vcList" class="vc-list"></div>
+      <h2>Semua verb menurut topik</h2>
+      ${L.VERBS.map((t, i) => `<details class="fold" data-topic="${i}"><summary>${esc(t.title)} <span>${t.words.filter((w) => l.vocab[w.en]).length} dari ${t.words.length}</span></summary><div class="vbs"></div></details>`).join("")}`);
+    wire(root, { ...go, more: () => { L.moreVocab(l); save(); renderVerb(); } });
+    $("vcGoal").addEventListener("change", (e) => { L.setVocabGoal(l, +e.target.value); save(); renderVerb(); $("vcGoal").focus(); });
+    $("vcSearch").addEventListener("input", (e) => { vQuery = e.target.value; renderWords(); });
+    on($("vcFilter"), "button", (b) => { vFilter = b.dataset.f; renderWords(); });
+    root.querySelectorAll("[data-topic]").forEach((d) => d.addEventListener("toggle", () => { const x = d.querySelector(".vbs"); if (d.open && !x.children.length) x.innerHTML = VHEAD + L.VERBS[d.dataset.topic].words.map((w) => verbRow({ ...w, verb: true }, l.vocab[w.en])).join(""); }));
+    renderWords();
+  }
+  const POWER = ["perlu diulang", "baru", "baru", "lumayan", "melekat", "melekat", "melekat kuat"];
+  function renderWords() {
+    const l = learn();
+    const now = Date.now();
+    const all = Object.entries(l.words).filter(([k]) => L.wordByEn[k]).map(([k, w]) => ({ w: L.wordByEn[k], s: w }));
+    const q = vQuery.trim().toLowerCase();
+    const list = all.filter(({ w, s }) => (vFilter === "semua" || (vFilter === "ulang" ? s.due <= now : s.s >= 4)) && (!q || w.en.toLowerCase().includes(q) || w.id.toLowerCase().includes(q))).sort((a, b) => a.s.s - b.s.s || a.w.en.localeCompare(b.w.en));
+    const n = { semua: all.length, ulang: all.filter((x) => x.s.due <= now).length, kuat: all.filter((x) => x.s.s >= 4).length };
+    document.querySelectorAll("#vcFilter button").forEach((b) => { const k = b.dataset.f; b.classList.toggle("active", k === vFilter); b.setAttribute("aria-pressed", k === vFilter); b.textContent = `${{ semua: "Semua", ulang: "Perlu diulang", kuat: "Sudah melekat" }[k]} ${n[k]}`; });
+    const root = $("vcList");
+    root.innerHTML = list.length ? list.slice(0, 100).map(({ w, s }) => `<button class="vc-row" data-word="${esc(w.en)}"><strong lang="en">${esc(w.en)}</strong><em>${esc(w.id)}</em><span>${POWER[s.s]}</span></button>`).join("") : `<p class="muted">${all.length ? "Tidak ada kata yang cocok." : "Kata yang sudah kamu pelajari akan terkumpul di sini."}</p>`;
+    if (list.length > 100) root.append(el("p", "muted", `Menampilkan 100 dari ${list.length} kata. Pakai kotak cari untuk menemukan yang lain.`));
+  }
+
+  // ---------- Dasar ----------
+  function openNode(n) {
+    if (n.type === "story") return story(n.story);
+    if (n.type === "talk") return talkDay(n.day);
+    if (n.type === "exam") return unitExam(n);
+    if (!n.level) return lesson(n, false);
+    return sheet(`<h3>${esc(n.title)}</h3><p>Pelajaran ini sudah selesai. Versi sulit lebih banyak menulis dan mendengar, tanpa kartu kata baru.</p>`, [["Ulangi versi sulit", "btn-primary", () => lesson(n, true)], ["Ulangi biasa", "btn-ghost", () => lesson(n, false)]]);
+  }
+  function guide(unit) {
+    sheet(`<h3>Catatan: ${esc(unit.title)}</h3><div class="guide">${unit.guide.map(([t, d, ex]) => `<div><h4>${esc(t)}</h4><p>${esc(d)}</p><button class="link-btn" lang="en" data-say="${esc(ex)}">${esc(ex)}</button></div>`).join("")}
+      <h4>Kata di unit ini</h4><div class="guide-words">${unit.lessons.flatMap((x) => x.words).map((w) => `<button data-say="${esc(w.en)}"><b lang="en">${esc(w.en)}</b> ${esc(w.id)}</button>`).join("")}</div></div>`);
+  }
+  let openUnit = null;
+  function renderBasic() {
+    const l = learn();
+    const m = L.map(l, state.campDone);
+    const cur = m.current;
+    if (!openUnit && cur) openUnit = m.units.find((u) => u.nodes.includes(cur)).unit.id;
+    const nodes = m.units.flatMap((u) => u.nodes);
+    const about = (n) => (n.type === "lesson" ? n.lesson.words.map((w) => en(w.en)).join(", ") : n.type === "story" ? esc(n.story.about) : n.type === "talk" ? esc(CAMP_DAYS[n.day - 1].t) : "16 soal, boleh salah 3.");
+    const root = page("basic", `<h1>Dasar</h1><p class="lead">Untuk yang baru mulai: 12 unit, dari memperkenalkan diri sampai bicara soal kuliah. Semuanya terbuka, tetapi paling enak dikerjakan berurutan.</p>
+      ${cur ? `<div class="acts"><button class="btn btn-primary" data-act="basic">${Object.keys(l.done).length ? "Lanjut" : "Mulai"}: ${esc(cur.title)}</button></div>` : ""}
+      ${m.units.map((u, i) => { const ls = u.nodes.filter((n) => n.type === "lesson"); const d = ls.filter((n) => n.level).length; return `<details class="fold" data-unit="${u.unit.id}"${u.unit.id === openUnit ? " open" : ""}><summary>${i + 1}. ${esc(u.unit.title)} <span>${d === ls.length ? "selesai" : d ? `${d} dari ${ls.length}` : ""}</span></summary><p class="note">${esc(u.unit.goal)} <button class="link-btn" data-act="guide:${u.unit.id}">Baca catatannya</button></p>
+        <ul class="rows">${u.nodes.map((n) => row({ title: esc(n.title), text: about(n), done: !!n.level, act: `node:${nodes.indexOf(n)}`, label: n.level ? "Ulangi" : n.type === "talk" ? "Ngobrol" : "Mulai" })).join("")}</ul></details>`; }).join("")}
+      <h2>Kosakata dasar per tema</h2>
+      <p class="note">600 kata sehari-hari. Tekan satu tema untuk mempelajari lima kata berikutnya.</p>
+      <div class="themes">${L.VOCAB.map((p, i) => { const t = L.basicTheme(l, i); return `<button data-act="theme:${i}"><span>${esc(p.title)}</span><em>${t.learned ? `${t.learned} dari ${t.words.length}` : ""}</em></button>`; }).join("")}</div>`);
+    wire(root, { ...go, guide: (id) => guide(L.unitById[id]), node: (i) => openNode(nodes[+i]), theme: (i) => basicWords(+i) });
+    root.querySelectorAll("[data-unit]").forEach((d) => d.addEventListener("toggle", () => { if (d.open) openUnit = d.dataset.unit; }));
+  }
+
+  // ---------- Progres ----------
+  function renderProgress() {
+    const l = learn();
+    const days = Array.from({ length: 7 }, (_, i) => L.shift(today(), -i));
+    const nm = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+    const cell = (n) => (n ? n : '<span class="nil">0</span>');
+    const tests = L.TESTS.filter((t) => l.toefl[t.id]);
+    page("progress", `<h1>Progres</h1>
+      <h2>Tujuh hari terakhir</h2>
+      <table class="tb"><thead><tr><th>Hari</th><th>Verb baru</th><th>Listening benar</th><th>Kalimat diucapkan</th></tr></thead><tbody>${days.map((k, i) => { const d = l.days[k] || {}; return `<tr><td>${i ? nm(k).toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" }) : "Hari ini"}</td><td>${cell(d.vocab)}</td><td>${cell(d.listen)}</td><td>${cell(d.voice)}</td></tr>`; }).join("")}</tbody></table>
+      <h2>Simulasi TOEFL</h2>
+      ${tests.length ? `<table class="tb"><thead><tr><th>Paket</th><th>Terakhir</th><th>Terbaik</th><th>Perkiraan skor</th></tr></thead><tbody>${tests.map((t) => { const r = l.toefl[t.id]; const s = /^itp/.test(t.id) ? L.itpScore(r.last) : null; return `<tr><td>${esc(t.title)}</td><td>${r.last} dari ${r.of}</td><td>${r.best} dari ${r.of}</td><td>${s ? `${s.low} sampai ${s.high}` : "tidak dihitung"}</td></tr>`; }).join("")}</tbody></table>` : '<p class="muted">Belum ada simulasi. Mulai dari halaman Listening setelah beberapa latihan per bagian.</p>'}
+      <h2>Pencapaian</h2>
+      <table class="tb"><tbody>${L.badges(l).map((b) => `<tr><td>${esc(b.name)}</td><td>${b.value} ${b.unit}</td><td class="muted">${b.tier === b.max ? "semua target tercapai" : `target berikutnya ${b.next}`}</td></tr>`).join("")}</tbody></table>
+      <p class="fine">${Ears.web ? "Kemajuanmu disimpan di browser ini saja. Kalau data browser dihapus atau pindah perangkat, hitungannya mulai lagi dari awal." : "Kemajuanmu disimpan di browser dan dicadangkan ke folder <strong>kemajuan</strong> di laptop ini."}</p>`);
+  }
+
+  // ---------- Umum ----------
+  let shown = "today";
+  const VIEW = { today: renderToday, speaking: renderSpeaking, listening: renderListen, verb: renderVerb, basic: renderBasic, progress: renderProgress };
+  function show(tab) { shown = tab; if (VIEW[tab]) VIEW[tab](); }
+
+  function bind() {
+    $("lnSheet").addEventListener("click", (e) => { if (e.target === $("lnSheet")) closeSheet(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("lnSheet").classList.contains("hidden")) closeSheet(); });
+    $("tab-verb").addEventListener("click", (e) => {
+      const s = e.target.closest("[data-say]"), w = e.target.closest("[data-word]");
+      if (s) player.say(s.dataset.say);
+      if (w) { const x = L.wordByEn[w.dataset.word]; player.say(x.ex ? `${x.en}. ${x.ex}` : x.en); }
+    });
+    const used = L.rollStreak(learn());
+    if (used) toast("Kemarin terlewat, tetapi hitungan harimu tetap aman.");
+    save();
+  }
+  return { bind, show, refresh: () => show(shown), settle, onStatus: () => { if (shown === "listening") renderAi(); } };
+};
