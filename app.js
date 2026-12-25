@@ -359,8 +359,10 @@
 
     activeRecognition = recognition;
     activeMicMode = mode;
+    let answered = false; // sudah ada tulisan atau pesan galat
 
     recognition.onresult = (event) => {
+      answered = true;
       let interim = "";
       let finalChunk = "";
       for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -377,6 +379,7 @@
     };
 
     recognition.onerror = (event) => {
+      answered = true;
       if (WEB && /^(prep|network|service-not-allowed|language-not-supported)$/.test(event.error) && !Ears.nativeWorks) { if (onError) onError(event.error); return; } // lembar pengenal suara sudah menjelaskan
       let msg = "Gagal menangkap suara.";
       if (event.error === "not-allowed") msg = "Izin mikrofon ditolak. Tekan ikon di kiri alamat web, lalu izinkan mikrofon.";
@@ -392,6 +395,7 @@
       const endedMode = activeMicMode;
       activeRecognition = null;
       activeMicMode = null;
+      if (!answered && !continuous) showToast("Belum terdengar suara. Coba bicara lebih jelas dekat mikrofon."); // Chrome kadang berhenti tanpa hasil dan tanpa galat
       if (onEnd) onEnd(endedMode);
     };
 
