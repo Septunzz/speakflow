@@ -1,6 +1,6 @@
 # SpeakFlow
 
-Latihan bahasa Inggris untuk penutur Indonesia: 30 verb baru setiap hari, listening dengan susunan seperti TOEFL, dan ngobrol dengan Alex.
+Latihan bahasa Inggris untuk penutur Indonesia: setiap hari 15 soal listening dan 15 soal reading dengan susunan seperti TOEFL, 30 verb baru, dan ngobrol dengan Alex.
 
 Coba di https://septunzz.github.io/speakflow/
 
@@ -14,4 +14,4 @@ Coba di https://septunzz.github.io/speakflow/
 - Rekaman di `suara/n` memakai suara yang dilatih dengan [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) (Bakhturina, Lavrukhin, Ginsburg, dan Zhang, NVIDIA, 2021), pembaca Cori Samuel. Lisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Huruf Source Sans 3 dan Source Serif 4: SIL Open Font License 1.1, lihat `OFL.txt`.
 
-Soal listening ditulis sendiri dan bukan soal resmi. TOEFL, TOEFL ITP, dan TOEFL iBT adalah merek dagang ETS. Proyek ini tidak bekerja sama dengan ETS dan tidak disetujui oleh ETS.
+Soal listening dan reading ditulis sendiri dan bukan soal resmi. TOEFL, TOEFL ITP, dan TOEFL iBT adalah merek dagang ETS. Proyek ini tidak bekerja sama dengan ETS dan tidak disetujui oleh ETS.

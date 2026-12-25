@@ -1,4 +1,4 @@
-/* Aturan belajar tanpa tampilan: membuat soal, menilai jawaban, verb harian, listening TOEFL, pengulangan, streak.
+/* Aturan belajar tanpa tampilan: membuat soal, menilai jawaban, verb harian, listening dan reading TOEFL, pengulangan, streak.
    Semua kunci jawaban berasal dari materi, bukan dari AI. */
 const LearnCore = (() => {
   "use strict";
@@ -8,6 +8,7 @@ const LearnCore = (() => {
   const VOCAB_ = node ? require("./vocab.js") : VOCAB;
   const VERBS_ = node ? require("./verbs.js") : VERBS;
   const TOEFL_ = node ? require("./toefl.js") : TOEFL;
+  const READING_ = node ? require("./reading.js") : READING;
 
   // ---------- Bantuan ----------
   const shuffle = (list, rng = Math.random) => {
@@ -430,39 +431,102 @@ const LearnCore = (() => {
       b.wordGap(at(0)), b.typeWord(at(1)), b.wordGap(at(2)), b.speak(sentById[at(3).sid]), b.typeWord(at(4)), b.hearBuild(sentById[at(1).sid])
     ], b, o);
   }
-  // ---------- Listening TOEFL ----------
-  const PARTS = TOEFL_.parts, TESTS = TOEFL_.tests;
-  const SETS = Object.fromEntries([...PARTS.flatMap((p) => p.sets), ...TESTS].map((s) => [s.id, s]));
-  const GROUPS = Object.values(SETS).flatMap((s) => s.groups);
-  const QCOUNT = (s) => s.groups.reduce((n, g) => n + g.qs.length, 0);
-  /** Pilihan diacak setiap kali, supaya yang diingat jawabannya, bukan hurufnya. */
-  const prepGroups = (groups, rng = Math.random) => groups.map((g) => ({ ...g, qs: g.qs.map((q) => { const options = shuffle([q.right, ...q.wrong], rng); return { ...q, options, answer: options.indexOf(q.right) }; }) }));
-  /** Perkiraan skor listening ITP dari 50 soal. ETS tidak menerbitkan tabelnya dan tiap paket berbeda, jadi yang ditampilkan rentangnya. */
-  const ITP_SCALE = [31, 31, 31, 31, 31, 31, 31, 31, 32, 32, 33, 35, 37, 38, 39, 41, 41, 42, 43, 44, 45, 45, 46, 47, 47, 48, 48, 49, 49, 50, 51, 51, 52, 52, 53, 54, 54, 55, 56, 57, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68];
-  function itpScore(right) {
-    const s = ITP_SCALE[Math.max(0, Math.min(50, right))];
-    const level = s >= 62 ? "C1" : s >= 55 ? "B2" : s >= 46 ? "B1" : s >= 38 ? "A2" : "di bawah A2";
-    return { score: s, low: Math.max(31, s - 3), high: Math.min(68, s + 3), level };
+  // ---------- Listening dan reading TOEFL ----------
+  const bank = (b) => { const groups = [...b.parts.flatMap((p) => p.sets), ...b.tests].flatMap((s) => s.groups); return { parts: b.parts, tests: b.tests, groups, qids: new Set(groups.flatMap((g) => g.qs.map((q) => q.id))) }; };
+  const BANK = { listen: bank(TOEFL_), read: bank(READING_) };
+  const SKILLS = Object.keys(BANK);
+  const SETS = Object.fromEntries(SKILLS.flatMap((k) => [...BANK[k].parts.flatMap((p) => p.sets), ...BANK[k].tests]).map((s) => [s.id, s]));
+  const GROUP = Object.fromEntries(SKILLS.flatMap((k) => BANK[k].groups).map((g) => [g.id, g]));
+  const qCount = (groups) => groups.reduce((n, g) => n + g.qs.length, 0);
+  const QCOUNT = (s) => qCount(s.groups);
+  /** Pilihan diacak setiap kali, supaya yang diingat jawabannya, bukan hurufnya. Soal lengkapi kata tidak punya pilihan. */
+  const prepGroups = (groups, rng = Math.random) => groups.map((g) => ({ ...g, qs: g.qs.map((q) => { if (!q.wrong) return { ...q }; const options = shuffle([q.right, ...q.wrong], rng); return { ...q, options, answer: options.indexOf(q.right) }; }) }));
+  /** Perkiraan skor ITP dari 50 soal. ETS tidak menerbitkan tabelnya dan tiap paket berbeda, jadi yang ditampilkan rentangnya. Batas levelnya dari ETS. */
+  const ITP = {
+    listen: { max: 68, cefr: [[62, "C1"], [55, "B2"], [46, "B1"], [38, "A2"]], scale: [31, 31, 31, 31, 31, 31, 31, 31, 32, 32, 33, 35, 37, 38, 39, 41, 41, 42, 43, 44, 45, 45, 46, 47, 47, 48, 48, 49, 49, 50, 51, 51, 52, 52, 53, 54, 54, 55, 56, 57, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68] },
+    read: { max: 67, cefr: [[60, "C1"], [55, "B2"], [41, "B1"], [33, "A2"]], scale: [31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 32, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 43, 44, 45, 46, 46, 47, 48, 48, 49, 50, 51, 52, 52, 53, 54, 54, 55, 56, 57, 58, 59, 60, 61, 63, 65, 66, 67] }
+  };
+  function itpScore(right, skill = "listen") {
+    const { max, cefr, scale } = ITP[skill];
+    const s = scale[Math.max(0, Math.min(50, right))];
+    return { score: s, low: Math.max(31, s - 3), high: Math.min(max, s + 3), max, level: (cefr.find(([n]) => s >= n) || [0, "di bawah A2"])[1] };
   }
-  /** answers: { idSoal: benar atau salah }. */
-  function saveToefl(learn, id, answers, today = dayKey()) {
-    const ids = Object.keys(answers);
-    const right = ids.filter((q) => answers[q]).length;
-    learn.toeflMiss = [...new Set([...learn.toeflMiss.filter((q) => !answers[q]), ...ids.filter((q) => !answers[q])])].slice(-200);
-    if (id) { const old = learn.toefl[id]; learn.toefl[id] = { best: Math.max(right, old ? old.best : 0), of: ids.length, last: right, n: (old ? old.n : 0) + 1, at: today }; }
-    count(learn, "listen", right, today);
-    count(learn, "listenset", 1, today);
-    learn.totals.listen += right;
+
+  /** Keadaan satu set: berapa yang sudah dijawab dan berapa yang jawaban terakhirnya benar. */
+  function setStat(learn, set) {
+    const ids = set.groups.flatMap((g) => g.qs.map((q) => q.id));
+    return { of: ids.length, seen: ids.filter((q) => q in learn.ans).length, right: ids.filter((q) => learn.ans[q]).length };
+  }
+  const skillOf = (qid) => SKILLS.find((k) => BANK[k].qids.has(qid));
+  /** answers: { idSoal: benar atau salah }. Disimpan setiap satu rekaman atau bacaan selesai, jadi latihan boleh dicicil. */
+  function saveAnswers(learn, answers, today = dayKey()) {
+    const ids = Object.keys(answers).filter(skillOf);
+    ids.forEach((q) => {
+      const k = skillOf(q), g = q.slice(0, q.lastIndexOf("."));
+      learn.ans[q] = answers[q] ? 1 : 0;
+      learn.seen[g] = today;
+      count(learn, `${k}q`, 1, today);
+      if (answers[q]) { count(learn, k, 1, today); learn.totals[k] += 1; }
+      if (learn.drill && learn.drill.date === today && !learn.drill.did.includes(g)) learn.drill.did.push(g);
+    });
+    return ids.filter((q) => answers[q]).length;
+  }
+  function saveTest(learn, id, answers, today = dayKey()) {
+    const right = saveAnswers(learn, answers, today);
+    const old = learn.toefl[id];
+    learn.toefl[id] = { best: Math.max(right, old ? old.best : 0), of: Object.keys(answers).length, last: right, n: (old ? old.n : 0) + 1, at: today };
     return right;
   }
-  /** Hanya soal yang pernah salah, lengkap dengan rekamannya. */
-  const missGroups = (learn) => { const m = new Set(learn.toeflMiss); return GROUPS.map((g) => ({ ...g, qs: g.qs.filter((q) => m.has(q.id)) })).filter((g) => g.qs.length); };
-  /** Latihan berikutnya: set pertama yang belum pernah dikerjakan, bergantian antarbagian. */
-  function nextToefl(learn) {
-    const rows = Math.max(...PARTS.map((p) => p.sets.length));
-    for (let i = 0; i < rows; i++) for (const p of PARTS) if (p.sets[i] && !learn.toefl[p.sets[i].id]) return { part: p, set: p.sets[i], no: i + 1 };
-    const weak = PARTS.flatMap((p) => p.sets.map((set, i) => ({ part: p, set, no: i + 1, r: learn.toefl[set.id].best / learn.toefl[set.id].of }))).sort((a, b) => a.r - b.r)[0];
-    return weak;
+  /** Hanya soal yang jawaban terakhirnya salah, lengkap dengan rekaman atau bacaannya. Lengkapi kata diulang satu paragraf penuh. */
+  const missGroups = (learn, skill) => BANK[skill].groups.map((g) => (g.kind === "kata" ? g : { ...g, qs: g.qs.filter((q) => learn.ans[q.id] === 0) })).filter((g) => g.qs.some((q) => learn.ans[q.id] === 0));
+  const missCount = (learn, skill) => missGroups(learn, skill).reduce((n, g) => n + g.qs.filter((q) => learn.ans[q.id] === 0).length, 0);
+
+  // ---------- 15 soal per hari ----------
+  const DRILL = 15;
+  // Listening: 5 respons, 4 percakapan pendek, 1 pengumuman (2 soal), 1 percakapan panjang atau kuliah (4 soal). Reading: 5 kata, 2 + 3 soal sehari-hari, 5 soal akademik.
+  // Isinya: bagian, berapa rekaman atau bacaan, dan (kalau perlu) berapa soal per bacaan.
+  const RECIPE = { listen: [[["respons"], 5], [["pendek"], 4], [["umum"], 1], [["panjang", "kuliah"], 1]], read: [[["kata"], 1], [["harian"], 1, 2], [["harian"], 1, 3], [["akademik"], 1]] };
+  /** Yang belum pernah dikerjakan dulu. Kalau sudah habis: yang banyak salahnya, lalu yang paling lama tidak disentuh. */
+  function pickDrill(learn, skill, skip = []) {
+    return RECIPE[skill].flatMap(([kinds, n, size]) => {
+      const lists = kinds.map((k) => BANK[skill].parts.find((p) => p.id === k).sets.flatMap((s) => s.groups));
+      const all = Array.from({ length: Math.max(...lists.map((x) => x.length)) }, (_, i) => lists.map((x) => x[i])).flat().filter((g) => g && !skip.includes(g.id) && (!size || g.qs.length === size));
+      const fresh = all.filter((g) => !g.qs.every((q) => q.id in learn.ans));
+      const wrong = (g) => g.qs.filter((q) => !learn.ans[q.id]).length;
+      const old = all.filter((g) => !fresh.includes(g)).sort((a, b) => wrong(b) - wrong(a) || (learn.seen[a.id] || "").localeCompare(learn.seen[b.id] || ""));
+      return [...fresh, ...old].slice(0, n).map((g) => g.id);
+    });
+  }
+  /** Paket hari ini dibuat sekali, supaya susunannya tidak berubah kalau dikerjakan separuh. */
+  function drillToday(learn, skill, today = dayKey()) {
+    const d = learn.drill;
+    if (!d || d.date !== today || !SKILLS.every((k) => d[k] && d[k].every((id) => GROUP[id]))) learn.drill = { date: today, listen: pickDrill(learn, "listen"), read: pickDrill(learn, "read"), did: [] };
+    const plan = learn.drill[skill];
+    const left = plan.filter((id) => !learn.drill.did.includes(id));
+    return { all: plan.map((id) => GROUP[id]), left: left.map((id) => GROUP[id]), done: !left.length };
+  }
+  /** Paket tambahan kalau yang hari ini sudah habis. */
+  function moreDrill(learn, skill, today = dayKey()) {
+    drillToday(learn, skill, today);
+    learn.drill[skill].push(...pickDrill(learn, skill, learn.drill[skill]));
+    return drillToday(learn, skill, today).left;
+  }
+
+  // ---------- Bacaan ----------
+  /** Letak kata penting di dalam satu kalimat, termasuk kalau akhirannya berubah: apply for, applying for. */
+  function findWord(sentence, en) {
+    const safe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const loose = en.split(" ").map((w) => (w.length > 3 ? `${safe(w.slice(0, w.length - 1))}[a-z]*` : `${safe(w)}s?`)).join(" ");
+    const m = [safe(en), loose].map((x) => sentence.match(new RegExp(`(?<![A-Za-z])${x}(?![A-Za-z])`, "i"))).find(Boolean);
+    return m ? [m.index, m.index + m[0].length] : null;
+  }
+  /** Bagian bacaan yang ditanyakan soal kata dan soal rujukan: { kalimat, awal, akhir }. */
+  function askedAt(g, q) {
+    if (!/^(kata|rujuk)$/.test(q.type) || !q.q) return null;
+    const said = [...q.q.matchAll(/"([^"]+)"/g)].map((m) => m[1].replace(/[.,?]$/, ""));
+    if (!said.length) return null;
+    for (const text of said.slice(1).concat(said[0])) for (const i of [...q.at].reverse()) { const at = findWord(g.lines[i].en, text); if (at) return { line: i, from: at[0], to: at[1] }; }
+    return null;
   }
 
   // ---------- Pemanasan telinga ----------
@@ -531,8 +595,8 @@ const LearnCore = (() => {
 
   // ---------- Kemajuan ----------
   const blank = () => ({
-    v: 2, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, toeflMiss: [], mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
-    hearts: 5, heartsAt: 0, useHearts: false, sfx: true, claimed: {}, badges: {}, aiStories: [], pairs: {}, totals: { speak: 0, listen: 0, perfect: 0, review: 0, sessions: 0 }
+    v: 3, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, ans: {}, seen: {}, drill: null, mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
+    hearts: 5, heartsAt: 0, useHearts: false, sfx: true, claimed: {}, badges: {}, aiStories: [], pairs: {}, totals: { speak: 0, listen: 0, read: 0, perfect: 0, review: 0, sessions: 0 }
   });
   function withDefaults(l) {
     const d = blank();
@@ -541,8 +605,17 @@ const LearnCore = (() => {
     if (l && (l.v || 1) < 2) { // versi lama: kosakata harian berisi kata dasar, bukan verb
       out.basic = { ...(l.vocab || {}) };
       out.vocab = Object.fromEntries(Object.entries(out.basic).filter(([en]) => wordByEn[en] && wordByEn[en].verb));
-      out.vocabDay = null; out.useHearts = false; out.v = 2;
+      out.vocabDay = null; out.useHearts = false;
     }
+    if (l && (l.v || 1) < 3) { // versi 2 mencatat nilai per set dan daftar soal yang salah, sekarang jawaban per soal
+      out.ans = {};
+      const miss = new Set(l.toeflMiss || []);
+      Object.entries(l.toefl || {}).filter(([id]) => SETS[id]).forEach(([id]) => SETS[id].groups.forEach((g) => g.qs.forEach((q) => { out.ans[q.id] = miss.has(q.id) ? 0 : 1; })));
+      miss.forEach((q) => { if (skillOf(q)) out.ans[q] = 0; });
+      out.toefl = Object.fromEntries(Object.entries(l.toefl || {}).filter(([id]) => SKILLS.some((k) => BANK[k].tests.some((t) => t.id === id))));
+      out.v = 3;
+    }
+    delete out.toeflMiss;
     if (!GOALS.includes(out.vocabGoal)) out.vocabGoal = 30;
     return out;
   }
@@ -635,11 +708,11 @@ const LearnCore = (() => {
   // ---------- Tugas harian ----------
   const REWARD = 20;
   const VOICE = 5;
-  /** Tiga tugas tetap setiap hari: verb, listening, speaking. */
+  /** Empat tugas tetap setiap hari: verb, listening, reading, speaking. */
   function quests(learn, k = dayKey()) {
     const d = learn.days[k] || {};
     const verbLeft = Object.keys(learn.vocab).length < VERB_LIST.length || d.vocab;
-    const list = [verbLeft ? ["verb", "vocab", learn.vocabGoal, `${learn.vocabGoal} verb baru`] : null, ["listening", "listenset", 1, "Satu latihan listening"], ["speaking", "voice", VOICE, `${VOICE} kalimat diucapkan`]].filter(Boolean);
+    const list = [verbLeft ? ["verb", "vocab", learn.vocabGoal, `${learn.vocabGoal} verb baru`] : null, ["listening", "listenq", DRILL, `${DRILL} soal listening`], ["reading", "readq", DRILL, `${DRILL} soal reading`], ["speaking", "voice", VOICE, `${VOICE} kalimat diucapkan`]].filter(Boolean);
     return list.map(([g, field, need, text]) => {
       const have = Math.min(need, d[field] || 0);
       return { id: `${k}-${g}`, kind: g, text, need, have, done: have >= need, claimed: !!learn.claimed[`${k}-${g}`] };
@@ -662,6 +735,7 @@ const LearnCore = (() => {
     { id: "kata", name: "Verb dipelajari", unit: "verb", tiers: [30, 150, 450, 900], value: (l) => Object.keys(l.vocab).length },
     { id: "ingat", name: "Kata yang sudah melekat", unit: "kata", tiers: [20, 100, 300, 900], value: strong },
     { id: "telinga", name: "Soal listening benar", unit: "soal", tiers: [25, 100, 300, 1000], value: (l) => l.totals.listen },
+    { id: "baca", name: "Soal reading benar", unit: "soal", tiers: [25, 100, 300, 1000], value: (l) => l.totals.read },
     { id: "mulut", name: "Kalimat diucapkan", unit: "kalimat", tiers: [10, 50, 200, 500], value: (l) => l.totals.speak },
     { id: "rajin", name: "Pelajaran dasar", unit: "pelajaran", tiers: [1, 10, 24, 48], value: (l) => LESSONS.filter((x) => l.done[x.id]).length }
   ];
@@ -685,7 +759,7 @@ const LearnCore = (() => {
     forms, usedForm, v23, clash, isIrregular,
     builder, makeLesson, makeExam, makeReview, makeVerbs, makeVerbTest, makeVocab, makeDictation, makeStoryDrill, makePairs, makeNumbers, numberSays, gradeNumber,
     vocabToday, setVocabGoal, moreVocab, learnVocab, GOALS, basicTheme, learnBasic,
-    PARTS, TESTS, SETS, GROUPS, QCOUNT, prepGroups, itpScore, saveToefl, missGroups, nextToefl,
+    BANK, SETS, GROUP, QCOUNT, qCount, prepGroups, itpScore, setStat, saveAnswers, saveTest, missGroups, missCount, drillToday, moreDrill, DRILL, findWord, askedAt,
     blank, withDefaults, dayKey, shift, count, streak, rollStreak, markWord, dueWords, pendingFixes, record, strong,
     hearts, loseHeart, FULL, HEART_MS, map, passExam, quests, claim, REWARD, VOICE, badges, newBadges
   };

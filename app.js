@@ -1,6 +1,6 @@
 /* =========================================================
    SpeakFlow: kerangka halaman dan latihan ucapan.
-   Percakapan: talk.js, otak Alex: coach-core.js, verb dan listening: learn.js
+   Percakapan: talk.js, otak Alex: coach-core.js, verb, listening, dan reading: learn.js
    ========================================================= */
 
 (() => {

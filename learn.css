@@ -1,4 +1,4 @@
-/* Halaman daftar (Hari ini, Speaking, Listening, Verb, Dasar, Progres) dan layar latihan. */
+/* Halaman daftar (Hari ini, Speaking, Listening, Reading, Verb, Dasar, Progres) dan layar latihan. */
 .lead { font-size: 1.12rem; color: var(--text-muted); max-width: 62ch; margin-top: 6px; }
 .note { color: var(--text-muted); max-width: 68ch; margin: 4px 0 10px; }
 .hello { border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px 22px; margin: 0 0 32px; }
@@ -31,7 +31,10 @@
 .entry-x { color: var(--text-muted); margin: 10px 0 18px; }
 .entry-x [lang="en"] { color: var(--text); }
 
-/* Set latihan listening */
+/* Set latihan listening dan reading */
+.row.tall { align-items: start; }
+.row.tall .sets { justify-content: start; }
+@media (min-width: 1000px) { .row.tall .sets { width: 548px; max-width: none; } }
 .sets { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 440px; }
 .set { width: 49px; padding: 5px 0 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); display: grid; justify-items: center; line-height: 1.25; }
 .set b { font-weight: 600; }
@@ -39,6 +42,14 @@
 .set:hover { border-color: var(--primary); }
 .set.next { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .set.next span { color: inherit; }
+
+/* Cara mengerjakan tiap jenis soal */
+.how dl { margin: 0 0 14px 18px; border-top: 1px solid var(--border); }
+.how dl > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 22px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.how dl > div:last-child { border-bottom: 0; }
+.how dt { font-weight: 600; }
+.how dd { max-width: 66ch; }
+.note.under { margin-top: 10px; }
 
 /* Lipatan */
 .fold { border-bottom: 1px solid var(--border); }
@@ -219,7 +230,47 @@ h2 + .fold { border-top: 1px solid var(--border); margin-top: 14px; }
 .rv > summary:hover { color: var(--primary); }
 .rv > p { margin-bottom: 6px; }
 
+/* ---------- Reading TOEFL ---------- */
+.pl.wide .pl-top, .pl.wide .pl-stage, .pl.wide .pl-foot-in { max-width: 1120px; }
+.tx.one, .pl.wide .pl-end { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
+.rd { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 20px 52px; align-items: start; }
+.rd-text { position: sticky; top: 0; max-height: calc(100vh - 210px); overflow-y: auto; padding-right: 14px; font-size: 1.18rem; line-height: 1.62; }
+.rd-text h2 { font-size: 1.45rem; line-height: 1.25; margin-bottom: 12px; }
+.rd-text p + p { margin-top: 14px; }
+.rd-text.harian { border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 20px 22px; }
+.rd-text.harian p + p { margin-top: 8px; }
+.rd-text.harian h2[hidden] + p { font-weight: 600; }
+.rd-text .rd-id { font-size: 1rem; line-height: 1.5; color: var(--text-muted); }
+.rd-text p + .rd-id { margin-top: 4px; }
+.rd-text .link-btn { margin-top: 16px; font-size: 1rem; }
+.rd-text mark { background: none; color: inherit; font-weight: 600; box-shadow: inset 0 -2px 0 var(--primary); }
+.s.hit { background: var(--success-soft); box-shadow: 0 0 0 3px var(--success-soft); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.gl { border: 0; background: none; padding: 0; font: inherit; text-align: inherit; text-decoration: underline dotted var(--border-strong) 2px; text-underline-offset: 4px; }
+.gl:hover, .gl[aria-expanded="true"] { color: var(--primary); }
+.rd-text em { font-style: normal; font-size: 0.86em; color: var(--text-muted); }
+.rd-side { display: grid; gap: 14px; }
+.sim-rd .rd-side { gap: 26px; }
+.rd-proof { border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 8px; }
+.rd-proof h3 { font-size: 1rem; }
+.cz-text { font-size: 1.32rem; line-height: 2.05; }
+.cz-w { white-space: nowrap; }
+.cz-w input { font: inherit; line-height: 1.3; color: var(--primary); background: var(--primary-soft); border: 0; border-bottom: 2px solid var(--primary); border-radius: 3px 3px 0 0; padding: 0 0 0 2px; margin-left: 1px; }
+.cz-w input::placeholder { color: var(--border-strong); opacity: 1; }
+.cz-w input:disabled { opacity: 1; }
+.cz-w .bad { color: var(--danger); }
+.cz { display: grid; gap: 20px; }
+.cz-list { list-style: none; border-top: 1px solid var(--border); }
+.cz-list li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 18px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.cz-list b { font-size: 1.12rem; color: var(--success); }
+.cz-list .no b { color: var(--danger); }
+.cz .rd-proof { border-top: 0; padding-top: 0; }
+
 @media (max-width: 860px) {
+  .rd { grid-template-columns: minmax(0, 1fr); }
+  .rd-text { position: static; max-height: 40vh; padding: 0 0 14px; border-bottom: 1px solid var(--border-strong); font-size: 1.12rem; }
+  .rd-text.harian { padding: 14px 16px; }
+  .how dl > div { grid-template-columns: minmax(0, 1fr); }
+  .how dl { margin-left: 0; }
   .two { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .entry { border-left: 0; border-top: 1px solid var(--border); padding: 22px 0 0; }
   .themes { columns: 2; }
@@ -246,6 +297,7 @@ h2 + .fold { border-top: 1px solid var(--border); margin-top: 14px; }
   .pl-msg:empty { display: none; }
   .pl-foot .btn-primary { margin-left: auto; flex: 1; }
   .pl-match { gap: 10px; }
+  .cz-list li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .pl-ask strong { font-size: 1.45rem; }
   .pl-ask strong[lang="en"], .rx-en { font-size: 1.65rem; }
   .ai-form { flex-direction: column; }

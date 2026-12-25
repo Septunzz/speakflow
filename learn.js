@@ -1,4 +1,4 @@
-/* Halaman Hari ini, Speaking, Listening, Verb, Dasar, dan Progres. Soalnya dimainkan oleh play.js dan exam.js. */
+/* Halaman Hari ini, Speaking, Listening, Reading, Verb, Dasar, dan Progres. Soalnya dimainkan oleh play.js dan exam.js. */
 const createLearn = (ctx) => {
   "use strict";
   const { state, save, esc, toast, player, exam, goTab, talkDay, name, addRawXp } = ctx;
@@ -39,7 +39,7 @@ const createLearn = (ctx) => {
     const c = L.claim(l);
     c.fresh.forEach((q) => notes.push(`Tugas hari ini selesai: ${q.text.toLowerCase()}.`));
     if (c.xp) addRawXp(c.xp);
-    if (!before && L.quests(l).every((q) => q.claimed)) notes.push("Ketiga tugas hari ini sudah beres.");
+    if (!before && L.quests(l).every((q) => q.claimed)) notes.push("Semua tugas hari ini sudah beres.");
     l.best = Math.max(l.best, L.streak(l));
     L.newBadges(l).forEach((b) => notes.push(`${b.name}: target ${b.reached} ${b.unit} tercapai.`));
     save();
@@ -87,7 +87,6 @@ const createLearn = (ctx) => {
     player.story(s, { onFinish: (r) => {
       const l = learn();
       if (ai) { const x = l.aiStories.find((a) => a.id === s.id); if (x) x.done = (x.done || 0) + 1; } else l.stories[s.id] = (l.stories[s.id] || 0) + 1;
-      L.count(l, "listenset");
       return { ...award(r, 30), title: "Cerita selesai", text: s.title };
     } });
   }
@@ -124,21 +123,33 @@ const createLearn = (ctx) => {
     } });
   }
 
-  // ---------- Listening ----------
-  function toefl(id) {
-    const part = L.PARTS.find((p) => p.sets.some((s) => s.id === id));
-    const no = part.sets.findIndex((s) => s.id === id) + 1;
-    exam.practice({ groups: L.SETS[id].groups, title: `${part.title}, latihan ${no}`, onFinish: (answers) => {
-      const l = learn();
-      L.saveToefl(l, id, answers);
-      const n = L.nextToefl(l);
-      return { ...award({}, 30), next: n && n.set.id !== id ? { label: `Lanjut: ${n.part.title}`, act: () => toefl(n.set.id) } : null };
-    } });
+  // ---------- Listening dan reading ----------
+  const SKILL = { listen: { name: "Listening", tab: "listening", play: "practice", test: "simulate" }, read: { name: "Reading", tab: "reading", play: "readPractice", test: "readSimulate" } };
+  /** Satu latihan. Jawaban disimpan setiap satu rekaman atau bacaan selesai, jadi boleh berhenti di tengah. */
+  function practice(skill, groups, title, nextUp) {
+    const notes = [];
+    exam[SKILL[skill].play]({ groups, title, onGroup: (answers) => { L.saveAnswers(learn(), answers); addRawXp(Object.keys(answers).length); notes.push(...settle()); }, onFinish: () => ({ notes: [...notes, ...award({}, 15).notes], next: nextUp() }) });
   }
-  function simulate(id) { exam.simulate({ test: L.SETS[id], onFinish: (answers) => { L.saveToefl(learn(), id, answers); return award({}, 60); } }); }
-  function missed() {
-    const groups = L.missGroups(learn()).slice(0, 8);
-    exam.practice({ groups, title: "Soal yang pernah salah", onFinish: (answers) => { L.saveToefl(learn(), "", answers); return award({}, 30); } });
+  const drillDone = (skill) => { const q = L.quests(learn()).find((x) => x.kind === SKILL[skill].tab); return q.done; };
+  /** 15 soal hari ini. Kalau sudah habis, paket berikutnya. */
+  function drill(skill) {
+    const l = learn();
+    const d = L.drillToday(l, skill);
+    const other = skill === "listen" ? "read" : "listen";
+    practice(skill, d.done ? L.moreDrill(l, skill) : d.left, d.done ? `${SKILL[skill].name}, soal tambahan` : `${SKILL[skill].name} hari ini`, () => (drillDone(other) ? null : { label: `Lanjut: ${SKILL[other].name}`, act: () => drill(other) }));
+  }
+  function openSet(skill, id) {
+    const parts = L.BANK[skill].parts;
+    const part = parts.find((p) => p.sets.some((s) => s.id === id));
+    const no = part.sets.findIndex((s) => s.id === id) + 1;
+    practice(skill, L.SETS[id].groups, `${part.title}, latihan ${no}`, () => { const n = nextSet(part); return n && n.id !== id ? { label: `Lanjut: latihan ${part.sets.indexOf(n) + 1}`, act: () => openSet(skill, n.id) } : null; });
+  }
+  const nextSet = (part) => part.sets.find((s) => { const r = L.setStat(learn(), s); return r.seen < r.of; });
+  function simulate(skill, id) { exam[SKILL[skill].test]({ test: L.SETS[id], onFinish: (answers) => { L.saveTest(learn(), id, answers); return award({}, 60); } }); }
+  function missed(skill) {
+    let n = 0;
+    const groups = L.missGroups(learn(), skill).filter((g) => (n += g.qs.length) <= L.DRILL + g.qs.length - 1);
+    practice(skill, groups, "Soal yang pernah salah", () => (L.missCount(learn(), skill) ? { label: "Ulangi yang masih salah", act: () => missed(skill) } : null));
   }
 
   // ---------- Potongan halaman ----------
@@ -146,37 +157,57 @@ const createLearn = (ctx) => {
   const row = ({ title, text, state: st = "", done = false, act, label, main = false }) => `<li class="row${done ? " done" : ""}"><div class="row-t"><h3>${title}</h3>${text ? `<p>${text}</p>` : ""}</div>${st || done ? `<span class="row-s">${done ? DONE : ""}${st}</span>` : ""}${act ? `<button class="btn ${main ? "btn-primary" : "btn-ghost"}" data-act="${act}">${label}</button>` : ""}</li>`;
   const page = (id, html) => { const p = $(`tab-${id}`); p.innerHTML = html; return p; };
   const wire = (root, map) => on(root, "[data-act]", (b) => { const [k, v] = b.dataset.act.split(":"); map[k](v); });
-  const go = { verbs, test: verbTest, review: () => review(), toefl, sim: simulate, tab: goTab, missed, talk: (n) => talkDay(+n), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
+  const two = (f) => (v) => { const i = v.indexOf("-"); return f(v.slice(0, i), v.slice(i + 1)); };
+  const go = { verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, talk: (n) => talkDay(+n), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
 
   const entry = (w) => { const [b, c] = L.v23(w); return `<p class="entry-w" lang="en">${esc(w.en)}</p><p class="entry-f" lang="en">${esc(w.en)}, ${esc(b)}, ${esc(c)}</p><p class="entry-id">${esc(w.id)}</p><p class="entry-x"><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><button class="btn btn-ghost" data-say="${esc(`${w.en}. ${w.ex}`)}">${SPEAKER}Dengar</button>`; };
   const nextDay = () => Math.min(30, [...Array(30)].findIndex((_, i) => !state.campDone.includes(i + 1)) + 1 || 30);
+
+  // ---------- Potongan listening dan reading ----------
+  const WHAT = { respons: "respons singkat", pendek: "percakapan pendek", panjang: "percakapan panjang", umum: "pengumuman", kuliah: "kuliah singkat" };
+  /** Isi paket hari ini, misalnya: 5 respons singkat, 4 percakapan pendek, ... */
+  function inside(skill, d) {
+    const groups = d.done ? d.all : d.left;
+    if (skill === "read") return groups.map((g) => (g.kind === "kata" ? "Lengkapi kata" : en(g.title))).join(", ");
+    const n = {};
+    groups.forEach((g) => { n[g.kind] = (n[g.kind] || 0) + 1; });
+    const s = Object.entries(n).map(([k, x]) => `${x} ${WHAT[k]}`).join(", ");
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  const drillRow = (skill, q, main, title) => { const d = L.drillToday(learn(), skill); return row({ title, text: d.done ? "Paket hari ini selesai. Masih kuat? Ambil 15 soal lagi." : inside(skill, d), state: `${q.have} dari ${q.need}`, done: q.done, act: `drill:${skill}`, label: d.done ? "Tambah 15 soal" : q.have && !q.done ? "Lanjut" : `Kerjakan ${L.qCount(d.left)} soal`, main }); };
+  const missRow = (skill, title) => { const n = L.missCount(learn(), skill); return n ? row({ title, text: "Ulangi sampai benar, lalu soalnya hilang dari daftar ini.", state: `${n} soal`, act: `missed:${skill}`, label: "Ulangi" }) : ""; };
+  const setBoxes = (skill, p) => { const nx = nextSet(p); return `<div class="sets">${p.sets.map((s, i) => { const r = L.setStat(learn(), s); const now = !r.seen ? "baru" : r.seen < r.of ? `sisa ${r.of - r.seen}` : `${r.right}/${r.of}`; return `<button class="set${s === nx ? " next" : ""}" data-act="set:${skill}-${s.id}" aria-label="${esc(p.title)}, latihan ${i + 1}, ${!r.seen ? "belum dikerjakan" : r.seen < r.of ? `tersisa ${r.of - r.seen} soal` : `benar ${r.right} dari ${r.of}`}"><b>${i + 1}</b><span>${now}</span></button>`; }).join("")}</div>`; };
+  const partRows = (skill) => L.BANK[skill].parts.map((p) => `<li class="row tall"><div class="row-t"><h3>${esc(p.title)}</h3><p>${esc(p.about)}</p></div>${setBoxes(skill, p)}</li>`).join("");
+  const simRows = (skill) => L.BANK[skill].tests.map((t) => { const r = learn().toefl[t.id]; const s = r && /itp/.test(t.id) ? L.itpScore(r.last, skill) : null; return row({ title: esc(t.title), text: esc(t.about), state: r ? (s ? `${r.last} dari ${r.of}<br>skor ${s.low} sampai ${s.high}` : `${r.last} dari ${r.of}`) : "", act: `sim:${skill}-${t.id}`, label: r ? "Ulangi" : "Mulai" }); }).join("");
+  const ETS = '<p class="fine">Semua soal di sini ditulis sendiri mengikuti susunan yang dijelaskan ETS, jadi bukan soal resmi. TOEFL, TOEFL ITP, dan TOEFL iBT adalah merek dagang ETS. Tanpa kerja sama atau persetujuan ETS.</p>';
 
   // ---------- Hari ini ----------
   function renderToday() {
     const l = learn();
     const v = L.vocabToday(l);
     const q = Object.fromEntries(L.quests(l).map((x) => [x.kind, x]));
-    const n = L.nextToefl(l);
     const due = L.dueWords(l).length;
     const fixes = L.pendingFixes(l, state.fixes).length;
     const day = nextDay();
-    const first = [q.verb, q.listening, q.speaking].find((x) => x && !x.done);
+    const first = [q.verb, q.listening, q.reading, q.speaking].find((x) => x && !x.done);
     const cur = L.map(l, state.campDone).current;
-    const fresh = !Object.keys(l.words).length && !Object.keys(l.toefl).length;
+    const fresh = !Object.keys(l.words).length && !Object.keys(l.ans).length;
     const show = v.next[0] || v.list[0];
     const root = page("today", `<div class="two"><div>
-      ${state.greeted ? "" : `<form id="hello" class="hello"><h2>Baru pertama ke sini?</h2><p>SpeakFlow melatih tiga hal setiap hari: verb, listening seperti TOEFL, dan speaking. Gratis dan tanpa daftar. Kemajuanmu disimpan di browser ini saja.</p>
+      ${state.greeted ? "" : `<form id="hello" class="hello"><h2>Baru pertama ke sini?</h2><p>Setiap hari ada verb baru, 15 soal listening dan 15 soal reading seperti TOEFL, dan ngobrol dengan Alex. Gratis dan tanpa daftar. Kemajuanmu disimpan di browser ini saja.</p>
         <label for="helloName">Alex memanggilmu siapa?</label><div class="hello-row"><input id="helloName" class="text-input" maxlength="20" autocomplete="given-name" placeholder="Nama panggilan" /><button class="btn btn-ghost">Simpan</button><button type="button" id="helloSkip" class="link-btn">Lewati</button></div></form>`}
       <h1>${new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })}</h1>
-      <p class="lead">${!first ? "Tiga tugas hari ini sudah beres. Sisanya bebas, atau istirahat." : fresh ? "Setiap hari ada tiga tugas. Kerjakan dari atas, dan boleh dicicil." : "Tiga tugas untuk hari ini."}</p>
+      <p class="lead">${!first ? "Semua tugas hari ini sudah beres. Sisanya bebas, atau istirahat." : fresh ? "Setiap hari ada empat tugas. Kerjakan dari atas, dan boleh dicicil." : `${["Satu", "Dua", "Tiga", "Empat"][Object.values(q).filter((x) => !x.done).length - 1]} tugas lagi untuk hari ini.`}</p>
       <ul class="rows">
         ${q.verb ? row({ title: "Verb", text: v.next.length ? `Berikutnya: ${v.next.map((w) => en(w.en)).join(", ")}` : "Semua verb hari ini sudah dipelajari. Uji semuanya supaya lebih melekat.", state: `${v.learned} dari ${v.list.length}`, done: v.done, act: v.next.length ? "verbs" : "test", label: v.next.length ? `Pelajari ${v.next.length} verb` : "Uji semua", main: first === q.verb }) : ""}
-        ${row({ title: "Listening", text: `${esc(n.part.title)}, latihan ${n.no}. ${L.QCOUNT(n.set)} soal.`, state: q.listening.done ? "" : "belum", done: q.listening.done, act: `toefl:${n.set.id}`, label: q.listening.done ? "Latihan lagi" : "Mulai latihan", main: first === q.listening })}
+        ${drillRow("listen", q.listening, first === q.listening, "Listening")}
+        ${drillRow("read", q.reading, first === q.reading, "Reading")}
         ${row({ title: "Speaking", text: `Ngobrol dengan Alex: ${esc(CAMP_DAYS[day - 1].t)}`, state: `${q.speaking.have} dari ${q.speaking.need} kalimat`, done: q.speaking.done, act: `talk:${day}`, label: "Ngobrol", main: first === q.speaking })}
       </ul>
       <h2>Supaya tidak lupa</h2>
       <ul class="rows">
         ${row({ title: "Ulangan", text: due || fixes ? "Kata yang waktunya diulang dan kalimat yang pernah salah." : Object.keys(l.words).length ? "Belum ada yang perlu diulang. Kata baru muncul di sini setelah beberapa jam." : "Kata yang sudah kamu pelajari akan diulang di sini.", state: due ? `${due} kata` : "", act: due || fixes ? "review" : "", label: "Ulangi" })}
+        ${missRow("listen", "Listening yang pernah salah")}${missRow("read", "Reading yang pernah salah")}
         ${cur ? row({ title: "Pelajaran dasar", text: `Kalau masih pemula, mulai dari sini. ${Object.keys(l.done).length ? "Lanjut" : "Pertama"}: ${esc(cur.title)}`, act: "basic", label: Object.keys(l.done).length ? "Lanjut" : "Mulai" }) : ""}
       </ul></div>
       ${show ? `<aside class="entry" aria-label="Verb berikutnya">${entry(show)}</aside>` : ""}</div>`);
@@ -217,18 +248,15 @@ const createLearn = (ctx) => {
   const heardSents = () => { const l = learn(); const open = L.LESSONS.filter((x) => l.done[x.id]); return (open.length >= 2 ? open : L.LESSONS.slice(0, 4)).flatMap((x) => x.sents); };
   function renderListen() {
     const l = learn();
-    const miss = L.missGroups(l).reduce((n, g) => n + g.qs.length, 0);
-    const nx = L.nextToefl(l).set.id;
-    const sets = (p) => `<div class="sets">${p.sets.map((s, i) => { const r = l.toefl[s.id]; return `<button class="set${s.id === nx ? " next" : ""}" data-act="toefl:${s.id}" aria-label="${esc(p.title)}, latihan ${i + 1}${r ? `, terbaik ${r.best} dari ${r.of}` : ", belum dikerjakan"}"><b>${i + 1}</b><span>${r ? `${r.best}/${r.of}` : "baru"}</span></button>`; }).join("")}</div>`;
-    const sim = (t) => { const r = l.toefl[t.id]; const itp = /^itp/.test(t.id); const s = r && itp ? L.itpScore(r.last) : null; return row({ title: esc(t.title), text: esc(t.about), state: r ? (s ? `${r.last} dari ${r.of}<br>skor ${s.low} sampai ${s.high}` : `${r.last} dari ${r.of}`) : "", act: `sim:${t.id}`, label: r ? "Ulangi" : "Mulai" }); };
-    const root = page("listening", `<h1>Listening</h1><p class="lead">Bentuk soalnya mengikuti TOEFL. Kerjakan latihan per bagian dulu, lalu ukur dengan simulasi.</p>
-      <h2>Latihan per bagian</h2>
-      <p class="note">Rekaman boleh diulang. Setelah menjawab, ada pembahasan, teks, dan artinya.</p>
-      <ul class="rows">${L.PARTS.map((p) => `<li class="row"><div class="row-t"><h3>${esc(p.title)}</h3><p>${esc(p.about)}</p></div>${sets(p)}</li>`).join("")}
-        ${miss ? row({ title: "Soal yang pernah salah", text: "Ulangi sampai benar, lalu soalnya hilang dari daftar ini.", state: `${miss} soal`, act: "missed", label: "Ulangi" }) : ""}</ul>
+    const q = L.quests(l).find((x) => x.kind === "listening");
+    const root = page("listening", `<h1>Listening</h1><p class="lead">Bentuk soalnya mengikuti TOEFL. Kalau salah, jawaban benar dan alasannya langsung ditunjukkan.</p>
+      <ul class="rows">${drillRow("listen", q, !q.done, "15 soal hari ini")}${missRow("listen", "Soal yang pernah salah")}</ul>
       <h2>Simulasi</h2>
       <p class="note">Rekaman hanya diputar sekali dan waktunya berjalan, seperti di ruang ujian.</p>
-      <ul class="rows">${L.TESTS.map(sim).join("")}</ul>
+      <ul class="rows">${simRows("listen")}</ul>
+      <h2>Latihan per bagian</h2>
+      <p class="note">Untuk mengulang satu jenis soal. Rekaman boleh diputar lagi. Setelah menjawab, ada pembahasan, teks, dan artinya.</p>
+      <ul class="rows">${partRows("listen")}</ul>
       <h2>Pemanasan telinga</h2>
       <p class="note">Lebih ringan, cocok kalau soal di atas masih terlalu cepat.</p>
       <ul class="rows">
@@ -241,8 +269,8 @@ const createLearn = (ctx) => {
       ${Ears.web ? "" : `<details class="fold" id="aiFold"><summary>Cerita buatan Alex <span>pilih topikmu sendiri</span></summary><p class="note" id="aiNote"></p>
         <form id="aiForm" class="ai-form"><input id="aiTopic" class="text-input" maxlength="80" placeholder="Topiknya apa? Misalnya: main futsal" aria-label="Topik cerita" /><button class="btn btn-primary" id="aiMake">Buatkan cerita</button></form>
         <ul id="aiList" class="rows"></ul></details>`}
-      <p class="fine">Semua soal di sini ditulis sendiri mengikuti susunan yang dijelaskan ETS, jadi bukan soal resmi. TOEFL, TOEFL ITP, dan TOEFL iBT adalah merek dagang ETS. Tanpa kerja sama atau persetujuan ETS.</p>`);
-    const light = (items, base, title) => player.start({ mode: "listen", items, onFinish: (r) => { L.count(learn(), "listenset"); return { ...award(r, base), title }; } });
+      ${ETS}`);
+    const light = (items, base, title) => player.start({ mode: "listen", items, onFinish: (r) => ({ ...award(r, base), title }) });
     wire(root, {
       ...go,
       story: (id) => story(L.STORIES.find((s) => s.id === id)),
@@ -257,6 +285,33 @@ const createLearn = (ctx) => {
     $("aiFold").open = making || aiOpen;
     $("aiFold").addEventListener("toggle", (e) => { aiOpen = e.target.open; });
     renderAi();
+  }
+
+  // ---------- Reading ----------
+  const HOW = [
+    ["Lengkapi kata", "They li__ the fr___ air.", "Baca seluruh paragraf dulu sampai topiknya jelas. Hitung garis bawahnya, lalu cek jenis katanya: sesudah <i>the</i> biasanya benda, sesudah <i>should</i> atau <i>can</i> bentuk dasar, sesudah <i>many</i> jamak."],
+    ["Gagasan utama", "What is the passage mainly about?", "Baca kalimat pertama tiap paragraf. Jawabannya harus mencakup seluruh bacaan. Jebakannya: pilihan yang benar, tetapi hanya dibahas di satu kalimat."],
+    ["Rincian", "According to the passage, what ...?", "Cari kata kuncinya di bacaan, lalu baca satu kalimat sebelum dan sesudahnya. Jawaban benar biasanya memakai kata lain, misalnya <i>photos</i> menjadi <i>pictures</i>."],
+    ["Yang tidak disebut", "All of the following are mentioned EXCEPT ...", "Tiga pilihan ada di bacaan, satu tidak. Coret yang ketemu. Sisanya jawabannya."],
+    ["Arti kata", 'The word "..." is closest in meaning to ...', "Ganti kata itu dengan tiap pilihan, lalu baca lagi kalimatnya. Yang artinya tetap pas adalah jawabannya."],
+    ["Kata ganti", 'The word "they" refers to ...', "Lihat kalimat sebelumnya. Cari benda yang jumlahnya cocok: <i>it</i> untuk satu, <i>they</i> untuk banyak."],
+    ["Simpulan", "What can be inferred about ...?", "Jawabannya tidak tertulis langsung, tetapi pasti benar kalau bacaannya benar. Jangan memakai pengetahuan dari luar bacaan."],
+    ["Tujuan penulis", "Why does the author mention ...?", "Tanyakan: kalimat itu dipakai untuk apa? Memberi contoh, membandingkan, atau membuktikan?"],
+    ["Sebab dan hubungan", "Why did ...?", "Cari penandanya: <i>because</i>, <i>since</i>, <i>so</i>, <i>therefore</i>, <i>however</i>. Sebab dan akibatnya biasanya ada di kalimat yang sama atau berdekatan."]
+  ];
+  function renderReading() {
+    const q = L.quests(learn()).find((x) => x.kind === "reading");
+    const root = page("reading", `<h1>Reading</h1><p class="lead">Bentuk soalnya mengikuti TOEFL. Kalau salah, jawaban benarnya langsung ditunjukkan, lengkap dengan kalimat buktinya di bacaan.</p>
+      <ul class="rows">${drillRow("read", q, !q.done, "15 soal hari ini")}${missRow("read", "Soal yang pernah salah")}</ul>
+      <details class="fold how"><summary>Cara mengerjakan tiap jenis soal <span>${HOW.length} jenis</span></summary><dl>${HOW.map(([n, ex, tip]) => `<div><dt>${n}</dt><dd><span lang="en">${esc(ex)}</span><br>${tip.replace(/<i>/g, '<i lang="en">')}</dd></div>`).join("")}</dl></details>
+      <h2>Simulasi</h2>
+      <p class="note">Semua soal sekaligus dengan waktu berjalan. Pembahasannya muncul di akhir.</p>
+      <ul class="rows">${simRows("read")}</ul>
+      <h2>Latihan per bagian</h2>
+      <p class="note">Angka 1 sampai 10 paling mudah, 21 sampai 30 paling sulit. Kata bergaris titik di bacaan bisa ditekan untuk melihat artinya.</p>
+      <ul class="rows">${partRows("read")}</ul>
+      ${ETS}`);
+    wire(root, go);
   }
 
   // ---------- Cerita buatan Alex ----------
@@ -399,12 +454,24 @@ const createLearn = (ctx) => {
     const days = Array.from({ length: 7 }, (_, i) => L.shift(today(), -i));
     const nm = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
     const cell = (n) => (n ? n : '<span class="nil">0</span>');
-    const tests = L.TESTS.filter((t) => l.toefl[t.id]);
+    const tests = ["listen", "read"].flatMap((k) => L.BANK[k].tests.filter((t) => l.toefl[t.id]).map((t) => ({ ...t, skill: k })));
+    // Ketepatan per jenis soal, dari jawaban terakhir setiap soal
+    const kinds = {};
+    ["listen", "read"].forEach((k) => L.BANK[k].groups.forEach((g) => g.qs.forEach((q) => {
+      if (!(q.id in l.ans)) return;
+      const name = k === "listen" || g.kind === "kata" ? exam.KINDS[g.kind] : exam.TYPES[q.type];
+      const x = kinds[`${k} ${name}`] = kinds[`${k} ${name}`] || { skill: SKILL[k].name, name, n: 0, ok: 0 };
+      x.n += 1; x.ok += l.ans[q.id];
+    })));
+    const weak = Object.values(kinds).filter((x) => x.n >= 3).sort((a, b) => a.ok / a.n - b.ok / b.n);
     page("progress", `<h1>Progres</h1>
       <h2>Tujuh hari terakhir</h2>
-      <table class="tb"><thead><tr><th>Hari</th><th>Verb baru</th><th>Listening benar</th><th>Kalimat diucapkan</th></tr></thead><tbody>${days.map((k, i) => { const d = l.days[k] || {}; return `<tr><td>${i ? nm(k).toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" }) : "Hari ini"}</td><td>${cell(d.vocab)}</td><td>${cell(d.listen)}</td><td>${cell(d.voice)}</td></tr>`; }).join("")}</tbody></table>
+      <table class="tb"><thead><tr><th>Hari</th><th>Verb</th><th>Listening</th><th>Reading</th><th>Speaking</th></tr></thead><tbody>${days.map((k, i) => { const d = l.days[k] || {}; return `<tr><td>${i ? nm(k).toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" }) : "Hari ini"}</td><td>${cell(d.vocab)}</td><td>${cell(d.listen)}</td><td>${cell(d.read)}</td><td>${cell(d.voice)}</td></tr>`; }).join("")}</tbody></table>
+      <p class="note under">Listening dan reading: soal yang benar. Speaking: kalimat yang diucapkan.</p>
+      <h2>Ketepatan per jenis soal</h2>
+      ${weak.length ? `<p class="note">Dari jawaban terakhirmu. Yang paling atas paling perlu dilatih.</p><table class="tb"><tbody>${weak.map((x) => `<tr><td>${x.name}</td><td class="muted">${x.skill}</td><td>${x.ok} dari ${x.n}</td><td>${Math.round((100 * x.ok) / x.n)}%</td></tr>`).join("")}</tbody></table>` : '<p class="muted">Muncul setelah beberapa soal listening atau reading.</p>'}
       <h2>Simulasi TOEFL</h2>
-      ${tests.length ? `<table class="tb"><thead><tr><th>Paket</th><th>Terakhir</th><th>Terbaik</th><th>Perkiraan skor</th></tr></thead><tbody>${tests.map((t) => { const r = l.toefl[t.id]; const s = /^itp/.test(t.id) ? L.itpScore(r.last) : null; return `<tr><td>${esc(t.title)}</td><td>${r.last} dari ${r.of}</td><td>${r.best} dari ${r.of}</td><td>${s ? `${s.low} sampai ${s.high}` : "tidak dihitung"}</td></tr>`; }).join("")}</tbody></table>` : '<p class="muted">Belum ada simulasi. Mulai dari halaman Listening setelah beberapa latihan per bagian.</p>'}
+      ${tests.length ? `<table class="tb"><thead><tr><th>Paket</th><th>Terakhir</th><th>Terbaik</th><th>Perkiraan skor</th></tr></thead><tbody>${tests.map((t) => { const r = l.toefl[t.id]; const s = /itp/.test(t.id) ? L.itpScore(r.last, t.skill) : null; return `<tr><td>${esc(t.title)}</td><td>${r.last} dari ${r.of}</td><td>${r.best} dari ${r.of}</td><td>${s ? `${s.low} sampai ${s.high}` : "tidak dihitung"}</td></tr>`; }).join("")}</tbody></table>` : '<p class="muted">Belum ada simulasi. Mulai dari halaman Listening atau Reading setelah beberapa hari latihan.</p>'}
       <h2>Pencapaian</h2>
       <table class="tb"><tbody>${L.badges(l).map((b) => `<tr><td>${esc(b.name)}</td><td>${b.value} ${b.unit}</td><td class="muted">${b.tier === b.max ? "semua target tercapai" : `target berikutnya ${b.next}`}</td></tr>`).join("")}</tbody></table>
       <p class="fine">${Ears.web ? "Kemajuanmu disimpan di browser ini saja. Kalau data browser dihapus atau pindah perangkat, hitungannya mulai lagi dari awal." : "Kemajuanmu disimpan di browser dan dicadangkan ke folder <strong>kemajuan</strong> di laptop ini."}</p>`);
@@ -412,7 +479,7 @@ const createLearn = (ctx) => {
 
   // ---------- Umum ----------
   let shown = "today";
-  const VIEW = { today: renderToday, speaking: renderSpeaking, listening: renderListen, verb: renderVerb, basic: renderBasic, progress: renderProgress };
+  const VIEW = { today: renderToday, speaking: renderSpeaking, listening: renderListen, reading: renderReading, verb: renderVerb, basic: renderBasic, progress: renderProgress };
   function show(tab) { shown = tab; if (VIEW[tab]) VIEW[tab](); }
 
   function bind() {

@@ -314,6 +314,798 @@ f|Aren't you glad we left early?|Untung kita berangkat lebih awal, kan?
 - It's still early.
 ! Dia setuju dan menunjuk kemacetan sebagai alasannya.
 `);
+  set(`
+#
+f|What time does your first class start?|Kelas pertamamu mulai jam berapa?
+= At nine on most days.
+- In the science building.
+- It lasts for two hours.
+- With Professor Hall.
+! "What time" menanyakan jam. Pilihan lain menjawab tempat, lama, dan orang.
+#
+m|I forgot my wallet at home.|Dompetku ketinggalan di rumah.
+= I can pay for you today.
+- It's a leather wallet.
+- My home is near here.
+- You should buy a bigger house.
+! Dia tidak bisa membayar, jadi balasan yang wajar menawarkan bantuan.
+#
+f|Can I borrow your pen for a minute?|Boleh pinjam pulpenmu sebentar?
+= Here, you can keep it.
+- It writes in blue.
+- I borrowed two books.
+- A minute has sixty seconds.
+! Balasan paling wajar adalah memberikannya. "Keep it" berarti tidak usah dikembalikan.
+#
+m|Where did you put the scissors?|Guntingnya kamu taruh di mana?
+= In the top drawer.
+- To cut some paper.
+- About an hour ago.
+- They're very sharp.
+! "Where" menanyakan tempat.
+#
+f|Your phone is ringing.|Teleponmu berbunyi.
+= Could you hand it to me?
+- I bought it last year.
+- The ring is made of gold.
+- I'll call you tonight.
+! Dia memberi tahu teleponnya berbunyi. Balasan yang wajar minta diambilkan. "Ring" sebagai cincin adalah jebakan.
+#
+m|It's my turn to cook tonight.|Malam ini giliranku memasak.
+= Great. What are we having?
+- Turn left at the corner.
+- I cooked it yesterday.
+- The kitchen is on the first floor.
+! "Turn" di sini berarti giliran, bukan belok.
+#
+f|How many people are in your group?|Ada berapa orang di kelompokmu?
+= Four, including me.
+- They're very friendly.
+- We meet on Mondays.
+- It's a history project.
+! "How many" menanyakan jumlah.
+#
+m|I think it's going to rain.|Sepertinya bakal hujan.
+= Let's take an umbrella.
+- It rained last month.
+- The train is on time.
+- I think so much.
+! Balasan yang wajar adalah bersiap: bawa payung. "Train" sengaja mirip bunyinya dengan "rain".
+#
+f|Do you live in the dormitory?|Kamu tinggal di asrama?
+= No, I rent a room nearby.
+- Yes, I did it well.
+- It has three floors and a kitchen.
+- I moved the table.
+! Pertanyaan ya atau tidak soal tempat tinggal.
+#
+m|Thank you for the birthday card.|Terima kasih kartu ulang tahunnya.
+= I'm glad you liked it.
+- My birthday is in June.
+- I don't play cards.
+- You're twenty years old.
+! Balasan untuk ucapan terima kasih.
+`);
+  set(`
+#
+f|Would you like some more rice?|Mau tambah nasinya?
+= No, thanks. I'm full.
+- I like the rice field.
+- The price is too high.
+- Yes, I would like to go.
+! "I'm full" berarti sudah kenyang. "Price" sengaja mirip bunyinya dengan "rice".
+#
+m|The bus doesn't run on Sundays.|Busnya tidak jalan hari Minggu.
+= Then how will we get there?
+- I run every morning.
+- Sunday is my favorite day of the week.
+- Yes, it's a big bus.
+! "Run" di sini berarti beroperasi. Kalau tidak ada bus, wajar bertanya cara lain ke sana.
+#
+f|Who is that man talking to Sarah?|Siapa pria yang bicara dengan Sarah itu?
+= I think he's her uncle.
+- She's talking about work.
+- They met at noon.
+- Sarah is very tall.
+! "Who" menanyakan orangnya.
+#
+m|Is this your first time here?|Ini pertama kalinya kamu ke sini?
+= No, I came last summer.
+- It's half past ten.
+- I'll be here at noon.
+- Yes, the first of May.
+! Dia menanyakan pernah atau belum. "Time" di sini berarti kali, bukan jam.
+#
+f|I can't open this jar.|Aku tidak bisa membuka stoples ini.
+= Let me try.
+- The store is open.
+- It's strawberry jam.
+- I closed the door.
+! Balasan yang wajar menawarkan bantuan.
+#
+m|Which of these shirts do you like better?|Dari kemeja ini, kamu lebih suka yang mana?
+= The one with the short sleeves.
+- Yes, I like shirts.
+- It feels much better than it did today.
+- I'm wearing a jacket.
+! "Which" meminta memilih salah satu.
+#
+f|I'm going to be late for the movie.|Aku bakal telat ke filmnya.
+= Don't worry. We'll wait outside.
+- It was a very long movie about a war.
+- He is my late uncle.
+- The movie won a prize.
+! Balasan yang wajar menenangkan dan menunggu.
+#
+m|Why are you carrying so many books?|Kenapa kamu bawa buku sebanyak itu?
+= I'm returning them to the library.
+- There are eight of them on the shelf now.
+- I read them carefully.
+- In my new backpack.
+! "Why" menanyakan alasan. "Eight" menjawab "how many".
+#
+f|Let's meet in front of the bank.|Kita ketemu di depan bank, ya.
+= All right. At what time?
+- I opened an account there.
+- The meat is in the fridge.
+- He sits in front of me.
+! Setuju lalu menanyakan jamnya. "Meat" sengaja sama bunyinya dengan "meet".
+#
+m|My brother is getting married in May.|Kakakku menikah bulan Mei.
+= How exciting! Are you giving a speech?
+- He may be at home.
+- I'm three years older than my brother is.
+- They got it last week.
+! Kabar gembira dibalas ucapan senang. "May" di sini nama bulan.
+`);
+  set(`
+#
+f|Would it be all right if I left early today?|Boleh saya pulang lebih awal hari ini?
+= I don't see why not.
+- Turn right, not left.
+- I woke up early, too.
+- She left it on the desk.
+! "I don't see why not" berarti boleh, tidak ada alasan melarang.
+#
+m|You haven't seen my glasses, have you?|Kamu tidak lihat kacamataku, kan?
+= They're on top of your head.
+- I'd like a glass of cold water, please.
+- Yes, I have two sisters.
+- I can see very well.
+! "Glasses" di sini kacamata, bukan gelas.
+#
+f|How was the final exam?|Bagaimana ujian akhirnya?
+= Harder than I expected.
+- Two hours long tomorrow.
+- In Room 204.
+- I'll study tonight.
+! "How was" menanyakan kesan sesudah ujian.
+#
+m|I heard you're learning to play the guitar.|Kudengar kamu belajar main gitar.
+= Yes, but my fingers hurt.
+- I heard a loud noise.
+- The play starts at eight.
+- He sings beautifully.
+! Balasannya membenarkan dan menambah cerita: jarinya sakit.
+#
+f|There aren't any clean cups left.|Sudah tidak ada gelas bersih.
+= I'll wash a few.
+- Turn left here.
+- I'd like it with milk.
+- They cost two dollars each.
+! "Left" di sini berarti tersisa. Balasan yang wajar: mencuci beberapa.
+#
+m|Isn't it too cold to swim?|Apa tidak terlalu dingin buat berenang?
+= Not once you're in the water.
+- I caught a cold last week.
+- The pool is ten meters long.
+- She swims every day.
+! Artinya: begitu masuk air, tidak dingin lagi. "Cold" sebagai pilek adalah jebakan.
+#
+f|Did anyone call while I was out?|Ada yang menelepon waktu aku keluar?
+= Yes, your sister did.
+- I called her Annie.
+- The phone is black.
+- You were out of milk.
+! Pertanyaannya ada yang menelepon atau tidak. Jawabannya ya, saudaramu.
+#
+m|I'd like to make an appointment with Dr. Kim.|Saya ingin membuat janji dengan Dr. Kim.
+= Is Tuesday morning OK?
+- The point is very clear.
+- He's a good doctor.
+- I met him last year.
+! Petugas menawarkan waktu. Itu balasan yang wajar untuk membuat janji.
+#
+f|You're not going out without a coat, are you?|Kamu tidak keluar tanpa mantel, kan?
+= I'm only going to the mailbox.
+- The boat leaves at six.
+- It's a gray coat.
+- Yes, I went out with my friends last night.
+! Dia merasa tidak perlu mantel karena cuma sebentar. "Boat" mirip bunyinya dengan "coat".
+#
+m|We're almost out of gas.|Bensinnya hampir habis.
+= There's a station up ahead.
+- I'm almost ready.
+- The gas is out there.
+- He went out for lunch.
+! "Out of gas" berarti kehabisan bensin. Balasannya menunjukkan pom bensin di depan.
+`);
+  set(`
+#
+f|Could you tell me how to get to the registrar's office?|Bisa beri tahu saya cara ke bagian registrasi?
+= Go up the stairs and turn right.
+- I registered for four classes last week.
+- They open at eight.
+- She works in an office.
+! Dia menanyakan jalan, bukan jam buka.
+#
+m|I'm not sure this answer is right.|Aku tidak yakin jawaban ini benar.
+= Let's check it together.
+- Yes, turn right here and then go straight.
+- I answered the phone.
+- I'm sure you will.
+! "Right" di sini berarti benar, bukan kanan.
+#
+f|Have you ever tried rock climbing?|Pernah mencoba panjat tebing?
+= Once, and I was terrified.
+- I like rock music.
+- The mountain is far away from the city.
+- Yes, I'll try it on.
+! "Have you ever" menanyakan pengalaman. "Once" berarti pernah sekali.
+#
+m|What does your sister do?|Kakakmu kerja apa?
+= She's a nurse.
+- She's doing fine.
+- She did it yesterday.
+- She's in the garden.
+! "What does she do?" menanyakan pekerjaan, bukan kabar atau yang sedang dilakukan.
+#
+f|What's your sister like?|Kakakmu orangnya bagaimana?
+= Quiet, but very funny.
+- She likes ice cream.
+- She's at the office.
+- I like her, too.
+! "What is she like?" menanyakan sifat, bukan kesukaan.
+#
+m|I can't make it to dinner on Saturday.|Aku tidak bisa ikut makan malam hari Sabtu.
+= That's too bad. Maybe next week?
+- I made some soup.
+- Dinner was delicious, and so was the cake.
+- Then make it bigger.
+! "Can't make it" berarti tidak bisa datang, bukan tidak bisa membuat.
+#
+f|Do you need a hand with those chairs?|Perlu dibantu angkat kursinya?
+= Yes, please. They're heavier than they look.
+- I hurt my hand.
+- There are six chairs and one table in the room, I think.
+- Please sit down here.
+! "Need a hand" berarti perlu bantuan.
+#
+m|When was the last time you saw a dentist?|Kapan terakhir kali kamu ke dokter gigi?
+= It must be over a year ago.
+- At the end of the street.
+- It lasted an hour.
+- I'm studying to be one.
+! "When was the last time" menanyakan kapan terakhir kali.
+#
+f|I've already seen that film twice.|Aku sudah nonton film itu dua kali.
+= Let's pick a different one, then.
+- Two tickets, please.
+- I haven't seen her.
+- The first film was a cartoon.
+! Karena dia sudah menonton, wajar mengusulkan film lain.
+#
+m|Why is the hallway so dark?|Kenapa lorongnya gelap sekali?
+= Someone needs to change the light bulb.
+- I like dark colors.
+- It's a very long hallway with many old doors.
+- It gets dark at six.
+! "Why" menanyakan sebabnya: lampunya perlu diganti.
+`);
+  set(`
+#
+f|Would you mind taking our picture?|Keberatan tidak memotret kami?
+= Not at all. Say cheese!
+- Yes, it's a nice picture.
+- I took it home.
+- We painted it ourselves.
+! "Would you mind" yang dijawab "not at all" berarti bersedia.
+#
+m|The soup is a bit too spicy for me.|Supnya agak terlalu pedas buatku.
+= Shall I get you some water?
+- I'll have the soup, please.
+- The soap is in the bathroom.
+- It costs four dollars.
+! Balasan yang wajar menawarkan air. "Soap" mirip bunyinya dengan "soup".
+#
+f|Have you chosen a topic for your essay?|Sudah pilih topik esaimu?
+= I'm still deciding between two.
+- It should be five pages, not counting the list.
+- I handed it to him.
+- He chose the blue one.
+! Belum: masih memilih di antara dua.
+#
+m|I didn't get much sleep last night.|Semalam aku kurang tidur.
+= Were the neighbors noisy again?
+- I'll sleep there tonight if there is a bed.
+- It's too much money.
+- The bed was cheap.
+! Balasan yang wajar menanyakan sebabnya.
+#
+f|Can you give me a ride home after class?|Bisa antar aku pulang sesudah kelas?
+= Sorry, I came by bike today.
+- I usually ride horses on weekends.
+- My home is comfortable.
+- The class was interesting.
+! "Give a ride" berarti mengantar. Dia naik sepeda, jadi tidak bisa.
+#
+m|The museum is free on Fridays, isn't it?|Museumnya gratis hari Jumat, kan?
+= Only after five o'clock.
+- I'm free on Friday, too.
+- It's an old building.
+- The paintings are beautiful.
+! "Free" di sini gratis. Jawabannya: hanya sesudah jam lima.
+#
+f|What happened to your arm?|Lenganmu kenapa?
+= I fell off my bike.
+- It's on the left side.
+- My arm is quite long.
+- It happens every year.
+! "What happened to" menanyakan kejadian yang menyebabkannya.
+#
+m|I'd better be going now.|Aku harus pergi sekarang.
+= So soon? Stay a little longer.
+- I'm feeling better, thanks.
+- He's going to win.
+- It's better than that one.
+! "I'd better be going" adalah cara pamit. "Better" di sini bukan soal lebih sehat.
+#
+f|Does this sweater come in other colors?|Sweter ini ada warna lain?
+= We also have it in green.
+- It comes from Scotland.
+- I'm coming with others.
+- It's too warm for a sweater.
+! "Come in" di toko berarti tersedia dalam.
+#
+m|How far along are you with your project?|Proyekmu sudah sampai mana?
+= About halfway done.
+- It's not very far.
+- Along the river.
+- With two classmates.
+! "How far along" menanyakan kemajuan, bukan jarak.
+`);
+  set(`
+#
+f|I'm sorry, but we're fully booked tonight.|Maaf, malam ini kami sudah penuh.
+= Do you have a table for tomorrow?
+- I've read that book.
+- I'm full, thank you.
+- Both of them are here with their children.
+! "Fully booked" berarti semua tempat sudah dipesan.
+#
+m|Do you know when the results will be posted?|Tahu kapan hasilnya diumumkan?
+= By Friday, from what I heard.
+- On the wall near the door of Professor Hall's office.
+- I sent it by post.
+- The results were good.
+! "When" menanyakan waktu. "On the wall" menjawab "where".
+#
+f|You should have told me you were sick.|Harusnya kamu bilang kalau sakit.
+= I didn't want to worry you.
+- I'll tell you a story.
+- You should see a doctor.
+- She told me yesterday.
+! Teguran halus. Balasan yang wajar menjelaskan alasannya.
+#
+m|There's a spelling mistake in your title.|Ada salah eja di judulmu.
+= Really? Thanks for catching that.
+- I caught the early bus this morning.
+- My title is manager.
+- I can't spell his name.
+! "Catch" di sini berarti menemukan kesalahan.
+#
+f|I don't feel like cooking tonight.|Aku lagi malas masak malam ini.
+= We could get some takeout.
+- I like your cooking.
+- It feels very soft.
+- The cook is on vacation.
+! "Don't feel like" berarti sedang tidak ingin. "Takeout" berarti makanan dibawa pulang.
+#
+m|Has the mail come yet?|Suratnya sudah datang?
+= It usually arrives after lunch.
+- I sent him an email about the meeting.
+- Yes, she came alone.
+- The male is larger.
+! Jawaban tidak langsung: belum, biasanya sesudah makan siang.
+#
+f|We're having a surprise party for Alan.|Kami bikin pesta kejutan buat Alan.
+= My lips are sealed.
+- He was very surprised.
+- I'd like a small prize.
+- The party was fun.
+! "My lips are sealed" berarti aku tidak akan membocorkannya.
+#
+m|I'm having trouble hearing the speaker.|Aku susah mendengar pembicaranya.
+= Let's move closer to the front.
+- He's in serious trouble.
+- He speaks three languages, including German.
+- I'm here every day.
+! Balasan yang wajar memberi solusi: pindah ke depan.
+#
+f|Could I have the check, please?|Boleh minta tagihannya?
+= I'll bring it right away.
+- Check the answers again.
+- Yes, they're from Prague.
+- I checked it already.
+! Di restoran, "check" berarti tagihan.
+#
+m|What kept you so long?|Kenapa kamu lama sekali?
+= The meeting ran over.
+- I kept the receipt.
+- It's two meters long.
+- For about a year.
+! "What kept you" berarti apa yang membuatmu terlambat. "Ran over" berarti melewati waktunya.
+`);
+  set(`
+#
+f|Would you rather meet before or after lunch?|Lebih suka bertemu sebelum atau sesudah makan siang?
+= Before, if possible.
+- I had soup for lunch.
+- Yes, I would.
+- We met last week.
+! Pertanyaan pilihan tidak dijawab "yes". Pilih salah satunya.
+#
+m|I don't think I can finish this alone.|Aku rasa aku tidak bisa menyelesaikan ini sendirian.
+= What part can I help with?
+- I live alone, too.
+- It finished at ten, and then we went home.
+- I think it's long.
+! Itu cara halus minta tolong, dan balasannya menawarkan bantuan.
+#
+f|The professor speaks so fast.|Profesornya bicaranya cepat sekali.
+= I know. I record every lecture.
+- I'll drive more slowly.
+- She speaks French.
+- The fast train is expensive.
+! Balasannya setuju dan memberi caranya mengatasi: merekam kuliah.
+#
+m|Are you done with the washing machine?|Kamu sudah selesai pakai mesin cucinya?
+= Give me five more minutes.
+- It was made in Korea about ten years ago.
+- I washed my hands.
+- He's done it before.
+! Artinya: belum, lima menit lagi.
+#
+f|I wonder what's in this box.|Penasaran isi kotak ini apa.
+= There's only one way to find out.
+- It's a wonderful city with a lot of museums.
+- I put it in the bag.
+- The fox is brown.
+! Ungkapan itu berarti: buka saja kotaknya.
+#
+m|Is there somewhere I can charge my laptop?|Ada tempat buat mengisi daya laptopku?
+= There's an outlet behind you.
+- They charge ten dollars for a haircut.
+- It's a new laptop.
+- I went somewhere else.
+! "Charge" di sini mengisi daya, bukan mengenakan biaya. "Outlet" berarti stopkontak.
+#
+f|I thought you didn't like seafood.|Kukira kamu tidak suka makanan laut.
+= I don't. This is chicken.
+- I saw the sea.
+- I thought about it.
+- It's a fish market.
+! Dia memang tidak suka, dan menjelaskan yang dimakannya ayam.
+#
+m|What if nobody comes to our show?|Bagaimana kalau tidak ada yang datang ke pertunjukan kita?
+= Relax. We've sold fifty tickets.
+- I'll show you how.
+- Nobody lives there now except an old man.
+- It comes in two sizes.
+! Balasannya menenangkan dengan bukti: tiketnya sudah terjual.
+#
+f|You must be Daniel's brother.|Kamu pasti saudaranya Daniel.
+= Yes, people say we look alike.
+- I must go home now.
+- Daniel has a car.
+- He must do it himself before the weekend.
+! "Must be" di sini dugaan yang kuat, bukan kewajiban.
+#
+m|This seat has a better view.|Kursi ini pemandangannya lebih bagus.
+= Then let's sit there.
+- I have an interview.
+- Please have a seat, sir.
+- The view was painted.
+! Setuju lalu mengajak duduk di sana.
+`);
+  set(`
+#
+f|How come the lights are still on?|Kenapa lampunya masih menyala?
+= I forgot to turn them off.
+- They're quite light, so I can carry them.
+- He came by train.
+- Turn on the radio.
+! "How come" sama dengan "why".
+#
+m|It slipped my mind to call the plumber.|Aku lupa menelepon tukang ledeng.
+= I'll do it first thing tomorrow.
+- I slipped on the ice.
+- He's a friendly man.
+- I don't mind the noise from the street.
+! "It slipped my mind" berarti lupa, bukan terpeleset.
+#
+f|I can't stand waiting in line.|Aku paling tidak tahan mengantre.
+= Me neither. Let's come back later.
+- Then sit down here.
+- The line is straight, but it's too thin.
+- I'm waiting for Tom.
+! "Can't stand" berarti tidak tahan atau benci. "Sit down" menjebak karena kata "stand".
+#
+m|Did you hear back from the university?|Sudah dapat kabar dari universitasnya?
+= Not a word so far.
+- My back still hurts.
+- I'm here at last.
+- It has five faculties.
+! "Hear back" berarti mendapat balasan. "Not a word" berarti belum ada kabar.
+#
+f|You're up early this morning!|Kamu bangun pagi sekali hari ini!
+= I couldn't sleep.
+- It's up on the shelf.
+- See you in the morning.
+- The sky is clear.
+! "Up" di sini berarti sudah bangun.
+#
+m|This jacket doesn't fit me anymore.|Jaket ini sudah tidak muat lagi.
+= Why don't you give it to your cousin?
+- I go to the gym twice a week with my roommate.
+- It fits in the drawer.
+- I don't want any more.
+! Balasannya memberi saran: berikan ke sepupumu.
+#
+f|Is it OK to park here?|Boleh parkir di sini?
+= Not without a permit.
+- The park is lovely.
+- It's my father's car.
+- I walked here.
+! "Park" di sini kata kerja memarkir. Jawabannya: tidak boleh tanpa izin.
+#
+m|I'm so proud of my daughter.|Aku bangga sekali pada putriku.
+= You have every reason to be.
+- She's louder than him.
+- I'm sorry to hear that.
+- How much does it cost?
+! "You have every reason to be" berarti memang pantas bangga.
+#
+f|The lecture has been moved to the main hall.|Kuliahnya dipindah ke aula utama.
+= Good. We need the extra space.
+- I moved last month.
+- The mail is late.
+- He lectures on history twice a week.
+! Pindah ke aula yang lebih besar, dan balasannya senang karena ruangannya lega.
+#
+m|Don't you have an exam tomorrow?|Bukannya besok kamu ujian?
+= It was put off until Monday.
+- I put it on the table.
+- Yes, I passed it.
+- The classroom is on the second floor.
+! "Put off" berarti ditunda.
+`);
+  set(`
+#
+f|Who should I ask about housing?|Saya harus tanya siapa soal tempat tinggal?
+= Try the student services desk.
+- The house has a garden and two bedrooms.
+- It's about fifty.
+- I asked him twice.
+! "Who should I ask" dijawab dengan orang atau kantor yang tepat.
+#
+m|I owe you an apology.|Aku berutang maaf padamu.
+= Forget it. It's no big deal.
+- How much do you owe?
+- I'll pay you on Friday, when I get my salary.
+- You're welcome anytime.
+! "No big deal" berarti tidak apa-apa. "Owe" di sini bukan utang uang.
+#
+f|The instructions say to wait ten minutes.|Petunjuknya bilang tunggu sepuluh menit.
+= Then let's not touch it yet.
+- She instructs dancers at a school downtown.
+- I weigh sixty kilos.
+- It's ten past two.
+! Balasannya mengikuti petunjuk. "Weigh" mirip bunyinya dengan "wait".
+#
+m|You speak English very well.|Bahasa Inggrismu bagus sekali.
+= That's kind of you to say.
+- I don't feel very well.
+- What kind do you want?
+- He's from England.
+! Balasan sopan untuk pujian.
+#
+f|I could eat a horse!|Aku lapar sekali!
+= Dinner's almost ready.
+- Horses eat grass.
+- I can ride one, too.
+- We don't have a farm, but my uncle does.
+! "I could eat a horse" adalah ungkapan untuk lapar sekali.
+#
+m|Would you care to join us for coffee?|Mau ikut kami minum kopi?
+= I'd love to, but I have class.
+- I take care of my dog.
+- We joined the two ropes.
+- The coffee is from Brazil, and the tea is from Java.
+! "Would you care to" adalah ajakan sopan. Balasannya menolak dengan halus.
+#
+f|How do I turn this projector on?|Bagaimana cara menyalakan proyektor ini?
+= Press the green button on the side.
+- It's your turn now.
+- The project is finished, and I got an A for it.
+- On the second floor.
+! "How do I" menanyakan cara.
+#
+m|I've been working here for ten years.|Aku sudah sepuluh tahun kerja di sini.
+= You must know everyone by now.
+- It works perfectly.
+- I'll be back in ten minutes.
+- You were very young.
+! Balasannya dugaan yang wajar: pasti sudah kenal semua orang.
+#
+f|There's something wrong with the shower.|Ada yang tidak beres dengan pancurannya.
+= Did you tell the manager?
+- I gave the wrong answer on the test.
+- It showed a map.
+- The flower is lovely.
+! Masalah di kamar mandi, wajar dilaporkan ke pengelola.
+#
+m|Are we still on for tennis tomorrow?|Jadi main tenis besok?
+= Absolutely. See you at eight.
+- It's still on the table next to the window.
+- I turned it on.
+- Tennis is a sport.
+! "Are we still on" berarti rencananya masih jadi atau tidak.
+`);
+  set(`
+#
+f|I'm not used to getting up this early.|Aku tidak biasa bangun sepagi ini.
+= It gets easier after a week.
+- I used it yesterday to clean the kitchen.
+- He got on the bus.
+- The sun is up there.
+! "Be used to" berarti terbiasa, bukan memakai.
+#
+m|What's the weather supposed to be like tomorrow?|Besok cuacanya katanya bagaimana?
+= Cloudy, with a chance of rain.
+- I like it very much.
+- Whether you go or not, I'm staying home.
+- It was sunny.
+! Ditanya cuaca besok. "It was sunny" bicara soal yang sudah lewat, dan "whether" sama bunyinya dengan "weather".
+#
+f|Didn't you order the salad?|Bukannya kamu pesan salad?
+= Yes, but they brought me soup.
+- It's in alphabetical order.
+- The salad is fresh.
+- I'm ready to order.
+! Balasannya menjelaskan yang datang malah sup.
+#
+m|I'm leaning toward the smaller apartment.|Aku condong ke apartemen yang lebih kecil.
+= What do you like about it?
+- Don't lean on the wall. The paint is wet.
+- He is quite small.
+- They're apart now.
+! "Leaning toward" berarti cenderung memilih, bukan bersandar.
+#
+f|Could you keep an eye on my bag?|Bisa titip awasi tasku?
+= Sure, but don't be long.
+- My eyes are brown.
+- I'll keep the change for the bus.
+- It's a leather bag.
+! "Keep an eye on" berarti mengawasi.
+#
+m|The professor turned down my topic.|Profesornya menolak topikku.
+= Did she say why?
+- I'll turn up the sound.
+- The topic is on page ten.
+- Go down the stairs.
+! "Turn down" berarti menolak. Wajar menanyakan alasannya.
+#
+f|You've got some paint on your sleeve.|Ada cat di lengan bajumu.
+= Oh no, this is my best shirt!
+- I'll leave at seven, right after breakfast.
+- The pain is gone.
+- I got it for free.
+! "Sleeve" lengan baju. "Leave" dan "pain" adalah jebakan bunyi.
+#
+m|I can't decide what to wear to the interview.|Aku bingung mau pakai baju apa ke wawancara.
+= You can't go wrong with a dark suit.
+- We're at the entrance.
+- The interview went well.
+- I don't know where it is.
+! "You can't go wrong with" berarti pasti cocok. "Where" mirip bunyinya dengan "wear".
+#
+f|Any idea where the others went?|Tahu tidak yang lain ke mana?
+= They're probably in the cafeteria.
+- I went there yesterday with the others from class.
+- It's a good idea.
+- They're my friends.
+! "Any idea where" menanyakan tempat.
+#
+m|I'm afraid I broke your mug.|Maaf, cangkirmu pecah olehku.
+= It's fine. It was an old one.
+- Don't be afraid of it.
+- The bank is closed.
+- I'd like coffee, please.
+! "I'm afraid" di sini cara halus menyampaikan kabar buruk, bukan takut.
+`);
+  set(`
+#
+f|Would you happen to have a phone charger?|Kebetulan kamu punya pengisi daya ponsel?
+= Yes, but it's for an older model.
+- It happened last night.
+- I'll phone you at six.
+- The charge was too high, so I didn't pay it.
+! "Would you happen to have" adalah cara sopan bertanya punya atau tidak.
+#
+m|I ran into our old teacher at the market.|Aku kebetulan bertemu guru lama kita di pasar.
+= Really? How is she doing?
+- Were you hurt badly?
+- I run every morning, too.
+- The market is closed.
+! "Ran into" berarti bertemu tanpa sengaja, bukan menabrak.
+#
+f|You don't have to finish it today.|Kamu tidak harus menyelesaikannya hari ini.
+= I know, but I'd rather get it over with.
+- No, I don't have one, but my brother has two of them.
+- Today is Wednesday.
+- It has a nice finish.
+! "Get it over with" berarti ingin segera beres.
+#
+m|The train was supposed to be here by now.|Keretanya seharusnya sudah di sini.
+= Let me check the app.
+- I'm supposed to bring the salad.
+- It rained here, too.
+- I trained for a month.
+! Keretanya terlambat, wajar mengecek aplikasi.
+#
+f|Is anybody using this computer?|Komputer ini ada yang pakai?
+= I think he just stepped out.
+- I used to live there when I was a child.
+- It's a fast computer.
+- Nobody knows her.
+! Artinya: ada orangnya, hanya sedang keluar sebentar.
+#
+m|I'd like to return these shoes.|Saya ingin mengembalikan sepatu ini.
+= Is there something wrong with them?
+- I'll return at five.
+- They're on the third floor.
+- You should tie them.
+! Pegawai toko biasanya menanyakan alasannya.
+#
+f|It's not like Peter to miss a meeting.|Tidak biasanya Peter absen rapat.
+= Maybe I should call him.
+- I miss him, too.
+- He doesn't like Peter, and Peter knows it.
+- The meeting is at two.
+! "It's not like Peter" berarti bukan kebiasaannya. Wajar kalau khawatir lalu menelepon.
+#
+m|Which chapter are we supposed to read?|Kita disuruh baca bab berapa?
+= Seven, but only the first half.
+- I read it at night.
+- The red one is mine.
+- We're supposed to be quiet.
+! "Which chapter" dijawab nomor bab. "Red" sama bunyinya dengan "read" bentuk lampau.
+#
+f|I feel terrible about what I said.|Aku menyesal sekali dengan ucapanku.
+= Just tell him you're sorry.
+- Take some medicine and go to bed early.
+- It tastes terrible.
+- I said it twice.
+! "Feel terrible about" berarti merasa bersalah, bukan sakit badan.
+#
+m|Shall I turn off the air conditioner?|AC-nya kumatikan saja?
+= Please do. I'm freezing.
+- It's in good condition.
+- Turn left at the light.
+- The air is clean here.
+! "Please do" berarti ya, silakan.
+`);
 
   // ======================= PERCAKAPAN PENDEK (ITP Part A) =======================
   part("pendek", "Percakapan pendek", "Dua orang bicara singkat, lalu satu pertanyaan. Ini Part A di TOEFL ITP.");
@@ -777,6 +1569,650 @@ f|You know Steve. He'll be late to his own wedding.|Kamu tahu Steve. Ke pernikah
 - He changed the meeting time.
 ! Itu gurauan: Steve terkenal suka terlambat, bukan benar-benar akan menikah.
 `);
+  set(`
+#
+m|Is the gym open on Sunday mornings?|Pusat kebugarannya buka Minggu pagi?
+f|Not until noon.|Baru buka tengah hari.
+? What does the woman mean?
+= The gym opens at twelve on Sundays.
+- The gym is closed all day on Sundays.
+- The gym closes at noon on Sundays.
+- She has never been to the gym.
+! "Not until noon" berarti belum buka sebelum pukul 12.
+#
+f|You look great! Have you been on vacation?|Kamu kelihatan segar! Habis liburan?
+m|I wish! I've just been sleeping better.|Maunya sih! Cuma tidurku lebih nyenyak.
+? What does the man imply?
+= He has not had a vacation.
+- He just returned from a long trip.
+- He would like to sleep more.
+- He is planning a trip for the summer.
+! "I wish!" berarti kenyataannya tidak, walau dia ingin.
+#
+m|Do you want the window seat or the aisle?|Mau kursi dekat jendela atau lorong?
+f|I like to stretch my legs, so the aisle, please.|Aku suka meluruskan kaki, jadi lorong saja.
+? Why does the woman choose the aisle seat?
+= She wants more room for her legs.
+- She does not like to look outside.
+- She plans to sleep during the flight.
+- She wants to sit next to the man.
+! "Stretch my legs" berarti meluruskan kaki.
+#
+f|I can't carry all these groceries by myself.|Aku tidak bisa membawa semua belanjaan ini sendirian.
+m|Hold on. I'll get the cart.|Sebentar. Kuambilkan troli.
+? What will the man do?
+= Bring something to carry the bags.
+- Buy the rest of the groceries.
+- Hold the bags for the woman.
+- Wait for the woman in the car.
+! "Cart" berarti troli. "Hold on" berarti tunggu sebentar, bukan memegang.
+#
+m|I didn't see you at the library last night.|Semalam aku tidak lihat kamu di perpustakaan.
+f|I was there, just on a different floor.|Aku ada di sana, cuma di lantai lain.
+? What does the woman say?
+= She went to the library.
+- She studied at home.
+- She saw the man there.
+- She arrived too late to find a seat.
+! "I was there" berarti dia memang datang, hanya beda lantai.
+#
+f|This restaurant doesn't take credit cards.|Restoran ini tidak menerima kartu kredit.
+m|Then I hope you brought some cash.|Kalau begitu semoga kamu bawa uang tunai.
+? What does the man imply?
+= He does not have any cash.
+- He will pay with his credit card.
+- He wants to eat somewhere else.
+- He thinks the food is too expensive.
+! Dia berharap si perempuan yang membayar tunai, artinya dia sendiri tidak punya.
+#
+m|How do you get to campus every day?|Kamu ke kampus naik apa setiap hari?
+f|I used to drive, but now I take the train.|Dulu menyetir, sekarang naik kereta.
+? What can be inferred about the woman?
+= She no longer drives to campus.
+- She has never owned a car.
+- She is late for class every day.
+- She would rather drive than take the train.
+! "Used to drive" berarti dulu, sekarang tidak lagi.
+#
+f|Your room is so tidy!|Kamarmu rapi sekali!
+m|You should have seen it before my parents came.|Coba kamu lihat sebelum orang tuaku datang.
+? What does the man imply?
+= The room was messy earlier.
+- His parents live in the room with him.
+- The woman should visit his parents.
+- He always keeps his room clean.
+! "You should have seen it before" menyiratkan sebelumnya berantakan.
+#
+m|I've finished my part of the report.|Bagian laporanku sudah selesai.
+f|I wish I could say the same.|Andai aku bisa bilang begitu juga.
+? What does the woman mean?
+= Her part is not finished.
+- She has finished as well.
+- She wants to read his report.
+- She agrees with what he wrote in it.
+! "I wish I could say the same" berarti keadaannya kebalikan: dia belum selesai.
+#
+f|Do you know a good place to get my hair cut?|Tahu tempat potong rambut yang bagus?
+m|My sister swears by the salon on Fifth Street.|Kakakku percaya sekali sama salon di Fifth Street.
+? What does the man mean?
+= His sister likes that salon very much.
+- His sister works at a salon downtown.
+- His sister had a problem at the salon.
+- His sister can cut the woman's hair.
+! "Swear by" berarti sangat memercayai atau merekomendasikan, bukan mengumpat.
+`);
+  set(`
+#
+m|The printer in the lab isn't working.|Printer di lab tidak berfungsi.
+f|Again? They fixed it only yesterday.|Lagi? Padahal baru kemarin dibetulkan.
+? What is the woman surprised about?
+= The printer has broken down again.
+- The lab is closed today.
+- The man knows how to fix the printer.
+- Nobody has repaired the printer yet.
+! "Again?" menunjukkan dia heran karena baru kemarin diperbaiki.
+#
+f|Aren't you cold without a jacket?|Kamu tidak kedinginan tanpa jaket?
+m|I grew up in the mountains. This is nothing.|Aku besar di pegunungan. Segini tidak ada apa-apanya.
+? What does the man mean?
+= He is used to cold weather.
+- He left his jacket in the mountains.
+- He would like to borrow a jacket.
+- He misses the place where he grew up.
+! "This is nothing" berarti dingin segini belum seberapa baginya.
+#
+m|Can you help me move on Saturday?|Bisa bantu aku pindahan hari Sabtu?
+f|I'll be out of town, but Joe might be free.|Aku ke luar kota, tapi Joe mungkin senggang.
+? What does the woman suggest?
+= The man could ask Joe for help.
+- The man should move on Sunday.
+- She and Joe will help the man together.
+- Joe will be out of town on Saturday.
+! Dia sendiri tidak bisa, lalu menyebut Joe sebagai gantinya.
+#
+f|That was the longest lecture I've ever sat through.|Itu kuliah terpanjang yang pernah kuikuti.
+m|And he didn't even get to the main point.|Dan dia bahkan belum sampai ke intinya.
+? What do the speakers imply about the lecture?
+= They did not enjoy it.
+- They wanted it to be longer.
+- They arrived when it was almost over.
+- They thought the main point was clear.
+! Keduanya mengeluh: terlalu lama dan tidak sampai ke inti.
+#
+m|I'd like two tickets for the eight o'clock show.|Saya mau dua tiket untuk pertunjukan jam delapan.
+f|I have only one left for that one, but there's plenty of room at ten.|Untuk yang itu tinggal satu, tapi jam sepuluh masih banyak.
+? What does the woman imply?
+= The man should see the later show.
+- The man should arrive before eight.
+- Both shows are completely sold out.
+- The ten o'clock show is more expensive.
+! Dua tiket hanya bisa didapat untuk jam sepuluh.
+#
+f|I hardly recognized Peter at the party.|Aku hampir tidak mengenali Peter di pesta itu.
+m|I know. He's lost so much weight.|Iya. Dia kurusan sekali.
+? What do the speakers say about Peter?
+= He looks different from before.
+- He did not come to the party.
+- He is worried about his health.
+- He did not recognize the woman.
+! "Hardly recognized" berarti hampir tidak mengenali karena penampilannya berubah.
+#
+m|Should I put more sugar in this?|Perlu kutambah gulanya?
+f|Any more and it will be candy!|Tambah lagi, jadi permen nanti!
+? What does the woman mean?
+= It is already sweet enough.
+- She would like some candy.
+- The man should add a little more.
+- She does not eat anything sweet.
+! Dia bercanda: sudah terlalu manis.
+#
+f|How was your weekend at the lake?|Bagaimana akhir pekanmu di danau?
+m|It would have been perfect without the mosquitoes.|Sempurna, kalau saja tidak ada nyamuk.
+? What does the man mean?
+= Insects bothered him.
+- He could not go to the lake.
+- Everything about the trip was perfect.
+- He wanted to stay at the lake longer.
+! "Would have been" berarti kenyataannya tidak sempurna, karena nyamuk.
+#
+m|I'm going to ask for my money back.|Aku mau minta uangku kembali.
+f|Good luck. The sign says all sales are final.|Semoga berhasil. Tulisannya, barang yang sudah dibeli tidak bisa dikembalikan.
+? What does the woman imply?
+= The man will probably not get a refund.
+- The man is lucky to find a sale.
+- The store is having its final sale.
+- The man should read the price again.
+! "All sales are final" berarti tidak ada pengembalian. "Good luck" di sini bernada ragu.
+#
+f|Have you met the new dean?|Sudah ketemu dekan yang baru?
+m|Only in passing.|Cuma sekilas.
+? What does the man mean?
+= He met the dean very briefly.
+- He passed the dean's course.
+- He has never seen the dean at all.
+- He had a long talk with the dean.
+! "In passing" berarti sekilas, sambil lewat.
+`);
+  set(`
+#
+m|I'm sorry, but I can't read your handwriting here.|Maaf, tulisan tanganmu di sini tidak terbaca.
+f|Don't feel bad. Sometimes I can't either.|Tidak apa-apa. Kadang aku juga tidak bisa.
+? What does the woman mean?
+= Her handwriting is hard to read.
+- She does not feel well today.
+- She cannot see without her glasses.
+- She did not write the note herself.
+! Dia mengakui tulisannya sendiri kadang tidak terbaca olehnya.
+#
+f|Did the committee like your proposal?|Panitianya suka usulanmu?
+m|Let's just say I have some rewriting to do.|Yah, pokoknya ada yang harus kutulis ulang.
+? What does the man imply?
+= His proposal was not accepted as it was.
+- The committee has not read his proposal yet.
+- He has decided to join the committee.
+- The committee liked every part of it.
+! Harus menulis ulang berarti usulannya belum diterima begitu saja.
+#
+m|Do you have any plans for the long weekend?|Ada rencana buat libur panjang?
+f|Sleeping, mostly.|Tidur, kebanyakan.
+? What does the woman mean?
+= She intends to rest.
+- She is too tired to talk about it.
+- She plans to travel at night.
+- She has not been sleeping well lately.
+! Rencananya hanya beristirahat.
+#
+f|Let me pay for lunch this time.|Biar aku yang bayar makan siang kali ini.
+m|You paid last time. It's my treat.|Yang kemarin kamu. Sekarang aku yang traktir.
+? What does the man want to do?
+= Pay for the meal.
+- Share the cost of the meal.
+- Give the woman some candy.
+- Have lunch another time.
+! "It's my treat" berarti aku yang traktir.
+#
+m|Is this book any good?|Buku ini bagus tidak?
+f|I couldn't put it down.|Aku tidak bisa berhenti membacanya.
+? What does the woman say about the book?
+= It is very interesting.
+- It is too heavy to carry.
+- She has not finished it yet.
+- She cannot remember where she left it.
+! "Couldn't put it down" berarti begitu menarik sampai tidak bisa berhenti.
+#
+f|I've got a terrible headache.|Kepalaku sakit sekali.
+m|You've been staring at that screen for six hours.|Kamu sudah menatap layar itu enam jam.
+? What does the man imply?
+= The woman should take a break.
+- The woman needs a bigger screen.
+- He has been waiting for six hours.
+- The woman should see a doctor today.
+! Dia menunjukkan penyebabnya: terlalu lama di depan layar.
+#
+m|Why didn't you wear your new shoes?|Kenapa tidak pakai sepatu barumu?
+f|In this mud? Are you kidding?|Di lumpur begini? Bercanda, ya?
+? What does the woman mean?
+= She does not want to get her shoes dirty.
+- She has already cleaned her shoes.
+- She thinks the man's joke is funny.
+- She could not find her new shoes this morning.
+! Pertanyaan baliknya berarti: tentu tidak, nanti kotor.
+#
+f|How many more pages do we have to read?|Berapa halaman lagi yang harus kita baca?
+m|We're not even a third of the way through.|Sepertiganya saja belum.
+? What does the man mean?
+= Most of the reading is still left.
+- They have three pages left.
+- They have already read enough for today.
+- He has read more than the woman.
+! Belum sampai sepertiga berarti sebagian besar belum dibaca.
+#
+m|I think I'll take the shortcut through the park.|Aku mau lewat jalan pintas taman saja.
+f|At night? I'd stick to the main road.|Malam-malam? Kalau aku, tetap di jalan besar.
+? What does the woman suggest?
+= The man should not go through the park.
+- The man should wait until tomorrow morning.
+- The man should walk with her to the park.
+- The main road is longer but more beautiful.
+! "Stick to" berarti tetap memakai. Lewat taman malam hari kurang aman.
+#
+f|I sent out twenty applications and got one reply.|Aku mengirim dua puluh lamaran dan dapat satu balasan.
+m|Well, one is all you need.|Yah, satu juga sudah cukup.
+? What does the man mean?
+= The woman still has a good chance.
+- The woman should send out more letters.
+- He received only one reply, too.
+- The woman applied to too many places.
+! Dia menyemangati: untuk dapat kerja, satu balasan saja cukup.
+`);
+  set(`
+#
+m|Shouldn't we call a repairman?|Apa tidak sebaiknya panggil tukang?
+f|Not before I've had a go at it.|Jangan dulu, aku mau coba sendiri.
+? What does the woman want to do?
+= Try to fix it herself.
+- Leave before the repairman comes.
+- Buy a new one instead.
+- Ask the man to repair it.
+! "Have a go at" berarti mencoba.
+#
+f|You were right about that professor.|Kamu benar soal profesor itu.
+m|I told you he was tough but fair.|Sudah kubilang, dia keras tapi adil.
+? What does the woman now think of the professor?
+= He is strict, but he treats students fairly.
+- He is one of the easiest teachers on campus.
+- He is often wrong about his students.
+- He does not grade papers fairly.
+! Dia setuju dengan pendapat si laki-laki: "tough but fair".
+#
+m|I'm supposed to give a speech at my brother's wedding.|Aku harus pidato di pernikahan kakakku.
+f|Keep it short, and everyone will love you.|Singkat saja, pasti semua senang.
+? What advice does the woman give?
+= The speech should not be long.
+- The speech should be about love.
+- The man should not give a speech.
+- The man should practice in front of others.
+! "Keep it short" berarti buat singkat.
+#
+f|Is the pharmacy still open?|Apoteknya masih buka?
+m|If you run, you might just make it.|Kalau lari, mungkin masih sempat.
+? What does the man imply?
+= The pharmacy will close very soon.
+- The pharmacy is too far to walk to.
+- The woman should exercise more often.
+- The pharmacy closed a few minutes ago.
+! "Just make it" berarti nyaris terlambat tetapi masih sempat.
+#
+m|Did you get the notes from yesterday's class?|Kamu dapat catatan kelas kemarin?
+f|I was going to ask you the same thing.|Aku baru mau tanya hal yang sama.
+? What can be inferred about the woman?
+= She does not have the notes.
+- She took notes for the man.
+- She enjoyed yesterday's class.
+- She will give the notes to the man later.
+! Dia juga butuh catatannya, jadi dia tidak punya.
+#
+f|I love your apartment! How did you find it?|Aku suka apartemenmu! Bagaimana dapatnya?
+m|Pure luck. My cousin was moving out.|Murni untung. Sepupuku mau pindah.
+? How did the man find his apartment?
+= Through a relative.
+- Through a newspaper ad.
+- With the help of an agent.
+- By walking around the neighborhood.
+! "Cousin" (sepupu) adalah "relative" (kerabat). Soal TOEFL sering mengganti kata begini.
+#
+m|This coffee is stone cold.|Kopi ini sudah dingin sekali.
+f|You ordered it an hour ago!|Kamu pesannya sejam yang lalu!
+? What does the woman imply?
+= The man waited too long to drink it.
+- The man ordered cold coffee by mistake.
+- The coffee took an hour to arrive.
+- The man should complain to the waiter.
+! Kopinya dingin karena dibiarkan satu jam.
+#
+f|How was the traffic coming in?|Tadi lalu lintasnya bagaimana?
+m|I've had faster trips on foot.|Jalan kaki saja pernah lebih cepat.
+? What does the man mean?
+= The traffic was very slow.
+- He walked instead of driving.
+- He arrived faster than usual.
+- He enjoys going places on foot.
+! Dilebih-lebihkan: macetnya sampai kalah cepat dari jalan kaki.
+#
+m|Is Professor Lang's class worth taking?|Kelas Profesor Lang layak diambil?
+f|It changed my whole way of thinking.|Kelas itu mengubah seluruh cara berpikirku.
+? What does the woman imply?
+= She recommends the class.
+- She changed to a different class.
+- She thinks the class is too hard.
+- She has not made up her mind about it.
+! Kelas yang mengubah cara berpikirnya tentu dia anggap layak.
+#
+f|I can't believe they raised the bus fare again.|Tidak percaya, tarif busnya naik lagi.
+m|At this rate, it'll be cheaper to take a taxi.|Kalau begini terus, lebih murah naik taksi.
+? What does the man mean?
+= The bus is becoming too expensive.
+- He usually goes to work by taxi.
+- Taxis have become cheaper recently.
+- The woman should pay the fare for him.
+! Dia melebih-lebihkan untuk menyindir tarif bus yang terus naik.
+`);
+  set(`
+#
+m|Do you think we need to rehearse again?|Menurutmu kita perlu latihan lagi?
+f|One more time wouldn't hurt.|Sekali lagi juga tidak ada ruginya.
+? What does the woman mean?
+= They should practice once more.
+- She hurt herself during practice.
+- They have practiced enough already.
+- She does not have time for another practice.
+! "Wouldn't hurt" berarti tidak ada ruginya, jadi sebaiknya dilakukan.
+#
+f|Did you finish the crossword puzzle?|Teka-teki silangnya selesai?
+m|All but one word.|Semua, kecuali satu kata.
+? What does the man mean?
+= There is one word he could not find.
+- He found only one word in the puzzle.
+- He finished the whole puzzle by himself.
+- He wants the woman to give him a clue.
+! "All but one" berarti semua kecuali satu.
+#
+m|I'm thinking of asking Dr. Brown for a letter of recommendation.|Aku mau minta surat rekomendasi ke Dr. Brown.
+f|She's leaving for Europe on Friday, you know.|Dia berangkat ke Eropa hari Jumat, lho.
+? What does the woman imply?
+= The man should ask her soon.
+- The man should go to Europe, too.
+- Dr. Brown does not write such letters.
+- Dr. Brown has already left for Europe.
+! Karena Dr. Brown segera pergi, permintaannya harus cepat.
+#
+f|You're not eating your cake.|Kuemu tidak dimakan.
+m|I'm saving the best for last.|Yang terbaik disimpan buat terakhir.
+? What does the man mean?
+= He will eat the cake later.
+- He does not like sweet food.
+- He is saving money for a cake.
+- He wants to give his cake to the woman.
+! Kuenya dianggap paling enak, jadi dimakan terakhir.
+#
+m|The weather report said it would be sunny.|Ramalan cuacanya bilang bakal cerah.
+f|So much for the weather report.|Ya sudah, percuma ramalan cuacanya.
+? What does the woman imply?
+= The report was wrong.
+- The report was too long.
+- She did not hear the report.
+- She is glad that it is sunny.
+! "So much for ..." diucapkan saat sesuatu ternyata mengecewakan atau tidak benar.
+#
+f|Could you turn in my form when you go downstairs?|Bisa kumpulkan formulirku waktu kamu turun?
+m|Consider it done.|Beres.
+? What does the man mean?
+= He will do what she asks.
+- He has already turned in his form.
+- He is not going downstairs today.
+- He needs time to think about it.
+! "Consider it done" berarti anggap saja sudah beres.
+#
+m|I thought Nancy hated cooking.|Kukira Nancy benci memasak.
+f|She did, until she took that class.|Dulu iya, sampai dia ikut kelas itu.
+? What does the woman say about Nancy?
+= Nancy now likes to cook.
+- Nancy teaches a cooking class.
+- Nancy dropped out of the class.
+- Nancy still does not enjoy cooking.
+! "Until" menandai perubahan: sejak ikut kelas, dia jadi suka.
+#
+f|Is there any news about the scholarship?|Ada kabar soal beasiswanya?
+m|They're keeping us in the dark.|Kami dibiarkan tidak tahu apa-apa.
+? What does the man mean?
+= He has not been told anything.
+- He did not get the scholarship.
+- The office has turned off its lights.
+- The news will be announced tonight.
+! "Keep in the dark" berarti tidak diberi tahu.
+#
+m|How do you like your new glasses?|Bagaimana kacamata barumu?
+f|I had no idea trees had so many leaves!|Aku baru tahu daun pohon sebanyak itu!
+? What does the woman imply?
+= She can see much better now.
+- She has started to study plants.
+- She needs to clean her new glasses.
+- She prefers her old pair of glasses.
+! Sekarang dia bisa melihat rincian yang dulu kabur.
+#
+f|Have you talked to your roommate about the noise?|Sudah bicara dengan teman sekamarmu soal berisiknya?
+m|I might as well talk to the wall.|Sama saja bicara dengan tembok.
+? What does the man mean?
+= His roommate does not listen to him.
+- The walls of his room are too thin.
+- He has not spoken to his roommate yet.
+- He and his roommate have become good friends.
+! Bicara dengan tembok berarti tidak ada gunanya.
+`);
+  set(`
+#
+m|I'm surprised you're taking physics.|Kaget juga kamu ambil fisika.
+f|It's not as if I had a choice.|Bukan berarti aku punya pilihan.
+? What does the woman imply?
+= The course is required.
+- She has always liked physics.
+- She chose physics over chemistry.
+- She would be happy to help the man.
+! Dia tidak punya pilihan, artinya mata kuliahnya wajib.
+#
+f|Do you think this dress is too formal?|Menurutmu gaun ini terlalu resmi?
+m|It's a barbecue, not a wedding.|Ini acara bakar-bakar, bukan pernikahan.
+? What does the man imply?
+= The woman should wear something simpler.
+- The woman should buy a wedding gift.
+- The dress is perfect for the event.
+- He would rather go to a wedding instead.
+! Untuk acara santai, gaun itu terlalu resmi.
+#
+m|I'd better write down the address.|Sebaiknya kucatat alamatnya.
+f|No need. You can't miss it. It's the only pink house on the block.|Tidak perlu. Pasti ketemu. Itu satu-satunya rumah merah muda di blok itu.
+? What does the woman mean?
+= The house is easy to find.
+- The man will miss the party.
+- The man should not visit the house.
+- She has already written the address down.
+! "You can't miss it" berarti pasti ketemu, bukan soal ketinggalan.
+#
+f|My flight was canceled, so I had to spend the night at the airport.|Penerbanganku dibatalkan, jadi aku harus bermalam di bandara.
+m|No wonder you look so worn out.|Pantas kamu kelihatan capek sekali.
+? What does the man say about the woman?
+= She looks very tired.
+- Her clothes look old.
+- She should wear something warmer.
+- She is lucky that she did not fly.
+! "Worn out" untuk orang berarti kelelahan. Untuk baju baru berarti usang.
+#
+m|Did you ever get hold of the landlord?|Akhirnya berhasil menghubungi pemilik kos?
+f|After the tenth call.|Setelah telepon kesepuluh.
+? What does the woman mean?
+= It was difficult to reach the landlord.
+- The landlord called her ten times.
+- She will call the landlord at ten.
+- She has given up trying to call him.
+! Berhasil, tetapi baru pada percobaan kesepuluh.
+#
+f|Let's take the stairs.|Lewat tangga saja, yuk.
+m|To the twelfth floor? After you!|Ke lantai dua belas? Silakan duluan!
+? What does the man imply?
+= He does not want to climb that far.
+- He will follow the woman upstairs.
+- He lives on the twelfth floor.
+- He thinks the stairs are faster than the elevator.
+! Nada bercanda: silakan sendiri, aku tidak ikut.
+#
+m|Was the test as bad as everyone said?|Ujiannya separah kata orang?
+f|Worse, if that's possible.|Lebih parah, kalau itu mungkin.
+? What does the woman mean?
+= The test was extremely difficult.
+- The test was easier than she expected.
+- She did not take the test.
+- Everyone else did worse than she did on it.
+! Lebih parah dari yang dikatakan orang.
+#
+f|I wish I had your talent for languages.|Andai aku punya bakat bahasamu.
+m|Talent? You didn't see me studying until midnight every day.|Bakat? Kamu tidak lihat aku belajar sampai tengah malam tiap hari.
+? What does the man imply?
+= His success comes from hard work.
+- He was born with a gift for languages.
+- He does not speak any other languages well.
+- The woman should study with him at night.
+! Dia menolak kata "bakat": hasilnya dari belajar keras.
+#
+m|Is that your cat on the roof?|Itu kucingmu di atap?
+f|Not again!|Aduh, lagi-lagi!
+? What can be inferred from the conversation?
+= The cat has done this before.
+- The woman does not own a cat.
+- The cat has never left the house.
+- The man is afraid of the woman's cat.
+! "Not again!" berarti sudah pernah terjadi sebelumnya.
+#
+f|I'm going to paint the kitchen yellow.|Dapurnya mau kucat kuning.
+m|Yellow? Well, it's your kitchen.|Kuning? Yah, itu kan dapurmu.
+? What does the man imply?
+= He does not like the color.
+- He thinks yellow is a cheerful color.
+- He will help the woman paint the kitchen.
+- He would like to paint his kitchen as well.
+! "Well, it's your kitchen" adalah cara halus berkata: aku kurang setuju, tetapi terserah kamu.
+`);
+  set(`
+#
+m|I must have gained five kilos over the holidays.|Kayaknya liburan ini aku naik lima kilo.
+f|You and me both.|Kita sama.
+? What does the woman mean?
+= She gained weight, too.
+- They should both go on a diet.
+- She did not notice the change.
+- She spent the holidays with the man.
+! "You and me both" berarti aku juga begitu.
+#
+f|What did Professor Diaz say about your outline?|Profesor Diaz bilang apa soal kerangka tulisanmu?
+m|She gave me the green light.|Dia memberi lampu hijau.
+? What does the man mean?
+= He can start writing.
+- He has to change his topic.
+- She did not have time to read it.
+- She asked him to use a different color.
+! "Green light" berarti izin untuk melanjutkan.
+#
+m|The team hasn't won a single game this season.|Tim itu belum menang sekali pun musim ini.
+f|And yet the stadium is full every week.|Tapi stadionnya tetap penuh tiap minggu.
+? What does the woman find surprising?
+= People still come to watch the team.
+- The team has finally won a game.
+- The stadium is too small for the team.
+- Tickets for the games are so expensive this season.
+! "And yet" menandai hal yang mengejutkan: tetap ramai walau kalah terus.
+#
+f|Do you want to try the new Thai place?|Mau coba restoran Thailand yang baru?
+m|You had me at "Thai."|Dengar kata "Thailand" saja aku sudah mau.
+? What does the man mean?
+= He is happy to go there.
+- He has eaten there already.
+- He does not know the restaurant.
+- He would prefer another kind of food.
+! Ungkapan "you had me at ..." berarti langsung setuju begitu mendengar kata itu.
+#
+m|I can't get my computer to start.|Komputerku tidak mau menyala.
+f|Did you check whether it's plugged in?|Sudah dicek kabelnya tercolok?
+? What does the woman suggest?
+= There may be a simple reason for the problem.
+- The man should start working without a computer.
+- The computer is too old to be repaired.
+- The man should take it to the shop.
+! Kabel belum tercolok adalah sebab paling sederhana.
+#
+f|Has the plumber come yet?|Tukang ledengnya sudah datang?
+m|He came, he looked, and he said he'd be back tomorrow.|Datang, lihat-lihat, lalu bilang besok kembali.
+? What can be inferred from the conversation?
+= The problem has not been fixed.
+- The plumber never came to the house.
+- The man repaired the problem himself.
+- The plumber finished the job quickly.
+! Dia hanya melihat dan akan kembali besok, jadi belum dibetulkan.
+#
+m|Your brother seems to know everyone here.|Kakakmu sepertinya kenal semua orang di sini.
+f|He's never met a stranger.|Buat dia tidak ada orang asing.
+? What does the woman say about her brother?
+= He makes friends easily.
+- He does not like to meet new people.
+- He has lived here all his life.
+- He was told not to talk to strangers as a child.
+! Artinya orang asing pun langsung jadi teman.
+#
+f|I think I'll drop by the bakery before it closes.|Aku mau mampir ke toko roti sebelum tutup.
+m|Pick up a loaf for me, will you?|Belikan satu buatku, ya?
+? What does the man ask the woman to do?
+= Buy some bread for him.
+- Pick him up at the bakery.
+- Drop him off at his house.
+- Close the door when she leaves.
+! "Pick up a loaf" berarti membelikan roti, bukan menjemput.
+#
+m|I left three messages, and she still hasn't called back.|Sudah tiga pesan kutinggalkan, dia belum menelepon balik.
+f|Maybe she's trying to tell you something.|Mungkin itu isyarat buatmu.
+? What does the woman imply?
+= The person does not want to talk to the man.
+- The person has lost her telephone.
+- The person will call the man back very soon.
+- The man should leave one more message.
+! Tidak menelepon balik adalah pesan tersendiri: dia tidak mau bicara.
+#
+f|So, was the hotel as nice as in the pictures?|Jadi, hotelnya sebagus di foto?
+m|The lobby was.|Lobinya sih iya.
+? What does the man imply?
+= The rest of the hotel was disappointing.
+- The hotel was better than in the pictures.
+- He took many pictures of the lobby.
+- He did not stay at the hotel in the end.
+! Hanya lobinya yang disebut, jadi bagian lain mengecewakan.
+`);
 
   // ======================= PERCAKAPAN PANJANG (ITP Part B) =======================
   part("panjang", "Percakapan panjang", "Satu percakapan agak panjang dengan empat pertanyaan. Ini Part B di TOEFL ITP.");
@@ -801,7 +2237,7 @@ m|I'll go right after lunch. Thanks a lot.|Aku ke sana habis makan siang. Makasi
 - He wants to live alone.
 - He dislikes the apartments there.
 - He heard the area was noisy.
-! "I don't own a car, and most of the cheap places are far."
+! "I don't own a car, and most of the cheap places are far." Dia tidak punya mobil, padahal tempat kos yang murah letaknya jauh.
 ? What does the woman say about the shuttle bus?
 = It does not cost anything.
 - It stops running at noon.
@@ -836,7 +2272,7 @@ f|It's free on the library computers. There's one open by the window. Just type 
 - They were sold last summer.
 - They were damaged by water.
 - They were sent to another library.
-! "Everything before the year 2000 was moved to storage."
+! "Everything before the year 2000 was moved to storage." "Moved to storage" artinya dipindahkan ke gudang penyimpanan.
 ? Why can't the man wait two days?
 = He has to give a presentation tomorrow.
 - He is leaving town on Thursday.
@@ -866,7 +2302,7 @@ f|That sounds perfect. I'll call my uncle tonight.|Pas sekali. Saya telepon pama
 - Her advisor recommended it.
 - She failed two of her courses last year.
 - She enjoys laboratory work.
-! "I'd like to graduate a semester early."
+! "I'd like to graduate a semester early." Dia ingin lulus satu semester lebih cepat, jadi harus mengambil lebih banyak kelas.
 ? What is the professor concerned about?
 = The laboratory courses take a lot of time.
 - The woman's grades have been getting lower lately.
@@ -954,7 +2390,7 @@ m|Good idea. I'll offer free coffee. That always works.|Ide bagus. Aku tawarkan 
 - A small amount of money.
 - A list of words.
 - Tickets to a concert.
-! "I'll offer free coffee."
+! "I'll offer free coffee." Kopi gratis termasuk minuman, jadi "something to drink".
 `);
   set(`
 # Listen to a conversation between a student and a clerk in the financial aid office.
@@ -989,7 +2425,327 @@ f|Yes, right here. Sign at the bottom, and bring me a copy of your letter tomorr
 - Pay a late fee.
 - Visit the international office.
 - Fill out a second form.
-! "Bring me a copy of your letter tomorrow."
+! "Bring me a copy of your letter tomorrow." Dia diminta membawa salinan suratnya besok.
+`);
+  set(`
+# Listen to a conversation between a student and a professor about a paper.
+f|Professor Webb, do you have a minute? I'm having trouble with my paper on Roman roads.|Profesor Webb, ada waktu sebentar? Saya kesulitan dengan makalah saya tentang jalan Romawi.
+m|Of course. What seems to be the problem?|Tentu. Apa masalahnya?
+f|I've found too much. I have thirty pages of notes, and I don't know where to begin.|Saya menemukan terlalu banyak. Catatan saya tiga puluh halaman, dan saya tidak tahu harus mulai dari mana.
+m|That usually means the topic is too big. You can't cover every road in the empire in eight pages.|Itu biasanya berarti topiknya terlalu besar. Kamu tidak bisa membahas semua jalan di kekaisaran dalam delapan halaman.
+f|So I should choose one road?|Jadi saya pilih satu jalan saja?
+m|Or one question. For example, who paid for the repairs? That's something few students think about.|Atau satu pertanyaan. Misalnya, siapa yang membayar perbaikannya? Jarang ada mahasiswa yang memikirkan itu.
+f|Oh, I like that. I actually have two articles about it already.|Wah, saya suka itu. Saya malah sudah punya dua artikel tentang itu.
+m|Then you're further along than you think. Write one page and show it to me on Thursday.|Berarti kamu sudah lebih jauh dari yang kamu kira. Tulis satu halaman dan tunjukkan ke saya hari Kamis.
+? What is the student's problem?
+= She has more information than she can use.
+- She cannot find any articles on her topic.
+- She has lost her notes about Roman roads.
+- She wrote more pages than the professor allows.
+! "I've found too much": catatannya tiga puluh halaman dan dia bingung mulai dari mana.
+? What does the professor say about the topic?
+= It is too large for a short paper.
+- It is not suitable for a history class.
+- It has been used by many other students.
+- It is too difficult to research.
+! "The topic is too big" untuk makalah delapan halaman.
+? What does the professor suggest the student write about?
+= Who paid to repair the roads.
+- How the longest road was built.
+- Who traveled on the roads.
+- Why the empire came to an end.
+! Contohnya: "who paid for the repairs?"
+? What will the student probably do by Thursday?
+= Write one page.
+- Read two more articles.
+- Finish the whole paper.
+- Choose a different subject.
+! "Write one page and show it to me on Thursday." Dosen memintanya menulis satu halaman dan menunjukkannya hari Kamis.
+`);
+  set(`
+# Listen to a conversation between two roommates.
+m|What's that smell? Did something burn?|Bau apa itu? Ada yang gosong?
+f|My rice. I was on the phone with my mom, and I completely forgot about it.|Nasiku. Aku lagi telepon ibuku, dan lupa sama sekali.
+m|Again? That's the third time this month.|Lagi? Itu ketiga kalinya bulan ini.
+f|I know. At least the pot survived this time.|Aku tahu. Setidaknya pancinya selamat kali ini.
+m|Why don't we get a rice cooker? It turns itself off when the rice is done.|Kenapa tidak beli penanak nasi listrik saja? Mati sendiri kalau nasinya matang.
+f|Aren't they expensive?|Bukannya mahal?
+m|I saw one at the student market for fifteen dollars. It's used, but it works. We could split the cost.|Aku lihat satu di pasar mahasiswa, lima belas dolar. Bekas, tapi berfungsi. Kita bisa patungan.
+f|Deal. In the meantime, how about I buy us some noodles downstairs?|Setuju. Sementara itu, bagaimana kalau aku belikan mi di bawah?
+m|Now you're talking. And open a window before you go, please.|Nah, begitu dong. Dan tolong buka jendela sebelum pergi.
+? Why did the rice burn?
+= The woman was talking on the phone.
+- The rice cooker was not working.
+- The man forgot to turn it off.
+- The pot was too old to use.
+! "I was on the phone with my mom, and I completely forgot about it." Dia sedang menelepon ibunya sampai lupa pada nasinya.
+? What does the man say about a rice cooker?
+= It stops by itself.
+- It cooks faster than a pot.
+- It is easy to clean.
+- It uses less water.
+! "It turns itself off when the rice is done." "Turns itself off" artinya mati sendiri, sama dengan "stops by itself".
+? How will they pay for the rice cooker?
+= Each of them will pay part of it.
+- The man will pay for all of it.
+- The woman's mother will pay for it.
+- They will sell the old pot first.
+! "Split the cost" berarti membagi biayanya.
+? What will the woman probably do next?
+= Open a window and go out.
+- Call her mother once more.
+- Go to the student market.
+- Cook another pot of rice.
+! Dia akan membeli mi di bawah, dan diminta membuka jendela dulu.
+`);
+  set(`
+# Listen to a conversation between a student and a worker at a campus job office.
+m|Hi, I'm looking for a part-time job. Something in the evening, if possible.|Hai, saya mencari kerja paruh waktu. Kalau bisa malam hari.
+f|Let's see. The library needs someone at the front desk, but that's mornings only.|Coba lihat. Perpustakaan butuh orang di meja depan, tapi hanya pagi.
+m|I have classes until three every day.|Saya kuliah sampai jam tiga setiap hari.
+f|Then how about the sports center? They want someone from five to nine, three days a week. You'd hand out towels and check cards.|Kalau begitu, pusat olahraga? Mereka mau orang dari jam lima sampai sembilan, tiga hari seminggu. Tugasnya membagikan handuk dan memeriksa kartu.
+m|That sounds easy enough. Could I study when it's quiet?|Kedengarannya cukup mudah. Boleh belajar kalau lagi sepi?
+f|The last person did. He even finished his thesis there.|Orang sebelumnya begitu. Skripsinya malah selesai di sana.
+m|Perfect! What do I need to do?|Pas sekali! Saya harus bagaimana?
+f|Fill in this form, and take it to Mr. Ortiz at the center. He likes to meet people in person.|Isi formulir ini, lalu bawa ke Pak Ortiz di pusat olahraga. Dia lebih suka bertemu langsung.
+? Why can't the student take the library job?
+= He is in class at that time.
+- He does not enjoy quiet places.
+- He has never worked at a desk.
+- He lives too far from the library.
+! Pekerjaannya hanya pagi, sedangkan dia kuliah sampai jam tiga.
+? What would the student do at the sports center?
+= Give people towels.
+- Teach a sports class.
+- Clean the changing rooms.
+- Repair the equipment at night.
+! "Hand out towels and check cards." "Hand out" artinya membagikan, jadi tugasnya memberi handuk kepada pengunjung.
+? What does the woman imply about the job?
+= It leaves some time for studying.
+- It is only for graduate students.
+- It pays more than the library job.
+- It is too difficult for a new student.
+! Pekerja sebelumnya bahkan menyelesaikan skripsi di sana.
+? What should the student do with the form?
+= Take it to Mr. Ortiz himself.
+- Send it to the library by mail.
+- Leave it with the woman.
+- Give it to the previous worker.
+! "He likes to meet people in person", jadi diantar sendiri.
+`);
+  set(`
+# Listen to a conversation between two students about a presentation.
+f|You look worried. What's going on?|Kamu kelihatan cemas. Ada apa?
+m|I have to give a presentation tomorrow, and I get so nervous that my mind goes blank.|Besok aku harus presentasi, dan aku begitu gugup sampai pikiranku kosong.
+f|I used to be like that. Do you write out every word?|Dulu aku juga begitu. Kamu menulis setiap katanya?
+m|Yes, the whole thing. Then I try to memorize it.|Ya, semuanya. Lalu kuhafal.
+f|That's the problem. If you forget one word, you're stuck. Just write five or six key words on a card.|Nah, itu masalahnya. Lupa satu kata, langsung macet. Tulis saja lima atau enam kata kunci di kartu.
+m|Only five words? What if I leave something out?|Cuma lima kata? Kalau ada yang terlewat?
+f|Nobody will know except you. The audience hasn't seen your plan.|Tidak ada yang tahu selain kamu. Pendengar belum pernah lihat rencanamu.
+m|I never thought of it that way.|Aku tidak pernah berpikir begitu.
+f|Come on, let's find an empty classroom. You talk, and I'll pretend to be fifty people.|Ayo, cari kelas kosong. Kamu bicara, aku pura-pura jadi lima puluh orang.
+? What is the man worried about?
+= Speaking in front of a class.
+- Finding an empty classroom.
+- Finishing an essay by tomorrow.
+- Meeting fifty new people.
+! Dia gugup karena besok harus presentasi.
+? According to the woman, what is the man doing wrong?
+= He tries to remember every word.
+- He speaks too quietly in class.
+- He never writes a plan.
+- He uses too many cards.
+! Menghafal seluruh teks membuat macet kalau lupa satu kata.
+? Why does the woman say that nobody will know?
+= Listeners do not know what he planned to say.
+- Listeners usually do not pay attention.
+- The man will not tell anyone about his problem.
+- The classroom will be almost empty.
+! Kalau ada yang terlewat, pendengar tidak sadar karena tidak tahu rencananya.
+? What will they do next?
+= Practice the presentation.
+- Write a longer text.
+- Go to a lecture together.
+- Ask the teacher for more time.
+! Mereka mencari kelas kosong supaya dia bisa berlatih di depan si perempuan.
+`);
+  set(`
+# Listen to a conversation between a student and a bicycle shop owner.
+f|Hi. My brakes make a horrible noise every time I stop.|Hai. Rem saya bunyinya mengerikan setiap kali berhenti.
+m|Let me take a look. Ah, yes. The rubber is completely worn down. When did you last change it?|Coba saya lihat. Ah, ya. Karetnya habis sama sekali. Kapan terakhir diganti?
+f|Change it? I've never changed anything. I've had this bike for four years.|Diganti? Saya tidak pernah mengganti apa pun. Sepeda ini sudah empat tahun.
+m|Then you've been lucky. In the rain, these might not stop you at all.|Berarti kamu beruntung. Kalau hujan, rem ini bisa-bisa tidak berfungsi sama sekali.
+f|Oh dear. I ride down the hill to campus every morning. How long will it take?|Aduh. Saya turun bukit ke kampus tiap pagi. Berapa lama perbaikannya?
+m|Twenty minutes, and twelve dollars. I'd change the chain too, but that can wait until next month.|Dua puluh menit, dua belas dolar. Rantainya juga sebaiknya diganti, tapi itu bisa menunggu sampai bulan depan.
+f|Just the brakes for now, please. Is there somewhere I can get a coffee?|Remnya dulu saja. Ada tempat beli kopi?
+m|Right next door. Tell them I sent you, and they'll give you a cookie.|Persis di sebelah. Bilang saya yang menyuruh, nanti dikasih kue kering.
+? What is wrong with the bicycle?
+= The brakes are worn out.
+- The chain has broken.
+- The wheels make a noise.
+- The seat is too low.
+! "The rubber is completely worn down" pada remnya.
+? Why does the man say the woman has been lucky?
+= She could have had an accident.
+- She bought the bicycle very cheaply.
+- She has never ridden in the rain.
+- She came before the shop closed.
+! Rem seperti itu bisa tidak berfungsi saat hujan, jadi berbahaya.
+? What does the man say about the chain?
+= It should be changed later.
+- It must be changed today.
+- It is still in perfect condition.
+- It costs more than the brakes.
+! "That can wait until next month": perlu diganti, tapi tidak mendesak.
+? What will the woman probably do while she waits?
+= Have a drink next door.
+- Walk down the hill to campus.
+- Look at some new bicycles.
+- Bake cookies for the owner.
+! Dia bertanya soal kopi, dan kedainya "right next door".
+`);
+  set(`
+# Listen to a conversation between two students about a language exchange.
+m|Hey, Ana, your Japanese sounds so natural now. What's your secret?|Hai, Ana, bahasa Jepangmu sekarang terdengar alami sekali. Apa rahasianya?
+f|I have a language partner. We meet twice a week. We speak Japanese for half an hour, and then English for half an hour.|Aku punya teman tukar bahasa. Kami bertemu dua kali seminggu. Setengah jam bahasa Jepang, lalu setengah jam bahasa Inggris.
+m|How did you find him?|Bagaimana kamu menemukannya?
+f|Her, actually. The language center has a list. You write down what you speak and what you want to learn.|Perempuan, sebenarnya. Pusat bahasa punya daftarnya. Kamu tulis bahasa yang kamu kuasai dan yang ingin kamu pelajari.
+m|Is it free?|Gratis?
+f|Totally. You pay with your own time. The hard part is the first meeting. We both ran out of things to say after ten minutes.|Gratis. Bayarnya pakai waktumu sendiri. Yang susah pertemuan pertama. Kami berdua kehabisan bahan setelah sepuluh menit.
+m|So what did you do?|Jadi bagaimana?
+f|We started cooking together. When your hands are busy, talking gets easier.|Kami mulai masak bersama. Kalau tangan sibuk, bicara jadi lebih mudah.
+m|I'm sold. Is the language center open now?|Aku tertarik. Pusat bahasanya buka sekarang?
+? How does the woman practice Japanese?
+= She talks regularly with a partner.
+- She takes a class at the center.
+- She watches cooking programs.
+- She writes letters to a friend in Japan.
+! "I have a language partner. We meet twice a week." Dia punya teman belajar bahasa dan mereka bertemu dua kali seminggu.
+? What do people have to do to find a partner?
+= Put their languages on a list.
+- Pay a small fee each week.
+- Take a short test in English.
+- Join a cooking class.
+! "You write down what you speak and what you want to learn." Orang menulis bahasa yang dikuasai dan bahasa yang ingin dipelajari.
+? What was difficult at the beginning?
+= They did not have enough to talk about.
+- They could not find time to meet.
+- They did not understand each other.
+- They disagreed about the rules.
+! "We both ran out of things to say after ten minutes." "Ran out of things to say" artinya kehabisan bahan obrolan.
+? What does the man mean when he says "I'm sold"?
+= He wants to try it, too.
+- He has bought something.
+- He thinks it costs too much.
+- He does not believe her story.
+! "I'm sold" berarti aku yakin, aku mau. Lalu dia langsung menanyakan jam bukanya.
+`);
+  set(`
+# Listen to a conversation between a student and a museum guide.
+f|Excuse me. I'm writing about this painting for my class, but I don't understand why it's so dark.|Permisi. Saya menulis tentang lukisan ini untuk kelas, tapi saya tidak paham kenapa gelap sekali.
+m|A lot of visitors ask that. It wasn't dark when it was painted. What you see is old varnish.|Banyak pengunjung bertanya begitu. Waktu dilukis tidak gelap. Yang kamu lihat itu lapisan pernis tua.
+f|Varnish? You mean the shiny layer on top?|Pernis? Maksudnya lapisan mengilap di atasnya?
+m|Exactly. It protects the paint, but after a hundred years or so it turns brown.|Betul. Pernis melindungi catnya, tapi setelah seratus tahun atau lebih jadi cokelat.
+f|Can't you just clean it off?|Tidak bisa dibersihkan saja?
+m|We can, very slowly, with tiny pieces of cotton. The painting next to it took eleven months.|Bisa, pelan sekali, dengan kapas kecil-kecil. Lukisan di sebelahnya butuh sebelas bulan.
+f|Eleven months! So is this one next?|Sebelas bulan! Jadi yang ini berikutnya?
+m|It starts in June. If you come back next year, you might need to write a different paper!|Mulai bulan Juni. Kalau kamu kembali tahun depan, mungkin kamu harus menulis makalah yang berbeda!
+f|I'd better take a photo now, then.|Kalau begitu sebaiknya kufoto sekarang.
+? What does the student want to know?
+= Why the painting is so dark.
+- Who painted the picture.
+- When the museum was built.
+- How long the painting took to paint.
+! Dia menulis makalah dan heran kenapa lukisannya gelap.
+? What does the guide say about varnish?
+= It changes color over time.
+- It was added last year.
+- It makes paintings lighter.
+- It is no longer used by painters.
+! "After a hundred years or so it turns brown." Setelah sekitar seratus tahun pernisnya menjadi cokelat, jadi warnanya berubah.
+? Why does cleaning take so long?
+= It is done with small pieces of cotton.
+- The museum has too many paintings.
+- The workers are only there in June.
+- The varnish has to dry for months.
+! "Very slowly, with tiny pieces of cotton." Pembersihannya memakai potongan kapas kecil sekali, sehingga lama.
+? What does the guide imply about the painting?
+= It will look very different next year.
+- It will be moved to another museum.
+- It is the darkest one in the building.
+- It will never be shown again.
+! Setelah dibersihkan, tampilannya berubah sampai makalahnya pun harus berbeda.
+`);
+  set(`
+# Listen to a conversation between two students planning a trip home.
+m|Have you booked your ticket home for the holidays yet?|Sudah pesan tiket pulang buat liburan?
+f|Not yet. I was hoping the prices would come down.|Belum. Aku berharap harganya turun.
+m|They won't. My brother waited last year, and he paid double.|Tidak bakal. Kakakku menunggu tahun lalu, dan bayarnya dua kali lipat.
+f|Double? Maybe I should take the bus instead. It's only nine hours.|Dua kali lipat? Mungkin aku naik bus saja. Cuma sembilan jam.
+m|Only? Listen, I'm driving that way on the twentieth. There's room for one more person.|Cuma? Dengar, aku menyetir ke arah sana tanggal dua puluh. Masih muat satu orang.
+f|Really? But my last exam is on the twentieth, in the morning.|Sungguh? Tapi ujian terakhirku tanggal dua puluh, pagi.
+m|That's fine. I'm not leaving until two. You could help me pay for gas.|Tidak apa-apa. Aku baru berangkat jam dua. Kamu bisa bantu bayar bensin.
+f|Of course. I'll bring the snacks, too. But I should warn you, I sing in the car.|Tentu. Aku bawa camilannya juga. Tapi kuperingatkan, aku suka menyanyi di mobil.
+m|Then I'll bring earplugs.|Kalau begitu aku bawa penyumbat telinga.
+? Why hasn't the woman bought a ticket yet?
+= She wanted to find a lower price.
+- She does not know when her exam is.
+- She has decided to stay on campus.
+- She prefers to travel at night.
+! "I was hoping the prices would come down." Dia menunggu harga tiketnya turun.
+? What happened to the man's brother last year?
+= He bought his ticket too late.
+- He missed his flight home.
+- He traveled by bus for nine hours.
+- He sold his ticket for double the price.
+! Dia menunggu terlalu lama sehingga membayar dua kali lipat.
+? When will the man leave?
+= After the woman's exam.
+- Early on the twentieth.
+- Before the holidays begin.
+- As soon as the gas is cheaper.
+! Ujiannya pagi, dan dia baru berangkat jam dua.
+? What will the woman do in return?
+= Share the cost of the gas.
+- Drive half of the way.
+- Buy him a pair of earplugs.
+- Teach him some new songs.
+! "You could help me pay for gas." "Of course." "Gas" di sini berarti bensin. Dia setuju ikut membayar bensinnya.
+`);
+  set(`
+# Listen to a conversation between a student and a professor after class.
+m|Professor Hahn, I wanted to ask about something you said today, that plants can warn each other.|Profesor Hahn, saya ingin bertanya soal yang Anda sebut tadi, bahwa tumbuhan bisa saling memperingatkan.
+f|Yes, isn't it wonderful? When insects attack some plants, the leaves release chemicals into the air.|Ya, menakjubkan, bukan? Saat serangga menyerang sebagian tumbuhan, daunnya melepaskan zat kimia ke udara.
+m|And the other plants smell them?|Dan tumbuhan lain menciumnya?
+f|Not the way we do, of course. But they react. They begin to make their own leaves taste bad before the insects arrive.|Tentu tidak seperti kita. Tapi mereka bereaksi. Mereka mulai membuat daunnya sendiri tidak enak sebelum serangganya datang.
+m|So they're helping each other?|Jadi mereka saling menolong?
+f|That's the big question. Maybe the first plant is only protecting its own leaves, and the neighbors are listening in.|Itu pertanyaan besarnya. Mungkin tumbuhan pertama hanya melindungi daunnya sendiri, dan tetangganya ikut menguping.
+m|That would make a great topic for my final project.|Itu bakal jadi topik bagus buat proyek akhir saya.
+f|It would. Start with the tomato studies. They're the easiest to read, and I can lend you two of them.|Betul. Mulailah dari penelitian tomat. Itu yang paling mudah dibaca, dan saya bisa meminjamkan dua.
+? What are the speakers discussing?
+= How plants react to danger.
+- How insects choose their food.
+- How to grow better tomatoes.
+- How leaves get their smell and taste.
+! Topiknya tumbuhan yang "warn each other" saat diserang serangga.
+? What do the neighboring plants do?
+= They make their leaves taste unpleasant.
+- They drop all of their leaves.
+- They attract more insects.
+- They grow away from the danger.
+! "They begin to make their own leaves taste bad." Tanaman di sekitarnya membuat daunnya sendiri terasa tidak enak.
+? What is still not certain, according to the professor?
+= Whether the plants mean to help each other.
+- Whether plants release any chemicals.
+- Whether insects can damage tomatoes.
+- Whether the neighbors react at all.
+! Mungkin tumbuhan pertama hanya melindungi diri dan tetangganya "listening in".
+? What will the professor do for the student?
+= Lend him some studies.
+- Give him a tomato plant.
+- Change his final grade.
+- Write part of his project.
+! "I can lend you two of them", yaitu penelitian tentang tomat.
 `);
 
   // ======================= PENGUMUMAN KAMPUS (iBT: Listen to an Announcement) =======================
@@ -1038,7 +2794,7 @@ f|Please check that your name is spelled correctly before you leave the desk. Co
 - Take a tour of the library.
 - Buy tickets for the bus.
 - Meet their professors.
-! "Collect them at the main desk after this meeting."
+! "Collect them at the main desk after this meeting." "Them" merujuk ke kartu mahasiswa, yang diambil di meja utama setelah pertemuan.
 ? Why should students check their names today?
 = Fixing a mistake later will cost money.
 - The desk closes at noon.
@@ -1060,7 +2816,7 @@ m|If the weather is bad, I'll send you a message by six in the morning.|Kalau cu
 - They should call the science building.
 - They must check the course website on Friday night.
 - The bus driver will tell them.
-! "I'll send you a message by six in the morning."
+! "I'll send you a message by six in the morning." Pesannya dikirim paling lambat pukul enam pagi.
 `);
   set(`
 # Listen to an announcement at a university library.
@@ -1078,7 +2834,7 @@ f|You will need your student card to enter after ten.|Setelah jam sepuluh kalian
 - Nobody may enter.
 - Books cannot be read there.
 - It is open to the public.
-! "Only the first floor will be open after midnight."
+! "Only the first floor will be open after midnight." Lewat tengah malam hanya lantai satu yang buka.
 # Listen to an announcement about a campus job fair.
 m|The spring job fair takes place this Friday in Miller Hall, from ten to four. More than sixty companies will be there.|Bursa kerja musim semi diadakan Jumat ini di Miller Hall, jam sepuluh sampai empat. Lebih dari enam puluh perusahaan hadir.
 m|Many of them will interview students on the spot, so dress neatly and bring several copies of your résumé.|Banyak di antaranya mewawancarai mahasiswa saat itu juga, jadi berpakaianlah rapi dan bawa beberapa salinan riwayat hidup.
@@ -1095,6 +2851,414 @@ m|Not sure your résumé is ready? The career office will review it for free on 
 - To get a list of companies.
 - To make an appointment.
 ! Kantor karier memeriksa riwayat hidup gratis hari Rabu dan Kamis.
+`);
+  set(`
+# Listen to an announcement in a chemistry class.
+m|Good morning, everyone. Before we start, please check the new seating chart by the door. You will have a new lab partner from today.|Selamat pagi semuanya. Sebelum mulai, tolong lihat denah tempat duduk baru di dekat pintu. Mulai hari ini kalian punya pasangan lab baru.
+m|Some of you asked why. In a real laboratory, you can't always choose the people you work with, so this is good practice.|Sebagian bertanya kenapa. Di laboratorium sungguhan, kalian tidak selalu bisa memilih rekan kerja, jadi ini latihan yang baik.
+m|Exchange phone numbers with your partner today, because your first report together is due in one week.|Bertukarlah nomor telepon dengan pasangan kalian hari ini, karena laporan pertama kalian bersama harus dikumpulkan seminggu lagi.
+? What is the announcement mainly about?
+= New lab partners.
+- A new laboratory building.
+- Rules for using phones in class.
+- A change in the class schedule.
+! Denah tempat duduk hanya cara melihatnya. Intinya pasangan lab yang baru.
+? What does the instructor say about working with others?
+= People cannot always choose their co-workers.
+- Students should work only with their friends.
+- Real laboratories do not allow teamwork.
+- It is faster to write a report alone.
+! "You can't always choose the people you work with." Kita tidak selalu bisa memilih rekan kerja.
+# Listen to an announcement on a campus bus.
+f|Good afternoon. This is the green line to the main campus. Because of road work on College Avenue, we will not stop at the art museum today.|Selamat siang. Ini jalur hijau menuju kampus utama. Karena ada perbaikan jalan di College Avenue, hari ini kami tidak berhenti di museum seni.
+f|If you are going to the museum, please get off at the post office. It is a five-minute walk from there.|Kalau Anda mau ke museum, silakan turun di kantor pos. Dari sana lima menit berjalan kaki.
+f|We are sorry for the trouble. The normal route will return on Monday.|Maaf atas ketidaknyamanannya. Jalur biasa kembali berlaku hari Senin.
+? Why will the bus not stop at the museum?
+= The road is being repaired.
+- The museum is closed today.
+- The bus is already full.
+- The driver has to go to the post office.
+! "Because of road work on College Avenue." "Road work" artinya perbaikan jalan.
+? What should passengers do to reach the museum?
+= Walk from the post office.
+- Wait until the next bus arrives.
+- Take the green line back.
+- Get off at the main campus.
+! Turun di kantor pos, lalu berjalan lima menit.
+`);
+  set(`
+# Listen to an announcement from a history professor.
+m|I've read your first essays, and most of you have interesting ideas. But many of you didn't tell me where your facts came from.|Esai pertama kalian sudah saya baca, dan sebagian besar punya gagasan menarik. Tapi banyak yang tidak menyebutkan dari mana faktanya.
+m|In this course, every fact needs a source. If you don't give one, I have to treat it as a guess.|Di mata kuliah ini, setiap fakta perlu sumber. Kalau tidak ada, saya terpaksa menganggapnya tebakan.
+m|You may correct your essay and hand it in again by next Wednesday. I'll use the higher of the two grades.|Kalian boleh memperbaiki esainya dan mengumpulkannya lagi paling lambat Rabu depan. Saya pakai nilai yang lebih tinggi.
+? What problem did the professor find in the essays?
+= The sources were missing.
+- The ideas were not interesting.
+- The essays were much too short.
+- The essays were handed in late.
+! "Didn't tell me where your facts came from" sama dengan sumbernya tidak ada.
+? What can students do by next Wednesday?
+= Improve their grade.
+- Choose a new topic.
+- Meet the professor alone.
+- Guess the answers to a quiz.
+! Esai boleh diperbaiki, dan nilai yang lebih tinggi yang dipakai.
+# Listen to an announcement in a campus theater.
+f|Welcome to tonight's performance. The play will begin in five minutes. It lasts about two hours, with one break of fifteen minutes.|Selamat datang di pertunjukan malam ini. Dramanya mulai lima menit lagi. Lamanya sekitar dua jam, dengan satu jeda lima belas menit.
+f|Please turn off your phones. The light from a screen disturbs the actors, even when there is no sound.|Tolong matikan ponsel. Cahaya dari layar mengganggu para pemain, walaupun tidak ada suaranya.
+f|After the show, the director will stay to answer questions. If you'd like to join, just move to the front rows.|Setelah pertunjukan, sutradara akan tinggal untuk menjawab pertanyaan. Kalau ingin ikut, pindah saja ke barisan depan.
+? Why should people turn off their phones?
+= The light can bother the actors.
+- Taking pictures is against the law.
+- The phones do not work in the theater.
+- The sound will be recorded tonight.
+! Yang disebut mengganggu adalah cahayanya, bahkan tanpa suara.
+? What can people do after the show?
+= Speak with the director.
+- Meet the actors outside.
+- Buy tickets for another play.
+- Watch the last part again.
+! Sutradara tinggal untuk menjawab pertanyaan.
+`);
+  set(`
+# Listen to an announcement at an airport.
+m|Attention, passengers on Flight 82 to Denver. Your gate has changed. Please go to Gate 15 instead of Gate 4.|Perhatian, penumpang Penerbangan 82 ke Denver. Gerbang Anda berubah. Silakan ke Gerbang 15, bukan Gerbang 4.
+m|Gate 15 is in the other building. You can take the free train downstairs, which leaves every three minutes.|Gerbang 15 ada di gedung lain. Anda bisa naik kereta gratis di lantai bawah, yang berangkat setiap tiga menit.
+m|Boarding will still begin at two twenty, so we recommend that you leave now.|Naik pesawat tetap dimulai pukul dua dua puluh, jadi kami sarankan berangkat sekarang.
+? What has changed about the flight?
+= The place where passengers get on.
+- The time when boarding begins.
+- The city where the plane will land.
+- The number of the flight.
+! Hanya gerbangnya yang berubah. Jamnya "still" pukul 2.20.
+? How does the speaker suggest passengers get to Gate 15?
+= By train.
+- By bus.
+- On foot.
+- By taxi.
+! "You can take the free train downstairs." Pembicara menyarankan kereta gratis di lantai bawah.
+# Listen to an announcement in an art class.
+f|Next week we'll be painting outside, by the river, so there are a few things to remember.|Minggu depan kita melukis di luar, di tepi sungai, jadi ada beberapa hal yang harus diingat.
+f|Bring only three colors. I know that sounds strange, but having fewer colors teaches you to mix them.|Bawa tiga warna saja. Saya tahu kedengarannya aneh, tapi warna yang sedikit mengajari kalian mencampurnya.
+f|Wear old clothes, and bring something to sit on. The grass is often wet in the morning.|Pakai baju lama, dan bawa alas duduk. Rumputnya sering basah di pagi hari.
+? Why should students bring only three colors?
+= To learn how to mix colors.
+- To make their bags lighter.
+- To save money on paint.
+- To finish their work sooner.
+! "Having fewer colors teaches you to mix them." Dengan warna yang sedikit, murid belajar mencampur warna.
+? What does the instructor say about the place?
+= The ground may be wet.
+- It is far from the school.
+- The river is dangerous.
+- There are chairs for everyone.
+! Rumputnya sering basah, karena itu bawa alas duduk.
+`);
+  set(`
+# Listen to an announcement in a computer lab.
+m|May I have your attention, please? We need to restart all the computers in ten minutes to install a security update.|Mohon perhatiannya. Sepuluh menit lagi semua komputer harus kami nyalakan ulang untuk memasang pembaruan keamanan.
+m|Please save your work now, and save it online or on your own drive. Anything left on these computers will be erased.|Tolong simpan pekerjaan kalian sekarang, dan simpan di internet atau di diska sendiri. Apa pun yang tertinggal di komputer ini akan terhapus.
+m|The update takes about twenty minutes. If you can't wait, the lab on the third floor is open.|Pembaruannya sekitar dua puluh menit. Kalau tidak bisa menunggu, lab di lantai tiga buka.
+? What are students told to do right away?
+= Save their work somewhere else.
+- Go home until the next day.
+- Restart their own computers.
+- Install a new program.
+! Yang mendesak: simpan sekarang, karena isi komputernya akan terhapus.
+? What can students do if they are in a hurry?
+= Use a different lab.
+- Ask for more time.
+- Skip the security update.
+- Borrow a computer from the office.
+! Lab di lantai tiga tetap buka.
+# Listen to an announcement from a student housing office.
+f|Hello, everyone. Room selection for next year opens on Monday at eight in the morning. You'll choose your room online.|Halo semuanya. Pemilihan kamar untuk tahun depan dibuka hari Senin pukul delapan pagi. Kalian memilih kamar secara daring.
+f|Students in their last year choose first, on Monday. Everyone else starts on Tuesday.|Mahasiswa tahun terakhir memilih lebih dulu, hari Senin. Yang lain mulai hari Selasa.
+f|If you'd like to live with a friend, only one of you needs to log in, but have both student numbers ready.|Kalau ingin tinggal dengan teman, cukup satu orang yang masuk, tetapi siapkan kedua nomor mahasiswanya.
+? Who can choose a room on Monday?
+= Students in their final year.
+- Students who are new.
+- All students with a friend.
+- Students who pay early.
+! "Students in their last year choose first, on Monday." "In their last year" sama dengan "final year", yaitu mahasiswa tahun terakhir.
+? What do two friends need in order to live together?
+= Both of their student numbers.
+- A letter from the housing office.
+- Two computers in the same room.
+- Permission from their parents.
+! Cukup satu orang yang masuk, tetapi kedua nomor mahasiswa harus siap.
+`);
+  set(`
+# Listen to an announcement in a language class.
+f|Starting this week, the first ten minutes of every class will be for conversation only. No books, no notes, just talking.|Mulai minggu ini, sepuluh menit pertama setiap kelas hanya untuk percakapan. Tanpa buku, tanpa catatan, bicara saja.
+f|Don't worry about mistakes. I won't correct you during that time, and it won't be graded.|Jangan khawatir soal salah. Saya tidak akan mengoreksi selama waktu itu, dan tidak dinilai.
+f|What I do ask is that you come on time. If half the class is missing, there's nobody to talk to.|Yang saya minta, datanglah tepat waktu. Kalau separuh kelas tidak ada, tidak ada yang bisa diajak bicara.
+? What will happen at the beginning of each class?
+= Students will talk to each other.
+- Students will take a short quiz.
+- The teacher will correct homework.
+- Students will read from their books.
+! Sepuluh menit pertama untuk percakapan.
+? What does the teacher want students to do?
+= Arrive on time.
+- Bring more notes.
+- Avoid making mistakes.
+- Speak only to the teacher.
+! "What I do ask is that you come on time." "Come on time" sama dengan "arrive on time", yaitu datang tepat waktu.
+# Listen to an announcement at a health center.
+m|The flu season has started, and the health center is offering free vaccinations to all students this month.|Musim flu sudah mulai, dan pusat kesehatan menawarkan vaksinasi gratis untuk semua mahasiswa bulan ini.
+m|You don't need an appointment. Just come in any weekday between nine and four. It takes about five minutes.|Tidak perlu janji. Datang saja di hari kerja mana pun antara pukul sembilan dan empat. Cuma sekitar lima menit.
+m|If you already have a fever, please wait until you feel better before you come.|Kalau kalian sudah demam, tunggulah sampai membaik sebelum datang.
+? What is true about the vaccinations?
+= Students do not have to pay for them.
+- Students must call before they come.
+- They are given on weekends.
+- They take about an hour.
+! "Free vaccinations to all students." Tidak perlu janji dan hanya hari kerja.
+? Who should wait before coming?
+= Students who are sick now.
+- Students who had the flu last year.
+- Students who have classes until four.
+- Students who live off campus.
+! Yang sedang demam diminta menunggu sampai sehat.
+`);
+  set(`
+# Listen to an announcement from a sports coach.
+m|Listen up, team. Saturday's game has been moved from two o'clock to ten in the morning, because a storm is expected in the afternoon.|Dengar, tim. Pertandingan Sabtu dipindah dari jam dua ke jam sepuluh pagi, karena sorenya diperkirakan ada badai.
+m|That means we meet at the gym at eight, not at noon. Eat a good breakfast, but nothing heavy.|Jadi kita kumpul di gedung olahraga jam delapan, bukan tengah hari. Sarapan yang cukup, tapi jangan yang berat.
+m|And please tell your families. Last time, some parents arrived after the game was over.|Dan tolong beri tahu keluarga kalian. Terakhir kali, ada orang tua yang tiba setelah pertandingan selesai.
+? Why was the time of the game changed?
+= Bad weather is expected later.
+- The other team asked for it.
+- The gym is not free at noon.
+- Many parents work in the afternoon.
+! "Because a storm is expected in the afternoon." Badai diperkirakan datang pada sore hari, jadi jamnya diubah.
+? What happened at an earlier game?
+= Some parents came too late.
+- Some players forgot to eat.
+- The game was stopped by rain.
+- The team arrived at the wrong gym.
+! "Some parents arrived after the game was over." Sebagian orang tua baru datang setelah pertandingan selesai.
+# Listen to an announcement in a psychology class.
+f|Our department is looking for volunteers for a study on memory. You would look at some pictures and answer questions about them.|Jurusan kita mencari relawan untuk penelitian tentang ingatan. Kalian akan melihat beberapa gambar dan menjawab pertanyaan.
+f|It takes about forty minutes, and you'll receive a ten-dollar gift card for the bookstore.|Lamanya sekitar empat puluh menit, dan kalian mendapat kartu hadiah sepuluh dolar untuk toko buku.
+f|I should add that this has nothing to do with your grade in my class. It's completely up to you.|Perlu saya tambahkan, ini tidak ada hubungannya dengan nilai kalian di kelas saya. Sepenuhnya terserah kalian.
+? What would volunteers do in the study?
+= Answer questions about pictures.
+- Write a report about memory.
+- Work in the bookstore.
+- Draw pictures for the department.
+! "Look at some pictures and answer questions about them." Peserta melihat beberapa gambar lalu menjawab pertanyaan tentang gambar itu.
+? What does the speaker say about students' grades?
+= The study will not affect them.
+- They will be higher for volunteers.
+- They will be sent with a gift card.
+- They depend on a memory test.
+! "This has nothing to do with your grade." "Has nothing to do with" artinya tidak ada hubungannya, jadi nilai mereka aman.
+`);
+  set(`
+# Listen to an announcement in a university cafeteria.
+f|Hello, everybody. This week the cafeteria is trying something new: Meatless Wednesday. All the main dishes tomorrow will be made without meat.|Halo semuanya. Minggu ini kantin mencoba hal baru: Rabu Tanpa Daging. Semua menu utama besok dibuat tanpa daging.
+f|The idea came from students in the environmental club, who also helped to choose the recipes.|Idenya dari mahasiswa klub lingkungan, yang juga membantu memilih resepnya.
+f|Tell us what you think. There will be a short survey at the exit, and if most of you like it, we'll do it every week.|Beri tahu pendapat kalian. Ada survei singkat di pintu keluar, dan kalau sebagian besar suka, kami adakan setiap minggu.
+? Where did the idea come from?
+= A student club.
+- A famous cook.
+- A survey of teachers.
+- The owner of the cafeteria.
+! Dari mahasiswa klub lingkungan.
+? What will happen if most students like the change?
+= It will become a weekly event.
+- The recipes will be sold in a book.
+- The cafeteria will stop selling meat.
+- The club will open its own cafeteria.
+! "We'll do it every week." Kalau banyak yang suka, kegiatannya diadakan setiap minggu.
+# Listen to an announcement on a guided tour.
+m|All right, everyone, this is the end of our walk through the old town. I hope you enjoyed it.|Baik semuanya, inilah akhir jalan-jalan kita di kota tua. Semoga kalian menikmatinya.
+m|You have ninety minutes before the bus leaves. The market behind me is a good place for lunch, but keep an eye on the time.|Kalian punya sembilan puluh menit sebelum bus berangkat. Pasar di belakang saya cocok untuk makan siang, tapi perhatikan waktunya.
+m|The bus is parked by the fountain, not where we got off this morning. If you get lost, my number is on your ticket.|Busnya parkir di dekat air mancur, bukan di tempat kita turun tadi pagi. Kalau tersesat, nomor saya ada di tiket kalian.
+? What can the visitors do now?
+= Have lunch at the market.
+- Get on the bus at once.
+- Take a second walking tour.
+- Return their tickets.
+! Ada waktu bebas 90 menit, dan pasar disarankan untuk makan siang.
+? What does the guide say about the bus?
+= It is waiting in a different place.
+- It will leave in fifteen minutes.
+- It has a phone number on it.
+- It will take them to the fountain.
+! "By the fountain, not where we got off this morning." Busnya menunggu di dekat air mancur, bukan di tempat turun tadi pagi.
+`);
+  set(`
+# Listen to an announcement in a business class.
+f|I have good news about Thursday. Our guest speaker will be the woman who started the Blue Door coffee shops.|Ada kabar baik soal hari Kamis. Pembicara tamu kita adalah perempuan yang mendirikan kedai kopi Blue Door.
+f|She began with one small cart outside this very campus, and now she owns thirty shops.|Dia mulai dengan satu gerobak kecil di luar kampus ini juga, dan sekarang punya tiga puluh kedai.
+f|Please prepare two questions each. And don't ask how much money she makes. Ask what went wrong. You'll learn much more.|Tolong siapkan masing-masing dua pertanyaan. Dan jangan tanya berapa penghasilannya. Tanyakan apa yang pernah gagal. Kalian akan belajar jauh lebih banyak.
+? What does the instructor say about the guest?
+= Her business started very small.
+- She is a former student of the class.
+- She sells carts to other companies.
+- She plans to open a shop on campus.
+! "She began with one small cart", sekarang tiga puluh kedai.
+? What kind of questions does the instructor recommend?
+= Questions about mistakes.
+- Questions about income.
+- Questions about making coffee.
+- Questions about studying abroad.
+! "Ask what went wrong" berarti tanyakan kesalahan atau kegagalannya.
+# Listen to an announcement at a train station.
+m|Ladies and gentlemen, the four fifteen train to Lakeside will leave about forty minutes late because of a fallen tree on the track.|Bapak dan Ibu, kereta pukul empat lima belas ke Lakeside akan terlambat sekitar empat puluh menit karena pohon tumbang di rel.
+m|Passengers for Riverton can take the local train on Platform 2, which is leaving in five minutes.|Penumpang ke Riverton bisa naik kereta lokal di Peron 2, yang berangkat lima menit lagi.
+m|Passengers for all other stations, please stay in the waiting room. Free water is available at the information desk.|Penumpang ke stasiun lain, silakan tetap di ruang tunggu. Air minum gratis tersedia di meja informasi.
+? What caused the delay?
+= A tree on the railroad.
+- A problem with the engine.
+- Heavy traffic near the station.
+- A train that broke down at Riverton.
+! "Because of a fallen tree on the track." Ada pohon tumbang di atas rel.
+? What should passengers for Riverton do?
+= Go to Platform 2 quickly.
+- Stay in the waiting room.
+- Buy a new ticket at the desk.
+- Take the four fifteen train.
+! Kereta lokalnya berangkat lima menit lagi, jadi harus segera.
+`);
+  set(`
+# Listen to an announcement from a biology professor.
+f|A quick word about the midterm. It will cover chapters one through six, but not chapter four, which we skipped.|Sedikit soal ujian tengah semester. Bahannya bab satu sampai enam, tapi tidak termasuk bab empat, yang kita lewati.
+f|There are forty questions, and you'll have one hour. You may bring one page of notes, written by hand.|Ada empat puluh soal, dan waktunya satu jam. Kalian boleh membawa satu halaman catatan, tulisan tangan.
+f|Students often tell me that they hardly look at their notes during the test. Writing them is what helps.|Mahasiswa sering bilang mereka hampir tidak melihat catatannya saat ujian. Justru menulisnya yang membantu.
+? What will NOT be on the test?
+= Chapter four.
+- Chapter one.
+- Chapter five.
+- Chapter six.
+! "But not chapter four, which we skipped." Dengarkan kata "but".
+? What does the professor suggest about the page of notes?
+= Preparing it is a good way to study.
+- It should be typed on a computer.
+- Most students forget to bring it.
+- Students need it to pass the test.
+! "Writing them is what helps": yang bermanfaat proses menulisnya.
+# Listen to an announcement at a campus bookstore.
+m|Good afternoon, shoppers. All notebooks and pens are half price today, and today only.|Selamat siang, para pembeli. Semua buku tulis dan pulpen setengah harga hari ini, dan hanya hari ini.
+m|If you're looking for used textbooks, they've moved upstairs, next to the elevator.|Kalau mencari buku pelajaran bekas, tempatnya pindah ke atas, di sebelah lift.
+m|We also buy books back. Bring your old ones to the counter with your student card, and we'll pay you in cash.|Kami juga membeli kembali buku. Bawa buku lama kalian ke kasir dengan kartu mahasiswa, dan kami bayar tunai.
+? What is special about today?
+= Some items are cheaper.
+- The store closes early.
+- New textbooks have arrived.
+- The elevator is being repaired.
+! Buku tulis dan pulpen setengah harga, hanya hari ini.
+? How can students get cash at the store?
+= By selling their old books.
+- By returning used pens.
+- By working upstairs.
+- By showing their student card.
+! Toko membeli kembali buku bekas. Kartu mahasiswa hanya syaratnya.
+`);
+  set(`
+# Listen to an announcement at a science museum.
+f|Good morning, and welcome to the science museum. Our planetarium show, Journey to Mars, begins at eleven and at two.|Selamat pagi, dan selamat datang di museum sains. Pertunjukan planetarium kami, Perjalanan ke Mars, mulai pukul sebelas dan pukul dua.
+f|The show is free, but you need a ticket, because there are only eighty seats. Tickets are at the desk under the big clock.|Pertunjukannya gratis, tapi perlu tiket, karena hanya ada delapan puluh kursi. Tiketnya di meja di bawah jam besar.
+f|The morning show usually fills up with school groups, so you may have better luck in the afternoon.|Pertunjukan pagi biasanya penuh oleh rombongan sekolah, jadi mungkin lebih beruntung di siang hari.
+? Why do visitors need a ticket for the show?
+= The number of seats is limited.
+- The show is rather expensive.
+- The desk closes at eleven.
+- Children are not allowed to enter.
+! Gratis, tetapi kursinya hanya delapan puluh.
+? What does the speaker suggest?
+= Going to the show at two.
+- Coming with a school group.
+- Buying a ticket for Mars online.
+- Waiting for the show under the clock.
+! Pagi biasanya penuh, jadi siang (pukul dua) lebih berpeluang.
+# Listen to an announcement in a writing center.
+m|Welcome to the writing center. Our tutors are students, just like you, and they've all been trained to help with papers in any subject.|Selamat datang di pusat menulis. Tutor kami mahasiswa seperti kalian, dan semuanya sudah dilatih membantu makalah bidang apa pun.
+m|They won't write your paper or fix every mistake. They'll ask you questions, so that you can find the problems yourself.|Mereka tidak akan menuliskan makalahmu atau membetulkan setiap kesalahan. Mereka akan bertanya, supaya kamu menemukan sendiri masalahnya.
+m|A visit lasts thirty minutes. Bring your assignment sheet, because the tutor needs to know what your professor asked for.|Satu kunjungan tiga puluh menit. Bawa lembar tugasmu, karena tutornya perlu tahu apa yang diminta dosenmu.
+? How do the tutors help students?
+= They ask them questions.
+- They correct every mistake.
+- They write part of the paper.
+- They talk to their professors.
+! "They'll ask you questions, so that you can find the problems yourself." Tutor memberi pertanyaan supaya mahasiswa menemukan sendiri letak salahnya.
+? What should students bring?
+= The instructions for their paper.
+- A list of their mistakes.
+- A letter from their professor.
+- A book about the subject.
+! "Assignment sheet" berarti lembar petunjuk tugas dari dosen.
+`);
+  set(`
+# Listen to an announcement at an apartment building.
+f|This is a message for all residents. Tomorrow between one and three, we will test the fire alarms on every floor.|Pesan untuk semua penghuni. Besok antara pukul satu dan tiga, kami akan menguji alarm kebakaran di setiap lantai.
+f|You will hear the alarm several times. Each test lasts less than a minute, and you do not need to leave the building.|Anda akan mendengar alarmnya beberapa kali. Setiap uji kurang dari semenit, dan Anda tidak perlu keluar gedung.
+f|If you have a pet that is afraid of loud sounds, you may want to take it for a walk at that time.|Kalau punya hewan peliharaan yang takut suara keras, mungkin sebaiknya diajak jalan pada jam itu.
+? What will happen tomorrow afternoon?
+= The alarms will be checked.
+- The residents will practice leaving.
+- The fire department will visit each home.
+- The building will be closed for two hours.
+! "We will test the fire alarms on every floor." Alarm kebakaran akan diuji di setiap lantai. "Test" di sini sama dengan "check".
+? Why might some residents go for a walk?
+= Their pets may be frightened.
+- The elevators will be turned off.
+- They must be outside during the test.
+- They want to meet their neighbors.
+! Suara alarm bisa membuat hewan peliharaan takut.
+# Listen to an announcement in a geography class.
+m|Let's talk about the map project. You'll make a map of a place you know well, such as your street or your village.|Mari bahas proyek peta. Kalian akan membuat peta tempat yang kalian kenal baik, misalnya jalan atau desa kalian.
+m|I don't want a copy of an online map. Show me something it can't show, like where people meet, or which road is dark at night.|Saya tidak mau salinan peta internet. Tunjukkan yang tidak bisa ditampilkannya, misalnya tempat orang berkumpul, atau jalan mana yang gelap di malam hari.
+m|You'll present your maps in two weeks. Neat drawing is nice, but I'm more interested in what you noticed.|Kalian mempresentasikan petanya dua minggu lagi. Gambar yang rapi itu bagus, tapi saya lebih tertarik pada yang kalian amati.
+? What should students put on their maps?
+= Things that online maps do not show.
+- The names of all the streets in a city.
+- Places that they have never visited.
+- Copies of maps from the internet.
+! "Show me something it can't show." "It" merujuk ke peta di internet. Peta buatan mahasiswa harus menunjukkan hal yang tidak ada di sana.
+? What matters most to the instructor?
+= What the students observed.
+- How well the maps are drawn.
+- How large the maps are.
+- How quickly the students finish.
+! "I'm more interested in what you noticed." "Noticed" sama dengan "observed".
+`);
+  set(`
+# Listen to an announcement from a music teacher.
+f|Before you pack up, a word about the spring concert. We still need people to help behind the stage.|Sebelum berkemas, sedikit soal konser musim semi. Kita masih butuh orang untuk membantu di belakang panggung.
+f|You don't have to play an instrument. We need someone for the lights, two people for the doors, and someone who can carry chairs.|Kalian tidak harus bisa main alat musik. Kita butuh satu orang untuk lampu, dua orang untuk pintu, dan satu yang bisa mengangkat kursi.
+f|Helpers get two free tickets for their family. Write your name on the list on the piano before you leave.|Yang membantu dapat dua tiket gratis untuk keluarganya. Tulis nama kalian di daftar di atas piano sebelum pergi.
+? What is the teacher looking for?
+= People to help at a concert.
+- Students who can play the piano.
+- Families who want to buy tickets.
+- A new place for the spring concert.
+! "We still need people to help behind the stage." Guru masih mencari orang yang mau membantu di belakang panggung.
+? What will the helpers receive?
+= Free tickets.
+- Music lessons.
+- Extra credit for the class.
+- A list of the musicians.
+! "Helpers get two free tickets for their family." Setiap orang yang membantu mendapat dua tiket gratis untuk keluarganya.
+# Listen to an announcement at a public library.
+m|Good news for our readers. Starting in March, the library will no longer charge a fine for late books.|Kabar baik untuk para pembaca. Mulai Maret, perpustakaan tidak lagi mengenakan denda untuk buku yang terlambat.
+m|We found that fines did not bring books back faster. They only kept some people from coming back at all.|Kami menemukan bahwa denda tidak membuat buku kembali lebih cepat. Denda malah membuat sebagian orang tidak datang lagi sama sekali.
+m|You still have to return your books, of course. If a book is more than a month late, you can't borrow others until it comes home.|Buku tentu tetap harus dikembalikan. Kalau terlambat lebih dari sebulan, kalian tidak bisa meminjam yang lain sampai buku itu pulang.
+? What will change in March?
+= Readers will not pay for late books.
+- Readers can keep books for one year.
+- The library will charge higher fines.
+- The library will close on some days.
+! "Will no longer charge a fine for late books." "No longer charge a fine" artinya tidak lagi menarik denda.
+? Why was the change made?
+= Fines kept some readers away.
+- Too many books were lost.
+- The library needed more money.
+- Readers were returning books too early.
+! Denda tidak mempercepat pengembalian, malah membuat orang enggan datang.
 `);
 
   // ======================= KULIAH SINGKAT (ITP Part C, iBT: Listen to an Academic Talk) =======================
@@ -1123,13 +3287,13 @@ f|The scientist who worked this out, Karl von Frisch, won a Nobel Prize in 1973.
 - The amount of food.
 - The type of flower.
 - The position of the sun.
-! "The longer she shakes, the farther away the food is."
+! "The longer she shakes, the farther away the food is." Makin lama lebah itu bergetar, makin jauh letak makanannya.
 ? What does the speaker say about von Frisch's discovery?
 = People doubted it in the beginning.
 - It was made by accident.
 - It was proved wrong in 1973.
 - It took only one year to complete the work.
-! "At first, many people refused to believe..."
+! "At first, many people refused to believe..." Awalnya banyak orang menolak percaya, artinya mereka meragukannya.
 `);
   set(`
 # Listen to part of a talk in a history class.
@@ -1149,7 +3313,7 @@ m|By 1833 his ships were carrying ice all the way to India, a journey of four mo
 - He became famous quickly.
 - He could not find any ice.
 - His ship sank near India.
-! "Tudor lost a great deal of money."
+! "Tudor lost a great deal of money." "A great deal of" artinya sangat banyak. Dia rugi besar.
 ? Why was sawdust useful?
 = It kept the ice from melting.
 - It made the ice cleaner.
@@ -1213,7 +3377,7 @@ m|There is one exception. If a task is automatic, like walking, you can combine 
 - It handles both tasks equally well.
 - It stops paying attention completely.
 - It makes both tasks automatic.
-! "It switches quickly from one to the other."
+! "It switches quickly from one to the other." Otak tidak mengerjakan keduanya sekaligus, tetapi berpindah cepat dari satu ke yang lain.
 ? What result surprised the researchers?
 = Students near the laptop users also did worse.
 - Students who used laptops in class got higher scores.
@@ -1321,7 +3485,7 @@ f|Because they are already stretched, a hot day simply lets them relax instead o
 - They are painted white.
 - They are cooled with water.
 - They are cut into short pieces.
-! "They are stretched before they are fixed to the ground."
+! "They are stretched before they are fixed to the ground." Rel ditarik dulu sebelum dipasang ke tanah.
 `);
   set(`
 # Listen to part of a talk in a linguistics class.
@@ -1354,6 +3518,230 @@ m|Today, those children have grown up, and some of them are raising their own ch
 - It began too late.
 - It should be stopped.
 ! Anak-anak dulu sekarang membesarkan anaknya dengan bahasa Maori, tanda berhasil.
+`);
+  set(`
+# Listen to part of a talk in a geology class.
+m|Let's look at how caves are made. Most of the large caves in the world are found in limestone, and they begin with something very ordinary: rain.|Mari lihat bagaimana gua terbentuk. Sebagian besar gua besar di dunia ada di batu kapur, dan bermula dari sesuatu yang sangat biasa: hujan.
+m|As rain falls and sinks into the ground, it picks up carbon dioxide. This turns the water into a very weak acid. It wouldn't hurt your skin, but it can slowly dissolve limestone.|Saat hujan turun dan meresap ke tanah, airnya menyerap karbon dioksida. Ini mengubah air menjadi asam yang sangat lemah. Tidak melukai kulit, tapi perlahan bisa melarutkan batu kapur.
+m|The water moves through small cracks, and over thousands of years the cracks become tunnels, and the tunnels become rooms.|Airnya mengalir lewat retakan kecil, dan selama ribuan tahun retakan itu menjadi terowongan, dan terowongan menjadi ruangan.
+m|Later, when the water level drops, air fills the cave. Now the opposite happens. Each drop that falls from the ceiling leaves a little stone behind, and long shapes begin to grow, like icicles.|Kemudian, saat permukaan air turun, udara mengisi gua. Sekarang terjadi kebalikannya. Setiap tetes yang jatuh dari langit-langit meninggalkan sedikit batu, dan bentuk panjang mulai tumbuh, seperti tetesan es.
+m|They grow only about one centimeter in a hundred years. So please, if you visit a cave, look, but don't touch.|Tumbuhnya hanya sekitar satu sentimeter dalam seratus tahun. Jadi kalau kalian mengunjungi gua, lihat saja, jangan disentuh.
+? What is the talk mainly about?
+= How caves form and change.
+- Where to find the largest cave.
+- Why rain is good for the soil.
+- How to explore a cave safely.
+! Dari hujan, retakan, ruangan, sampai bentuk batu yang tumbuh.
+? What makes rainwater able to dissolve limestone?
+= The carbon dioxide in it.
+- The heat under the ground.
+- The salt that it carries.
+- The speed at which it falls.
+! Karbon dioksida mengubah air menjadi asam lemah.
+? What happens after the water level drops?
+= Stone shapes begin to grow.
+- The cave fills with ice.
+- The ceiling of the cave falls down.
+- New cracks open in the floor.
+! "Each drop leaves a little stone behind, and long shapes begin to grow." Setiap tetes meninggalkan sedikit batu, lama-lama terbentuk batu yang panjang.
+? Why does the speaker ask students not to touch anything?
+= The shapes take a very long time to grow.
+- The acid in the water can hurt their skin.
+- The stones are too sharp to hold.
+- Touching the walls can make a cave collapse.
+! Satu sentimeter butuh sekitar seratus tahun. Asamnya justru tidak melukai kulit.
+`);
+  set(`
+# Listen to part of a talk in a media studies class.
+f|When television arrived in American homes around 1950, many people were sure that radio was finished. Why would anyone listen to a voice when they could see a face?|Saat televisi masuk ke rumah-rumah Amerika sekitar 1950, banyak orang yakin radio sudah tamat. Untuk apa mendengar suara kalau bisa melihat wajah?
+f|And in fact, radio did lose its evening audience very quickly. The famous comedies and dramas all moved to television.|Dan memang, radio cepat kehilangan pendengar malamnya. Komedi dan drama terkenal semuanya pindah ke televisi.
+f|But radio changed. It stopped trying to be the center of the living room. New, small radios with transistors could go anywhere: to the beach, to the kitchen, and above all into the car.|Tapi radio berubah. Radio berhenti berusaha menjadi pusat ruang keluarga. Radio kecil baru dengan transistor bisa dibawa ke mana saja: ke pantai, ke dapur, dan terutama ke mobil.
+f|The programs changed as well. Instead of one long show for the whole family, stations played music for a particular group, especially teenagers.|Acaranya juga berubah. Alih-alih satu acara panjang untuk seluruh keluarga, stasiun memutar musik untuk kelompok tertentu, terutama remaja.
+f|The lesson is that old media rarely die. They find something the new one can't do.|Pelajarannya, media lama jarang mati. Media lama menemukan sesuatu yang tidak bisa dilakukan yang baru.
+? What did many people believe around 1950?
+= Radio would disappear.
+- Television would be too expensive.
+- Teenagers would stop listening to music.
+- Radio would become more popular than television.
+! "Many people were sure that radio was finished." "Finished" di sini berarti tamat. Orang mengira radio akan hilang.
+? What happened to radio comedies and dramas?
+= They moved to television.
+- They became longer.
+- They were played in cars.
+- They were made for teenagers.
+! "The famous comedies and dramas all moved to television." Acara komedi dan drama yang terkenal pindah ke televisi.
+? Why were transistor radios important?
+= People could carry them anywhere.
+- They could also show pictures.
+- They had a much better sound.
+- They were made for the living room.
+! Radio kecil bisa dibawa ke pantai, dapur, dan mobil.
+? What is the main point of the talk?
+= Old media can survive by changing.
+- New media are always better than old ones.
+- Families should spend evenings together.
+- Television was invented too early.
+! Kalimat penutupnya: "old media rarely die".
+`);
+  set(`
+# Listen to part of a talk in a nutrition class.
+f|Everybody knows that carrots help you see in the dark, right? Well, the story behind that idea is more interesting than the idea itself.|Semua orang tahu wortel membantu melihat dalam gelap, kan? Nah, cerita di balik gagasan itu lebih menarik daripada gagasannya.
+f|During the Second World War, British pilots became very good at finding enemy planes at night. The real reason was a new kind of radar, but the government wanted to keep that secret.|Selama Perang Dunia Kedua, pilot Inggris menjadi sangat pandai menemukan pesawat musuh di malam hari. Alasan sebenarnya adalah radar jenis baru, tapi pemerintah ingin merahasiakannya.
+f|So newspapers reported that the pilots ate a lot of carrots. Whether the enemy believed it, nobody knows. But the British public certainly did, and people planted carrots everywhere.|Jadi koran memberitakan bahwa para pilot banyak makan wortel. Apakah musuh percaya, tidak ada yang tahu. Tapi masyarakat Inggris jelas percaya, dan orang menanam wortel di mana-mana.
+f|Now, there is some truth in it. Carrots contain a substance that the body turns into vitamin A, and without enough vitamin A, people really do lose their night vision.|Nah, ada benarnya sedikit. Wortel mengandung zat yang diubah tubuh menjadi vitamin A, dan tanpa cukup vitamin A, orang memang kehilangan penglihatan malamnya.
+f|But if you already eat well, extra carrots won't give you the eyes of a cat.|Tapi kalau makanmu sudah baik, tambahan wortel tidak akan memberimu mata kucing.
+? What is the talk mainly about?
+= The origin of a popular belief.
+- The best way to grow carrots.
+- The history of British radar.
+- The food that pilots eat today.
+! Dosen menceritakan asal-usul kepercayaan bahwa wortel membuat bisa melihat dalam gelap.
+? Why did newspapers write about pilots and carrots?
+= To hide the use of radar.
+- To help farmers sell more food.
+- To teach people about vitamins.
+- To make young men become pilots.
+! Alasan sebenarnya radar baru, yang ingin dirahasiakan pemerintah.
+? What did many British people do after reading the story?
+= They grew more carrots.
+- They stopped eating carrots.
+- They learned to fly at night.
+- They wrote to the newspapers.
+! "People planted carrots everywhere." Orang menanam wortel di mana-mana. "Planted" di sini sama dengan "grew".
+? What does the speaker say about carrots and eyesight?
+= They help only people who lack vitamin A.
+- They give everyone better night vision.
+- They have no effect on the body.
+- They are harmful if people eat too many.
+! Kalau makannya sudah baik, tambahan wortel tidak menambah penglihatan.
+`);
+  set(`
+# Listen to part of a talk in an architecture class.
+m|Here's a building problem. You live in a hot desert, and you have no electricity. How do you keep a house cool?|Ini soal bangunan. Kalian tinggal di gurun yang panas, tanpa listrik. Bagaimana caranya membuat rumah tetap sejuk?
+m|Builders in Iran solved this long ago with something called a wind catcher. From the outside, it looks like a tall chimney with openings at the top.|Para pembangun di Iran memecahkannya sejak lama dengan sesuatu yang disebut penangkap angin. Dari luar, bentuknya seperti cerobong tinggi dengan lubang di puncaknya.
+m|The wind is stronger and cleaner high above the street. The tower catches it and sends it down into the rooms below.|Angin lebih kuat dan lebih bersih jauh di atas jalan. Menara itu menangkapnya dan mengalirkannya ke ruangan di bawah.
+m|In many houses, the air then passes over a pool of water. As some of the water evaporates, the air becomes cooler, the same way your skin feels cool when you step out of a shower.|Di banyak rumah, udaranya lalu melewati kolam air. Saat sebagian air menguap, udara menjadi lebih sejuk, sama seperti kulit terasa dingin saat keluar dari pancuran.
+m|And when there's no wind? The tower still works. Hot air rises and leaves through the top. Some modern architects are now copying this idea to save energy.|Dan kalau tidak ada angin? Menaranya tetap bekerja. Udara panas naik dan keluar lewat puncaknya. Sebagian arsitek modern kini meniru gagasan ini untuk menghemat energi.
+? What is the main topic of the talk?
+= A traditional way to cool buildings.
+- The problems of living in a desert.
+- How to build a safe chimney.
+- The use of electricity in Iran.
+! Menara penangkap angin adalah cara tradisional menyejukkan rumah.
+? Why are the openings at the top of the tower?
+= The wind is better there.
+- The rain cannot enter there.
+- People can look out from there.
+- It is easier to clean them there.
+! "The wind is stronger and cleaner high above the street." Di tempat tinggi, anginnya lebih kencang dan lebih bersih.
+? Why does the speaker mention stepping out of a shower?
+= To explain how water cools the air.
+- To describe a room in the house.
+- To show that water was easy to find.
+- To warn students about cold air.
+! Perumpamaan: air yang menguap membuat dingin.
+? What happens when there is no wind?
+= Hot air still goes out through the tower.
+- The tower has to be closed.
+- The pool of water becomes warmer.
+- People turn on a machine in the tower.
+! "Hot air rises and leaves through the top." Udara panas naik dan keluar lewat puncak menara, walaupun tidak ada angin.
+`);
+  set(`
+# Listen to part of a talk in an animal behavior class.
+f|Every autumn, a small gray bird called Clark's nutcracker does something amazing. It hides tens of thousands of pine seeds in the ground, a few at a time, in thousands of different places.|Setiap musim gugur, burung kecil abu-abu bernama Clark's nutcracker melakukan hal menakjubkan. Dia menyembunyikan puluhan ribu biji pinus di tanah, sedikit demi sedikit, di ribuan tempat berbeda.
+f|Months later, when the mountains are covered with snow, it comes back and finds most of them. How?|Berbulan-bulan kemudian, saat pegunungan tertutup salju, dia kembali dan menemukan sebagian besarnya. Bagaimana caranya?
+f|It isn't smell. In one experiment, researchers let the birds hide seeds in a room with some large objects, such as rocks and logs. Then they moved some of the objects a short distance to one side.|Bukan dari bau. Dalam satu percobaan, peneliti membiarkan burung menyembunyikan biji di ruangan dengan beberapa benda besar, seperti batu dan kayu. Lalu mereka menggeser sebagian bendanya sedikit ke satu sisi.
+f|The birds searched in the wrong place, and they were wrong by the same distance. In other words, they were using the objects as a map.|Burung-burung itu mencari di tempat yang salah, dan melesetnya sejauh itu juga. Dengan kata lain, mereka memakai benda-benda itu sebagai peta.
+f|The seeds that they never collect aren't wasted, by the way. Many of them grow into new trees.|Biji yang tidak pernah mereka ambil tidak terbuang, omong-omong. Banyak yang tumbuh menjadi pohon baru.
+? What is the talk mainly about?
+= How a bird finds its hidden food.
+- How pine trees survive the winter.
+- Why some birds fly to warmer places.
+- How researchers train small birds.
+! Pertanyaan pokoknya "How?": bagaimana burung menemukan lagi biji yang disembunyikan.
+? What did the researchers do in the experiment?
+= They moved some large objects.
+- They took away the birds' seeds.
+- They covered the floor with snow.
+- They changed the smell of the seeds.
+! "They moved some of the objects a short distance to one side." Peneliti menggeser beberapa benda sedikit ke satu sisi.
+? What did the experiment show?
+= The birds remember places by looking at objects.
+- The birds have an excellent sense of smell.
+- The birds forget where most seeds are.
+- The birds learn from watching each other.
+! Melesetnya sejauh pergeseran benda, jadi bendanya dipakai sebagai peta.
+? What does the speaker say about the seeds that are left in the ground?
+= Some of them become trees.
+- Other birds usually eat them.
+- They are collected in spring.
+- They die because of the snow.
+! "Many of them grow into new trees." Banyak biji yang tertinggal tumbuh menjadi pohon baru.
+`);
+  set(`
+# Listen to part of a talk in a business history class.
+m|In 1956, a truck company owner named Malcom McLean put fifty-eight metal boxes on an old ship and sent it from New Jersey to Texas. That trip changed the world economy.|Tahun 1956, pemilik perusahaan truk bernama Malcom McLean menaruh lima puluh delapan kotak logam di kapal tua dan mengirimnya dari New Jersey ke Texas. Perjalanan itu mengubah ekonomi dunia.
+m|Before that, ships were loaded by hand. Workers carried bags, barrels, and boxes of every size, one by one. A ship could spend a week or more in the harbor, and things were often broken or stolen.|Sebelumnya, kapal dimuati dengan tangan. Pekerja mengangkut karung, tong, dan kotak berbagai ukuran satu per satu. Kapal bisa seminggu atau lebih di pelabuhan, dan barang sering rusak atau dicuri.
+m|McLean's idea was simple: don't unload the truck, just lift the whole box onto the ship. Loading that way cost less than a twentieth of the old price.|Gagasan McLean sederhana: jangan bongkar truknya, angkat saja seluruh kotaknya ke kapal. Memuat dengan cara itu biayanya kurang dari seperdua puluh harga lama.
+m|But a box is only useful if it fits everywhere. The real success came when companies around the world agreed on the same size. Then one crane could work with any box, on any ship.|Tapi kotak hanya berguna kalau muat di mana saja. Keberhasilan sebenarnya datang saat perusahaan di seluruh dunia menyepakati ukuran yang sama. Lalu satu derek bisa bekerja dengan kotak apa pun, di kapal apa pun.
+m|Look at your shirt or your phone. It almost certainly reached you in one of McLean's boxes.|Lihat baju atau ponsel kalian. Hampir pasti barang itu sampai ke kalian dalam salah satu kotak McLean.
+? What is the talk mainly about?
+= An invention that changed shipping.
+- The life of a famous ship captain.
+- The history of trucks in Texas.
+- The reasons why harbors were dangerous.
+! Kotak logam (peti kemas) yang mengubah cara barang dikirim.
+? What was a problem with the old way of loading ships?
+= It took a lot of time.
+- It needed very large cranes.
+- It used too much metal.
+- It could only be done at night.
+! Seminggu atau lebih di pelabuhan, dan barang sering rusak atau dicuri.
+? According to the speaker, when did the boxes become truly successful?
+= When everyone used the same size.
+- When they were made of lighter metal.
+- When ships became much faster.
+- When trucks were no longer needed.
+! "The real success came when companies around the world agreed on the same size." Peti kemas baru benar-benar berhasil setelah semua perusahaan sepakat memakai satu ukuran.
+? Why does the speaker mention shirts and phones?
+= To show that the boxes affect everyone's life.
+- To compare old products with new ones.
+- To give examples of things that were stolen.
+- To explain what McLean sold in his shop.
+! Barang sehari-hari pendengar pun datang dalam peti kemas.
+`);
+  set(`
+# Listen to part of a talk in a health science class.
+f|Have you ever wondered why yawning is so contagious? You see someone yawn, and a moment later you're yawning, too. Some of you are doing it right now.|Pernah heran kenapa menguap begitu menular? Kalian melihat orang menguap, dan sesaat kemudian kalian ikut menguap. Sebagian dari kalian sedang melakukannya sekarang.
+f|For a long time, textbooks said that we yawn because the body needs more oxygen. It sounds reasonable, but when researchers tested it, giving people extra oxygen did not make them yawn less.|Lama sekali buku pelajaran mengatakan kita menguap karena tubuh butuh lebih banyak oksigen. Kedengarannya masuk akal, tapi saat diuji peneliti, memberi oksigen tambahan tidak membuat orang lebih jarang menguap.
+f|A newer idea is that yawning cools the brain. In one study, people who held a cold pack against their forehead yawned far less than people who held a warm one.|Gagasan yang lebih baru: menguap mendinginkan otak. Dalam satu penelitian, orang yang menempelkan kompres dingin di dahi jauh lebih jarang menguap daripada yang menempelkan kompres hangat.
+f|And why does it spread? Perhaps because we copy each other without thinking. Children under four hardly ever catch a yawn, so it seems to be something that develops with age.|Dan kenapa menular? Mungkin karena kita saling meniru tanpa berpikir. Anak di bawah empat tahun hampir tidak pernah tertular menguap, jadi tampaknya itu berkembang seiring usia.
+f|I should be honest, though: the debate isn't over.|Tapi saya harus jujur: perdebatannya belum selesai.
+? What is the talk mainly about?
+= Possible reasons for yawning.
+- How to stay awake in class.
+- The importance of clean air.
+- Why children need more sleep.
+! Dosen membahas gagasan lama (oksigen), gagasan baru (pendinginan), dan penularannya.
+? What did researchers learn about oxygen?
+= Extra oxygen did not reduce yawning.
+- The brain needs less oxygen than we think.
+- Yawning brings in a lot of oxygen.
+- Textbooks were right about oxygen.
+! "Giving people extra oxygen did not make them yawn less." Diberi oksigen tambahan pun orang tetap menguap sama seringnya.
+? What did the study with cold and warm packs suggest?
+= Yawning may cool the brain.
+- Cold weather makes people yawn.
+- Warm packs can stop a headache.
+- People yawn more after exercise.
+! Yang dahinya didinginkan jauh lebih jarang menguap.
+? What does the speaker say about young children?
+= They rarely yawn when others yawn.
+- They yawn more often than adults.
+- They yawn only when they are tired.
+- They learn to yawn at the age of four.
+! "Children under four hardly ever catch a yawn." "Catch a yawn" berarti tertular menguap.
 `);
 
   // ======================= SIMULASI ITP 1 =======================
@@ -1766,7 +4154,7 @@ f|Next we'll visit the library. Please leave your drinks outside, and keep your 
 - Teaching.
 - Storing books.
 - Housing students.
-! "Originally a farm building, not a classroom."
+! "Originally a farm building, not a classroom." Awalnya gedung itu bangunan pertanian, bukan ruang kelas.
 ? Why did students have to work in the past?
 = To help keep the cost of school low.
 - To learn how to grow apples.
@@ -2079,7 +4467,7 @@ f|She's my aunt. I'll ask her tonight, but I'm sure she'll say yes. She loves at
 - The musician refused to be photographed.
 - His camera stopped working.
 - His professor rejected the idea.
-! "He moved to another city."
+! "He moved to another city." Musisi yang mau dibahas pindah ke kota lain.
 ? What does the woman say about the bakery?
 = Work begins there very early.
 - It has recently closed.
@@ -2124,7 +4512,7 @@ f|The eye clinic has an opening at two today. It's free with your student insura
 - Drink some water.
 - Take some medicine.
 - Save his work.
-! "Look away from the screen every twenty minutes."
+! "Look away from the screen every twenty minutes." Mengalihkan pandangan dari layar berarti mengistirahatkan mata.
 `], ["kuliah", `
 # Questions 39 through 42. Listen to a talk about sleep in animals.
 m|All animals seem to need some kind of sleep, but they solve the problem in very different ways.|Semua hewan tampaknya butuh tidur dalam bentuk tertentu, tapi cara mereka sangat berbeda.
@@ -2424,7 +4812,7 @@ m|Good. Then send me a short letter explaining why you want to go. I can only ta
 - Begin a running program.
 - Sign up for a language class.
 - Wait until there is more space.
-! "Send me a short letter explaining why you want to go."
+! "Send me a short letter explaining why you want to go." Dia diminta menulis surat pendek berisi alasan ingin ikut.
 `], ["umum", `
 # Listen to an announcement in a writing class.
 m|I've read your first essays, and overall I'm pleased. Most of you have interesting ideas, but many of the introductions are too long.|Saya sudah membaca esai pertama kalian, dan secara umum saya puas. Kebanyakan idenya menarik, tapi banyak pendahuluannya terlalu panjang.
@@ -2434,7 +4822,7 @@ m|So on Wednesday, bring two printed copies of your first paragraph only. You'll
 - Their topics are not interesting.
 - They were handed in late.
 - They have too many spelling mistakes.
-! "Many of the introductions are too long."
+! "Many of the introductions are too long." Banyak bagian pembukanya terlalu panjang, jadi perlu dipendekkan.
 ? What will students do on Wednesday?
 = Work in pairs to improve a paragraph.
 - Write a completely new essay in class.
@@ -2449,7 +4837,7 @@ f|If you need water during that time, you can use the bathrooms in the building 
 - A room was flooded.
 - The bathrooms are being cleaned.
 - The building is closing.
-! "Workers are replacing a pipe."
+! "Workers are replacing a pipe." Pekerja sedang mengganti pipa, jadi airnya dimatikan.
 ? What are residents told to do?
 = Make sure that their taps are closed.
 - Stay in their rooms until the work is done.
@@ -2498,7 +4886,7 @@ f|When the water becomes too warm, however, the coral pushes the algae out and t
 - It is a type of plant.
 - It covers most of the ocean floor.
 - It grows very quickly.
-! "In fact, it's an animal... thousands of tiny animals living together."
+! "In fact, it's an animal... thousands of tiny animals living together." Karang itu hewan, yaitu ribuan hewan kecil yang hidup bersama.
 ? How does a coral reef become larger?
 = New corals grow on top of old ones.
 - Pieces of rock are carried by the water.

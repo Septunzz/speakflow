@@ -56,6 +56,7 @@ const createPlayer = (ctx) => {
 
   // ---------- Kerangka ----------
   function open() {
+    box.classList.toggle("wide", !!run.wide); // bacaan dan soal berdampingan
     if (box.classList.contains("hidden")) { opener = document.activeElement; box.classList.remove("hidden"); document.body.classList.add("no-scroll"); }
   }
   function close() {
@@ -101,7 +102,7 @@ const createPlayer = (ctx) => {
   function askQuit() {
     if (step === "end" || !run || (!run.solved && !run.wrong)) return close();
     if (!run.live) hush(); // di simulasi, rekaman dan waktu tetap berjalan seperti di ujian
-    sheet("<h3>Keluar sekarang?</h3><p>Latihan ini belum selesai, jadi hasilnya belum tersimpan.</p>", [["Lanjut latihan", "btn-primary", () => $("plStage").focus()], ["Keluar", "btn-ghost", close]]);
+    sheet(`<h3>Keluar sekarang?</h3><p>${run.saved ? "Bagian yang sudah selesai diperiksa sudah tersimpan. Sisanya bisa dilanjutkan nanti." : "Latihan ini belum selesai, jadi hasilnya belum tersimpan."}</p>`, [["Lanjut latihan", "btn-primary", () => $("plStage").focus()], ["Keluar", "btn-ghost", close]]);
   }
 
   // ---------- Potongan tampilan ----------
@@ -561,7 +562,7 @@ const createPlayer = (ctx) => {
     const typingNow = /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
     if (e.key === "Enter") {
       if (e.repeat) { e.preventDefault(); return; }
-      if (e.target.closest && e.target.closest(".pl-top, #plSide, #plMain, .mic, .listen, .pl-card, .st-text, .tx-play, .tr-line, summary, [data-say]")) return;
+      if (e.target.closest && e.target.closest(".pl-top, #plSide, #plMain, .mic, .listen, .pl-card, .st-text, .tx-play, .tr-line, .gl, .rd-text .link-btn, summary, [data-say]")) return;
       if (!$("plMain").disabled) { e.preventDefault(); main && main(); } else if (typingNow) e.preventDefault();
       return;
     }

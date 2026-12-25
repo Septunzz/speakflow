@@ -271,4 +271,5 @@ a.btn { text-decoration: none; }
   .talk-phrases { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
   .talk-phrase { flex-shrink: 0; }
 }
+@media (max-width: 345px) { .nav-tabs .nav-tab { padding: 0 1px; font-size: 0.86rem; } } /* enam menu tetap muat di HP kecil */
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
