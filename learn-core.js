@@ -596,12 +596,14 @@ const LearnCore = (() => {
   // ---------- Kemajuan ----------
   const blank = () => ({
     v: 3, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, ans: {}, seen: {}, drill: null, mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
-    hearts: 5, heartsAt: 0, useHearts: false, sfx: true, claimed: {}, badges: {}, aiStories: [], pairs: {}, totals: { speak: 0, listen: 0, read: 0, perfect: 0, review: 0, sessions: 0 }
+    hearts: 5, heartsAt: 0, useHearts: false, sfx: true, claimed: {}, badges: {}, aiStories: [], pairs: {}, totals: { speak: 0, listen: 0, read: 0, perfect: 0, review: 0, sessions: 0 },
+    speak: { steps: {}, reports: [], cards: {}, hard: {} }
   });
   function withDefaults(l) {
     const d = blank();
     const out = { ...d, ...(l || {}) };
     out.totals = { ...d.totals, ...(l && l.totals) };
+    out.speak = { ...d.speak, ...(l && l.speak) };
     if (l && (l.v || 1) < 2) { // versi lama: kosakata harian berisi kata dasar, bukan verb
       out.basic = { ...(l.vocab || {}) };
       out.vocab = Object.fromEntries(Object.entries(out.basic).filter(([en]) => wordByEn[en] && wordByEn[en].verb));

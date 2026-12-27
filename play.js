@@ -60,8 +60,10 @@ const createPlayer = (ctx) => {
     if (box.classList.contains("hidden")) { opener = document.activeElement; box.classList.remove("hidden"); document.body.classList.add("no-scroll"); }
   }
   function close() {
+    const was = run;
     hush(); stopRecognition();
     run = view = null; step = "off";
+    if (was && was.onClose) was.onClose(); // latihan bicara membatalkan rekamannya
     box.classList.add("hidden");
     $("plSheet").classList.add("hidden");
     document.body.classList.remove("no-scroll");
@@ -69,13 +71,16 @@ const createPlayer = (ctx) => {
     if (opener && opener.isConnected) opener.focus();
   }
   function stage(...nodes) { const s = $("plStage"); s.replaceChildren(...nodes.filter(Boolean)); s.scrollTop = 0; s.focus({ preventScroll: true }); }
-  function foot({ tone: t = "", msg = "", label = "Periksa", enabled = true, side = null, act }) {
+  /** weak: tombolnya tidak biru, karena yang disarankan ada di tempat lain (misalnya mengucapkan sekali lagi). */
+  function foot({ tone: t = "", msg = "", label = "Periksa", enabled = true, side = null, weak = false, act }) {
     const f = $("plFoot");
     f.className = `pl-foot ${t}`;
     $("plMsg").innerHTML = msg;
     const b = $("plMain");
     b.textContent = label;
     b.disabled = !enabled;
+    b.classList.toggle("btn-ghost", weak);
+    b.classList.toggle("btn-primary", !weak);
     main = act;
     const s = $("plSide");
     s.classList.toggle("hidden", !side);
@@ -567,6 +572,7 @@ const createPlayer = (ctx) => {
       return;
     }
     if (typingNow || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === " " && view && view.mic && (e.target === $("plStage") || e.target === document.body)) { e.preventDefault(); if (!e.repeat) view.mic(); return; }
     const letter = "abcd".indexOf(e.key.toLowerCase());
     if (step === "ask" && view && view.key && (/^[1-9]$/.test(e.key) || (view.letters && letter >= 0))) { e.preventDefault(); view.key(letter >= 0 ? letter : +e.key - 1); }
     if (e.key === "Backspace" && step === "ask" && view && view.back) { e.preventDefault(); view.back(); }
@@ -578,6 +584,8 @@ const createPlayer = (ctx) => {
     el, esc, wait, stage, foot, ready, sheet, open, close, hush, say, sfx,
     begin: (r) => { run = { solved: 0, wrong: 0, total: 1, ...r }; open(); return run; },
     is: (r) => run === r,
+    pace: () => pace(false),
+    preload: (text, { voice = "m", rate } = {}) => { if (text && Ears.ready("tts") && (!Ears.web || Ears.has(text, voice))) Promise.resolve(Ears.clip(text, rate || pace(false), voice)).catch(() => {}); },
     state: (s, v = null) => { step = s; view = v; },
     progress: (done, total, text) => { run.solved = done; $("plFill").style.width = `${Math.max(2, (done / total) * 100)}%`; $("plBar").setAttribute("aria-valuenow", Math.round((done / total) * 100)); $("plHearts").textContent = text; }
   };

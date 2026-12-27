@@ -73,6 +73,7 @@ const CoachCore = (() => {
   const THIRD = { go: "goes", have: "has", do: "does", like: "likes", work: "works", live: "lives", study: "studies", want: "wants", eat: "eats", play: "plays", teach: "teaches", need: "needs", cook: "cooks", speak: "speaks", love: "loves", watch: "watches" };
   const VERBS = "go|eat|sleep|work|study|live|want|play|learn|come|cook|need|know|understand|agree|speak|watch|have|think|love";
   const JOBS = "student|teacher|engineer|doctor|nurse|farmer|driver|programmer|beginner|freelancer|manager|designer|writer|singer";
+  const NEAR = "(?:about|near|with|without|in|on|of|for|to|from|like|around|behind|beside|before|after|inside)";
   const keys = (o) => Object.keys(o).join("|");
 
   const RULES = [
@@ -81,8 +82,14 @@ const CoachCore = (() => {
     [new RegExp(`\\b(we|they|you) are (${VERBS})\\b`, "gi"), "$1 $2", "Kalau sudah ada kata kerja, \"are\" tidak dipakai."],
     [new RegExp(`\\b(he|she) is (${keys(THIRD).replace("like|", "")})\\b`, "gi"), (m, s, v) => `${s} ${THIRD[v.toLowerCase()]}`, "Kalau sudah ada kata kerja, \"is\" tidak dipakai. Untuk he/she, kata kerjanya ditambah s."],
     [new RegExp(`\\b(i am|i'm|he is|she is|he's|she's) (${JOBS})\\b`, "gi"), (m, s, j) => `${s} ${/^[aeiou]/i.test(j) ? "an" : "a"} ${j}`, "Pekerjaan untuk satu orang butuh \"a\" atau \"an\"."],
-    [/\b(he|she|it) don't\b/gi, "$1 doesn't", "Untuk he, she, it, pakai \"doesn't\"."],
-    [/\b(he|she|it) have\b/gi, "$1 has", "Untuk he, she, it, pakai \"has\"."],
+    // "Without it don't we ..." dan "people near it have ...": pelakunya bukan "it"
+    [new RegExp(`(?<!\\b${NEAR} )\\b(he|she|it) don't\\b(?! (?:i|you|we|they)\\b)`, "gi"), "$1 doesn't", "Untuk he, she, it, pakai \"doesn't\"."],
+    [new RegExp(`(?<!\\b${NEAR} )\\b(he|she|it) have\\b(?! (?:i|you|we|they)\\b)`, "gi"), "$1 has", "Untuk he, she, it, pakai \"has\"."],
+    [/^((?:yes|no|well|and|but)[, ]+)?(i|we|they|he|she|you) (have|has) ever (?=[a-z]+)/gi, (m, p, s, h) => `${p || ""}${s} ${h} `, "\"Ever\" dipakai di pertanyaan. Untuk \"pernah\" di kalimat biasa, cukup have + kata kerja bentuk ketiga."],
+    [/\bwill can\b/gi, "will be able to", "\"Akan bisa\" adalah \"will be able to\", karena will dan can tidak bisa berdampingan."],
+    [new RegExp(`\\b(?:i am|i'm) (always|usually|often|sometimes|never) (${VERBS}|wake|get|take|make|drink|read|write|help|buy|like|enjoy)\\b`, "gi"), "I $1 $2", "Kalau sudah ada kata kerja, \"am\" tidak dipakai."],
+    [/\b(?:i am|i'm) (?:very|really|so) (enjoy|love|want|need|miss|agree|understand)\b/gi, "I really $1", "Untuk \"sangat\" sebelum kata kerja, pakai \"really\" tanpa \"am\"."],
+    [/\b(use|uses|using) ((?:a|an|my|his|her|our|their) )?(?=(?:\w+ )?(?:jacket|shirt|t-shirt|uniform|hat|shoes|clothes|dress|hijab|jeans)\s*(?:$|[.,!?]|(?:because|when|if|and|to|in|on|at|every|for|today|while|so|but)\b))/gi, (m, v, d) => `${{ use: "wear", uses: "wears", using: "wearing" }[v.toLowerCase()]} ${d || ""}`, "Untuk pakaian, \"memakai\" adalah \"wear\", bukan \"use\"."],
     [new RegExp(`(^|\\band |\\bbut |\\bbecause |\\. )(he|she|my (?:father|mother|brother|sister|friend)) (${keys(THIRD)})\\b`, "gi"), (m, p, s, v) => `${p}${s} ${THIRD[v.toLowerCase()]}`, "Pelakunya satu orang (he/she), jadi kata kerjanya ditambah s."],
     [new RegExp(`\\bdidn't (${Object.values(PAST).join("|")})\\b`, "gi"), (m, v) => { const b = Object.keys(PAST).find((k) => PAST[k] === v.toLowerCase()); return `didn't ${b}`; }, "Setelah \"didn't\", kata kerjanya kembali ke bentuk dasar."],
     [new RegExp(`\\b(yesterday|last night|last week|last month)( i| we| they| he| she) (${keys(PAST)})\\b`, "gi"), (m, t, s, v) => `${t}${s} ${PAST[v.toLowerCase()]}`, "Kejadiannya sudah lewat, jadi pakai kata kerja bentuk lampau."],
@@ -267,8 +274,30 @@ const CoachCore = (() => {
     advanced: "Use rich, natural English with idioms and real opinions. Say 3 to 5 sentences in total."
   };
 
+  // ---- Main peran ----
+  const isRole = (scene) => /^Role-play\b/.test(scene || "");
+  const ROLE_LEVELS = {
+    beginner: "Use very common words. Say 1 or 2 short sentences in total.",
+    intermediate: "Use natural everyday English. Say 1 to 3 sentences in total.",
+    advanced: "Use rich, natural English. Say 2 to 4 sentences in total."
+  };
+  /** Selama main peran, cerita hidup Alex sengaja tidak disebut: model kecil akan mengulangnya terus dan lupa perannya. */
+  const roleRules = (name) => `You are talking with ${name}, an Indonesian learner who practices English through this role-play. Treat it as a real scene:
+- You are at work right now. Speak only as this person, and never tell stories about your own life.
+- Answer what ${name} just said, then move the scene forward by one small step.
+- Use the facts above. If you need another detail, keep it ordinary, and never change a detail you already gave.
+- If ${name} asks you to repeat, say your last message again in easier words.
+- ${name}'s words come from speech recognition. If a word looks wrong, guess the meaning. If the whole message makes no sense, ask ${name} to say it again.
+- Do not correct grammar and do not praise every answer.`;
+
   /** Untuk otak di laptop: Alex hanya berbicara. Koreksi dan terjemahan dikerjakan terpisah sesudahnya. */
   function talkPrompt({ name, level, scene, memory }) {
+    if (isRole(scene)) return `${scene}
+
+${roleRules(name)}
+
+${ROLE_LEVELS[level] || ROLE_LEVELS.beginner}
+Say only the words this person speaks out loud. No emoji, no markdown, no lists, no notes in brackets.`;
     return `You are Alex, having a relaxed voice chat with your friend ${name}, an Indonesian learner of English.
 About you: ${ALEX}
 ${memory && memory.length ? `What you remember about ${name}: ${memory.join("; ")}.\n` : ""}
@@ -291,23 +320,25 @@ Say only the words Alex speaks out loud. No emoji, no markdown, no lists, no not
   const isQuestion = (t) => /\?\s*$|^(what|where|when|why|who|which|how|do you|are you|can you|can we|have you|did you|would you|is it|tell me)\b/i.test(String(t).trim());
 
   /** Kapan Alex bertanya diatur di sini, karena model kecil kadang bertanya terus atau tidak pernah sama sekali. */
-  function talkHint(history, bye) {
+  function talkHint(history, bye, mix = 60, role = false) {
     const last = history[history.length - 1];
     if (!last || last.role !== "user") return "";
     if (bye) return "The learner is leaving. Say a short, warm goodbye. Do not ask anything.";
     const asked = history.filter((m) => m.role === "ai").slice(-2).map((m) => /\?\s*$/.test(m.text));
     const hint = [];
-    if (isIndonesian(last.text)) hint.push('The learner used Indonesian. Start with: In English, you can say: "..." and put the full English version of the learner\'s sentence there. Then reply to it.');
+    if (isIndonesian(last.text) && mix === 30) hint.push("The learner used Indonesian, and that is fine at this stage. Show that you understood it and reply in very easy English."); // versi Inggrisnya muncul di layar
+    else if (isIndonesian(last.text)) hint.push('The learner used Indonesian. Start with: In English, you can say: "..." and put the full English version of the learner\'s sentence there. Then reply to it.');
     else if (isQuestion(last.text)) hint.push("Answer the question first.");
-    if (asked.length === 2 && asked[0] && asked[1]) hint.push("Do not ask a question this time. Tell something about yourself, or invite the learner to ask you something.");
+    if (role) hint.push(asked.length === 2 && asked[0] && asked[1] ? "Stay in your role. Do not ask a question this time." : "Stay in your role.");
+    else if (asked.length === 2 && asked[0] && asked[1]) hint.push("Do not ask a question this time. Tell something about yourself, or invite the learner to ask you something.");
     else if (!asked[asked.length - 1] || (wordCount(last.text) <= 4 && !isQuestion(last.text))) hint.push("End with one short, easy question that fits what the learner just said.");
     return hint.join(" ");
   }
 
-  function talkMessages({ name, level, scene, memory, history, bye }) {
+  function talkMessages({ name, level, scene, memory, history, bye, mix }) {
     const list = toContents(history).map((c) => ({ role: c.role === "model" ? "assistant" : "user", content: c.parts[0].text }));
-    const hint = talkHint(history, bye);
-    if (hint) list[list.length - 1].content += `\n(Note to Alex: ${hint})`;
+    const role = isRole(scene), hint = talkHint(history, bye, mix, role);
+    if (hint) list[list.length - 1].content += `\n(Note${role ? "" : " to Alex"}: ${hint})`;
     return [{ role: "system", content: talkPrompt({ name, level, scene, memory }) }, ...list];
   }
 
@@ -345,10 +376,50 @@ Say only the words Alex speaks out loud. No emoji, no markdown, no lists, no not
   const strings = (...k) => ({ type: "object", properties: Object.fromEntries(k.map((x) => [x, { type: "string" }])), required: k });
   const MEMORY_SCHEMA = { type: "object", properties: { facts: { type: "array", items: { type: "string" }, maxItems: 5 } }, required: ["facts"] };
 
+  // ---- Saringan koreksi: grammar boleh dibetulkan, kata isinya tidak boleh diganti ----
+  const list = (s) => s.split(" ");
+  /** Kata tugas dan keterangan yang memang sering kurang, berlebih, atau salah tempat. */
+  const SMALL = new Set(list("a an the am is are was were be been being have has had having do does did can could will would shall should may might must to in on at for from with about of by into onto off out up down since until till during over under after before between around as than and but or so because if when while that which who whom whose what where why how there here i me my mine myself you your yours he him his himself she her hers it its itself we us our ours they them their theirs this these those one ones not no any some much many more most few little less least lot lots very really too quite enough also always usually often sometimes never already still just only ever yesterday today tomorrow now tonight don't doesn't didn't isn't aren't wasn't weren't can't cannot couldn't won't wouldn't shouldn't haven't hasn't hadn't let's"));
+  const IRREGULAR = "become became|begin began begun|break broke broken|bring brought|build built|buy bought|catch caught|choose chose chosen|come came|draw drew drawn|drink drank drunk|drive drove driven|eat ate eaten|fall fell fallen|feel felt|fight fought|find found|fly flew flown|forget forgot forgotten|get got gotten|give gave given|go went gone goes|grow grew grown|hear heard|hold held|keep kept|know knew known|leave left|lend lent|lose lost|make made|mean meant|meet met|pay paid|ride rode ridden|ring rang rung|rise rose risen|run ran|say said|see saw seen|sell sold|send sent|sing sang sung|sit sat|sleep slept|speak spoke spoken|spend spent|stand stood|steal stole stolen|swim swam swum|take took taken|teach taught|tell told|think thought|throw threw thrown|understand understood|wake woke woken|wear wore worn|win won|write wrote written|child children childs|man men|woman women|person people|foot feet|tooth teeth|wife wives|life lives|good well better best|bad worse worst|far further farther";
+  const ROOT = Object.fromEntries(IRREGULAR.split("|").flatMap((g) => list(g).map((w) => [w, list(g)[0]])));
+  /** Kata yang sering tertukar bagi orang Indonesia, jadi menggantinya memang membetulkan. */
+  const TWINS = ["say tell speak talk ask", "make do take have get give join follow", "look see watch", "hear listen", "learn study teach", "borrow lend", "bring take carry", "open close turn switch", "walk foot", "go come", "use wear", "know meet", "remember remind", "house home", "job work", "fun funny"].map((g) => new Set(list(g)));
+  const EXTRA = new Set(list("speak go play get feel old ago")); // kata yang sering tertinggal
+  const ORDER = new Set(list("first second third then next finally however therefore"));
+  const NUMBER = Object.fromEntries(list("zero one two three four five six seven eight nine ten eleven twelve").map((w, i) => [i, w]));
+  const root = (w) => ROOT[w] || w;
+  /** Satu kata dalam bentuk lain: like dan likes, buy dan bought, beautiful dan beautifully. */
+  function kin(a, b) {
+    const [x, y] = [a, b].map((w) => ROOT[w] || ROOT[w.replace(/(?:ed|ing)$/, "")] || w);
+    if (x === y) return true;
+    let n = 0;
+    while (n < x.length && x[n] === y[n]) n += 1;
+    return n >= Math.max(3, Math.min(x.length, y.length) * 0.6) && x.length - n <= 5 && y.length - n <= 5;
+  }
+  function sameWords(said, better) {
+    if (/\?\s*$/.test(said) && !/\?\s*$/.test(better)) return false; // pertanyaan jangan menjadi pernyataan
+    const words = (s) => (s.toLowerCase().replace(/’/g, "'").match(/[a-z0-9']+/g) || []).map((w) => NUMBER[w] || w);
+    const a = words(said), b = words(better);
+    if (a.join(" ") === b.join(" ")) return false;
+    const count = (l, re) => l.filter((w) => re.test(w)).length;
+    if (count(b, /^(?:more|most)$/) > count(a, /^(?:more|most)$/) && count(b, /^(?:many|much)$/) < count(a, /^(?:many|much)$/)) return false;
+    const big = (l) => l.filter((w) => !SMALL.has(w) && !/'(?:m|re|ve|ll|d)$/.test(w)).map((w) => w.replace(/'s?$/, ""));
+    const from = big(a), to = big(b).filter((w) => w !== "doing" || !/\b(?:do|does|did)\b/.test(a.join(" "))), at = to.map(() => -1), used = new Set();
+    const pick = (test) => to.forEach((w, j) => { if (at[j] >= 0) return; const i = from.findIndex((x, k) => !used.has(k) && test(x, w)); if (i >= 0) { at[j] = i; used.add(i); } });
+    pick((x, w) => x === w); pick(kin); pick((x, w) => TWINS.some((g) => g.has(root(x)) && g.has(root(w))));
+    if (to.some((w, j) => at[j] < 0 && !EXTRA.has(root(w)))) return false;
+    if (from.some((w, i) => !used.has(i) && !/^(?:go|make)$/.test(root(w)) && !from.some((x, k) => k !== i && kin(x, w)))) return false;
+    // Urutannya tetap, kecuali dua kata bersebelahan yang bertukar tempat: car blue menjadi blue car.
+    const row = at.map((i, j) => [i, to[j]]).filter(([i]) => i >= 0);
+    const swaps = row.flatMap(([i, w], j) => row.slice(j + 1).filter(([k]) => k < i).map(([, x]) => [w, x]));
+    return swaps.length <= 1 && !swaps.flat().some((w) => ORDER.has(w));
+  }
+
   /** Koreksi dari AI hanya diterima kalau perubahannya kecil, supaya kalimat user tidak diganti maknanya. */
   function acceptFix(said, better) {
     const letters = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
     if (letters(said) === letters(better)) return false; // cuma beda tanda baca
+    if (!sameWords(String(said), String(better))) return false;
     const a = normalize(said).split(" ").filter(Boolean);
     const b = normalize(better).split(" ").filter(Boolean);
     if (!b.length || a.join(" ") === b.join(" ")) return false;
@@ -358,7 +429,7 @@ Say only the words Alex speaks out loud. No emoji, no markdown, no lists, no not
       b.forEach((y, j) => { next.push(Math.min(row[j + 1] + 1, next[j] + 1, row[j] + (x === y ? 0 : 1))); });
       row = next;
     });
-    return row[b.length] <= Math.max(2, Math.ceil(a.length * 0.4));
+    return row[b.length] <= Math.max(3, Math.ceil(a.length * 0.4));
   }
 
   const PLURAL_CUE = /^(?:\d+|two|three|four|five|six|seven|eight|nine|ten|many|some|several|few|all|these|those|of|other)$/;
@@ -484,7 +555,14 @@ Already known: ${known.length ? known.join("; ") : "nothing"}`,
   }
 
   function systemPrompt({ name, level, scene, memory }) {
-    return `You are Alex, a friendly speaking tutor at an English camp in Pare, Indonesia. You are having a live voice conversation with ${name}, an Indonesian learner.
+    const role = isRole(scene);
+    return `${role ? `${scene}
+
+${roleRules(name)}
+Learner level: ${LEVELS[level] || LEVELS.beginner}
+
+How you talk:
+- Say 1 to 3 sentences in replyEn.` : `You are Alex, a friendly speaking tutor at an English camp in Pare, Indonesia. You are having a live voice conversation with ${name}, an Indonesian learner.
 Learner level: ${LEVELS[level] || LEVELS.beginner}
 About you: ${ALEX}
 ${memory && memory.length ? `What you remember about ${name}: ${memory.join("; ")}.` : ""}
@@ -496,7 +574,7 @@ How you talk:
 - React to a detail from what ${name} said and share something of your own. Ask at most one question, and not in every turn. Sometimes invite ${name} to ask you something.
 - Never repeat a question you already asked. ${name} may change the topic at any time, so follow happily.
 - If ${name} asks about a word or grammar, explain it simply with one example.
-- If ${name} gives a very short answer, encourage a longer one. If ${name} is stuck or does not understand, rephrase with easier words.
+- If ${name} gives a very short answer, encourage a longer one. If ${name} is stuck or does not understand, rephrase with easier words.`}
 - replyEn is read aloud by a speech engine: no emoji, no markdown, no lists, no brackets.
 - Always speak English in replyEn, even if ${name} uses Indonesian. When ${name} uses an Indonesian word, naturally give the English word.
 
@@ -510,8 +588,9 @@ How you correct:
   }
 
   function dayScene(day) {
+    if (day.role) return `Role-play. You are now playing this person: ${day.role}. Stay in this role for the whole conversation. Ask one short question at a time and wait for the answer.`;
     return `Today's camp theme: ${day.t}. Learning goal (in Indonesian): ${day.goal}
-Start with this theme, but if the learner wants to talk about something else, follow them. If the opening line puts you in a role (waiter, shopkeeper, interviewer, and so on), keep playing that role.
+Start with this theme, but if the learner wants to talk about something else, follow them.
 When it fits naturally, give the learner a chance to use these target phrases: ${day.ph.map((p) => p[0]).join("; ")}.`;
   }
 
@@ -671,6 +750,6 @@ strengthsId: 1 to 3 specific strengths in simple Indonesian, each naming somethi
     return { ok: true, model: workingModel.id, sample: r.en };
   }
 
-  return { AiError, MODELS, fill, normalize, wordCount, isIndonesian, usesPhrase, fixName, checkGrammar, detectCommand, createGuide, guidedReply, dayScene, systemPrompt, talkPrompt, talkMessages, talkHint, cleanSpeech, acceptFix, check, explain, meaning, ideas, asksEnglish, sureAnswer, localReport, remember, buildBody, toContents, parseAnswer, chat, report, translate, testKey, _reset: () => { workingModel = null; } };
+  return { AiError, MODELS, fill, normalize, wordCount, isIndonesian, usesPhrase, fixName, checkGrammar, detectCommand, createGuide, guidedReply, dayScene, isRole, systemPrompt, talkPrompt, talkMessages, talkHint, cleanSpeech, acceptFix, check, explain, meaning, ideas, asksEnglish, sureAnswer, localReport, remember, buildBody, toContents, parseAnswer, chat, report, translate, testKey, _reset: () => { workingModel = null; } };
 })();
 if (typeof module !== "undefined") module.exports = CoachCore;

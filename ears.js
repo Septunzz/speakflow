@@ -248,6 +248,145 @@ const Ears = (() => {
     }
   }
 
+  // ---------- Satu ucapan utuh ----------
+  const oops = (code) => Object.assign(new Error(code), { code });
+  const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /** Sampel 16 bit menjadi berkas WAV, supaya user bisa mendengar suaranya sendiri. */
+  function wav(pcm) {
+    const b = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+    const word = (at, t) => [...t].forEach((c, i) => b.setUint8(at + i, c.charCodeAt(0)));
+    word(0, "RIFF"); b.setUint32(4, 36 + pcm.length * 2, true); word(8, "WAVEfmt ");
+    b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+    b.setUint32(24, RATE, true); b.setUint32(28, RATE * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true);
+    word(36, "data"); b.setUint32(40, pcm.length * 2, true);
+    new Int16Array(b.buffer, 44).set(pcm);
+    return new Blob([b], { type: "audio/wav" });
+  }
+
+  /** Sama dengan take() di ears.js. Di web tidak ada kejelasan per kata, jadi words selalu kosong dan seconds dihitung dari kata pertama sampai terakhir. */
+  function take(opt = {}) {
+    const o = { lang: "en", max: 20, quiet: 0, wait: 8, ...opt };
+    const flag = { stopped: false, dead: false, off: () => {} };
+    const run = nativeWorks ? takeNative(o, flag) : takeOwn(o, flag);
+    return { done: run.finally(() => flag.off()), stop() { flag.stopped = true; if (flag.halt) flag.halt(); }, cancel() { flag.dead = true; flag.off(); } };
+  }
+
+  function takeNative(o, flag) {
+    return new Promise((ok, no) => {
+      const kept = [];               // yang sudah pasti, dari sambungan sebelumnya
+      let r = null, live = [], began = 0, first = 0, last = 0, over = false, timer = null;
+      const text = () => [...kept, ...live].join(" ").trim();
+      const close = () => { clearInterval(timer); if (r) { r.onresult = r.onerror = r.onend = null; try { r.abort(); } catch { /* sudah berhenti */ } r = null; } };
+      flag.off = () => { close(); if (flag.dead) no(oops("cancel")); };
+      const settle = () => {
+        if (over) return;
+        over = true;
+        close();
+        const t = text();
+        if (!t) no(oops("no-speech")); else ok({ text: t, words: [], seconds: Math.max(1, (last - first) / 1000 + 0.6), audio: null });
+      };
+      const end = () => { if (o.onwork) o.onwork(); try { r.stop(); } catch { settle(); } setTimeout(settle, 1500); };
+      flag.halt = end;
+      const open = () => {
+        r = new Native();
+        r.lang = o.lang === "id" ? "id-ID" : "en-US";
+        r.continuous = r.interimResults = true;
+        r.onstart = () => { if (!began) { began = Date.now(); if (o.onstart) o.onstart(); } };
+        r.onresult = (e) => {
+          live = [];
+          for (let i = 0; i < e.results.length; i++) {
+            const t = e.results[i][0].transcript.trim(), before = live[live.length - 1];
+            if (!t) continue;
+            // Di sebagian HP, hasil berikutnya mengulang isi hasil sebelumnya.
+            if (before && t.toLowerCase().startsWith(before.toLowerCase())) live[live.length - 1] = t; else live.push(t);
+          }
+          last = Date.now();
+          if (!first) first = last - 600;
+          if (o.onpart) o.onpart(text());
+        };
+        r.onerror = (e) => {
+          if (/^(no-speech|aborted)$/.test(e.error)) return;
+          over = true; close();
+          if (/^(network|service-not-allowed|language-not-supported)$/.test(e.error) && navigator.onLine && ownWorks) { nativeWorks = false; remember("speakflow_telinga", "sendiri"); setTimeout(offer, 0); no(oops("prep")); return; }
+          no(oops(e.error));
+        };
+        // Chrome menutup sambungannya sendiri setelah diam. Selama waktunya masih ada, dibuka lagi.
+        r.onend = () => { kept.push(...live); live = []; if (flag.stopped || over) settle(); else setTimeout(() => { if (!over && !flag.dead && !flag.stopped) open(); }, 120); };
+        try { r.start(); } catch { over = true; close(); no(oops("mic-busy")); }
+      };
+      timer = setInterval(() => {
+        if (!began || over || flag.stopped) return;
+        const sec = (Date.now() - began) / 1000, silent = last ? (Date.now() - last) / 1000 : 0;
+        if (!last && o.wait && sec > o.wait) { settle(); return; }
+        if ((o.quiet && last && silent > o.quiet + 0.5) || (sec >= o.max && (silent > 0.6 || !last || sec >= o.max + 3))) { flag.stopped = true; end(); }
+      }, 150);
+      open();
+    });
+  }
+
+  async function takeOwn(o, flag) {
+    if (!own.ready) {
+      if (recall("speakflow_telinga_ada") !== "ya") { offer(); throw oops("prep"); }
+      load().catch(() => {});
+    }
+    try { await openMic(); } catch (e) { throw oops(e.name === "NotAllowedError" ? "not-allowed" : e.name === "NotFoundError" ? "audio-capture" : "mic-busy"); }
+    if (flag.dead) { restMic(); throw oops("cancel"); }
+    const rate = mic.ctx.sampleRate;
+    const chunks = [];
+    let length = 0, floor = 0.004, voiced = 0, first = 0, last = 0;   // dalam sampel mikrofon
+    const sink = (d) => {
+      let sum = 0, top = 0;
+      for (const x of d) { sum += x * x; top = Math.max(top, Math.abs(x)); }
+      const loud = Math.sqrt(sum / d.length), isVoice = loud > Math.max(0.006, floor * 3);
+      floor = isVoice ? Math.min(0.03, floor * 1.002) : floor * 0.92 + loud * 0.08;
+      chunks.push(d); length += d.length;
+      if (isVoice) { voiced += d.length / rate; if (voiced > 0.12) { last = length; if (!first) first = Math.max(1, length - rate * 0.3); } } else if (!first) voiced = Math.max(0, voiced - d.length / rate / 2);
+      if (o.onlevel) o.onlevel(top);
+    };
+    flag.off = () => { if (mic.sinks.delete(sink)) restMic(); };
+    mic.sinks.add(sink);
+    if (o.onstart) o.onstart();
+    const began = Date.now(), parts = [], shown = [];
+    let from = 0, failed = false;
+    /** Bagian dari sampel a sampai b, ditulis di latar. */
+    const part = (a, b) => {
+      const all = new Float32Array(b - a);
+      let at = 0;
+      for (const c of chunks) { const s = Math.max(0, a - at), e = Math.min(c.length, b - at); if (e > s) all.set(c.subarray(s, e), at + s - a); at += c.length; if (at >= b) break; }
+      const pcm = toRate([all], all.length, rate), i = shown.push("") - 1;
+      const job = own.loading.then(() => write(pcm)).then((t) => { shown[i] = t; if (o.onpart) o.onpart(shown.filter(Boolean).join(" ")); return t; });
+      job.catch(() => { failed = true; });
+      return job;
+    };
+    while (!flag.stopped) {
+      await nap(80);
+      if (flag.dead) throw oops("cancel");
+      if (failed) throw oops("server");
+      if (!length && Date.now() - began > 4000) throw oops("audio-capture");
+      const sec = length / rate, silent = (length - last) / rate;
+      if (sec >= o.max + 3 || (sec >= o.max && (!first || silent > 0.3))) break;
+      if (!first) { if (o.wait && sec > o.wait) throw oops("no-speech"); continue; }
+      if (o.quiet && silent >= o.quiet) break;
+      const long = (length - from) / rate;
+      if ((silent >= 0.8 && last > from && (last - from) / rate > 3) || long > 26) { const to = long > 26 ? length : Math.min(length, last + Math.round(rate * 0.4)); parts.push(part(from, to)); from = to; }
+    }
+    if (flag.stopped) await nap(150);
+    if (flag.dead) throw oops("cancel");
+    const end = length;
+    flag.off();
+    if (!first) throw oops("no-speech");
+    if (o.onwork) o.onwork();
+    if (last > from) parts.push(part(from, end));
+    const got = await Promise.all(parts).catch(() => { throw oops("server"); });
+    if (flag.dead) throw oops("cancel");
+    const full = got.filter(Boolean).join(" ").trim();
+    if (!full) throw oops("no-speech");
+    const pcm = toRate(chunks, end, rate), whole = new Int16Array(pcm.length);
+    for (let i = 0; i < pcm.length; i++) whole[i] = Math.max(-1, Math.min(1, pcm[i])) * 32767;
+    return { text: full, words: [], seconds: Math.max(1, (last - first) / rate), audio: wav(whole) };
+  }
+
   const available = () => nativeWorks || (ownWorks && !own.declined);
   function Recognition() {
     if (!nativeWorks) return new OwnRecognition();
@@ -327,5 +466,5 @@ const Ears = (() => {
   }
 
   const none = async () => { throw new Error("Obrolan bebas butuh kunci Gemini di Pengaturan."); };
-  return { web: true, status, refresh, ready, available, offer, has, get nativeWorks() { return nativeWorks; }, Recognition, onStatus: (f) => watchers.push(f), setName: (f) => { userName = f; }, closeMic, clip, fetchSpeech, playUrl, stopAudio, think: none, talk: none };
+  return { web: true, status, refresh, ready, available, offer, has, get nativeWorks() { return nativeWorks; }, Recognition, take, onStatus: (f) => watchers.push(f), setName: (f) => { userName = f; }, closeMic, clip, fetchSpeech, playUrl, stopAudio, think: none, talk: none };
 })();

@@ -1,7 +1,7 @@
 /* Percakapan suara dengan Alex: bicara dan mendengar bergantian secara otomatis. */
 const createTalk = (ctx) => {
   "use strict";
-  const { state, saveState, speak, speakStream, stopSpeech, toast, esc, score, addXp, openSettings, onAiStatus, onTurn } = ctx;
+  const { state, saveState, speak, speakStream, stopSpeech, toast, esc, score, addXp, openSettings, onAiStatus, onTurn, goSpeaking } = ctx;
   const $ = (id) => document.getElementById(id);
   const C = CoachCore;
 
@@ -32,12 +32,17 @@ const createTalk = (ctx) => {
   let watcher = null;        // mikrofon yang berjaga selagi Alex bicara
   let carry = null;          // mikrofon yang diteruskan setelah user menyela
   let hold = false;          // user pindah tab saat Alex berpikir
+  let spoke = [0, 0];        // kapan ucapan terakhir mulai dan selesai terdengar
 
   const name = () => (state.userName || "Dina").trim();
   const hasKey = () => (state.geminiApiKey || "").trim().length > 10;
   const aiOn = () => hasKey() || Ears.ready("llm");
   const localBrain = () => !hasKey() && Ears.ready("llm");
   const today = () => new Date().toLocaleDateString("en-CA");
+  /** Porsi bahasa Inggris: 30 boleh campur, 60 Indonesia kalau macet, 100 Inggris saja. */
+  const mixNow = () => SpeakCore.mixOf(state.mix, typeof day.id === "number" ? day.id : SpeakCore.currentClass(state.learn, state.campDone) || 30);
+  /** Kata Indonesia di ucapan user. Pertanyaan "bahasa Inggrisnya apa" tidak dihitung. */
+  const mixed = (text) => SpeakCore.mixed(C.asksEnglish(text) ? "" : text);
 
   // ---------- Tampilan ----------
   function setPhase(p, status) {
@@ -71,7 +76,7 @@ const createTalk = (ctx) => {
     const el = document.createElement("div");
     el.className = `msg ${role === "ai" ? "msg-ai" : "msg-user"}`;
     el.innerHTML = role === "ai"
-      ? `<div class="msg-sender"><span>Alex</span><button class="link-btn play-inline">Dengar</button></div><div class="msg-text" lang="en">${esc(text)}</div>${id ? `<div class="msg-translation ${state.showTrans ? "" : "hidden"}">${esc(id)}</div>` : ""}`
+      ? `<div class="msg-sender"><span>${esc(day.who || "Alex")}</span><button class="link-btn play-inline">Dengar</button></div><div class="msg-text" lang="en">${esc(text)}</div>${id ? `<div class="msg-translation ${state.showTrans ? "" : "hidden"}">${esc(id)}</div>` : ""}`
       : `<div class="msg-sender"><span>${esc(name())}</span></div><div lang="en">${esc(text)}</div>`;
     const play = el.querySelector(".play-inline");
     if (play) play.addEventListener("click", () => replay(text));
@@ -85,6 +90,32 @@ const createTalk = (ctx) => {
     box.className = "msg-fix";
     box.innerHTML = `<div class="msg-fix-label">Lebih tepat:</div><div class="msg-fix-better"><span lang="en">${esc(fix.better)}</span> <button class="link-btn">Dengar</button></div><div class="msg-fix-why">${esc(fix.whyId)}</div>`;
     box.querySelector("button").addEventListener("click", () => replay(fix.better));
+    el.appendChild(box);
+    scrollDown();
+  }
+
+  /** Kartu di bawah kalimat campur atau kalimat Indonesia: versi Inggris yang wajar, atau arti kata demi kata kalau otak AI tidak aktif. */
+  async function upgrade(s, said, el, reply = "") {
+    const mix = mixed(said);
+    if (!el || !mix.words.length) return false;
+    const quoted = (reply.match(/in english,? (?:you can|you could|we) say[:,]? ["\u201c]([^"\u201d]+)["\u201d]/i) || [])[1];
+    const en = mix.full && quoted ? quoted : aiOn() ? await english(said) : "";
+    const words = en ? [] : SpeakCore.gloss(said);
+    if (!el.isConnected || (!en && !words.length)) return true;
+    showEnglish(el, en, words, mix.full);
+    if (en && C.wordCount(en) <= 14 && s) state.fixes = [...state.fixes, { original: said, better: en, whyId: `Tadi masih memakai bahasa Indonesia: ${mix.words.slice(0, 4).join(", ")}.`, date: today() }].slice(-60);
+    saveState();
+    return true;
+  }
+  async function english(text) {
+    try { return String((await C.translate({ key: hasKey() ? state.geminiApiKey.trim() : "", level: state.aiLevel, text })).en || "").trim(); } catch { return ""; }
+  }
+  function showEnglish(el, en, words, full) {
+    const box = document.createElement("div");
+    box.className = "msg-fix msg-up";
+    box.innerHTML = en ? `<div class="msg-fix-label">${full ? "Dalam bahasa Inggris:" : "Bagian Indonesia tadi, naturalnya:"}</div><div class="msg-up-en"><span lang="en">${esc(en)}</span> <button class="link-btn">Dengar</button></div>`
+      : `<div class="msg-fix-label">Kata Inggrisnya:</div><div>${words.map(([a, b]) => `${esc(a)}: <span lang="en">${esc(b)}</span>`).join(", ")}</div>`;
+    if (en) box.querySelector("button").addEventListener("click", () => replay(en));
     el.appendChild(box);
     scrollDown();
   }
@@ -139,9 +170,14 @@ const createTalk = (ctx) => {
     $("campStreak").textContent = s ? `Latihan ${s} hari berturut-turut` : "Belum latihan hari ini";
   }
 
+  /** Bentuk panel: "" sebelum mulai, "talking" selama ngobrol, "report" saat hasilnya tampil. */
+  const shape = (now) => ["talking", "report"].forEach((k) => $("talkCard").classList.toggle(`is-${k}`, k === now));
   function renderHead() {
     $("talkTitle").textContent = typeof day.id === "number" ? `Hari ${day.id}: ${day.t}` : day.t;
     $("talkGoal").textContent = day.goal;
+    $("talkTasks").innerHTML = (day.tasks || []).map((t) => `<li>${esc(t)}</li>`).join("");
+    $("talkTasks").classList.toggle("hidden", !day.tasks);
+    $("talkGoal").classList.toggle("hidden", !!(session && day.tasks)); // selama misi, tugasnya sudah cukup
     const s = Ears.status.llm || "";
     $("talkGuided").classList.toggle("hidden", aiOn() || !!session);
     $("talkIndoBtn").classList.toggle("hidden", !!Ears.web && !aiOn());
@@ -310,12 +346,14 @@ const createTalk = (ctx) => {
       r.onlevel = (v) => { if (my === epoch) $("aiOrb").style.setProperty("--level", Math.min(1, v * 2.5).toFixed(2)); };
     }
     speechOn = !!kept;
-    r.onspeechstart = () => { speechOn = true; if (my === epoch && !heard) $("aiStatusText").textContent = "Suaramu terdengar, lanjutkan..."; };
+    r.onspeechstart = () => { speechOn = true; if (!heard) spoke = [Date.now(), 0]; if (my === epoch && !heard) $("aiStatusText").textContent = "Suaramu terdengar, lanjutkan..."; };
     r.onresult = (e) => {
       if (my !== epoch) return;
       const text = joinResults(e.results);
       if (!text) return;
       const first = !heard;
+      if (first && !speechOn) spoke = [Date.now(), 0];
+      spoke[1] = Date.now();
       heard = text;
       alts = otherGuesses(e.results, text);
       clarity = (r.heardLang === "en" && r.heardWords) || [];
@@ -362,8 +400,11 @@ const createTalk = (ctx) => {
     const intro = document.createElement("div");
     intro.className = "talk-intro";
     intro.innerHTML = Ears.web && !hasKey() ? "<p><strong>Mulai ngobrol</strong>: Alex menyapa duluan, lalu kamu menjawab dengan suara atau ketikan.</p><p>Jawab dengan kalimat lengkap. Kalau ada kesalahan yang umum, kalimat yang benar muncul di bawah jawabanmu. Kamu juga boleh balik bertanya ke Alex.</p>"
-      : `<p><strong>Mulai ngobrol</strong>: Alex menyapa duluan. <strong>Saya yang mulai</strong>: kamu yang membuka obrolan.</p><p>Tanya apa saja ke Alex, ganti topik sesukamu, atau campur bahasa Indonesia kalau lupa kata. Bilang <strong>"wait"</strong> untuk menyela.</p>`;
+      : `<p><strong>Mulai ngobrol</strong>: Alex menyapa duluan. <strong>Saya yang mulai</strong>: kamu yang membuka obrolan.</p><p>Tanya apa saja ke Alex atau ganti topik sesukamu. Bilang <strong>"wait"</strong> untuk menyela.</p>`;
+    if (d.mission) intro.innerHTML = `<p><strong>Misi main peran.</strong> Alex menjadi ${esc(d.who.toLowerCase())}. Misi selesai kalau kamu menjawab minimal ${MIN_TURNS} kali dan memakai minimal ${d.need} ungkapan di atas.</p>`;
+    intro.insertAdjacentHTML("beforeend", `<p>${{ 30: "Sekarang porsi Inggrismu 30%: boleh campur bahasa Indonesia, versi Inggrisnya muncul di bawah kalimatmu.", 60: "Sekarang porsi Inggrismu 60%: pakai bahasa Indonesia hanya kalau macet.", 100: "Sekarang porsi Inggrismu 100%: Inggris saja. Kalau macet, Alex memberi kalimatnya." }[mixNow()]}${state.fixMode === "end" ? " Koreksinya keluar di akhir, jadi bicara saja dulu." : ""}</p>`);
     $("aiMessages").appendChild(intro);
+    shape("");
     renderExamples([]);
     renderHead();
     renderPhrases();
@@ -373,7 +414,8 @@ const createTalk = (ctx) => {
 
   function start(byUser = false) {
     $("aiMessages").innerHTML = "";
-    session = { guide: C.createGuide(day), history: [], turns: 0, words: 0, used: new Set(), fixes: [], unclear: [], startedAt: Date.now(), empties: 0, slow: false, last: "", drilled: false };
+    session = { guide: C.createGuide(day), history: [], turns: 0, words: 0, used: new Set(), fixes: [], unclear: [], startedAt: Date.now(), empties: 0, slow: false, last: "", drilled: false, takes: [], checked: 0, nudged: 0 };
+    shape("talking");
     renderHead();
     renderPhrases();
     $("talkCard").scrollIntoView({ block: "start", behavior: "smooth" });
@@ -396,7 +438,7 @@ const createTalk = (ctx) => {
   }
 
   function guidedExamples() {
-    if (day.hints) return (day.hints[session.guide.step] || []).map((h) => h.replace(/Dina/g, name()));
+    if (day.hints) return (day.hints[session.guide.step] || []).map((h) => C.fill(h, name()).replace(/Dina/g, name()));
     return []; // ungkapan target sudah tampil di atas obrolan
   }
 
@@ -404,15 +446,16 @@ const createTalk = (ctx) => {
     const recent = state.fixes.slice(-4).map((f) => `"${f.original}" should be "${f.better}"`).join("; ");
     if (session && session.led && !day.scene) return `${name()} started this chat and leads it. Follow whatever ${name()} wants to talk about.`;
     const base = day.scene || (day.id === "free" ? "This is a free conversation. Let the learner choose the topic and follow their interest." : C.dayScene(day));
-    return recent ? `${base}\nRecent mistakes from earlier practice: ${recent}. If it fits naturally, give the learner a chance to use the correct form.` : base;
+    return recent && !C.isRole(base) ? `${base}\nRecent mistakes from earlier practice: ${recent}. If it fits naturally, give the learner a chance to use the correct form.` : base;
   }
 
-  async function submit(raw) {
+  async function submit(raw, typed = false) {
     // "Wait, wait, Alex. I want to ask ...": kata penyelanya tidak ikut dihitung sebagai kalimat.
     const cut = raw.trim().replace(/^(?:(?:wait|stop|hold on|tunggu|sebentar)[,.! ]+)+(?:alex[,.! ]+)?/i, "");
     const text = C.fixName(C.wordCount(cut) >= 2 ? cut.charAt(0).toUpperCase() + cut.slice(1) : raw.trim(), name());
     const guesses = alts;
     const sounded = clarity;
+    const seconds = typed || spoke[1] <= spoke[0] ? 0 : (spoke[1] - spoke[0]) / 1000 + 0.5;
     alts = [];
     clarity = [];
     if (!text) { yourTurn(); return; }
@@ -427,7 +470,7 @@ const createTalk = (ctx) => {
     const my = interrupt();
     const mark = {
       nodes: $("aiMessages").children.length, history: session.history.length, turns: session.turns, words: session.words,
-      used: new Set(session.used), fixes: session.fixes.length, unclear: session.unclear.length, saved: state.fixes, guide: { ...session.guide }, last: session.last
+      used: new Set(session.used), fixes: session.fixes.length, unclear: session.unclear.length, takes: session.takes.length, checked: session.checked, saved: state.fixes, guide: { ...session.guide }, last: session.last
     };
     const el = bubble("user", text);
 
@@ -439,7 +482,11 @@ const createTalk = (ctx) => {
       return;
     }
 
+    const mix = mixed(text);
+    if (mix.full && mixNow() === 100 && aiOn() && session.nudged < 2) { inEnglish(text, el); return; }
+    session.nudged = 0;
     session.undo = mark;
+    if (!mix.full) session.takes.push({ text, words: typed ? [] : sounded, seconds, typed });
     markUnclear(el, C.asksEnglish(text) ? [] : sounded);
     session.turns += 1;
     onTurn();
@@ -462,7 +509,8 @@ const createTalk = (ctx) => {
       try {
         reply = await C.chat({ key: hasKey() ? state.geminiApiKey.trim() : "", name: name(), level: state.aiLevel, scene: scene(), memory: state.memory, history: session.history });
         if (my !== epoch) return;
-        fix = reply.correction;
+        fix = mix.words.length ? null : reply.correction;
+        session.checked += 1;
         if (bye) reply.done = true;
         onAiStatus(null);
       } catch (e) {
@@ -473,12 +521,12 @@ const createTalk = (ctx) => {
     }
     if (!reply) {
       reply = C.guidedReply(session.guide, text, name());
-      if (!C.isIndonesian(text)) fix = C.checkGrammar(text);
+      if (!mix.words.length) { fix = C.checkGrammar(text); session.checked += 1; }
     }
 
     if (fix) {
       keepFix(session, el, fix);
-      if (state.drillNow && Ears.available() && !hold && !session.drilled && C.wordCount(fix.better) <= 14) {
+      if (state.fixMode === "repeat" && Ears.available() && !hold && !session.drilled && C.wordCount(fix.better) <= 14) {
         session.drilled = true;
         drill(fix, reply);
         return;
@@ -486,6 +534,18 @@ const createTalk = (ctx) => {
     }
     session.drilled = false;
     alexSays(reply);
+    upgrade(session, text, el);
+  }
+
+  /** Porsi 100 persen: kalimat Indonesia dijawab dengan versi Inggrisnya, lalu user mengucapkannya. */
+  async function inEnglish(text, el) {
+    session.nudged += 1;
+    const my = interrupt();
+    setPhase("thinking");
+    const en = await english(text);
+    if (my !== epoch) return;
+    if (en) { showEnglish(el, en, [], true); renderExamples([en]); }
+    say(en ? `In English, please. You can say: ${en}` : "In English, please.", yourTurn, true);
   }
 
   /** Sampai tiga kata yang paling sulit dikenali. Ini perkiraan, jadi disebut "mungkin kurang jelas". */
@@ -545,7 +605,7 @@ const createTalk = (ctx) => {
   }
 
   function keepFix(s, el, fix) {
-    showFix(el, fix);
+    if (state.fixMode !== "end") showFix(el, fix); // "end": semua koreksi keluar di hasil akhir, supaya bicaranya tidak terputus
     s.fixes.push(fix);
     state.fixes = [...state.fixes, { ...fix, date: today() }].slice(-60);
     saveState();
@@ -554,11 +614,12 @@ const createTalk = (ctx) => {
   /** Obrolan dengan otak di laptop. Alex mulai bicara begitu kalimat pertamanya jadi. */
   async function converse(text, el, my, bye) {
     const s = session;
-    const messages = C.talkMessages({ name: name(), level: state.aiLevel, scene: scene(), memory: state.memory, history: s.history, bye });
-    if (state.drillNow && Ears.available() && !s.drilled && !C.isIndonesian(text)) {
+    const messages = C.talkMessages({ name: name(), level: state.aiLevel, scene: scene(), memory: state.memory, history: s.history, bye, mix: mixNow() });
+    if (state.fixMode === "repeat" && Ears.available() && !s.drilled && !C.isIndonesian(text)) {
       const fix = await C.check({ text }).catch(() => null);
       if (my !== epoch) return true;
       if (fix && C.wordCount(fix.better) <= 14) {
+        s.checked += 1;
         keepFix(s, el, fix);
         s.drilled = true;
         drill(fix, () => { const again = interrupt(); setPhase("thinking"); converse(text, null, again, bye).then((ok) => { if (!ok && again === epoch) alexSays(C.guidedReply(s.guide, text, name())); }); });
@@ -634,9 +695,10 @@ const createTalk = (ctx) => {
       const g = await C.ideas({ reply, said });
       if (current()) renderExamples(g.answers, [g.question]);
     } catch { if (current()) renderExamples(guidedExamples()); }
-    if (!el || C.isIndonesian(said)) return;
+    if (!el || (await upgrade(s, said, el, reply)) || C.isIndonesian(said)) return;
     try {
       const fix = await C.check({ text: said });
+      s.checked += 1;
       if (fix && !misheard(el, fix) && el.isConnected && (session === s || !session)) keepFix(s, el, fix);
     } catch { /* koreksi boleh terlewat, obrolan tidak */ }
   }
@@ -660,7 +722,8 @@ const createTalk = (ctx) => {
     session.history.length = u.history;
     session.fixes.length = u.fixes;
     session.unclear.length = u.unclear;
-    Object.assign(session, { turns: u.turns, words: u.words, used: u.used, guide: u.guide, last: u.last });
+    session.takes.length = u.takes;
+    Object.assign(session, { checked: u.checked, turns: u.turns, words: u.words, used: u.used, guide: u.guide, last: u.last });
     state.fixes = u.saved;
     saveState();
     const box = $("aiMessages");
@@ -742,19 +805,26 @@ const createTalk = (ctx) => {
         .catch(() => {});
     }
     const minutes = Math.max(1, Math.round((Date.now() - done.startedAt) / 60000));
-    const passed = typeof day.id === "number" && done.turns >= MIN_TURNS;
-    if (passed && !state.campDone.includes(day.id)) { state.campDone.push(day.id); addXp(50); }
+    const long = done.turns >= MIN_TURNS;
+    const passed = long && (day.mission ? done.used.size >= day.need : typeof day.id === "number");
+    const rap = done.takes.length ? SpeakCore.rapor({ name: name(), takes: done.takes, task: { talk: true, sec: done.takes.length * 10, need: day.need || 0 }, used: done.used.size, fixes: done.fixes, checked: Math.max(done.checked, done.fixes.length) }) : null;
+    if (rap && long) {
+      SpeakCore.keepReport(state.learn, { id: day.mission || `alex-${day.id}`, title: day.mission ? day.t : `Ngobrol: ${day.t}`, date: today(), avg: rap.avg, level: rap.level, list: rap.list.map(({ key, name: nm, score: n }) => ({ key, name: nm, score: n })) });
+      SpeakCore.markHard(state.learn, rap.unclear.slice(0, 5));
+    }
+    if (passed && day.mission) { SpeakCore.finish(state.learn, day.mission, { score: rap ? rap.avg : 0 }); addXp(50); }
+    if (passed && !day.mission && !state.campDone.includes(day.id)) { state.campDone.push(day.id); addXp(50); }
     state.campLog = [...state.campLog, { date: today(), day: day.id, title: day.t, turns: done.turns, words: done.words, minutes, fixes: done.fixes.length }].slice(-200);
     saveState();
     session = null;
-    renderReport(done, r, minutes, passed);
+    renderReport(done, r, minutes, passed, rap);
     renderHead();
     renderDays();
     renderExamples([]);
     setPhase("off", "Latihan selesai. Hasilnya ada di layar.");
   }
 
-  function renderReport(done, r, minutes, passed) {
+  function renderReport(done, r, minutes, passed, rap) {
     const avg = (done.words / done.turns).toFixed(1).replace(".", ",");
     const fixes = hasKey() && r && Array.isArray(r.fixes) ? r.fixes.map((f) => ({ original: f.said, better: f.better, whyId: f.whyId })) : done.fixes;
     const strengths = r && Array.isArray(r.strengthsId) ? r.strengthsId : [];
@@ -770,6 +840,7 @@ const createTalk = (ctx) => {
         <div><strong>${avg}</strong><span>kata per jawaban</span></div>
         <div><strong>${done.used.size}/${day.ph.length}</strong><span>ungkapan terpakai</span></div>
       </div>
+      ${rap ? `<h4>Rapor lisan: ${String(rap.avg).replace(".", ",")} dari 5, ${esc(rap.level.toLowerCase())}</h4>${raporRows(rap.list, esc)}${rap.tip ? `<p class="sp-tip"><strong>Berikutnya:</strong> ${esc(rap.tip)}</p>` : ""}` : ""}
       ${strengths.length ? `<h4>Yang sudah bagus</h4><ul>${li(strengths)}</ul>` : ""}
       <h4>Yang perlu diperbaiki</h4>
       ${fixes.length ? fixes.map((f) => `<div class="report-fix"><div class="said" lang="en">${esc(f.original)}</div><div class="msg-fix-better"><span lang="en">${esc(f.better)}</span> <button class="link-btn" data-say="${esc(f.better)}">Dengar</button></div><div class="msg-fix-why">${esc(f.whyId)}</div></div>`).join("") : `<p class="muted">${r ? "Tidak ada kesalahan penting di latihan ini." : "Pemeriksa dasar tidak menemukan kesalahan. Pemeriksa ini hanya mengenali kesalahan yang umum."}</p>`}
@@ -777,15 +848,17 @@ const createTalk = (ctx) => {
       ${phrases.length ? `<h4>${r ? "Ucapkan lagi besok" : "Ungkapan yang belum dipakai"}</h4><ul>${li(phrases)}</ul>` : ""}
       ${r && r.homeworkId ? `<h4>Tugas kecil</h4><p>${esc(r.homeworkId)}</p>` : ""}
       ${typeof day.id === "number" && !passed ? `<p class="muted">Jawab minimal ${MIN_TURNS} kali supaya hari ini tercatat selesai.</p>` : ""}
-      <div class="report-actions"><button class="btn btn-ghost" data-act="again">Ulangi topik ini</button>${typeof day.id === "number" && day.id < 30 ? `<button class="btn btn-primary" data-act="next">Buka Hari ${day.id + 1}</button>` : ""}</div>`;
+      ${day.mission ? `<p class="${passed ? "good" : "muted"}">${passed ? "Misi selesai." : `Misi belum tercatat selesai. Jawab minimal ${MIN_TURNS} kali dan pakai minimal ${day.need} ungkapan.`}</p>` : ""}
+      <p class="fine">Angka rapor adalah perkiraan aplikasi untuk melihat perkembanganmu, bukan nilai resmi.</p>
+      <div class="report-actions"><button class="btn btn-ghost" data-act="again">Ulangi ${day.mission ? "misi" : "topik"} ini</button><button class="btn btn-primary" data-act="speaking">Kembali ke Speaking</button></div>`;
     el.querySelectorAll("[data-say]").forEach((b) => b.addEventListener("click", () => replay(b.dataset.say)));
     el.querySelector('[data-act="again"]').addEventListener("click", () => choose(day));
     const spot = el.querySelector(".report-words");
     if (spot) [...new Set(done.unclear)].slice(0, 8).forEach((w) => spot.append(wordButton(w)));
-    const next = el.querySelector('[data-act="next"]');
-    if (next) next.addEventListener("click", () => choose({ ...CAMP_DAYS[day.id], id: day.id + 1 }));
+    el.querySelector('[data-act="speaking"]').addEventListener("click", goSpeaking);
     $("aiMessages").appendChild(el);
-    $("aiMessages").scrollTop = el.offsetTop - $("aiMessages").offsetTop;
+    shape("report");
+    el.scrollIntoView({ block: "start" });
   }
 
   // ---------- Tombol ----------
@@ -812,7 +885,7 @@ const createTalk = (ctx) => {
     $("aiTextInput").value = "";
     $("aiSendBtn").disabled = true;
     if (phase === "listening" && listenMode === "indo") translate(text);
-    else submit(text);
+    else submit(text, true);
   }
 
   function pause() {
@@ -848,12 +921,14 @@ const createTalk = (ctx) => {
 
     const check = (id, key) => { $(id).checked = state[key]; $(id).addEventListener("change", (e) => { state[key] = e.target.checked; saveState(); }); };
     check("autoListenToggle", "autoListen");
-    check("drillToggle", "drillNow");
     check("showTransToggle", "showTrans");
     $("showTransToggle").addEventListener("change", () => document.querySelectorAll("#aiMessages .msg-translation").forEach((x) => x.classList.toggle("hidden", !state.showTrans)));
     const pick = (id, key) => { $(id).value = state[key]; $(id).addEventListener("change", (e) => { state[key] = e.target.value; saveState(); }); };
     pick("aiLevelSelect", "aiLevel");
     pick("pauseSelect", "pause");
+    pick("mixSelect", "mix");
+    pick("fixSelect", "fixMode");
+    ["mixSelect", "fixSelect"].forEach((id) => $(id).addEventListener("change", () => { if (!session && phase === "off" && $("aiMessages").querySelector(".talk-intro")) choose(day); }));
 
     const n = Math.min(30, Math.max(1, state.campDay));
     choose({ ...CAMP_DAYS[n - 1], id: n });
@@ -872,5 +947,10 @@ const createTalk = (ctx) => {
     });
   }
 
-  return { bind, pause, openScenario, openDay: (n) => choose({ ...CAMP_DAYS[n - 1], id: n }), refresh: renderHead, back: () => { hold = false; }, _debug: () => ({ phase, listenMode, session, heard }) };
+  /** Misi main peran dari halaman Speaking. */
+  function openMission(m) {
+    choose({ id: `misi-${m.id}`, mission: m.id, t: m.title, goal: m.goal, tasks: m.tasks, who: m.who[1].charAt(0).toUpperCase() + m.who[1].slice(1), need: m.need, ph: m.ph, open: m.open, q: m.q, hints: m.hints, alex: m.alex, scene: m.scene });
+  }
+
+  return { bind, pause, openScenario, openMission, openDay: (n) => choose({ ...CAMP_DAYS[n - 1], id: n }), refresh: renderHead, back: () => { hold = false; }, _debug: () => ({ phase, listenMode, session, heard }) };
 };

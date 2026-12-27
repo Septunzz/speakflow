@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'" />
   <title>SpeakFlow: latihan listening dan reading TOEFL, speaking, dan verb</title>
-  <meta name="description" content="Latihan bahasa Inggris untuk penutur Indonesia. Setiap hari 15 soal listening dan 15 soal reading seperti TOEFL, 30 verb baru, dan ngobrol dengan Alex. Gratis, tanpa daftar." />
+  <meta name="description" content="Latihan bahasa Inggris untuk penutur Indonesia. Setiap hari 15 soal listening dan 15 soal reading seperti TOEFL, 30 verb baru, dan satu dari 30 kelas speaking. Gratis, tanpa daftar." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://septunzz.github.io/speakflow/" />
   <meta property="og:type" content="website" />
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="id_ID" />
   <meta property="og:url" content="https://septunzz.github.io/speakflow/" />
   <meta property="og:title" content="SpeakFlow: latihan listening dan reading TOEFL, speaking, dan verb" />
-  <meta property="og:description" content="Latihan bahasa Inggris untuk penutur Indonesia. Setiap hari 15 soal listening dan 15 soal reading seperti TOEFL, 30 verb baru, dan ngobrol dengan Alex. Gratis, tanpa daftar." />
+  <meta property="og:description" content="Latihan bahasa Inggris untuk penutur Indonesia. Setiap hari 15 soal listening dan 15 soal reading seperti TOEFL, 30 verb baru, dan satu dari 30 kelas speaking. Gratis, tanpa daftar." />
   <meta property="og:image" content="https://septunzz.github.io/speakflow/pratinjau.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -23,8 +23,8 @@
   <link rel="icon" href="ikon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="ikon-180.png" />
   <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=17448a29" />
-  <link rel="stylesheet" href="learn.css?v=8b0db2f0" />
+  <link rel="stylesheet" href="styles.css?v=898bf615" />
+  <link rel="stylesheet" href="learn.css?v=3321c10e" />
 </head>
 <body>
   <noscript><p style="max-width:34rem;margin:18vh auto;padding:0 20px">SpeakFlow butuh JavaScript. Nyalakan JavaScript di pengaturan browser, lalu muat ulang halaman ini.</p></noscript>
@@ -89,9 +89,25 @@
                 <option value="cepat">Sebentar (1,2 detik)</option>
               </select>
             </div>
+            <div class="coach-option">
+              <label for="mixSelect">Porsi bahasa Inggrismu</label>
+              <select id="mixSelect" class="select-input full">
+                <option value="auto">Naik sesuai kelas</option>
+                <option value="30">30%: boleh campur Indonesia</option>
+                <option value="60">60%: Indonesia kalau macet</option>
+                <option value="100">100%: Inggris saja</option>
+              </select>
+            </div>
+            <div class="coach-option">
+              <label for="fixSelect">Koreksi dari Alex</label>
+              <select id="fixSelect" class="select-input full">
+                <option value="end">Di akhir, supaya lancar dulu</option>
+                <option value="screen">Langsung di layar</option>
+                <option value="repeat">Langsung, lalu kuulangi</option>
+              </select>
+            </div>
             <div class="coach-toggles">
               <label class="switch-row"><span>Mikrofon menyala otomatis</span><input type="checkbox" id="autoListenToggle" /></label>
-              <label class="switch-row"><span>Langsung suruh ulangi kalau salah</span><input type="checkbox" id="drillToggle" /></label>
               <label class="switch-row"><span>Tampilkan arti Indonesia</span><input type="checkbox" id="showTransToggle" /></label>
             </div>
           </aside>
@@ -103,6 +119,7 @@
                 <p id="talkGoal" class="muted"></p>
               </div>
               <button id="talkFinishBtn" class="btn btn-ghost btn-sm" disabled>Selesai dan lihat hasil</button>
+              <ol id="talkTasks" class="talk-tasks hidden"></ol>
             </div>
 
             <div id="talkGuided" class="talk-guided">
@@ -486,23 +503,28 @@
   </div>
 
   <script src="data.js?v=0d6be99b"></script>
-  <script src="camp.js?v=c7d9485b"></script>
-  <script src="coach-core.js?v=815df93d"></script>
+  <script src="camp.js?v=d1fe4cb8"></script>
+  <script src="coach-core.js?v=ee788308"></script>
   <script src="suara.js?v=f709e2a9"></script>
-  <script src="suara-ada.js?v=e2bdf99d"></script>
-  <script src="ears.js?v=34254949"></script>
-  <script src="talk.js?v=0c72624c"></script>
+  <script src="suara-ada.js?v=f9351b61"></script>
+  <script src="ears.js?v=a33db898"></script>
+  <script src="talk.js?v=f452b1a1"></script>
   <script src="course.js?v=b7b64a25"></script>
   <script src="stories.js?v=ae61b492"></script>
   <script src="vocab.js?v=f1943ec9"></script>
   <script src="verbs.js?v=b73d9c4a"></script>
   <script src="toefl.js?v=6bd9c8a4"></script>
   <script src="reading.js?v=724af54c"></script>
-  <script src="learn-core.js?v=6ee41899"></script>
-  <script src="play.js?v=3179cabf"></script>
+  <script src="learn-core.js?v=83aea1c1"></script>
+  <script src="play.js?v=8edb9846"></script>
   <script src="exam.js?v=fa9f4322"></script>
-  <script src="learn.js?v=9c598f29"></script>
-  <script src="cek.js?v=13751463"></script>
-  <script src="app.js?v=30b503a7"></script>
+  <script src="speaking-b.js?v=6dc08cdd"></script>
+  <script src="speaking.js?v=2506d94b"></script>
+  <script src="speak-core.js?v=144ae15c"></script>
+  <script src="speaking-art.js?v=1349c4bd"></script>
+  <script src="speak.js?v=9de3b5a6"></script>
+  <script src="learn.js?v=33a441d7"></script>
+  <script src="cek.js?v=f0464c1c"></script>
+  <script src="app.js?v=fc359c2c"></script>
 </body>
 </html>

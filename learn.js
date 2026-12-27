@@ -1,7 +1,7 @@
 /* Halaman Hari ini, Speaking, Listening, Reading, Verb, Dasar, dan Progres. Soalnya dimainkan oleh play.js dan exam.js. */
 const createLearn = (ctx) => {
   "use strict";
-  const { state, save, esc, toast, player, exam, goTab, talkDay, name, addRawXp } = ctx;
+  const { state, save, esc, toast, player, exam, goTab, talkDay, mission, name, addRawXp } = ctx;
   const L = LearnCore;
   const $ = (id) => document.getElementById(id);
   const learn = () => state.learn;
@@ -158,7 +158,7 @@ const createLearn = (ctx) => {
   const page = (id, html) => { const p = $(`tab-${id}`); p.innerHTML = html; return p; };
   const wire = (root, map) => on(root, "[data-act]", (b) => { const [k, v] = b.dataset.act.split(":"); map[k](v); });
   const two = (f) => (v) => { const i = v.indexOf("-"); return f(v.slice(0, i), v.slice(i + 1)); };
-  const go = { verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, talk: (n) => talkDay(+n), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
+  const go = { verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, talk: (n) => talkDay(+n), step: (id) => speak.open(id), hard: () => speak.hard(), deposit: () => speak.deposit(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
 
   const entry = (w) => { const [b, c] = L.v23(w); return `<p class="entry-w" lang="en">${esc(w.en)}</p><p class="entry-f" lang="en">${esc(w.en)}, ${esc(b)}, ${esc(c)}</p><p class="entry-id">${esc(w.id)}</p><p class="entry-x"><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><button class="btn btn-ghost" data-say="${esc(`${w.en}. ${w.ex}`)}">${SPEAKER}Dengar</button>`; };
   const nextDay = () => Math.min(30, [...Array(30)].findIndex((_, i) => !state.campDone.includes(i + 1)) + 1 || 30);
@@ -189,6 +189,7 @@ const createLearn = (ctx) => {
     const due = L.dueWords(l).length;
     const fixes = L.pendingFixes(l, state.fixes).length;
     const day = nextDay();
+    const talkNow = nextPart(); // bagian berikutnya di kelas Speaking
     const first = [q.verb, q.listening, q.reading, q.speaking].find((x) => x && !x.done);
     const cur = L.map(l, state.campDone).current;
     const fresh = !Object.keys(l.words).length && !Object.keys(l.ans).length;
@@ -202,7 +203,7 @@ const createLearn = (ctx) => {
         ${q.verb ? row({ title: "Verb", text: v.next.length ? `Berikutnya: ${v.next.map((w) => en(w.en)).join(", ")}` : "Semua verb hari ini sudah dipelajari. Uji semuanya supaya lebih melekat.", state: `${v.learned} dari ${v.list.length}`, done: v.done, act: v.next.length ? "verbs" : "test", label: v.next.length ? `Pelajari ${v.next.length} verb` : "Uji semua", main: first === q.verb }) : ""}
         ${drillRow("listen", q.listening, first === q.listening, "Listening")}
         ${drillRow("read", q.reading, first === q.reading, "Reading")}
-        ${row({ title: "Speaking", text: `Ngobrol dengan Alex: ${esc(CAMP_DAYS[day - 1].t)}`, state: `${q.speaking.have} dari ${q.speaking.need} kalimat`, done: q.speaking.done, act: `talk:${day}`, label: "Ngobrol", main: first === q.speaking })}
+        ${row({ title: "Speaking", text: talkNow ? `Kelas ${talkNow.day}. ${partTitle(talkNow)}` : `Ngobrol dengan Alex: ${esc(CAMP_DAYS[day - 1].t)}`, state: `${q.speaking.have} dari ${q.speaking.need} kalimat`, done: q.speaking.done, act: talkNow ? partAct(talkNow) : `talk:${day}`, label: talkNow && talkNow.part !== "alex" ? "Mulai" : "Ngobrol", main: first === q.speaking })}
       </ul>
       <h2>Supaya tidak lupa</h2>
       <ul class="rows">
@@ -229,18 +230,92 @@ const createLearn = (ctx) => {
   const cleanName = (t) => t.replace(/[^\p{L}' -]/gu, "").replace(/\s+/g, " ").trim().slice(0, 20);
 
   // ---------- Speaking ----------
+  // ---------- Speaking ----------
+  const PART = { ucap: "Pengucapan", ungkapan: "Ungkapan", bicara: "Bicara", alex: "Ngobrol dengan Alex" };
+  /** [jenis, nama kelompok, cara latihannya] */
+  const WAYS = [
+    ["gambar", "Ceritakan gambar", "Jawab empat pertanyaan, lalu ceritakan gambarnya 45 detik."],
+    ["cerita", "Dengar, jawab, ceritakan ulang", "Dengar tanpa teks, jawab enam pertanyaan cepat, beri pendapat, lalu ceritakan ulang dengan empat kata kunci."],
+    ["tebak", "Tebak kata", "Jelaskan kata rahasia tanpa menyebut dua kata terlarang."],
+    ["misi", "Misi main peran", "Selesaikan tugasnya bersama Alex sambil memakai minimal tiga ungkapan. Koreksi keluar di akhir."],
+    ["are", "Jawaban, alasan, contoh", "Jawab 45 detik sampai tiga lampunya menyala."],
+    ["kartu", "Kartu kocok", "Kocok satu topik, bersiap 10 detik, lalu bicara 60 sampai 90 detik."],
+    ["masalah", "Cari solusi", "Sebutkan masalahnya, beri dua jalan keluar, lalu pilih satu."],
+    ["debat", "Debat dengan Alex", "Alex mengambil pihak lawan. Balas dengan sopan."],
+    ["pidato", "Pidato 2 menit", "Pilih pembuka, isi, dan penutup, lalu berpidato."],
+    ["wawancara", "Wawancara kerja", "Delapan pertanyaan dari Maya, dinilai di akhir."],
+    ["toefl", "Simulasi TOEFL iBT", "Format 2026: mengulang 7 kalimat, lalu 4 pertanyaan wawancara."],
+    ["tes", "Tes lisan tiga pos", "Tatap muka, kartu pertanyaan, dan kartu pidato, dengan lima nilai."]
+  ];
+  const STAGE_HOW = [
+    "Satu bunyi per latihan: posisi mulut, telinga, pasangan kata, lalu kalimat. Di ujungnya ada tongue twister tiga tempo dan menirukan emosi.",
+    "Enam ungkapan, empat situasi, satu dialog, latihan cepat 4 detik, lalu kalimat buatanmu sendiri.",
+    "", "Bahasa Indonesia boleh dipakai saat macet: 30 persen Inggris di awal, lalu 60, sampai 100 persen.", "", ""
+  ];
+  const EXTRA = {
+    1: [["Tiru kalimat bebas", "Pilih tema, dengar, lalu tirukan. Kalimatmu sendiri juga bisa.", "tab:shadowing"]],
+    2: [["Kalimat dasar", "Kalimat wajib untuk pemula, lengkap dengan cara bacanya.", "tab:basics"]],
+    4: [["Ngobrol 30 hari", "Satu topik per hari dengan Alex, dari kenalan sampai wawancara.", "tab:aichat"], ["Obrolan harian", "Delapan situasi: kenalan, pesan kopi, belanja, sampai wawancara kerja.", "tab:daily"]],
+    5: [["Bicara spontan dan daftar frasa", "Topik acak 30 detik sampai 2 menit tanpa susunan, dan frasa per situasi.", "tab:extra"]]
+  };
+  const METHODS = [];
+  const speak = createSpeak({ state, save, esc, toast, kit: player.kit, name, award, mission, follow });
+  let classDay = 0;  // kelas yang dipilih sendiri, 0 berarti yang sedang berjalan
+  let openStage = 0;
+  const running = () => SpeakCore.currentClass(learn(), state.campDone);
+  const theClass = () => SpeakCore.classOf(learn(), classDay || running() || 30, state.campDone);
+  /** Bagian pertama yang belum selesai di kelas yang sedang berjalan. */
+  function nextPart() { const d = running(); return d ? { ...SpeakCore.classOf(learn(), d, state.campDone).next, day: d } : null; }
+  const partTitle = (r) => `${PART[r.part]}: ${esc(r.part === "alex" ? CAMP_DAYS[r.day - 1].t : r.title)}`;
+  const partAct = (r) => (r.part === "alex" ? `talk:${r.day}` : `step:${r.id}`);
+  function partText(r) {
+    const x = SpeakCore.byId(r.id);
+    return esc(r.part === "ucap" ? x.trap : r.part === "ungkapan" ? x.about : r.part === "alex" ? CAMP_DAYS[r.day - 1].goal : (WAYS.find(([k]) => k === x.kind) || [])[2] || "");
+  }
+  /** Setelah satu latihan selesai: bagian berikutnya di kelas yang sama. */
+  function follow(id) {
+    const has = (d) => SpeakCore.classOf(learn(), d, state.campDone).rows.some((r) => r.id === id);
+    const day = [classDay, running(), ...Array.from({ length: 30 }, (_, i) => i + 1)].find((d) => d && has(d));
+    if (!day) return null;
+    const r = SpeakCore.classOf(learn(), day, state.campDone).next;
+    if (!r) return { note: `Kelas ${day} selesai.` };
+    return { label: `Lanjut: ${PART[r.part].toLowerCase()}`, act: () => (r.part === "alex" ? talkDay(day) : speak.open(r.id)) };
+  }
+  const num = (n) => String(n).replace(".", ",");
+  function lastReport() {
+    const r = learn().speak.reports.slice(-1)[0];
+    if (!r) return "";
+    const weak = r.list.filter((x) => x.score).sort((a, b) => a.score - b.score)[0];
+    return row({ title: "Rapor terakhir", text: `${esc(r.title)}: ${num(r.avg)} dari 5, ${esc(r.level.toLowerCase())}.${weak && weak.score < 5 ? ` Yang paling perlu dilatih: ${esc(weak.name.toLowerCase())}.` : ""}`, act: "tab:progress", label: "Lihat semua" });
+  }
   function renderSpeaking() {
-    const day = nextDay();
-    const n = state.campDone.length;
-    const root = page("speaking", `<h1>Speaking</h1><p class="lead">${Ears.web ? "Alex bertanya, mendengar jawabanmu, dan membetulkan kesalahan yang umum." : "Alex mendengar, menjawab, dan membetulkan kalimatmu."}</p>
+    const l = learn(), c = theClass(), done = (x) => SpeakCore.stepDone(l, x.id);
+    const hard = Object.keys(l.speak.hard).length, learned = L.vocabToday(l).list.filter((w) => l.vocab[w.en]).length;
+    const list = (items) => `<div class="themes">${items.map((x) => `<button data-act="step:${x.id}"><span>${esc(x.title)}</span><em>${done(x) ? "selesai" : ""}</em></button>`).join("")}</div>`;
+    const stage = (s) => {
+      const groups = WAYS.map(([k, t, how]) => [t, how, s.items.filter((x) => x.kind === k)]).filter(([, , items]) => items.length);
+      return `<details class="fold" data-stage="${s.stage}"${s.stage === openStage ? " open" : ""}><summary>Tahap ${s.stage}. ${esc(s.title)} <span>${s.done ? `${s.done} dari ${s.of}` : `${s.of} latihan`}</span></summary>
+        ${STAGE_HOW[s.stage - 1] ? `<p class="note">${STAGE_HOW[s.stage - 1]}</p>` : ""}
+        ${groups.length ? groups.map(([t, how, items]) => `<div class="sp-group"><h3>${t}</h3><p class="note">${how}</p>${list(items)}</div>`).join("") : `<div class="sp-group">${list(s.items)}</div>`}
+        ${EXTRA[s.stage] ? `<ul class="rows">${EXTRA[s.stage].map(([title, text, act]) => row({ title, text, act, label: "Buka" })).join("")}</ul>` : ""}</details>`;
+    };
+    const root = page("speaking", `<h1>Speaking</h1><p class="lead">Belajar dulu, latihan, baru bicara. Satu kelas berisi empat bagian, dan nilaimu keluar di akhir.</p>
+      <div class="head"><h2>Kelas ${c.day} dari 30</h2><label class="pick">Pilih kelas <select id="spClass" class="select-input">${Array.from({ length: 30 }, (_, i) => { const n = SpeakCore.classOf(l, i + 1, state.campDone).done; return `<option value="${i + 1}"${i + 1 === c.day ? " selected" : ""}>Kelas ${i + 1}${n === 4 ? ", selesai" : n ? `, ${n} dari 4` : ""}</option>`; }).join("")}</select></label></div>
+      <ul class="rows">${c.rows.map((r) => row({ title: partTitle(r), text: partText({ ...r, day: c.day }), done: r.done, act: partAct({ ...r, day: c.day }), label: r.done ? "Ulangi" : r.part === "alex" ? "Ngobrol" : "Mulai", main: r === c.next })).join("")}</ul>
+      ${c.next ? "" : `<p class="note under">Kelas ${c.day} sudah selesai.</p>`}
+      <h2>Latihan cepat</h2>
       <ul class="rows">
-        ${row({ title: "Ngobrol dengan Alex", text: `30 topik, dari kenalan sampai wawancara. Berikutnya hari ${day}: ${esc(CAMP_DAYS[day - 1].t)}`, state: n ? `${n} dari 30` : "", act: `talk:${day}`, label: "Ngobrol", main: true })}
-        ${row({ title: "Pengucapan", text: "Dengar satu kalimat, tirukan, lalu lihat kata mana yang belum jelas.", act: "tab:shadowing", label: "Buka" })}
-        ${row({ title: "Obrolan harian", text: "Delapan situasi: kenalan, pesan kopi, belanja, sampai wawancara kerja.", act: "tab:daily", label: "Buka" })}
-        ${row({ title: "Kalimat dasar", text: "Kalimat wajib untuk pemula, lengkap dengan cara bacanya.", state: state.masteredLessons.length ? `${state.masteredLessons.length} bisa` : "", act: "tab:basics", label: "Buka" })}
-        ${row({ title: "Bicara spontan dan frasa", text: "Bicara 30 detik sampai 2 menit tanpa teks, dan daftar frasa.", act: "tab:extra", label: "Buka" })}
-      </ul>`);
+        ${row({ title: "Setor kosakata", text: learned ? "Pakai verb yang kamu pelajari hari ini di kalimatmu sendiri." : "Pelajari verb hari ini dulu, lalu pakai di kalimatmu sendiri.", state: learned ? `${learned} verb` : "", act: learned ? "deposit" : "verbs", label: learned ? "Setor" : "Pelajari" })}
+        ${hard ? row({ title: "Kata yang belum jelas", text: `${Object.keys(l.speak.hard).slice(-4).map(en).join(", ")}${hard > 4 ? ", dan lainnya" : ""}`, state: `${hard} kata`, act: "hard", label: "Latih" }) : ""}
+        ${lastReport()}
+      </ul>
+      <h2>Semua latihan</h2>
+      <p class="note">Boleh dibuka bebas, tidak harus urut.</p>
+      ${SpeakCore.stageCount(l).map(stage).join("")}
+      ${Ears.web ? "" : `<details class="fold"><summary>Cara latihan dari 8 kursus Pare</summary><table class="tb sp-from"><tbody>${METHODS.map(([k, t, w]) => `<tr><td>${k}</td><td>${t}</td><td class="muted">${w}</td></tr>`).join("")}</tbody></table><p class="note under">Dirangkum dari catatan silabus yang kamu kirim. SpeakFlow tidak berhubungan dengan kursus-kursus itu.</p></details>`}`);
     wire(root, go);
+    $("spClass").addEventListener("change", (e) => { classDay = +e.target.value === running() ? 0 : +e.target.value; renderSpeaking(); $("spClass").focus(); });
+    root.querySelectorAll("[data-stage]").forEach((d) => d.addEventListener("toggle", () => { if (d.open) openStage = +d.dataset.stage; else if (openStage === +d.dataset.stage) openStage = 0; }));
   }
 
   // ---------- Listening ----------
@@ -463,6 +538,7 @@ const createLearn = (ctx) => {
       const x = kinds[`${k} ${name}`] = kinds[`${k} ${name}`] || { skill: SKILL[k].name, name, n: 0, ok: 0 };
       x.n += 1; x.ok += l.ans[q.id];
     })));
+    const reports = l.speak.reports.slice(-8).reverse();
     const weak = Object.values(kinds).filter((x) => x.n >= 3).sort((a, b) => a.ok / a.n - b.ok / b.n);
     page("progress", `<h1>Progres</h1>
       <h2>Tujuh hari terakhir</h2>
@@ -470,6 +546,8 @@ const createLearn = (ctx) => {
       <p class="note under">Listening dan reading: soal yang benar. Speaking: kalimat yang diucapkan.</p>
       <h2>Ketepatan per jenis soal</h2>
       ${weak.length ? `<p class="note">Dari jawaban terakhirmu. Yang paling atas paling perlu dilatih.</p><table class="tb"><tbody>${weak.map((x) => `<tr><td>${x.name}</td><td class="muted">${x.skill}</td><td>${x.ok} dari ${x.n}</td><td>${Math.round((100 * x.ok) / x.n)}%</td></tr>`).join("")}</tbody></table>` : '<p class="muted">Muncul setelah beberapa soal listening atau reading.</p>'}
+      <h2>Rapor speaking</h2>
+      ${reports.length ? `<table class="tb sp-hist"><thead><tr><th>Latihan</th><th>Ucapan</th><th>Lancar</th><th>Kata</th><th>Isi</th><th>Grammar</th><th>Rata-rata</th></tr></thead><tbody>${reports.map((r) => `<tr><td>${esc(r.title)}<br><span class="muted">${nm(r.date).toLocaleDateString("id-ID", { day: "numeric", month: "short" })}</span></td>${["ucap", "lancar", "kata", "isi", "grammar"].map((k) => { const x = r.list.find((y) => y.key === k); return `<td>${x && x.score ? x.score : '<span class="nil">0</span>'}</td>`; }).join("")}<td>${num(r.avg)}</td></tr>`).join("")}</tbody></table><p class="note under">Nilai 1 sampai 5, perkiraan aplikasi. Angka 0 berarti tidak dinilai.</p>` : '<p class="muted">Muncul setelah latihan bicara di Tahap 3 sampai 6.</p>'}
       <h2>Simulasi TOEFL</h2>
       ${tests.length ? `<table class="tb"><thead><tr><th>Paket</th><th>Terakhir</th><th>Terbaik</th><th>Perkiraan skor</th></tr></thead><tbody>${tests.map((t) => { const r = l.toefl[t.id]; const s = /itp/.test(t.id) ? L.itpScore(r.last, t.skill) : null; return `<tr><td>${esc(t.title)}</td><td>${r.last} dari ${r.of}</td><td>${r.best} dari ${r.of}</td><td>${s ? `${s.low} sampai ${s.high}` : "tidak dihitung"}</td></tr>`; }).join("")}</tbody></table>` : '<p class="muted">Belum ada simulasi. Mulai dari halaman Listening atau Reading setelah beberapa hari latihan.</p>'}
       <h2>Pencapaian</h2>

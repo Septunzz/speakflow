@@ -23,7 +23,8 @@
     geminiApiKey: "",
     aiLevel: "beginner",
     autoListen: true,
-    drillNow: false,
+    mix: "auto",      // porsi bahasa Inggris saat ngobrol: auto, 30, 60, 100
+    fixMode: "end",   // koreksi Alex: end, screen, repeat
     memory: [],
     pause: "normal",
     naturalVoice: true,
@@ -85,7 +86,10 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...defaultState };
-      return { ...defaultState, look: 1, ...JSON.parse(raw) };
+      const old = JSON.parse(raw);
+      if (old.drillNow && !old.fixMode) old.fixMode = "repeat"; // pilihan lama: langsung suruh ulangi
+      delete old.drillNow;
+      return { ...defaultState, look: 1, ...old };
     } catch {
       return { ...defaultState };
     }
@@ -1299,8 +1303,16 @@
 
     if (location.protocol === "file:") {
       $("fileBanner").classList.remove("hidden");
-      // Kalau server sudah berjalan, langsung pindah ke alamat yang benar.
-      const go = () => fetch("http://localhost:8765/api/status", { mode: "no-cors" }).then(() => { location.href = "http://localhost:8765/"; }).catch(() => setTimeout(go, 2000));
+      // Kalau server sudah berjalan, langsung pindah ke alamat yang benar. Port-nya bisa dipakai program lain, jadi yang dicari adalah berkas yang hanya dikirim SpeakFlow.
+      const PORTS = [8765, 8766, 8767, 8768, 8769, 8790, 8791, 8792]; // urutannya sama dengan di server.py
+      const find = (port) => new Promise((found, no) => {
+        const l = document.createElement("link");
+        const end = (f) => () => { l.remove(); f(port); };
+        Object.assign(l, { rel: "stylesheet", href: `http://localhost:${port}/learn.css?${Date.now()}`, onload: end(found), onerror: end(no) });
+        setTimeout(end(no), 3000);
+        document.head.append(l);
+      });
+      const go = () => Promise.any(PORTS.map(find)).then((port) => { location.href = `http://localhost:${port}/`; }).catch(() => setTimeout(go, 2000));
       go();
       return;
     }
@@ -1314,7 +1326,8 @@
       state, saveState, speak: speakText, speakStream, stopSpeech, toast: showToast, esc: escapeHtml,
       score: evaluatePronunciation, addXp: (n) => addProgress(n, true), openSettings: () => openSettings(),
       onAiStatus: (msg) => { aiProblem = msg; renderHeader(); },
-      onTurn: () => { LearnCore.count(state.learn, "turns"); countVoice(); }
+      onTurn: () => { LearnCore.count(state.learn, "turns"); countVoice(); },
+      goSpeaking: () => showTab("speaking")
     });
     if (firstLearn) state.campLog.forEach((c) => { if (c.date && !state.learn.days[c.date]) state.learn.days[c.date] = { xp: 15 }; });
     const refresh = () => { renderHeader(); if (study) study.refresh(); };
@@ -1324,7 +1337,8 @@
     });
     study = createLearn({
       state, save: saveState, esc: escapeHtml, toast: showToast, player, exam: createExam(player.kit), goTab: showTab, name: () => (state.userName || "Dina").trim(), addRawXp, refresh,
-      talkDay: (n) => { showTab("aichat"); talk.openDay(n); }
+      talkDay: (n) => { showTab("aichat"); talk.openDay(n); },
+      mission: (m) => { showTab("aichat"); talk.openMission(m); }
     });
     bindEvents();
     study.bind();

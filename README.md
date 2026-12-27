@@ -1,6 +1,6 @@
 # SpeakFlow
 
-Latihan bahasa Inggris untuk penutur Indonesia: setiap hari 15 soal listening dan 15 soal reading dengan susunan seperti TOEFL, 30 verb baru, dan ngobrol dengan Alex.
+Latihan bahasa Inggris untuk penutur Indonesia: setiap hari 15 soal listening dan 15 soal reading dengan susunan seperti TOEFL, 30 verb baru, dan satu kelas speaking. Ada 30 kelas speaking, dari pengucapan, ungkapan, cerita, dan roleplay sampai debat, pidato, wawancara, dan simulasi TOEFL Speaking.
 
 Coba di https://septunzz.github.io/speakflow/
 
