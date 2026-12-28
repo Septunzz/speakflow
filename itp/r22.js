@@ -1,0 +1,457 @@
+ITP.add(22, "read", {
+r: `
+# Biologi | Intelligence Without a Brain
+> On a rotting log after rain one may find a bright yellow net, wet and shining, that was not there the day before.|Di batang kayu busuk sesudah hujan, orang bisa menemukan jaring kuning terang, basah dan mengilap, yang sehari sebelumnya tidak ada.
++ It is a slime mold, and it is neither a plant, nor an animal, nor a true mold.|Itu jamur lendir, dan ia bukan tumbuhan, bukan hewan, dan bukan pula jamur sejati.
++ Although it may cover a square meter, it is a single cell with millions of nuclei, and it creeps forward about a centimeter an hour in search of bacteria and spores.|Walaupun bisa menutupi satu meter persegi, ia adalah satu sel dengan jutaan inti, dan merayap maju sekitar satu sentimeter per jam mencari bakteri dan spora.
+> It has no brain, no eyes, and no nerves.|Ia tidak punya otak, mata, maupun saraf.
++ Yet in the year 2000 a Japanese scientist placed one in a small maze with oat flakes, its favorite food, at the two exits.|Namun pada tahun 2000 seorang ilmuwan Jepang menaruhnya di labirin kecil dengan serpihan gandum, makanan kesukaannya, di kedua pintu keluar.
++ At first it filled every passage; then it drew itself back from the dead ends until only one thick thread was left, along the shortest way between the two.|Mula-mula ia mengisi setiap lorong; lalu menarik diri dari jalan buntu sampai hanya tersisa satu benang tebal, di sepanjang jalan terpendek di antara keduanya.
+> Ten years later the same group laid out flakes on a wet plate in the pattern of the cities around Tokyo.|Sepuluh tahun kemudian kelompok yang sama menata serpihan gandum di piring basah dengan pola kota-kota di sekitar Tokyo.
++ In about a day the slime mold had joined them with a network remarkably like the real railroad, which engineers had needed decades to plan.|Dalam sekitar sehari jamur lendir itu menghubungkannya dengan jaringan yang sangat mirip rel kereta sungguhan, yang perlu puluhan tahun direncanakan para insinyur.
+> How does it do this?|Bagaimana ia melakukannya?
++ The liquid inside flows back and forth, and a tube in which much is flowing grows wider, while one that is little used becomes thin and disappears.|Cairan di dalamnya mengalir bolak-balik, dan pipa yang alirannya banyak menjadi lebih lebar, sedangkan yang jarang dipakai menipis dan hilang.
++ It also leaves a trail of slime behind it and avoids crossing the trail again, so that it carries its memory on the outside.|Ia juga meninggalkan jejak lendir di belakangnya dan menghindari melewati jejak itu lagi, sehingga ia membawa ingatannya di luar tubuh.
+> When food runs out, the net gathers itself into tiny towers like pins with colored heads, and from these its spores blow away.|Saat makanan habis, jaringnya berkumpul menjadi menara-menara mungil seperti jarum pentul berkepala warna, dan dari situ sporanya terbang.
+~ rotting = membusuk
+~ creeps = merayap
+~ maze = labirin
+~ dead ends = jalan buntu
+~ network = jaringan
+~ trail = jejak
+? ide | What is the main topic of the passage?
+@ 1,2,4
+= A simple living thing that can solve problems
+- A disease that damages trees in rainy weather
+- A new plan for the railroads around Tokyo
+- A method of growing food on a wet plate
+! Bacaan membahas jamur lendir yang bisa memecahkan masalah.
+? rinci | How is the slime mold described in the first paragraph?
+@ 3
+= It consists of only one cell.
+- It is a kind of yellow plant.
+- It moves faster after the rain.
+- It lives inside of an animal.
+! Satu sel dengan jutaan inti.
+? kata | The word "creeps" in the passage is closest in meaning to
+@ 3
+= moves slowly
+- grows tall
+- turns around
+- looks out
+! "Creeps" berarti merayap.
+? rinci | What did the slime mold finally do in the maze?
+@ 6
+= It marked the most direct way.
+- It filled every one of the passages.
+- It ate the walls between the paths.
+- It stayed near one of the exits.
+! Tersisa satu benang di jalan terpendek.
+? tujuan | Why does the author mention the railroad around Tokyo?
+@ 7,8
+= To show how good the network of the slime mold was
+- To explain where the slime mold was discovered
+- To complain that engineers work much too slowly
+- To describe the journey that the scientist made
+! Jaringannya mirip hasil kerja insinyur puluhan tahun.
+? rujuk | The word "them" in the phrase "had joined them" in the passage refers to
+@ 7,8
+= the flakes
+- the engineers
+- the plates
+- the scientists
+! Serpihan gandum yang ditata seperti kota.
+? hubung | What happens to a tube that carries a lot of liquid?
+@ 10
+= It becomes larger.
+- It breaks into two parts.
+- It turns yellow.
+- It dries out.
+! Pipa yang alirannya banyak melebar.
+? simpul | What does the author mean by saying that the slime mold "carries its memory on the outside"?
+@ 11
+= Its trail shows where it has already been.
+- Its color changes when it finds some food.
+- Its brain is located near the surface.
+- Its spores remember the way back home.
+! Jejak lendir menandai tempat yang sudah dilewati.
+? hubung | When does the slime mold produce its spores?
+@ 12
+= When there is nothing left to eat
+- When the weather becomes warm
+- When it meets another slime mold
+- When it has reached its full size
+! "When food runs out."
+? kata | The word "remarkably" in the passage is closest in meaning to
+@ 8
+= surprisingly
+- slightly
+- slowly
+- rarely
+! "Remarkably" berarti sangat, secara mengejutkan.
+# Sejarah Amerika | The Bridge Emily Built
+> In the winter of 1867 the East River froze, and the ferries between Brooklyn and New York stood still.|Pada musim dingin 1867 East River membeku, dan feri antara Brooklyn dan New York berhenti.
++ A bridge was needed, but the river was wide, and ships with high masts had to pass under it.|Dibutuhkan jembatan, tetapi sungainya lebar, dan kapal bertiang tinggi harus lewat di bawahnya.
+> The engineer John Roebling proposed to hang the road from cables of steel wire, a metal that no one had yet trusted in a bridge of such length.|Insinyur John Roebling mengusulkan menggantung jalannya pada kabel kawat baja, logam yang belum pernah dipercaya orang untuk jembatan sepanjang itu.
++ Before the work had begun, a ferry crushed his foot, and he died of the infection.|Sebelum pekerjaan dimulai, sebuah feri meremukkan kakinya, dan ia meninggal karena infeksi.
++ His son Washington, aged thirty-two, took over.|Putranya, Washington, yang berumur tiga puluh dua tahun, mengambil alih.
+> The towers had to stand on firm ground deep below the river.|Menaranya harus berdiri di tanah kukuh jauh di bawah sungai.
++ Men dug there in huge wooden boxes without a floor, from which the water was kept out by compressed air.|Orang-orang menggali di sana di dalam kotak kayu raksasa tanpa lantai, yang airnya ditahan oleh udara bertekanan.
++ Those who came up too quickly suffered terrible pains, and some died.|Yang naik terlalu cepat menderita sakit luar biasa, dan beberapa meninggal.
++ Today every diver knows the danger, but at that time no one understood it.|Sekarang setiap penyelam tahu bahayanya, tetapi waktu itu tidak ada yang memahaminya.
++ Washington himself was struck in 1872 and could hardly leave his room again.|Washington sendiri terkena pada tahun 1872 dan hampir tidak bisa lagi meninggalkan kamarnya.
+> For eleven years he watched the work through a telescope from his window in Brooklyn.|Selama sebelas tahun ia mengawasi pekerjaan lewat teropong dari jendelanya di Brooklyn.
++ His wife, Emily, carried his orders to the site every day.|Istrinya, Emily, membawa perintahnya ke lokasi setiap hari.
++ She studied mathematics and the strength of materials, and soon she was answering the questions of the engineers herself; many of them believed that she was the real designer.|Ia mempelajari matematika dan kekuatan bahan, dan tak lama kemudian ia sendiri menjawab pertanyaan para insinyur; banyak dari mereka yakin dialah perancang yang sebenarnya.
+> When the bridge opened in May 1883, Emily was the first to ride across, and she held a rooster, a sign of victory.|Saat jembatan dibuka pada Mei 1883, Emily yang pertama melintas dengan kereta, dan ia memegang ayam jantan, lambang kemenangan.
++ People still doubted its strength, until a year later the showman P. T. Barnum led twenty-one elephants over it.|Orang masih meragukan kekuatannya, sampai setahun kemudian pemilik pertunjukan P. T. Barnum menuntun dua puluh satu gajah melewatinya.
+~ masts = tiang kapal
+~ crushed = meremukkan
+~ compressed = bertekanan
+~ telescope = teropong
+~ rooster = ayam jantan
+~ doubted = meragukan
+? ide | What does the passage mainly describe?
+@ 2,3,12
+= The difficult building of a great bridge
+- The dangers of traveling on a river ferry
+- The education of women in the nineteenth century
+- The use of elephants in American cities
+! Bacaan membahas pembangunan Jembatan Brooklyn.
+? hubung | What made the need for a bridge clear?
+@ 1,2
+= Ferries could not run in the ice.
+- Ships had become much higher.
+- A ferry had sunk in the river.
+- The old bridge had fallen down.
+! Sungai membeku dan feri berhenti.
+? simpul | What was new about John Roebling's plan?
+@ 3
+= The metal that he wanted to use
+- The place where he wanted to build
+- The idea of hanging a road from cables
+- The height of the ships below it
+! Baja belum pernah dipercaya untuk jembatan sepanjang itu.
+? rinci | How did John Roebling die?
+@ 4
+= From an injury to his foot
+- From working too deep in the river
+- From a fall from one of the towers
+- From the cold of a hard winter
+! Kakinya remuk oleh feri lalu infeksi.
+? rinci | What kept the water out of the wooden boxes?
+@ 7
+= Air under pressure
+- A thick floor
+- Walls of steel
+- A layer of ice
+! Udara bertekanan.
+? rujuk | The word "it" in the phrase "no one understood it" in the passage refers to
+@ 9
+= the danger
+- the river
+- the time
+- the box
+! Bahaya naik terlalu cepat.
+? kata | The word "struck" in the passage is closest in meaning to
+@ 10
+= made ill
+- paid well
+- photographed
+- replaced
+! "Struck" di sini berarti terserang penyakit itu.
+? simpul | What can be inferred about Emily Roebling?
+@ 13
+= She learned a great deal about engineering.
+- She had worked on other bridges before.
+- She did not agree with her husband's plan.
+- She wanted to be more famous than he was.
+! Ia belajar matematika dan kekuatan bahan sampai bisa menjawab para insinyur.
+? tujuan | Why does the author mention the elephants?
+@ 15
+= To show how people were convinced that the bridge was safe
+- To give an example of an accident that happened on the bridge
+- To explain why the bridge had to be repaired after a year
+- To describe what was carried by the ferries in earlier times
+! Dua puluh satu gajah membuktikan kekuatannya.
+? kata | The word "firm" in the passage is closest in meaning to
+@ 6
+= solid
+- dry
+- flat
+- famous
+! "Firm ground" berarti tanah yang kukuh.
+# Ilmu bumi | Why Rivers Bend
+> No river in a flat valley runs straight for long.|Tidak ada sungai di lembah datar yang mengalir lurus untuk jarak jauh.
++ It swings from side to side in smooth curves called meanders, after a winding river in what is now Turkey.|Ia berayun dari sisi ke sisi dalam lengkung halus yang disebut meander, dari nama sungai berkelok di wilayah yang sekarang Turki.
++ Even water running down a clean window will do the same.|Bahkan air yang mengalir di jendela bersih pun begitu.
+> It begins with something small, a fallen tree or a patch of harder soil, that pushes the current a little to one side.|Mulanya dari hal kecil, pohon tumbang atau sepetak tanah yang lebih keras, yang mendorong arus sedikit ke satu sisi.
++ Now the water on the outside of the bend has farther to go and moves faster, and it cuts into the bank.|Sekarang air di sisi luar belokan menempuh jarak lebih jauh dan bergerak lebih cepat, dan mengikis tebingnya.
++ On the inside it is slow and drops the sand that it has been carrying.|Di sisi dalam airnya lambat dan menjatuhkan pasir yang dibawanya.
++ So one bank retreats while the other grows, and the bend becomes wider every year.|Maka satu tebing mundur sementara yang lain bertambah, dan belokannya makin lebar setiap tahun.
+> There is a limit.|Ada batasnya.
++ At last the river has bent so far that it nearly meets itself, and in some flood it breaks through the narrow neck and takes the short way.|Akhirnya sungai membelok begitu jauh sampai hampir bertemu dirinya sendiri, dan pada suatu banjir ia menembus leher sempit itu dan mengambil jalan pendek.
++ The old loop is left behind as a quiet lake in the shape of a horseshoe, and slowly it fills with mud and water lilies.|Lekukan lamanya ditinggalkan sebagai danau tenang berbentuk tapal kuda, dan perlahan terisi lumpur dan teratai.
+> Mark Twain, who had been a pilot on the Mississippi, noticed that such cuts had made the river 242 miles shorter in 176 years.|Mark Twain, yang pernah menjadi pemandu kapal di Mississippi, memperhatikan bahwa pemotongan seperti itu memendekkan sungainya 242 mil dalam 176 tahun.
++ He calculated, with a straight face, that in another seven centuries it would be a mile and three quarters long, and that a million years ago it must have stuck out over the Gulf of Mexico like a fishing pole.|Dengan wajah serius ia menghitung bahwa dalam tujuh abad lagi panjangnya tinggal satu tiga perempat mil, dan bahwa sejuta tahun lalu sungai itu pasti menjulur di atas Teluk Meksiko seperti joran pancing.
+> He was joking about scientists, but states have gone to court because the river, their border, had moved in the night.|Ia bergurau tentang para ilmuwan, tetapi negara-negara bagian pernah berperkara karena sungai, yang menjadi perbatasannya, berpindah dalam semalam.
+~ curves = lengkung
+~ bank = tebing sungai
+~ retreats = mundur
+~ flood = banjir
+~ horseshoe = tapal kuda
+~ border = perbatasan
+? ide | What does the passage mainly explain?
+@ 1,2,7
+= How the course of a river changes
+- How rivers are used for transport
+- How floods can be prevented
+- How lakes are filled with water
+! Bacaan menjelaskan mengapa sungai berkelok dan berpindah.
+? tujuan | Why does the author mention water on a window?
+@ 3
+= To show that bending is natural for flowing water
+- To explain how a house is damaged by heavy rain
+- To compare clean water with water full of sand
+- To suggest that rivers were once completely straight
+! Air di jendela pun berkelok.
+? rinci | Where does a river move fastest in a bend?
+@ 5
+= Near the outer bank
+- Near the inner bank
+- In the deepest part
+- Next to a fallen tree
+! Air di sisi luar belokan bergerak lebih cepat.
+? hubung | Why does sand collect on the inside of a bend?
+@ 6
+= The water loses speed there.
+- The bank is made of hard soil.
+- The trees hold it with their roots.
+- The river is very narrow there.
+! Air lambat menjatuhkan pasirnya.
+? kata | The word "retreats" in the passage is closest in meaning to
+@ 7
+= moves back
+- rises up
+- becomes hard
+- turns green
+! "Retreats" berarti mundur.
+? hubung | What usually happens during a flood when a bend has become very wide?
+@ 9
+= The river makes a shorter path.
+- The river returns to its first bed.
+- The river drops all of its sand.
+- The river divides into two halves.
+! Sungai menembus leher sempit dan mengambil jalan pendek.
+? rujuk | The word "it" in the phrase "slowly it fills" in the passage refers to
+@ 10
+= the lake
+- the river
+- the neck
+- the mud
+! Danau tapal kuda perlahan terisi lumpur.
+? simpul | What can be inferred about Mark Twain's calculation?
+@ 12,13
+= It was not meant to be taken seriously.
+- It was later proved by the scientists.
+- It was used to decide a case in court.
+- It contained a mistake in the distances.
+! Ia bergurau tentang para ilmuwan.
+? hubung | Why have some states gone to court?
+@ 13
+= Their border was formed by a river that moved.
+- Their ships were not allowed to use the river.
+- Their farms were damaged by a fishing company.
+- Their lakes were filled with mud from the river.
+! Perbatasannya berpindah bersama sungai.
+? kata | The word "loop" in the passage refers to something that is
+@ 10
+= curved
+- empty
+- frozen
+- deep
+! "Loop" berarti lekukan.
+# Seni | Painting with Glass
+> For seven hundred years the makers of church windows had worked in the same way: they took clear or colored glass and painted faces, folds, and shadows on it.|Selama tujuh ratus tahun pembuat jendela gereja bekerja dengan cara yang sama: mengambil kaca bening atau berwarna dan melukis wajah, lipatan, dan bayangan di atasnya.
++ Louis Comfort Tiffany of New York thought that paint only dimmed the light.|Louis Comfort Tiffany dari New York berpendapat bahwa cat hanya meredupkan cahaya.
++ The picture, he said, should be in the glass itself.|Gambarnya, katanya, harus ada di dalam kaca itu sendiri.
+> His father owned the famous jewelry store, so he could afford to experiment.|Ayahnya memiliki toko perhiasan terkenal, jadi ia mampu bereksperimen.
++ In his furnaces on Long Island several colors were mixed while the glass was still liquid, and it was pulled, twisted, and folded until it looked like water, bark, or the wing of an angel.|Di tungkunya di Long Island beberapa warna dicampur saat kacanya masih cair, lalu ditarik, dipuntir, dan dilipat sampai mirip air, kulit pohon, atau sayap malaikat.
++ His workers kept some five thousand colors and kinds on the shelves.|Para pekerjanya menyimpan sekitar lima ribu warna dan jenis di rak.
++ For a sunset one of them would walk along with a paper pattern until she found the piece in which there already was a sunset.|Untuk gambar matahari terbenam, salah satu dari mereka menyusuri rak dengan pola kertas sampai menemukan potongan yang di dalamnya memang sudah ada matahari terbenam.
+> The pieces left over from windows were made into lamps.|Potongan sisa jendela dibuat menjadi lampu.
++ For a long time everyone assumed that Tiffany had designed them.|Lama sekali semua orang mengira Tiffany yang merancangnya.
++ In 2005, however, letters were discovered that a woman in his workshop, Clara Driscoll, had written to her family.|Namun pada tahun 2005 ditemukan surat-surat yang ditulis seorang perempuan di bengkelnya, Clara Driscoll, kepada keluarganya.
++ It was she who had thought of the dragonflies and the wisteria, and she directed a department of thirty-five young women, who had to leave when they married.|Dialah yang mencetuskan motif capung dan wisteria, dan ia memimpin bagian berisi tiga puluh lima perempuan muda, yang harus keluar begitu menikah.
+> Before he died in 1933, the fashion for plain white walls had made his work seem ridiculous.|Sebelum ia meninggal pada tahun 1933, mode dinding putih polos membuat karyanya tampak konyol.
++ Windows were broken up for the lead between the pieces, and lamps were thrown away.|Jendela-jendela dibongkar demi timah di antara potongannya, dan lampu-lampu dibuang.
++ One of those lamps was sold in 2018 for more than three million dollars.|Salah satu lampu itu terjual pada tahun 2018 seharga lebih dari tiga juta dolar.
+~ dimmed = meredupkan
+~ furnaces = tungku
+~ twisted = dipuntir
+~ pattern = pola
+~ dragonflies = capung
+~ ridiculous = konyol
+? ide | What is the main topic of the passage?
+@ 3,5,8
+= A new kind of art in glass
+- The history of church windows
+- The rise of a jewelry store
+- The working hours of women
+! Bacaan membahas seni kaca Tiffany.
+? hubung | Why didn't Tiffany want to paint on glass?
+@ 2
+= It would make the window less bright.
+- It would make the window too expensive.
+- It took his workers too much time.
+- It was not allowed in the churches.
+! Cat meredupkan cahaya.
+? hubung | Why was Tiffany able to try so many new methods?
+@ 4
+= His family was rich.
+- His teachers had been glassmakers.
+- He had bought an old church.
+- He did not pay his workers.
+! Ayahnya pemilik toko perhiasan terkenal.
+? rinci | When were the colors mixed?
+@ 5
+= Before the glass became hard
+- After the pieces had been cut
+- While the window was being built
+- When the paper pattern was ready
+! Saat kacanya masih cair.
+? simpul | What does the passage say about the piece of glass for a sunset?
+@ 7
+= Its natural colors looked like the evening sky.
+- It was painted by a woman in the workshop.
+- It was the most expensive piece on the shelf.
+- It had to be folded several times with care.
+! Dalam potongan itu memang sudah ada matahari terbenam.
+? rujuk | The word "them" in the phrase "had designed them" in the passage refers to
+@ 8,9
+= the lamps
+- the windows
+- the letters
+- the shelves
+! Lampu yang dikira rancangan Tiffany.
+? rinci | What was learned from the letters found in 2005?
+@ 10,11
+= Someone else had created famous designs.
+- Tiffany had sold his father's store.
+- The young women wanted to be married.
+- The lamps were made of cheap materials.
+! Clara Driscoll yang mencetuskan rancangannya.
+? hubung | Why were many of Tiffany's windows destroyed?
+@ 12,13
+= Tastes had changed.
+- They had become dangerous.
+- A fire broke out.
+- The churches were closed.
+! Mode dinding putih polos membuatnya tampak konyol.
+? kata | The word "assumed" in the passage is closest in meaning to
+@ 9
+= supposed
+- denied
+- forgot
+- proved
+! "Assumed" berarti mengira.
+? kata | The word "plain" in the passage is closest in meaning to
+@ 12
+= without decoration
+- made of wood
+- very high
+- quite dirty
+! "Plain" berarti polos.
+# Teknologi | The Tears of the Tree
+> When certain trees in the Amazon forest are cut, they weep a white juice.|Saat pohon tertentu di hutan Amazon disayat, pohon itu menangis mengeluarkan getah putih.
++ The peoples of Central and South America made balls, shoes, and bottles of it long before Columbus.|Bangsa-bangsa Amerika Tengah dan Selatan membuat bola, sepatu, dan botol darinya jauh sebelum Columbus.
++ An English chemist found in 1770 that it would rub out pencil marks, and so it was called rubber.|Seorang ahli kimia Inggris mendapati pada tahun 1770 bahwa bahan itu bisa menghapus bekas pensil, maka disebut rubber.
+> In the 1830s Americans went mad about raincoats and boots of rubber.|Pada tahun 1830-an orang Amerika tergila-gila pada jas hujan dan sepatu bot karet.
++ The madness ended with the first hot summer, when the goods melted into a bad-smelling glue; in winter they had become as hard as stone.|Kegilaan itu berakhir pada musim panas terik pertama, saat barangnya meleleh menjadi lem berbau busuk; pada musim dingin barangnya sekeras batu.
+> Charles Goodyear, a merchant who had lost everything, decided to cure the material.|Charles Goodyear, pedagang yang sudah kehilangan segalanya, memutuskan untuk menyembuhkan bahan itu.
++ He knew no chemistry, and he was often in prison because he owed money.|Ia tidak tahu kimia, dan sering masuk penjara karena berutang.
++ He mixed it with whatever he could find, salt, sugar, soup, and cheese, on the kitchen table, and sold his children's schoolbooks to continue.|Ia mencampurnya dengan apa saja yang ada, garam, gula, sup, dan keju, di meja dapur, dan menjual buku sekolah anaknya untuk meneruskan.
++ In 1839 a piece mixed with sulfur fell, it is said, on a hot stove.|Pada tahun 1839 sepotong karet bercampur belerang jatuh, katanya, ke tungku panas.
++ It did not melt but turned firm and springy, like leather that could stretch.|Karet itu tidak meleleh, melainkan menjadi kukuh dan lenting, seperti kulit yang bisa melar.
+> We now know that sulfur ties the long threads of the material together, so that they can be pulled apart but always spring back.|Sekarang kita tahu bahwa belerang mengikat benang-benang panjang bahan itu, sehingga bisa ditarik tetapi selalu kembali.
+> Goodyear spent the rest of his life defending his patent and died deep in debt.|Goodyear menghabiskan sisa hidupnya mempertahankan patennya dan meninggal dengan utang besar.
++ The tire company was named in his honor forty years later and has no other connection with him.|Perusahaan ban itu dinamai untuk menghormatinya empat puluh tahun kemudian dan tidak punya hubungan lain dengannya.
++ "Life should not be estimated by the standard of dollars and cents," he wrote.|"Hidup tidak seharusnya dinilai dengan ukuran dolar dan sen," tulisnya.
+~ weep = menangis
+~ melted = meleleh
+~ sulfur = belerang
+~ stretch = melar
+~ patent = hak paten
+~ debt = utang
+? ide | What is the main topic of the passage?
+@ 3,6,10
+= How rubber became a useful material
+- How trees are protected in the Amazon
+- How a merchant became very wealthy
+- How raincoats came into fashion again
+! Bacaan membahas karet sampai ditemukan cara mengeraskannya.
+? simpul | What does the title "The Tears of the Tree" refer to?
+@ 1
+= The juice that comes out of it
+- The rain that falls on its leaves
+- The sadness of the forest peoples
+- The holes made in it by insects
+! Getah putih yang keluar saat disayat.
+? hubung | How did rubber get its English name?
+@ 3
+= From one of its uses
+- From the name of a chemist
+- From an Amazonian language
+- From the sound that it makes
+! "Rub out" berarti menghapus.
+? hubung | Why did people stop buying rubber goods in the 1830s?
+@ 5
+= The goods could not stand heat or cold.
+- The goods were too heavy to wear.
+- The rubber trees had all been cut down.
+- The price of rubber had become too high.
+! Meleleh saat panas, sekeras batu saat dingin.
+? simpul | What does the passage suggest about Goodyear's experiments?
+@ 7,8
+= They were not based on scientific knowledge.
+- They were paid for by a chemical company.
+- They were carried out in a modern laboratory.
+- They were stopped at once by his children.
+! Ia tidak tahu kimia dan mencampur apa saja.
+? kecuali | All of the following are mentioned as things that Goodyear mixed with rubber EXCEPT
+@ 8,9
+= pepper
+- cheese
+- sulfur
+- sugar
+! Lada tidak disebut.
+? kata | The word "springy" in the passage refers to something that
+@ 10
+= returns to its shape
+- smells like flowers
+- melts in the sun
+- breaks very easily
+! "Springy" berarti lenting.
+? rujuk | The word "they" in the phrase "so that they can be pulled" in the passage refers to
+@ 11
+= the threads
+- the tires
+- the stoves
+- the scientists
+! Benang-benang panjang karet.
+? rinci | What does the author say about the tire company?
+@ 13
+= Goodyear had nothing to do with it.
+- Goodyear started it before he died.
+- It paid the debts of Goodyear's family.
+- It is older than Goodyear's discovery.
+! Dinamai empat puluh tahun kemudian, tanpa hubungan lain.
+? kata | The word "estimated" in the passage is closest in meaning to
+@ 14
+= judged
+- shortened
+- enjoyed
+- bought
+! "Estimated" berarti dinilai.
+`
+});

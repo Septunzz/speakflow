@@ -1336,7 +1336,7 @@
       stopSpeech, speakText, score: evaluatePronunciation, refresh
     });
     study = createLearn({
-      state, save: saveState, esc: escapeHtml, toast: showToast, player, exam: createExam(player.kit), goTab: showTab, name: () => (state.userName || "Dina").trim(), addRawXp, refresh,
+      state, save: saveState, esc: escapeHtml, toast: showToast, player, exam: createExam(player.kit, { learn: () => state.learn, save: saveState }), goTab: showTab, name: () => (state.userName || "Dina").trim(), addRawXp, refresh,
       talkDay: (n) => { showTab("aichat"); talk.openDay(n); },
       mission: (m) => { showTab("aichat"); talk.openMission(m); }
     });

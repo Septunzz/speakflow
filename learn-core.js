@@ -8,7 +8,9 @@ const LearnCore = (() => {
   const VOCAB_ = node ? require("./vocab.js") : VOCAB;
   const VERBS_ = node ? require("./verbs.js") : VERBS;
   const TOEFL_ = node ? require("./toefl.js") : TOEFL;
-  const READING_ = node ? require("./reading.js") : READING;
+  const READING_ = node ? (require("./reading-itp.js"), require("./reading.js")) : READING;
+  const ITP_ = node ? require("./itp.js") : ITP;
+  const BACAAN_ = node ? require("./bacaan.js") : BACAAN;
 
   // ---------- Bantuan ----------
   const shuffle = (list, rng = Math.random) => {
@@ -99,6 +101,46 @@ const LearnCore = (() => {
   const sentById = {};
   LESSONS.forEach((l) => l.sents.forEach((s, i) => { s.sid = `${l.id}:${i}`; sentById[s.sid] = s; }));
   [...BASIC, ...VERB_LIST].forEach((w) => { sentById[w.sid] = { en: w.ex, id: w.exId, alt: [], sid: w.sid }; });
+
+  // ---------- Bacaan santai ----------
+  const LEVELS = [null, "Mudah", "Sedang", "Menantang"];
+  const verbOf = {}; // dari bentuk apa pun kembali ke verb-nya: "stumbled" menjadi stumble
+  VERB_LIST.forEach((w) => Object.values(forms(w.en)).flat().forEach((f) => { verbOf[f] = verbOf[f] || w; }));
+  const READ_WORDS = []; // kosakata bacaan yang belum ada di materi lain, supaya bisa ikut diulang
+  /** en di tiap tanda: kata yang disimpan ke ulangan. Kosong kalau ejaannya sama dengan verb lain (mold, urge). */
+  const READS = BACAAN_.map((t, i) => ({
+    ...t, voice: i % 2 ? "m" : "f", size: t.lines.reduce((n, l) => n + l.en.split(/\s+/).length, 0),
+    lines: t.lines.map((l) => ({ ...l, marks: l.marks.map((m) => {
+      if (m.verb) { const w = m.lemma ? wordByEn[m.lemma] : verbOf[m.text.toLowerCase()]; return { ...m, word: w || null, en: w ? w.en : "" }; }
+      const old = wordByEn[m.text];
+      if (!old) { const w = { en: m.text, id: m.id, ex: l.en, exId: l.id, read: t.id, unit: t.id, sid: `b:${m.text}` }; READ_WORDS.push(w); wordByEn[w.en] = w; sentById[w.sid] = { en: w.ex, id: w.exId, alt: [], sid: w.sid }; }
+      return { ...m, word: null, en: old && old.verb ? "" : m.text };
+    }) }))
+  }));
+  const readById = Object.fromEntries(READS.map((t) => [t.id, t]));
+  /** Kata bergaris bawah di satu bacaan, masing-masing sekali. */
+  const readMarks = (t) => t.lines.flatMap((l) => l.marks).filter((m, i, all) => all.findIndex((x) => x.verb === m.verb && (x.en || x.text) === (m.en || m.text)) === i);
+  /** Yang belum selesai dibaca, lalu yang belum pernah dibaca sesudah bacaan terakhir. Kalau semua sudah, yang paling lama tidak dibaca. */
+  function nextRead(learn) {
+    if (learn.bacaAt && readById[learn.bacaAt.id]) return readById[learn.bacaAt.id];
+    const at = (t) => (learn.baca[t.id] ? learn.baca[t.id].at : 0);
+    const last = READS.reduce((k, t, i) => (at(t) && (k < 0 || at(t) > at(READS[k])) ? i : k), -1);
+    return [...READS.slice(last + 1), ...READS.slice(0, last + 1)].find((t) => !at(t)) || [...READS].sort((a, b) => at(a) - at(b))[0];
+  }
+  /** true kalau ini pertama kalinya bacaan itu selesai. speed: kata per menit, 0 kalau tidak dihitung. */
+  function finishRead(learn, id, { speed = 0, now = Date.now(), today = dayKey() } = {}) {
+    const was = learn.baca[id];
+    learn.baca[id] = { n: (was ? was.n : 0) + 1, at: now, speed };
+    if (learn.bacaAt && learn.bacaAt.id === id) learn.bacaAt = null;
+    count(learn, "baca", 1, today);
+    return !was;
+  }
+  /** Kecepatan yang tidak masuk akal (halaman ditinggal, atau hanya digulir) tidak dicatat. */
+  const readSpeed = (size, ms) => { const n = Math.round(size / (ms / 60000)); return n >= 25 && n <= 400 ? n : 0; };
+  /** Kata dari bacaan masuk ulangan, tetapi tidak dihitung sebagai verb harian. */
+  function keepWord(learn, en, now = Date.now()) { if (!en || !wordByEn[en] || learn.words[en]) return false; learn.words[en] = { s: 1, due: now + WAIT[1], n: 0, miss: 0 }; return true; }
+  /** Batal menyimpan. Kata yang sudah pernah diulang atau dipelajari di menu Verb tetap ada. */
+  function dropWord(learn, en) { const w = learn.words[en]; if (!w || w.n || learn.vocab[en] || learn.basic[en]) return false; delete learn.words[en]; return true; }
 
   function distance(a, b) {
     const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...new Array(b.length).fill(0)]);
@@ -193,7 +235,7 @@ const LearnCore = (() => {
         }
         return out;
       }
-      const from = w.pack === undefined ? seen : BASIC;
+      const from = w.read ? READ_WORDS : w.pack === undefined ? seen : BASIC;
       for (const x of [...shuffle(from.filter((v) => v.unit === w.unit), rng), ...shuffle(from.filter((v) => v.unit !== w.unit), rng)]) {
         if (out.length >= n) break;
         if (x.en !== w.en && x.id !== w.id && !out.some((o) => o[field] === x[field])) out.push(x);
@@ -204,7 +246,7 @@ const LearnCore = (() => {
     const poolWords = (s) => {
       const sid = s.sid || "";
       const w = wordByEn[sid.slice(2)];
-      const from = /^k:/.test(sid) ? VERBS_[w.topic] : /^v:/.test(sid) ? VOCAB_.find((p) => p.words.some((x) => x.en === sid.slice(2))) : lessonById[sid.split(":")[0]] || LESSONS[0];
+      const from = /^k:/.test(sid) ? VERBS_[w.topic] : /^v:/.test(sid) ? VOCAB_.find((p) => p.words.some((x) => x.en === sid.slice(2))) : /^b:/.test(sid) ? { words: READ_WORDS.filter((x) => x.read === w.read) } : lessonById[sid.split(":")[0]] || LESSONS[0];
       return from.words.map((x) => x.en);
     };
     const choice = (kind, w, field, pic) => {
@@ -216,7 +258,7 @@ const LearnCore = (() => {
       pickEn: (w, pic) => choice("pickEn", w, "en", pic),
       pickId: (w) => choice("pickId", w, "id"),
       hearWord: (w) => choice("hearWord", w, "en"),
-      typeWord: (w) => ({ kind: "typeWord", word: w, en: w.en, id: w.id, say: w.en, refs: [w.en], hint: w.verb ? `Diawali huruf ${w.en[0]}, ${w.en.includes(" ") ? `${w.en.split(" ").length} kata` : `${w.en.length} huruf`}` : "" }),
+      typeWord: (w) => ({ kind: "typeWord", word: w, en: w.en, id: w.id, say: w.en, refs: [w.en], hint: w.verb || w.read ? `Diawali huruf ${w.en[0]}, ${w.en.includes(" ") ? `${w.en.split(" ").length} kata` : `${w.en.length} huruf`}` : "" }),
       /** Arti yang paling dekat, dalam bahasa Inggris seperti di TOEFL. */
       syn: (w) => {
         const right = w.syn[Math.floor(rng() * w.syn.length)];
@@ -350,11 +392,11 @@ const LearnCore = (() => {
     const words1 = left.map((x, i) => {
       const s = power(x);
       if (x.verb) return s >= 3 ? [b.typeWord, b.form, b.wordGap][i % 3](x) : s === 2 ? [b.wordGap, b.syn, b.typeWord][i % 3](x) : [b.pickId, b.syn, b.wordGap, b.hearWord][i % 4](x);
-      return x.pack !== undefined && i % 3 === 2 ? b.wordGap(x) : [b.typeWord, b.hearWord, b.pickEn][i % 3](x);
+      return (x.pack !== undefined || x.read) && i % 3 === 2 ? b.wordGap(x) : [b.typeWord, b.hearWord, b.pickEn][i % 3](x);
     });
     const pending = pendingFixes(learn, fixes).slice(0, 3).map((f) => b.fix(f));
     const wrong = shuffle(learn.mistakes.filter((m) => sentById[m]), rng).slice(0, 4).map((m, i) => [b.build, b.hearBuild, b.speak, b.type][i % 4](sentById[m]));
-    const course = shuffle(mine.filter((x) => x.pack === undefined && !x.verb).flatMap((x) => lessonById[x.lesson].sents.filter((s) => key(s.en).includes(x.key) && !learn.mistakes.includes(s.sid)).slice(0, 1)), rng).slice(0, 2).map((s, i) => [b.speak, b.hearBuild][i](s));
+    const course = shuffle(mine.filter((x) => x.pack === undefined && !x.verb && !x.read).flatMap((x) => lessonById[x.lesson].sents.filter((s) => key(s.en).includes(x.key) && !learn.mistakes.includes(s.sid)).slice(0, 1)), rng).slice(0, 2).map((s, i) => [b.speak, b.hearBuild][i](s));
     const rest = [...pending, ...wrong, ...course, ...words1].slice(0, size - pairs.length);
     return adapt([...pairs, ...shuffle(rest, rng)], b, o);
   }
@@ -439,15 +481,15 @@ const LearnCore = (() => {
   const GROUP = Object.fromEntries(SKILLS.flatMap((k) => BANK[k].groups).map((g) => [g.id, g]));
   const qCount = (groups) => groups.reduce((n, g) => n + g.qs.length, 0);
   const QCOUNT = (s) => qCount(s.groups);
-  /** Pilihan diacak setiap kali, supaya yang diingat jawabannya, bukan hurufnya. Soal lengkapi kata tidak punya pilihan. */
-  const prepGroups = (groups, rng = Math.random) => groups.map((g) => ({ ...g, qs: g.qs.map((q) => { if (!q.wrong) return { ...q }; const options = shuffle([q.right, ...q.wrong], rng); return { ...q, options, answer: options.indexOf(q.right) }; }) }));
+  /** Pilihan diacak setiap kali, supaya yang diingat jawabannya, bukan hurufnya. */
+  const prepGroups = (groups, rng = Math.random) => groups.map((g) => ({ ...g, qs: g.qs.map((q) => { const options = shuffle([q.right, ...q.wrong], rng); return { ...q, options, answer: options.indexOf(q.right) }; }) }));
   /** Perkiraan skor ITP dari 50 soal. ETS tidak menerbitkan tabelnya dan tiap paket berbeda, jadi yang ditampilkan rentangnya. Batas levelnya dari ETS. */
-  const ITP = {
+  const SCALE = {
     listen: { max: 68, cefr: [[62, "C1"], [55, "B2"], [46, "B1"], [38, "A2"]], scale: [31, 31, 31, 31, 31, 31, 31, 31, 32, 32, 33, 35, 37, 38, 39, 41, 41, 42, 43, 44, 45, 45, 46, 47, 47, 48, 48, 49, 49, 50, 51, 51, 52, 52, 53, 54, 54, 55, 56, 57, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68] },
     read: { max: 67, cefr: [[60, "C1"], [55, "B2"], [41, "B1"], [33, "A2"]], scale: [31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 32, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 43, 44, 45, 46, 46, 47, 48, 48, 49, 50, 51, 52, 52, 53, 54, 54, 55, 56, 57, 58, 59, 60, 61, 63, 65, 66, 67] }
   };
   function itpScore(right, skill = "listen") {
-    const { max, cefr, scale } = ITP[skill];
+    const { max, cefr, scale } = SCALE[skill];
     const s = scale[Math.max(0, Math.min(50, right))];
     return { score: s, low: Math.max(31, s - 3), high: Math.min(max, s + 3), max, level: (cefr.find(([n]) => s >= n) || [0, "di bawah A2"])[1] };
   }
@@ -471,26 +513,55 @@ const LearnCore = (() => {
     });
     return ids.filter((q) => answers[q]).length;
   }
-  function saveTest(learn, id, answers, today = dayKey()) {
-    const right = saveAnswers(learn, answers, today);
+  /** Hasil satu simulasi. Untuk paket ITP disimpan juga pilihan tiap soal (0 = benar, 1 sampai 3 = pengecoh ke berapa, - = kosong) dan hitungan per jenis soal, karena paketnya baru dimuat saat dibuka. */
+  function saveTest(learn, id, answers, today = dayKey(), { said = null, kinds = null } = {}) {
+    const itp = ITP_.where(id);
+    let right;
+    if (itp) {
+      const n = Object.keys(answers).length;
+      right = Object.values(answers).filter(Boolean).length;
+      count(learn, `${itp.skill}q`, n, today); count(learn, itp.skill, right, today); learn.totals[itp.skill] += right;
+    } else right = saveAnswers(learn, answers, today);
     const old = learn.toefl[id];
-    learn.toefl[id] = { best: Math.max(right, old ? old.best : 0), of: Object.keys(answers).length, last: right, n: (old ? old.n : 0) + 1, at: today };
+    learn.toefl[id] = { best: Math.max(right, old ? old.best : 0), of: Object.keys(answers).length, last: right, n: (old ? old.n : 0) + 1, at: today, ...(said && { said }), ...(kinds && { kinds }) };
     return right;
   }
-  /** Hanya soal yang jawaban terakhirnya salah, lengkap dengan rekaman atau bacaannya. Lengkapi kata diulang satu paragraf penuh. */
-  const missGroups = (learn, skill) => BANK[skill].groups.map((g) => (g.kind === "kata" ? g : { ...g, qs: g.qs.filter((q) => learn.ans[q.id] === 0) })).filter((g) => g.qs.some((q) => learn.ans[q.id] === 0));
-  const missCount = (learn, skill) => missGroups(learn, skill).reduce((n, g) => n + g.qs.filter((q) => learn.ans[q.id] === 0).length, 0);
+  /** Hanya soal yang jawaban terakhirnya salah, lengkap dengan rekaman atau bacaannya. */
+  const missGroups = (learn, skill) => BANK[skill].groups.map((g) => ({ ...g, qs: g.qs.filter((q) => learn.ans[q.id] === 0) })).filter((g) => g.qs.length);
+  const missCount = (learn, skill) => qCount(missGroups(learn, skill));
+
+  // ---------- Paket ITP ----------
+  const PACKS = Array.from({ length: ITP_.TOTAL }, (_, i) => i + 1);
+  /** Paket berikutnya yang belum dikerjakan. Kalau semua sudah: yang nilai terakhirnya paling rendah. */
+  function nextPack(learn, skill) {
+    const r = (n) => learn.toefl[ITP_.idOf(skill, n)];
+    return PACKS.find((n) => !r(n)) || [...PACKS].sort((a, b) => r(a).last - r(b).last)[0];
+  }
+  const packsDone = (learn, skill) => PACKS.filter((n) => learn.toefl[ITP_.idOf(skill, n)]).length;
+  /** Jawaban terakhir sebuah paket untuk dibahas lagi: { q, g, ok, said }. Hasil lama yang belum menyimpan pilihannya dibaca dari jawaban per soal. */
+  function packReview(learn, test) {
+    const r = learn.toefl[test.id];
+    if (!r) return [];
+    const all = test.groups.flatMap((g) => g.qs.map((q) => ({ g, q })));
+    const known = r.said && r.said.length === all.length;
+    return all.map(({ g, q }, i) => {
+      const c = known ? r.said[i] : null;
+      if (!known) return { g, q, ok: learn.ans[q.id] !== 0, said: null };
+      return { g, q, ok: c === "0", said: c === "0" ? q.right : c === "-" ? "" : q.wrong[+c - 1] };
+    });
+  }
+  const packWrong = (learn, test) => { const bad = new Set(packReview(learn, test).filter((x) => !x.ok).map((x) => x.q.id)); return test.groups.map((g) => ({ ...g, qs: g.qs.filter((q) => bad.has(q.id)) })).filter((g) => g.qs.length); };
 
   // ---------- 15 soal per hari ----------
   const DRILL = 15;
-  // Listening: 5 respons, 4 percakapan pendek, 1 pengumuman (2 soal), 1 percakapan panjang atau kuliah (4 soal). Reading: 5 kata, 2 + 3 soal sehari-hari, 5 soal akademik.
-  // Isinya: bagian, berapa rekaman atau bacaan, dan (kalau perlu) berapa soal per bacaan.
-  const RECIPE = { listen: [[["respons"], 5], [["pendek"], 4], [["umum"], 1], [["panjang", "kuliah"], 1]], read: [[["kata"], 1], [["harian"], 1, 2], [["harian"], 1, 3], [["akademik"], 1]] };
+  // Listening: 5 respons, 4 percakapan pendek, 1 pengumuman (2 soal), 1 percakapan panjang atau kuliah (4 soal). Reading: satu bacaan sepanjang ITP (10 soal) dan satu bacaan akademik sekitar 200 kata (5 soal).
+  // Isinya: bagian, dan berapa rekaman atau bacaan.
+  const RECIPE = { listen: [[["respons"], 5], [["pendek"], 4], [["umum"], 1], [["panjang", "kuliah"], 1]], read: [[["utuh"], 1], [["akademik"], 1]] };
   /** Yang belum pernah dikerjakan dulu. Kalau sudah habis: yang banyak salahnya, lalu yang paling lama tidak disentuh. */
   function pickDrill(learn, skill, skip = []) {
-    return RECIPE[skill].flatMap(([kinds, n, size]) => {
+    return RECIPE[skill].flatMap(([kinds, n]) => {
       const lists = kinds.map((k) => BANK[skill].parts.find((p) => p.id === k).sets.flatMap((s) => s.groups));
-      const all = Array.from({ length: Math.max(...lists.map((x) => x.length)) }, (_, i) => lists.map((x) => x[i])).flat().filter((g) => g && !skip.includes(g.id) && (!size || g.qs.length === size));
+      const all = Array.from({ length: Math.max(...lists.map((x) => x.length)) }, (_, i) => lists.map((x) => x[i])).flat().filter((g) => g && !skip.includes(g.id));
       const fresh = all.filter((g) => !g.qs.every((q) => q.id in learn.ans));
       const wrong = (g) => g.qs.filter((q) => !learn.ans[q.id]).length;
       const old = all.filter((g) => !fresh.includes(g)).sort((a, b) => wrong(b) - wrong(a) || (learn.seen[a.id] || "").localeCompare(learn.seen[b.id] || ""));
@@ -597,7 +668,7 @@ const LearnCore = (() => {
   const blank = () => ({
     v: 3, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, ans: {}, seen: {}, drill: null, mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
     hearts: 5, heartsAt: 0, useHearts: false, sfx: true, claimed: {}, badges: {}, aiStories: [], pairs: {}, totals: { speak: 0, listen: 0, read: 0, perfect: 0, review: 0, sessions: 0 },
-    speak: { steps: {}, reports: [], cards: {}, hard: {} }
+    speak: { steps: {}, reports: [], cards: {}, hard: {} }, baca: {}, bacaAt: null, bacaSize: 1, coret: {}, simAt: null
   });
   function withDefaults(l) {
     const d = blank();
@@ -614,7 +685,7 @@ const LearnCore = (() => {
       const miss = new Set(l.toeflMiss || []);
       Object.entries(l.toefl || {}).filter(([id]) => SETS[id]).forEach(([id]) => SETS[id].groups.forEach((g) => g.qs.forEach((q) => { out.ans[q.id] = miss.has(q.id) ? 0 : 1; })));
       miss.forEach((q) => { if (skillOf(q)) out.ans[q] = 0; });
-      out.toefl = Object.fromEntries(Object.entries(l.toefl || {}).filter(([id]) => SKILLS.some((k) => BANK[k].tests.some((t) => t.id === id))));
+      out.toefl = Object.fromEntries(Object.entries(l.toefl || {}).filter(([id]) => ITP_.where(id) || SKILLS.some((k) => BANK[k].tests.some((t) => t.id === id))));
       out.v = 3;
     }
     delete out.toeflMiss;
@@ -738,6 +809,7 @@ const LearnCore = (() => {
     { id: "ingat", name: "Kata yang sudah melekat", unit: "kata", tiers: [20, 100, 300, 900], value: strong },
     { id: "telinga", name: "Soal listening benar", unit: "soal", tiers: [25, 100, 300, 1000], value: (l) => l.totals.listen },
     { id: "baca", name: "Soal reading benar", unit: "soal", tiers: [25, 100, 300, 1000], value: (l) => l.totals.read },
+    { id: "santai", name: "Bacaan selesai dibaca", unit: "bacaan", tiers: [3, 10, 20, 40], value: (l) => Object.keys(l.baca).length },
     { id: "mulut", name: "Kalimat diucapkan", unit: "kalimat", tiers: [10, 50, 200, 500], value: (l) => l.totals.speak },
     { id: "rajin", name: "Pelajaran dasar", unit: "pelajaran", tiers: [1, 10, 24, 48], value: (l) => LESSONS.filter((x) => l.done[x.id]).length }
   ];
@@ -761,7 +833,8 @@ const LearnCore = (() => {
     forms, usedForm, v23, clash, isIrregular,
     builder, makeLesson, makeExam, makeReview, makeVerbs, makeVerbTest, makeVocab, makeDictation, makeStoryDrill, makePairs, makeNumbers, numberSays, gradeNumber,
     vocabToday, setVocabGoal, moreVocab, learnVocab, GOALS, basicTheme, learnBasic,
-    BANK, SETS, GROUP, QCOUNT, qCount, prepGroups, itpScore, setStat, saveAnswers, saveTest, missGroups, missCount, drillToday, moreDrill, DRILL, findWord, askedAt,
+    BANK, SETS, GROUP, QCOUNT, qCount, prepGroups, itpScore, setStat, saveAnswers, saveTest, PACKS, nextPack, packsDone, packReview, packWrong, missGroups, missCount, drillToday, moreDrill, DRILL, findWord, askedAt,
+    READS, READ_WORDS, LEVELS, readById, readMarks, nextRead, finishRead, readSpeed, keepWord, dropWord,
     blank, withDefaults, dayKey, shift, count, streak, rollStreak, markWord, dueWords, pendingFixes, record, strong,
     hearts, loseHeart, FULL, HEART_MS, map, passExam, quests, claim, REWARD, VOICE, badges, newBadges
   };

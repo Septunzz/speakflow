@@ -1,0 +1,458 @@
+ITP.add(17, "read", {
+r: `
+# Biologi | The Giant Grass
+> Bamboo looks like a tree, but it is a grass, a relative of wheat and of the lawn.|Bambu terlihat seperti pohon, tetapi sebenarnya rumput, kerabat gandum dan rumput halaman.
++ No plant grows faster.|Tidak ada tumbuhan yang tumbuh lebih cepat.
++ Some kinds have been measured at ninety centimeters in a single day, a speed that can almost be seen.|Beberapa jenis pernah diukur tumbuh sembilan puluh sentimeter dalam sehari, kecepatan yang hampir bisa dilihat mata.
+> It can do this because it does not have to make many new cells.|Bambu bisa begitu karena tidak perlu membuat banyak sel baru.
++ A young shoot comes out of the ground as thick as it will ever be, with all its joints already formed, folded together like a telescope.|Tunas mudanya keluar dari tanah sudah setebal ukuran akhirnya, dengan semua ruasnya sudah terbentuk, terlipat seperti teropong.
++ It has only to fill the cells with water and stretch.|Ia tinggal mengisi sel-selnya dengan air dan memanjang.
++ The energy comes from older stems, for a whole forest may be a single plant joined underground.|Energinya datang dari batang yang lebih tua, karena seluruh hutan bisa jadi satu tumbuhan yang tersambung di bawah tanah.
+> Its flowering is stranger still.|Cara berbunganya lebih aneh lagi.
++ Many kinds bloom only once in a long life, some of them after exactly 120 years, and then die.|Banyak jenis berbunga hanya sekali dalam hidup yang panjang, sebagian tepat setelah 120 tahun, lalu mati.
++ Plants that came from the same parent bloom in the same season even if they have been carried to different continents.|Tumbuhan yang berasal dari induk yang sama berbunga pada musim yang sama walaupun sudah dibawa ke benua yang berbeda.
++ How they count the years is not understood.|Bagaimana mereka menghitung tahunnya belum dipahami.
++ The seeds fall in such quantities that rats, which multiply on this feast, later invade the villages, and in parts of India the flowering of the bamboo is feared as a sign of famine.|Bijinya jatuh begitu banyak sehingga tikus, yang berkembang biak karena pesta makan ini, kemudian menyerbu desa-desa, dan di beberapa daerah India berbunganya bambu ditakuti sebagai tanda kelaparan.
+> People have found hundreds of uses for the plant.|Manusia sudah menemukan ratusan kegunaan tumbuhan ini.
++ Its hollow stem is light and, weight for weight, stronger than many kinds of steel when it is pulled.|Batangnya yang berongga ringan dan, untuk berat yang sama, lebih kuat daripada banyak jenis baja saat ditarik.
++ Houses, bridges, paper, and flutes are made of it, and in Hong Kong workers still climb bamboo frames to build towers of glass.|Rumah, jembatan, kertas, dan seruling dibuat darinya, dan di Hong Kong para pekerja masih memanjat rangka bambu untuk membangun menara kaca.
+~ lawn = halaman rumput
+~ shoot = tunas
+~ joints = ruas
+~ stems = batang
+~ famine = kelaparan
+~ flutes = seruling
+? ide | What is the main topic of the passage?
+@ 1,2,8,13
+= The unusual features of bamboo
+- The building of towers in Asia
+- The causes of hunger in India
+- The differences among grasses
+! Bacaan membahas pertumbuhan, pembungaan, dan kegunaan bambu.
+? tujuan | Why does the author mention wheat?
+@ 1
+= To name a plant related to bamboo
+- To compare the prices of two crops
+- To explain what the villagers eat
+- To give an example of a tall plant
+! Bambu adalah rumput, sekerabat dengan gandum.
+? hubung | Why can bamboo grow so fast?
+@ 4,5,6
+= Its cells need only to become longer.
+- It receives more sunlight than trees.
+- It makes many new cells every hour.
+- Its roots reach deep into the ground.
+! Selnya sudah terbentuk, tinggal diisi air dan memanjang.
+? kata | The word "shoot" in the passage is closest in meaning to
+@ 5
+= new growth
+- dry leaf
+- sharp point
+- sudden noise
+! "Shoot" di sini berarti tunas.
+? rinci | Where does a young bamboo get its energy?
+@ 7
+= From other parts of the same plant
+- From the bodies of dead animals
+- From the seeds that surround it
+- From the heat of the ground
+! Batang yang lebih tua mengirim energi lewat bawah tanah.
+? rujuk | The word "they" in the phrase "How they count" in the passage refers to
+@ 10,11
+= the plants
+- scientists
+- the seasons
+- the continents
+! Tumbuhan bambulah yang "menghitung" tahunnya.
+? simpul | What is surprising about the flowering of bamboo?
+@ 10
+= Related plants bloom together though they are far apart.
+- The flowers appear every year in a different color.
+- The plants bloom only when there are no rats.
+- The seeds take 120 years to fall.
+! Berbunga pada musim yang sama walaupun beda benua.
+? hubung | Why is the flowering feared in parts of India?
+@ 12
+= Rats become numerous and attack food supplies.
+- The falling seeds are poisonous to children.
+- The dead plants often cause large fires.
+- Workers can no longer find any bamboo.
+! Tikus berkembang biak lalu menyerbu desa.
+? kecuali | All of the following are mentioned as being made from bamboo EXCEPT
+@ 15
+= clothes
+- bridges
+- paper
+- musical instruments
+! Pakaian tidak disebut.
+? kata | The word "hollow" in the passage is closest in meaning to
+@ 14
+= empty inside
+- easily bent
+- very smooth
+- green in color
+! "Hollow" berarti berongga.
+# Sejarah Amerika | Oil from the Sea
+> Before there was petroleum there was the whale.|Sebelum ada minyak bumi, ada paus.
++ In 1850 the lamps of Boston and London burned its oil, the machines of the new factories ran on it, and the best candles were made of a wax found in the head of the sperm whale.|Pada tahun 1850 lampu di Boston dan London membakar minyaknya, mesin pabrik-pabrik baru dilumasi dengannya, dan lilin terbaik dibuat dari bahan lilin di kepala paus sperma.
+> The center of the trade was New Bedford, Massachusetts, said to be the richest town in the country for its size.|Pusat perdagangannya adalah New Bedford, Massachusetts, yang konon kota terkaya di negeri itu untuk ukurannya.
++ More than three hundred ships sailed from there, and a voyage might last four years, for the animals near the coast had long been killed.|Lebih dari tiga ratus kapal berlayar dari sana, dan satu pelayaran bisa berlangsung empat tahun, karena paus di dekat pantai sudah lama habis dibunuh.
+> When the lookout shouted "There she blows!" six men jumped into each small boat and rowed until they could touch the whale.|Saat pengintai berteriak "Itu dia menyembur!", enam orang melompat ke setiap perahu kecil dan mendayung sampai bisa menyentuh pausnya.
++ An iron spear on a rope was thrown.|Sebuah tombak besi bertali dilemparkan.
++ The wounded animal might then pull the boat over the waves for hours at a speed that no one on land had known, which sailors called a "Nantucket sleigh ride."|Hewan yang terluka itu lalu bisa menarik perahu di atas ombak berjam-jam dengan kecepatan yang tidak pernah dialami siapa pun di darat, yang disebut pelaut "naik kereta luncur Nantucket".
++ The oil was boiled out on deck in great iron pots, and the smoke could be smelled before the ship could be seen.|Minyaknya direbus di geladak dalam periuk besi besar, dan asapnya sudah tercium sebelum kapalnya terlihat.
+> The crews were among the most mixed in the world: farm boys, escaped slaves, and islanders from the Pacific lived together in a space no larger than a kitchen.|Awaknya termasuk yang paling beragam di dunia: anak petani, budak pelarian, dan penduduk pulau Pasifik hidup bersama di ruang yang tidak lebih besar dari dapur.
++ They were paid with a share of the profit, and after four years an ordinary sailor sometimes found that he owed the ship money for his shirts.|Mereka dibayar dengan bagian dari keuntungan, dan setelah empat tahun seorang pelaut biasa kadang mendapati bahwa ia berutang kepada kapal untuk bajunya.
+> In 1859 oil was struck in the ground at Titusville, Pennsylvania.|Pada tahun 1859 minyak ditemukan di dalam tanah di Titusville, Pennsylvania.
++ Kerosene was cheaper and came without a chase, and the old ships were left to rot at their docks.|Minyak tanah lebih murah dan datang tanpa pengejaran, dan kapal-kapal tua dibiarkan membusuk di dermaga.
+~ wax = bahan lilin
+~ voyage = pelayaran
+~ lookout = pengintai
+~ spear = tombak
+~ profit = keuntungan
+~ rot = membusuk
+? ide | What does the passage mainly discuss?
+@ 1,3,11
+= An industry that no longer exists
+- The first oil well in Pennsylvania
+- The life of whales near the coast
+- The invention of the candle
+! Bacaan membahas industri perburuan paus yang sudah hilang.
+? kecuali | All of the following are mentioned as uses of whale products EXCEPT
+@ 2
+= food
+- light
+- candles
+- the care of machines
+! Makanan tidak disebut.
+? hubung | Why did the voyages last so long?
+@ 4
+= There were no whales left close to land.
+- The ships were too heavy to sail fast.
+- The sailors stopped at many islands.
+- The oil had to be sold in London.
+! Paus di dekat pantai sudah habis.
+? rinci | How did the men catch a whale?
+@ 5,6
+= They came very close to it in small boats.
+- They waited until it swam to the beach.
+- They shot it from the deck of the ship.
+- They drove it into a narrow river.
+! Mereka mendayung sampai bisa menyentuhnya lalu melempar tombak.
+? tujuan | What does the author describe by the words "Nantucket sleigh ride"?
+@ 7
+= A boat pulled by a whale
+- A game played on the ice
+- A trip home to the family
+- A way of carrying oil
+! Paus yang terluka menarik perahu berjam-jam.
+? kata | The word "profit" in the passage is closest in meaning to
+@ 10
+= money gained
+- food supply
+- hard work
+- free time
+! "Profit" berarti keuntungan.
+? simpul | What does the passage suggest about ordinary sailors?
+@ 10
+= They often earned very little.
+- They were seldom allowed to go home.
+- They became rich after one voyage.
+- They came mostly from London.
+! Setelah empat tahun, ada yang malah berutang.
+? rujuk | The word "its" in the phrase "burned its oil" in the passage refers to
+@ 1,2
+= the whale
+- Boston
+- petroleum
+- the lamp
+! Yang dibakar adalah minyak paus.
+? kata | The word "struck" in the passage is closest in meaning to
+@ 11
+= found
+- burned
+- stolen
+- needed
+! "Oil was struck" berarti minyak ditemukan.
+? hubung | Why did the whaling trade end?
+@ 12
+= A cheaper product replaced whale oil.
+- Laws were passed to protect whales.
+- The ships were destroyed in a storm.
+- Sailors refused to work any longer.
+! Minyak tanah lebih murah.
+# Ilmu bumi | Born in the Dark
+> The diamond in a ring is probably the oldest thing its owner will ever touch.|Berlian di sebuah cincin mungkin benda tertua yang pernah disentuh pemiliknya.
++ Many are more than two billion years old, older than any animal or plant and nearly half as old as the Earth.|Banyak yang berumur lebih dari dua miliar tahun, lebih tua daripada hewan atau tumbuhan mana pun dan hampir separuh umur Bumi.
+> A diamond is made of carbon, the same element that forms the soft black writing in a pencil.|Berlian terbuat dari karbon, unsur yang sama yang membentuk isi pensil yang hitam dan lunak.
++ The difference lies in the arrangement.|Bedanya terletak pada susunannya.
++ In a pencil the atoms lie in sheets that slide over one another; in a diamond each atom is tied to four others in every direction, and this makes it the hardest natural material known.|Di dalam pensil, atomnya tersusun dalam lembaran yang saling menggeser; di dalam berlian, setiap atom terikat pada empat atom lain ke segala arah, dan ini menjadikannya bahan alami terkeras yang diketahui.
+> To force carbon into this form, great heat and pressure are needed, such as exist only 150 kilometers or more below the surface.|Untuk memaksa karbon menjadi bentuk ini, dibutuhkan panas dan tekanan besar, yang hanya ada di kedalaman 150 kilometer atau lebih.
++ How, then, do diamonds reach us?|Lalu, bagaimana berlian sampai kepada kita?
++ They are carried up by a rare kind of volcano that rises from a very great depth and breaks through the ground at the speed of a car or even faster.|Berlian dibawa naik oleh sejenis gunung berapi langka yang naik dari kedalaman yang sangat besar dan menembus tanah secepat mobil atau bahkan lebih cepat.
++ The speed is essential: if they rose slowly, the stones would turn into the stuff of pencils on the way.|Kecepatannya penting: kalau naik perlahan, batu itu akan berubah menjadi isi pensil di perjalanan.
+> In 1866 a boy in South Africa picked up a shiny pebble near a river, and his sister used it as a toy.|Pada tahun 1866 seorang anak di Afrika Selatan memungut kerikil mengilap di dekat sungai, dan adiknya memakainya sebagai mainan.
++ It proved to be a diamond, and within five years thousands of men were digging at Kimberley, where, with picks and shovels, they made a hole more than two hundred meters deep.|Ternyata itu berlian, dan dalam lima tahun ribuan orang menggali di Kimberley, tempat mereka, dengan beliung dan sekop, membuat lubang sedalam lebih dari dua ratus meter.
+> Most diamonds, however, never see a ring.|Namun, sebagian besar berlian tidak pernah menjadi cincin.
++ They are too small or too gray, and they end up on the edges of saws and drills.|Berlian itu terlalu kecil atau terlalu kelabu, dan akhirnya dipasang di tepi gergaji dan bor.
+~ element = unsur
+~ arrangement = susunan
+~ pressure = tekanan
+~ essential = penting sekali
+~ picks = beliung
+~ saws = gergaji
+? ide | What is the main topic of the passage?
+@ 1,6,8
+= The formation and discovery of diamonds
+- The best way of cutting a precious stone
+- The history of a volcano in South Africa
+- The making of pencils from soft carbon
+! Bacaan membahas asal berlian dan penemuannya.
+? simpul | What can be inferred from the first paragraph?
+@ 1,2
+= Diamonds existed before there was life on land.
+- Old rings are worth more than new ones.
+- The Earth is about two billion years old.
+- Diamonds were once parts of ancient plants.
+! Umurnya lebih tua daripada hewan atau tumbuhan mana pun.
+? hubung | What makes a diamond different from the carbon in a pencil?
+@ 4,5
+= The way in which its atoms are arranged
+- The number of elements that it contains
+- The place where it is found
+- The age of its atoms
+! Unsurnya sama, susunan atomnya yang berbeda.
+? kata | The word "tied" in the passage is closest in meaning to
+@ 5
+= joined
+- added
+- equal
+- similar
+! "Tied to four others" berarti terikat.
+? rinci | What conditions are necessary to form diamonds?
+@ 6
+= High temperature and pressure
+- Cold water and thick mud
+- Strong light and dry air
+- Fast movement near the surface
+! "Great heat and pressure are needed."
+? hubung | What would happen if diamonds came up slowly?
+@ 9
+= They would become a different material.
+- They would become much larger.
+- They would break into small pieces.
+- They would stay below the ground.
+! Berubah menjadi bahan isi pensil.
+? kata | The word "essential" in the passage is closest in meaning to
+@ 9
+= necessary
+- dangerous
+- surprising
+- constant
+! "Essential" berarti sangat perlu.
+? rujuk | The word "it" in the phrase "his sister used it as a toy" in the passage refers to
+@ 10
+= a pebble
+- a river
+- a ring
+- a hole
+! Kerikil mengilap itulah yang dijadikan mainan.
+? rinci | What happened at Kimberley?
+@ 11
+= Many people came to look for diamonds.
+- A volcano destroyed a large mine.
+- A boy lost his valuable ring.
+- Machines were used to dig a deep hole.
+! Ribuan orang menggali dengan beliung dan sekop.
+? rinci | What are most diamonds used for?
+@ 12,13
+= Cutting tools
+- Children's toys
+- Wedding rings
+- Writing instruments
+! Dipasang di tepi gergaji dan bor.
+# Sastra | A Name from the River
+> The boy who would become Mark Twain grew up in Hannibal, Missouri, a sleepy town that woke up twice a day, when the steamboats came.|Anak yang kelak menjadi Mark Twain tumbuh di Hannibal, Missouri, kota mengantuk yang terjaga dua kali sehari, saat kapal uap datang.
++ His real name was Samuel Clemens.|Nama aslinya Samuel Clemens.
++ His father died when he was eleven, and he left school to learn printing.|Ayahnya meninggal saat ia berumur sebelas, dan ia berhenti sekolah untuk belajar percetakan.
+> At twenty-one he persuaded a captain to teach him to steer on the Mississippi.|Pada umur dua puluh satu ia membujuk seorang kapten untuk mengajarinya mengemudikan kapal di Mississippi.
++ A pilot had to know by heart two thousand kilometers of a river that changed its bed every season.|Seorang pandu harus hafal dua ribu kilometer sungai yang alurnya berubah setiap musim.
++ When the water was just deep enough to be safe, the man with the measuring rope called out "Mark twain!" that is, two fathoms, or about four meters.|Saat airnya cukup dalam untuk aman, orang yang memegang tali pengukur berseru "Mark twain!", yaitu dua depa, atau sekitar empat meter.
++ Years later, as a young reporter in Nevada, Clemens took this cry as his name.|Bertahun-tahun kemudian, sebagai wartawan muda di Nevada, Clemens memakai seruan ini sebagai namanya.
+> He became famous for being funny, but he used laughter as others use a knife.|Ia terkenal karena lucu, tetapi memakai tawa seperti orang lain memakai pisau.
++ In Adventures of Huckleberry Finn, published in the United States in 1885, a homeless boy floats down the river with Jim, a man who has escaped from slavery.|Dalam Adventures of Huckleberry Finn, yang terbit di Amerika Serikat pada tahun 1885, seorang anak tanpa rumah menghanyut di sungai bersama Jim, lelaki yang melarikan diri dari perbudakan.
++ Huck has been taught that helping him is a sin; he decides to do it all the same.|Huck diajari bahwa menolongnya adalah dosa; ia memutuskan tetap melakukannya.
++ The story is told in Huck's own bad grammar, and that was new.|Ceritanya dituturkan dengan tata bahasa Huck yang berantakan, dan itu hal baru.
++ Before Twain, American books had tried to sound English.|Sebelum Twain, buku Amerika berusaha terdengar seperti Inggris.
+> He earned a fortune and lost it, chiefly on a typesetting machine with eighteen thousand parts that never worked for long.|Ia mendapat kekayaan lalu kehilangannya, terutama karena mesin penyusun huruf dengan delapan belas ribu suku cadang yang tidak pernah lama berfungsi.
++ At fifty-nine, instead of hiding behind the law, he traveled around the world giving lectures until every debt was paid.|Pada umur lima puluh sembilan, alih-alih berlindung di balik hukum, ia berkeliling dunia memberi ceramah sampai semua utang lunas.
+~ steamboats = kapal uap
+~ persuaded = membujuk
+~ steer = mengemudikan
+~ sin = dosa
+~ fortune = kekayaan
+~ debt = utang
+? ide | What is the main purpose of the passage?
+@ 2,7,11
+= To give an account of a writer's life and work
+- To describe the dangers of the Mississippi
+- To explain how books were printed long ago
+- To criticize the grammar of American novels
+! Bacaan menceritakan hidup dan karya Mark Twain.
+? simpul | What does the author mean by saying that the town "woke up twice a day"?
+@ 1
+= The boats brought excitement to it.
+- The noise of the river disturbed people.
+- The people there worked during the night.
+- The town was visited by many writers.
+! Kota yang sepi jadi ramai saat kapal datang.
+? hubung | Why did Clemens leave school?
+@ 3
+= His father had died.
+- He had become a pilot.
+- He did not like to read.
+- He had to move to Nevada.
+! Setelah ayahnya meninggal, ia bekerja belajar percetakan.
+? hubung | Why was the work of a river pilot difficult?
+@ 5
+= The river was always changing.
+- The boats were old and slow.
+- The captains refused to help.
+- The water was several miles deep.
+! Alur sungainya berubah setiap musim, dan harus dihafal.
+? rinci | What did the cry "Mark twain!" mean to a pilot?
+@ 6
+= The boat could go on safely.
+- The boat had to stop at once.
+- Another boat was coming near.
+- The boat had reached a town.
+! Airnya cukup dalam, jadi aman.
+? rujuk | The word "it" in the phrase "decides to do it" in the passage refers to
+@ 10
+= helping Jim
+- telling a story
+- leaving the river
+- learning a sin
+! Menolong Jim yang melarikan diri.
+? rinci | What was new about Adventures of Huckleberry Finn?
+@ 11,12
+= It used the everyday speech of a boy.
+- It described a journey on a river.
+- It was written by a former pilot.
+- It was first published in England.
+! Dituturkan dengan bahasa Huck sendiri yang tidak baku.
+? kata | The word "chiefly" in the passage is closest in meaning to
+@ 13
+= mainly
+- suddenly
+- foolishly
+- partly
+! "Chiefly" berarti terutama.
+? hubung | Why did Twain travel around the world at the age of fifty-nine?
+@ 14
+= To earn money that he owed
+- To sell a new kind of machine
+- To escape from the police
+- To collect material for a novel
+! Ia memberi ceramah sampai semua utang lunas.
+? kata | The word "persuaded" in the passage is closest in meaning to
+@ 4
+= convinced
+- paid
+- ordered
+- watched
+! "Persuaded" berarti membujuk sampai mau.
+# Ilmu sosial | The Art of Wanting
+> In the eighteenth century an advertisement was a plain notice: a ship had arrived, and it carried tea.|Pada abad kedelapan belas iklan hanyalah pengumuman biasa: sebuah kapal sudah tiba, dan membawa teh.
++ The seller told people where to find what they already wanted.|Penjual memberi tahu orang di mana menemukan apa yang sudah mereka inginkan.
+> By 1900 factories could produce far more soap, cereal, and matches than anyone had asked for, and all soap was more or less the same.|Menjelang 1900 pabrik bisa menghasilkan sabun, sereal, dan korek api jauh lebih banyak daripada yang diminta orang, dan semua sabun kurang lebih sama.
++ The problem was no longer to make things but to make people want them.|Masalahnya bukan lagi membuat barang melainkan membuat orang menginginkannya.
+> One answer was the brand.|Salah satu jawabannya adalah merek.
++ Until then crackers had been sold from an open barrel; now they came in a sealed package with a name and a picture, and customers learned to ask for the name.|Sampai saat itu biskuit dijual dari tong terbuka; kini biskuit hadir dalam kemasan tertutup dengan nama dan gambar, dan pelanggan belajar menanyakan namanya.
+> Another answer was psychology.|Jawaban lain adalah psikologi.
++ Advertisements stopped describing the product and began to describe the buyer.|Iklan berhenti menggambarkan produknya dan mulai menggambarkan pembelinya.
++ In the 1920s a company that made a liquid for cleaning wounds and floors gave a medical name to an ordinary trouble, bad breath, and showed sad young women whom no one would marry because of it.|Pada tahun 1920-an sebuah perusahaan pembuat cairan pembersih luka dan lantai memberi nama medis pada masalah biasa, bau mulut, dan memperlihatkan perempuan-perempuan muda sedih yang tidak ada yang mau menikahinya karena itu.
++ In seven years its income rose from about one hundred thousand dollars to more than eight million.|Dalam tujuh tahun pendapatannya naik dari sekitar seratus ribu dolar menjadi lebih dari delapan juta.
++ The product was the same; only the fear was new.|Produknya sama; hanya ketakutannya yang baru.
+> Do people really believe such messages?|Apakah orang benar-benar percaya pesan seperti itu?
++ Most say that they do not.|Kebanyakan bilang tidak.
++ But experiments show that we like almost anything better, a word, a face, or a tune, simply because we have met it before.|Tetapi percobaan menunjukkan bahwa kita lebih menyukai hampir apa saja, sebuah kata, wajah, atau lagu, hanya karena pernah menemuinya.
++ The advertiser does not need our faith; he needs only to be familiar when we stand, tired and in a hurry, in front of forty kinds of soap.|Pengiklan tidak butuh kepercayaan kita; ia cukup terasa akrab saat kita berdiri, lelah dan terburu-buru, di depan empat puluh jenis sabun.
+~ notice = pengumuman
+~ matches = korek api
+~ barrel = tong
+~ wounds = luka
+~ faith = kepercayaan
+~ familiar = akrab, dikenal
+? ide | What is the main topic of the passage?
+@ 1,4,8
+= How advertising has changed
+- How soap is made in factories
+- Why people marry late
+- Where tea was first sold
+! Bacaan membahas perubahan iklan dari pengumuman menjadi psikologi.
+? rinci | What was the purpose of advertisements in the eighteenth century?
+@ 1,2
+= To give simple information
+- To frighten the customers
+- To describe the ideal buyer
+- To make a brand name famous
+! Iklan hanya memberi tahu di mana barangnya.
+? hubung | What problem did factories have by 1900?
+@ 3,4
+= They made more goods than people wanted.
+- They could not produce enough soap.
+- They did not know how to pack crackers.
+- They had to pay high prices for matches.
+! Barang berlebih, jadi keinginan yang harus diciptakan.
+? rinci | How were crackers sold before 1900?
+@ 6
+= Without a package
+- By mail from the factory
+- With a picture of the maker
+- Only to people who knew the name
+! Dijual dari tong terbuka.
+? kata | The word "ordinary" in the passage is closest in meaning to
+@ 9
+= common
+- serious
+- secret
+- painful
+! "An ordinary trouble" berarti masalah biasa.
+? rujuk | The word "it" in the phrase "because of it" in the passage refers to
+@ 9
+= bad breath
+- a wound
+- the company
+- the medical name
+! Tidak ada yang mau menikahi karena bau mulut.
+? simpul | What does the author suggest about the company that sold the liquid?
+@ 9,11
+= It created a worry in order to sell more.
+- It discovered a dangerous disease.
+- It improved its product every year.
+- It helped young women to get married.
+! "Only the fear was new."
+? hubung | According to the experiments, why do we like certain things?
+@ 14
+= We have seen or heard them before.
+- They are better than other things.
+- They are recommended by experts.
+- They cost less than we expected.
+! Kita suka karena pernah menemuinya.
+? kata | The word "faith" in the passage is closest in meaning to
+@ 15
+= trust
+- money
+- help
+- address
+! "Faith" berarti kepercayaan.
+? simpul | What would the author probably say about people who claim that advertising has no effect on them?
+@ 13,14,15
+= They are probably mistaken.
+- They are better informed than others.
+- They should buy only one kind of soap.
+- They do not have enough time to shop.
+! Iklan bekerja lewat rasa akrab, bukan lewat keyakinan.
+`
+});
