@@ -5,10 +5,10 @@ const createExam = (kit, ctx) => {
   const coret = createCoret({ learn, save, el: kit.el });
   const L = LearnCore;
   const { el, esc, wait } = kit;
-  const RATE = 0.94, SLOW = 0.72;
+  const RATE = 0.82, SLOW = 0.64; // sekitar 165 dan 130 kata per menit
   const ABCD = "ABCD";
   const NAMES = { respons: "Pilih balasan yang tepat", pendek: "Percakapan pendek", panjang: "Percakapan", umum: "Pengumuman", kuliah: "Kuliah singkat", utuh: "Bacaan ITP", akademik: "Bacaan akademik" };
-  const TYPES = { ide: "Gagasan utama", rinci: "Rincian", kata: "Arti kata", rujuk: "Kata ganti", simpul: "Simpulan", tujuan: "Tujuan penulis", hubung: "Sebab dan hubungan", kecuali: "Yang tidak disebut" };
+  const TYPES = { ide: "Gagasan utama", rinci: "Rincian", kata: "Arti kata", rujuk: "Kata ganti", simpul: "Simpulan", tujuan: "Tujuan penulis", hubung: "Sebab dan hubungan", kecuali: "Yang tidak disebut", letak: "Letak informasi" };
   const WHO = { m: "Laki-laki", f: "Perempuan", n: "Narator" };
   let turn = 0;
 
@@ -51,7 +51,7 @@ const createExam = (kit, ctx) => {
       return b;
     });
     return {
-      box, q, text: (s) => { box.querySelector(".tq-q span").textContent = s; }, value: () => pick, ok: () => pick === q.answer,
+      box, q, text: (s) => { box.querySelector(".tq-q span").textContent = s; }, label: (i, s) => { btns[i].querySelector("span").textContent = s; }, value: () => pick, ok: () => pick === q.answer,
       set: (i) => { if (!btns[i]) return; pick = i; btns[i].classList.add("on"); btns[i].setAttribute("aria-pressed", "true"); },
       choose: (i) => { if (btns[i] && !btns[i].disabled) { btns[i].focus({ preventScroll: true }); btns[i].click(); } },
       lock: () => btns.forEach((b) => { b.disabled = true; }),
@@ -187,7 +187,7 @@ const createExam = (kit, ctx) => {
     const show = (sel) => { const n = box.querySelector(sel); if (n && box.scrollHeight > box.clientHeight + 4) box.scrollTop += n.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 3; };
     box.addEventListener("click", (e) => { const b = e.target.closest(".gl"); if (!b) return; const k = +b.dataset.k; known.has(k) ? known.delete(k) : known.add(k); draw(); const n = box.querySelector(`.gl[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); });
     draw();
-    pen = coret.attach({ root: inner, key: g.id, fresh, onLines: onLines && ((lineOf) => g.qs.forEach((q) => { const a = asked[q.id]; const n = a && lineOf(a.line, a.from); if (n) onLines(q, n); })) });
+    pen = coret.attach({ root: inner, key: g.id, fresh, stamp: g.lines.reduce((n, l) => n + l.en.length, 0), onLines: onLines && ((lineOf) => g.qs.forEach((q) => { if (q.spots) return onLines(q, 0, (text) => { const s = q.spots[text]; return [lineOf(s, 0), lineOf(s, g.lines[s].en.length - 1, true)]; }); const a = asked[q.id]; const n = a && lineOf(a.line, a.from); if (n) onLines(q, n); })) });
     const left = el("div", "rd-left");
     left.append(pen.bar, pen.hint, box);
     return {
@@ -255,7 +255,7 @@ const createExam = (kit, ctx) => {
 
   // ---------- Simulasi ----------
   const RULES = {
-    itp: { wait: 12, spoken: true, text: ["Setiap rekaman hanya diputar satu kali.", "Pertanyaannya dibacakan dan tidak tertulis, sama seperti di kertas ujian ITP. Yang terlihat hanya pilihan A sampai D.", "Setelah pertanyaan dibacakan, ada 12 detik untuk menjawab. Setelah itu soal berpindah sendiri dan tidak bisa kembali."] },
+    itp: { wait: 12, spoken: true, text: ["Ada tiga bagian: Part A, B, dan C. Petunjuknya dibacakan dulu dan boleh dilewati.", "Setiap rekaman hanya diputar satu kali.", "Pertanyaannya dibacakan dan tidak tertulis, sama seperti di kertas ujian ITP. Yang terlihat hanya pilihan A sampai D.", "Setelah pertanyaan dibacakan, ada 12 detik untuk menjawab. Setelah itu soal berpindah sendiri dan tidak bisa kembali."] },
     ibt: { wait: 20, spoken: false, text: ["Setiap rekaman hanya diputar satu kali.", "Pertanyaan muncul setelah rekaman selesai.", "Ada 20 detik untuk setiap soal. Setelah itu soal berpindah sendiri dan tidak bisa kembali."] }
   };
   const PART = { itp: { pendek: "Part A, percakapan pendek", panjang: "Part B, percakapan panjang", kuliah: "Part C, kuliah singkat" }, ibt: { respons: "Respons", panjang: "Percakapan", umum: "Pengumuman", kuliah: "Kuliah singkat" } };
@@ -279,8 +279,18 @@ const createExam = (kit, ctx) => {
       quiet();
       let done = 0;
       const alive = () => kit.is(run);
+      /** Petunjuk satu Part, seperti di awal tiap bagian ITP. */
+      async function guide(kind) {
+        const d = ITP.guide[kind], ex = d.options;
+        const view = el("div", "tx sim-guide", `<h2 class="pl-title">${esc(PART[type][kind])}</h2>${d.say.filter(([v], i) => v === "n" && i && !(ex && i > 3)).map(([, t]) => `<p lang="en">${esc(t)}</p>`).join("")}<p class="pl-note">${esc(d.id)}</p>${ex ? `<h3>Contoh</h3><ol class="tx-ex" type="A" lang="en">${ex.map((o) => `<li>${esc(o)}</li>`).join("")}</ol><p class="pl-note">${esc(d.why)}</p>` : ""}`);
+        kit.stage(view);
+        kit.state("info");
+        kit.foot({ label: "Lewati petunjuk", act: quiet });
+        await play(d.say.map(([voice, en]) => ({ en, voice })));
+      }
       for (let i = 0; i < list.length; i++) {
         const g = list[i];
+        if (rule.spoken && (!i || list[i - 1].kind !== g.kind)) { await guide(g.kind); if (!alive()) return; }
         preload(list[i + 1]); preload(list[i + 2]);
         const first = done + 1, last = done + g.qs.length;
         const where = g.qs.length > 1 ? `Soal ${first} sampai ${last} dari ${total}` : `Soal ${first} dari ${total}`;
@@ -296,15 +306,16 @@ const createExam = (kit, ctx) => {
         let active = qs[0], skip = null;
         kit.state("ask", { letters: true, key: (n) => active.box.isConnected && active.choose(n) });
         kit.foot({ enabled: false, label: "Lanjut", act: () => skip && skip() });
-        await play(clips(g));
+        const no = (n) => (rule.spoken ? [{ en: `Question ${n}.`, voice: narrator(g) }] : []);
+        await play([...(qs.length > 1 ? [] : no(first)), ...clips(g)]);
         if (!alive()) return;
-        for (const q of qs) {
+        for (const [k, q] of qs.entries()) {
           active = q;
           qs.forEach((x) => x.box.classList.toggle("now", qs.length > 1 && x === q));
           if (rule.spoken) {
             q.box.scrollIntoView({ block: "nearest" });
             status.textContent = "Dengarkan pertanyaannya.";
-            await play([{ en: q.q.q, voice: narrator(g) }]);
+            await play([...(qs.length > 1 ? no(first + k) : []), { en: q.q.q, voice: narrator(g) }]);
             if (!alive()) return;
           } else view.replaceChildren(view.firstChild, status, q.box);
           kit.ready(true);
@@ -347,7 +358,7 @@ const createExam = (kit, ctx) => {
     const right = all.filter((x) => x.ok).length;
     const kinds = {};
     all.forEach((x) => { const k = read ? x.q.type : x.g.kind; const n = kinds[k] = kinds[k] || [0, 0]; n[0] += x.ok ? 1 : 0; n[1] += 1; });
-    const out = again ? {} : onFinish(Object.fromEntries(all.map((x) => [x.q.id, x.ok])), { said: all.map((x) => code(x.q, x.said)).join(""), kinds });
+    const out = again ? {} : onFinish(Object.fromEntries(all.map((x) => [x.q.id, x.ok])), { said: all.map((x) => code(x.q, x.said)).join(""), kinds, ...(itp && { v: L.packSign(test) }) });
     const s = itp ? L.itpScore(right, itp.skill) : null;
     const groups = [...new Set(all.map((x) => x.g))];
     const parts = read ? groups.map((g) => [`<span lang="en">${esc(g.title)}</span>`, all.filter((x) => x.g === g)]) : Object.entries(PART[itp ? "itp" : "ibt"]).map(([k, name]) => [name, all.filter((x) => x.g.kind === k)]);
@@ -387,7 +398,8 @@ const createExam = (kit, ctx) => {
   function readSimulate({ test, onFinish, seconds }) {
     const list = L.prepGroups(test.groups);
     const total = L.QCOUNT(test);
-    const old = learn().simAt && learn().simAt.id === test.id && learn().simAt.left > 0 ? learn().simAt : null;
+    const sign = L.packSign(test);
+    const old = learn().simAt && learn().simAt.id === test.id && learn().simAt.v === sign && learn().simAt.left > 0 ? learn().simAt : null;
     const run = kit.begin({ mode: "toefl", total, live: false, wide: true, note: "Jawaban dan sisa waktunya disimpan, jadi bisa dilanjutkan nanti.", onClose: () => { if (keep) keep(); } });
     let keep = null;
     const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
@@ -404,14 +416,14 @@ const createExam = (kit, ctx) => {
       let at = 0, over = false, first = 1;
       const count = () => pages.reduce((n, p) => n + p.count(), 0);
       const tick = () => kit.progress(count(), total, `Sisa ${clock(left())}`);
-      const store = () => { if (over) return; learn().simAt = { id: test.id, said: pages.flatMap((p) => p.qs.map((q) => code(q.q, said(q)))).join(""), left: left(), at }; save(); };
+      const store = () => { if (over) return; learn().simAt = { id: test.id, v: sign, said: pages.flatMap((p) => p.qs.map((q) => code(q.q, said(q)))).join(""), left: left(), at }; save(); };
       const pages = list.map((g, k) => {
         const start = first; first += g.qs.length;
         const page = el("div", "rd sim-rd");
         const side = el("div", "rd-side", `<p class="pl-note">Bacaan ${k + 1} dari ${list.length}, soal ${start} sampai ${start + g.qs.length - 1}.</p>`);
         const qs = g.qs.map((q, i) => question(q, { no: start + i, onPick: () => { tick(); store(); } }));
         side.append(...qs.map((q) => q.box));
-        const text = passage(g, { sim: true, fresh: !from, onLines: (q, n) => { const x = qs.find((y) => y.q.id === q.id); x.text(q.q.replace(" in the passage", ` in line ${n}`)); } });
+        const text = passage(g, { sim: true, fresh: !from, onLines: (q, n, lineOf) => { const x = qs.find((y) => y.q.id === q.id); if (lineOf) return x.q.options.forEach((o, i) => { const [a, b] = lineOf(o); x.label(i, a === b ? `Line ${a}` : `Lines ${a}-${b}`); }); x.text(q.q.replace(" in the passage", ` in line ${n}`)); } });
         page.append(text.box, side);
         return { page, g, qs, text, count: () => qs.filter((q) => q.value() >= 0).length, key: (n) => { const open = qs.find((q) => q.value() < 0); if (open) { open.choose(n); open.box.scrollIntoView({ block: "nearest" }); } } };
       });

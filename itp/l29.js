@@ -281,6 +281,14 @@ f|When? I've got an exam tomorrow, and I'm studying in my coat and gloves. I can
 m|I'm across town picking up a part for the elevator. Say, an hour? In the meantime go down to the laundry room. When the dryers are running, it's the warmest place in the building.|Saya sedang di seberang kota mengambil suku cadang lift. Kira-kira sejam? Sementara itu turunlah ke ruang cuci. Kalau pengeringnya jalan, itu tempat terhangat di gedung.
 f|That's not a bad idea. I've got some laundry to do anyway.|Boleh juga. Kebetulan ada cucian.
 m|And there's a good lamp on the folding table. My daughter wrote half her thesis down there.|Dan ada lampu bagus di meja lipatnya. Putri saya menulis separuh skripsinya di sana.
+f|What did she write about?|Tentang apa tesisnya?
+m|Penguins, believe it or not. She said the heat helped her concentrate. By the way, is your neighbor in five at home? The pipe runs through his kitchen, too, and he may have the same trouble without knowing it.|Penguin, percaya atau tidak. Katanya hawa panasnya membantu konsentrasi. Omong-omong, tetanggamu di nomor lima ada di rumah? Pipanya juga lewat dapurnya, dan mungkin masalahnya sama tanpa dia sadari.
+f|He's away until Sunday. He asked me to water his plants, so I've got a key.|Dia pergi sampai Minggu. Aku diminta menyiram tanamannya, jadi kuncinya ada padaku.
+m|Good. Then I'll look at both while I'm up there. If I don't find it, I may have to turn off the water for an hour, so fill a kettle before I come.|Bagus. Sekalian saya periksa dua-duanya. Kalau tidak ketemu, mungkin airnya saya matikan satu jam, jadi isi ketel dulu sebelum saya datang.
+f|I will. Should I leave the door open for you?|Baik. Pintunya kubiarkan terbuka?
+m|No, I'll knock on the laundry room when I get there. What's the exam in?|Tidak usah, nanti saya ketuk ruang cuci. Ujiannya apa?
+f|The history of the Arctic. I'm beginning to think I'm already prepared.|Sejarah Arktika. Rasanya aku sudah siap.
+m|Ha! Put on another pair of socks, Erin. I'll be there as fast as I can.|Ha! Pakai kaus kaki selapis lagi, Erin. Saya ke sana secepatnya.
 ? What is the woman's problem?
 = Her apartment is cold.
 - Her kitchen is on fire.
@@ -314,6 +322,14 @@ m|I don't follow you.|Maksudnya?
 f|You know exactly what they're going to say. The children, the research, the animals that have been saved. So you can answer each point before they make it. Last year I had to defend homework in front of the whole school. I've never worked so hard, and I won.|Kamu tahu persis apa yang akan mereka katakan. Anak-anak, penelitian, hewan yang diselamatkan. Jadi kamu bisa menjawab setiap poin sebelum mereka mengucapkannya. Tahun lalu aku harus membela PR di depan seluruh sekolah. Belum pernah aku bekerja sekeras itu, dan aku menang.
 m|Did you change your mind about homework?|Kamu jadi berubah pikiran soal PR?
 f|No. But now I know why I don't like it. Come on, I'll be the zoo. Attack me.|Tidak. Tetapi sekarang aku tahu kenapa aku tidak suka. Ayo, aku jadi kebun binatangnya. Serang aku.
+m|Right now? I haven't got any notes.|Sekarang? Aku belum punya catatan.
+f|Even better. Tell me the strongest thing you can think of, in one sentence.|Malah bagus. Sebutkan hal terkuat yang terpikir, dalam satu kalimat.
+m|All right. Last summer there was a bear that walked in a circle all day, always the same eleven steps. The visitors thought he was dancing.|Baik. Musim panas lalu ada beruang yang berjalan melingkar seharian, selalu sebelas langkah yang sama. Pengunjung mengira dia menari.
+f|Stop there. Don't explain it. That's worth more than ten numbers. Now, I'm the zoo, and I say that he was born there and couldn't live anywhere else.|Berhenti di situ. Jangan dijelaskan. Itu lebih kuat daripada sepuluh angka. Nah, aku kebun binatangnya, dan kubilang dia lahir di situ dan tidak bisa hidup di tempat lain.
+m|Then why do you go on breeding more of them?|Kalau begitu kenapa kalian terus membiakkannya?
+f|You see? You didn't have to look that up. Write it down before you forget it. How long will you have on Friday?|Tuh, kan? Tidak perlu cari di buku. Tulis sebelum lupa. Hari Jumat waktumu berapa lama?
+m|Four minutes, and then two more to reply. My knees always shake during the reply.|Empat menit, lalu dua menit untuk membalas. Lututku selalu gemetar waktu membalas.
+f|Then stand behind the table. Nobody's ever lost a debate because of his knees. Again, from the bear.|Berdiri saja di belakang meja. Tidak ada yang pernah kalah debat gara-gara lutut. Ulangi, dari beruang.
 ? Why is the man unhappy?
 = He has to argue against his own opinion.
 - He has not been chosen for the team.

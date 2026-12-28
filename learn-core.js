@@ -482,7 +482,7 @@ const LearnCore = (() => {
   const qCount = (groups) => groups.reduce((n, g) => n + g.qs.length, 0);
   const QCOUNT = (s) => qCount(s.groups);
   /** Pilihan diacak setiap kali, supaya yang diingat jawabannya, bukan hurufnya. */
-  const prepGroups = (groups, rng = Math.random) => groups.map((g) => ({ ...g, qs: g.qs.map((q) => { const options = shuffle([q.right, ...q.wrong], rng); return { ...q, options, answer: options.indexOf(q.right) }; }) }));
+  const prepGroups = (groups, rng = Math.random) => groups.map((g) => ({ ...g, qs: g.qs.map((q) => { const options = q.spots ? Object.keys(q.spots).sort((a, b) => q.spots[a] - q.spots[b]) : shuffle([q.right, ...q.wrong], rng); return { ...q, options, answer: options.indexOf(q.right) }; }) }));
   /** Perkiraan skor ITP dari 50 soal. ETS tidak menerbitkan tabelnya dan tiap paket berbeda, jadi yang ditampilkan rentangnya. Batas levelnya dari ETS. */
   const SCALE = {
     listen: { max: 68, cefr: [[62, "C1"], [55, "B2"], [46, "B1"], [38, "A2"]], scale: [31, 31, 31, 31, 31, 31, 31, 31, 32, 32, 33, 35, 37, 38, 39, 41, 41, 42, 43, 44, 45, 45, 46, 47, 47, 48, 48, 49, 49, 50, 51, 51, 52, 52, 53, 54, 54, 55, 56, 57, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68] },
@@ -514,7 +514,7 @@ const LearnCore = (() => {
     return ids.filter((q) => answers[q]).length;
   }
   /** Hasil satu simulasi. Untuk paket ITP disimpan juga pilihan tiap soal (0 = benar, 1 sampai 3 = pengecoh ke berapa, - = kosong) dan hitungan per jenis soal, karena paketnya baru dimuat saat dibuka. */
-  function saveTest(learn, id, answers, today = dayKey(), { said = null, kinds = null } = {}) {
+  function saveTest(learn, id, answers, today = dayKey(), { said = null, kinds = null, v = null } = {}) {
     const itp = ITP_.where(id);
     let right;
     if (itp) {
@@ -523,7 +523,7 @@ const LearnCore = (() => {
       count(learn, `${itp.skill}q`, n, today); count(learn, itp.skill, right, today); learn.totals[itp.skill] += right;
     } else right = saveAnswers(learn, answers, today);
     const old = learn.toefl[id];
-    learn.toefl[id] = { best: Math.max(right, old ? old.best : 0), of: Object.keys(answers).length, last: right, n: (old ? old.n : 0) + 1, at: today, ...(said && { said }), ...(kinds && { kinds }) };
+    learn.toefl[id] = { best: Math.max(right, old ? old.best : 0), of: Object.keys(answers).length, last: right, n: (old ? old.n : 0) + 1, at: today, ...(said && { said }), ...(kinds && { kinds }), ...(v && { v }) };
     return right;
   }
   /** Hanya soal yang jawaban terakhirnya salah, lengkap dengan rekaman atau bacaannya. */
@@ -538,6 +538,10 @@ const LearnCore = (() => {
     return PACKS.find((n) => !r(n)) || [...PACKS].sort((a, b) => r(a).last - r(b).last)[0];
   }
   const packsDone = (learn, skill) => PACKS.filter((n) => learn.toefl[ITP_.idOf(skill, n)]).length;
+  /** Tanda isi paket. Kalau soalnya diperbarui, pilihan lama tidak dipasangkan ke soal yang baru. */
+  const packSign = (test) => { let h = 7; for (const c of test.groups.flatMap((g) => g.qs.map((q) => [q.q, q.right, ...q.wrong].join("|"))).join("|")) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
+  /** Hasil yang disimpan masih cocok dengan soalnya. Hasil lama yang belum bertanda hanya dipercaya untuk listening, karena soal reading sudah diganti. */
+  const packSame = (learn, test) => { const r = learn.toefl[test.id]; return !!r && (r.v ? r.v === packSign(test) : ITP_.where(test.id).skill === "listen"); };
   /** Jawaban terakhir sebuah paket untuk dibahas lagi: { q, g, ok, said }. Hasil lama yang belum menyimpan pilihannya dibaca dari jawaban per soal. */
   function packReview(learn, test) {
     const r = learn.toefl[test.id];
@@ -833,7 +837,7 @@ const LearnCore = (() => {
     forms, usedForm, v23, clash, isIrregular,
     builder, makeLesson, makeExam, makeReview, makeVerbs, makeVerbTest, makeVocab, makeDictation, makeStoryDrill, makePairs, makeNumbers, numberSays, gradeNumber,
     vocabToday, setVocabGoal, moreVocab, learnVocab, GOALS, basicTheme, learnBasic,
-    BANK, SETS, GROUP, QCOUNT, qCount, prepGroups, itpScore, setStat, saveAnswers, saveTest, PACKS, nextPack, packsDone, packReview, packWrong, missGroups, missCount, drillToday, moreDrill, DRILL, findWord, askedAt,
+    BANK, SETS, GROUP, QCOUNT, qCount, prepGroups, itpScore, setStat, saveAnswers, saveTest, PACKS, nextPack, packsDone, packReview, packWrong, packSign, packSame, missGroups, missCount, drillToday, moreDrill, DRILL, findWord, askedAt,
     READS, READ_WORDS, LEVELS, readById, readMarks, nextRead, finishRead, readSpeed, keepWord, dropWord,
     blank, withDefaults, dayKey, shift, count, streak, rollStreak, markWord, dueWords, pendingFixes, record, strong,
     hearts, loseHeart, FULL, HEART_MS, map, passExam, quests, claim, REWARD, VOICE, badges, newBadges

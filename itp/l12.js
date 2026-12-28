@@ -282,6 +282,12 @@ f|Under the basket, but be careful, because the players fall on people. I'll wri
 m|And what do I get out of it?|Lalu aku dapat apa?
 f|Your name in print, and a pizza if we finish before midnight tomorrow.|Namamu dimuat, dan piza kalau besok kita selesai sebelum tengah malam.
 m|Make it two pizzas and I'm your man.|Dua piza, dan aku siap.
+f|It's a deal. The game starts at seven, but get there by six thirty, while the teams are warming up. That way you can try out a few spots.|Setuju. Pertandingannya jam tujuh, tapi datanglah jam enam tiga puluh, waktu timnya pemanasan. Jadi kamu bisa mencoba beberapa tempat dulu.
+m|What kind of picture do you want? Somebody jumping?|Kamu mau foto yang seperti apa? Orang melompat?
+f|Everybody sends us somebody jumping. I'd rather have a face. The coach, for example, when the other team scores. Or the grandmother of number twelve. She comes to every game with a trumpet.|Semua orang mengirim foto orang melompat. Aku lebih suka wajah. Misalnya pelatihnya waktu tim lawan mencetak angka. Atau nenek pemain nomor dua belas. Tiap pertandingan dia datang bawa terompet.
+m|Now, that I'd like to see. When do you need it?|Nah, itu aku mau lihat. Kapan harus jadi?
+f|Bring everything to the office right after the game. We'll choose one together, and I'll write the line that goes under it.|Bawa semuanya ke kantor langsung sesudah pertandingan. Kita pilih satu bersama, nanti aku tulis keterangan di bawahnya.
+m|All right. But if a player lands on me, I want a third pizza.|Oke. Tapi kalau ada pemain jatuh menimpaku, pizzanya jadi tiga.
 ? What problem does the woman have?
 = She needs someone to take a picture.
 - She has caught the flu from a friend.
@@ -315,6 +321,12 @@ f|Half a loaf of bread, some eggs, and that soup your mother sent. We can manage
 m|You're right. She takes her dog out every morning, and the steps are covered with ice.|Benar. Dia membawa anjingnya keluar tiap pagi, dan tangganya tertutup es.
 f|I'll go down and take her some soup. Can you clear the steps?|Aku turun membawakan sup. Bisa kamu bersihkan tangganya?
 m|With what? The shovel is in my car, and my car is somewhere under all that snow.|Pakai apa? Sekopnya di mobilku, dan mobilku entah di mana di bawah salju itu.
+f|There's a broom in the kitchen, and I think the janitor keeps a bag of salt in the basement.|Di dapur ada sapu, dan kayaknya penjaga gedung menyimpan sekarung garam di ruang bawah tanah.
+m|Salt would be better than nothing. I'll do the steps first and then the path to the street. What did the radio say about tonight? I stopped listening when I heard "closed."|Garam lebih baik daripada tidak ada. Aku kerjakan anak tangganya dulu, lalu jalan ke luar. Kata radio nanti malam bagaimana? Begitu dengar "tutup", aku berhenti mendengarkan.
+f|You're the one who heard it! Turn it on again while I heat the soup. And we should fill some bottles with water, in case the pipes freeze like last year.|Kan kamu yang dengar! Nyalakan lagi sementara aku memanaskan sup. Dan kita sebaiknya mengisi botol dengan air, siapa tahu pipanya beku seperti tahun lalu.
+m|Good thinking. They say another foot by midnight, but it'll stop before morning.|Ide bagus. Katanya tambah tiga puluh senti sampai tengah malam, tapi berhenti sebelum pagi.
+f|Then let's ask Mrs. Kelly to have supper with us. She's got a gas stove, and she tells wonderful stories about the winter of 1936.|Kalau begitu kita ajak Bu Kelly makan malam bersama. Kompornya gas, dan ceritanya tentang musim dingin 1936 bagus sekali.
+m|And I can walk the dog, if we can find him in the snow. He's only about ten inches tall.|Dan aku bisa mengajak anjingnya jalan, kalau dia kelihatan di salju. Tingginya cuma dua puluh lima senti.
 ? Why isn't the woman taking her test today?
 = The university is closed.
 - She stayed up too late.

@@ -15,26 +15,25 @@ r: `
 + They send up shoots that grow for ten years or so, become sick, and fall, and then they try again.|Akar itu menumbuhkan tunas yang hidup sekitar sepuluh tahun, sakit, lalu tumbang, dan kemudian mencoba lagi.
 > Scientists have crossed the tree with its small Chinese relative and then, again and again, with the American one, in order to keep its height and add the resistance.|Para ilmuwan menyilangkan pohon itu dengan kerabat kecilnya dari Tiongkok lalu, berulang-ulang, dengan yang Amerika, supaya tingginya terjaga dan daya tahannya bertambah.
 + No one who began the work expected to sit in the shade of the result.|Tak seorang pun yang memulai pekerjaan ini berharap bisa duduk di bawah naungan hasilnya.
+> The ambition has raised questions that are not purely scientific.|Ambisi ini menimbulkan pertanyaan yang tidak semata-mata ilmiah.
++ One laboratory added to the American tree a single gene from wheat, which enables it to break down the acid by which the fungus kills, and asked the authorities for permission to plant the result in the open forest, something that had never been done with a genetically altered forest tree in the United States.|Satu laboratorium menambahkan pada pohon Amerika itu satu gen dari gandum, yang membuatnya bisa menguraikan asam yang dipakai jamur untuk membunuh, dan meminta izin pihak berwenang untuk menanam hasilnya di hutan terbuka, sesuatu yang belum pernah dilakukan dengan pohon hutan yang diubah gennya di Amerika Serikat.
++ Supporters considered it the gentlest remedy, since all the other genes remained unchanged, whereas opponents feared that it would open the way for less careful projects.|Para pendukungnya menganggap ini obat yang paling lembut, karena semua gen lainnya tidak berubah, sedangkan para penentangnya khawatir hal itu akan membuka jalan bagi proyek yang kurang hati-hati.
++ The discussion took an unexpected turn in 2023, when it was found that the wrong trees had been tested for years because of a confusion of labels, and that those carrying the gene often grew poorly, so that an important partner withdrew its support.|Pembahasannya berbelok tidak terduga pada 2023, ketika diketahui bahwa pohon yang salah diuji selama bertahun-tahun karena label tertukar, dan bahwa pohon yang membawa gen itu sering tumbuh buruk, sehingga satu mitra penting menarik dukungannya.
 ~ ankle = mata kaki
 ~ cradles = buaian
 ~ fungus = jamur
 ~ wounds = luka
 ~ shoots = tunas
 ~ resistance = daya tahan
+~ remedy = obat, penyelesaian
+~ withdrew = menarik kembali
 ? ide | What is the main topic of the passage?
-@ 1,6,13
+@ 1, 6, 13
 = The loss of a tree and the efforts to bring it back
 - The use of wood in the houses of poor mountain families
 - The diseases that were brought to America by animals
 - The different kinds of nuts that are found in forests
 ! Bacaan membahas punahnya kastanye Amerika dan usaha memulihkannya.
-? tujuan | Why does the author mention cradles and coffins?
-@ 5
-= To show how widely the wood was used
-- To describe the skill of the workers
-- To explain why the tree was cut down
-- To suggest that the wood was cheap
-! "Everything from cradles to coffins" menunjukkan luasnya pemakaian.
 ? hubung | How did families profit from the nuts?
 @ 4
 = They sold them.
@@ -91,6 +90,13 @@ r: `
 - in the same place
 - of little value
 ! "Relative" berarti kerabat, jenis yang dekat.
+? rinci | What was discovered in 2023?
+@ 18
+= Tests had been made on the wrong trees.
+- The fungus had left the open forest.
+- The gene had spread to fields of wheat.
+- Permission had been given too early.
+! "The wrong trees had been tested for years because of a confusion of labels."
 # Sejarah Amerika | Roosevelt's Tree Army
 > In the spring of 1933 one young American man in four had no work, and thousands were riding from town to town on freight trains.|Pada musim semi 1933 satu dari empat pemuda Amerika tidak punya pekerjaan, dan ribuan orang menumpang kereta barang dari kota ke kota.
 + At the same time the land itself was in trouble: forests had been cut, and rain was washing the soil of the fields into the rivers.|Pada saat yang sama tanahnya sendiri bermasalah: hutan sudah ditebang, dan hujan menghanyutkan tanah ladang ke sungai.
@@ -102,25 +108,30 @@ r: `
 + In return they had three meals a day, and most gained more than five kilograms in the first months.|Sebagai gantinya mereka makan tiga kali sehari, dan sebagian besar naik lebih dari lima kilogram pada bulan-bulan pertama.
 + In the evenings there were classes, in which some fifty thousand learned to read.|Malam harinya ada kelas, dan sekitar lima puluh ribu orang belajar membaca di sana.
 > In nine years they planted about three billion trees, fought fires, and built the roads, stone bridges, and paths of eight hundred parks.|Selama sembilan tahun mereka menanam sekitar tiga miliar pohon, memadamkan kebakaran, dan membangun jalan, jembatan batu, dan jalan setapak di delapan ratus taman.
-> The Corps was not perfect.|Korps itu tidak sempurna.
-+ Women were left out, and Black men were soon placed in separate camps.|Perempuan tidak diikutkan, dan lelaki kulit hitam tak lama kemudian ditempatkan di kamp terpisah.
+> The Corps was not perfect: women were left out, and Black men were soon placed in separate camps.|Korps itu tidak sempurna: perempuan tidak diikutkan, dan lelaki kulit hitam tak lama kemudian ditempatkan di kamp terpisah.
 > After the attack on Pearl Harbor the money stopped, and the boys, who already knew how to live in tents and follow orders, went to war.|Sesudah serangan ke Pearl Harbor uangnya berhenti, dan anak-anak muda itu, yang sudah terbiasa hidup di tenda dan mengikuti perintah, pergi berperang.
 + Many of them later brought their grandchildren to a park to show them a wall or a tree.|Banyak dari mereka belakangan membawa cucunya ke sebuah taman untuk menunjukkan tembok atau pohon.
+> Opinions differ about how far the program relieved the economic crisis.|Pendapat berbeda-beda tentang seberapa jauh program ini meringankan krisis ekonomi.
++ Nearly three million men took part in the course of nine years, but at no time did it employ more than about half a million, and the number without work remained enormous until the country began to prepare for war.|Hampir tiga juta orang ikut serta selama sembilan tahun, tetapi program ini tidak pernah mempekerjakan lebih dari sekitar setengah juta orang sekaligus, dan jumlah penganggur tetap sangat besar sampai negara itu mulai bersiap perang.
++ Its supporters answer that the money sent home kept many families alive and that the value of the forests and parks, which are still in daily use, has repaid the cost many times over.|Para pendukungnya menjawab bahwa uang yang dikirim ke rumah menghidupi banyak keluarga dan bahwa nilai hutan dan taman itu, yang masih dipakai setiap hari, sudah mengembalikan biayanya berkali-kali lipat.
++ Foresters are somewhat more critical: in their eagerness to plant, the crews covered large areas with trees of a single kind in rows, and the absence of natural fires, which they had been trained to put out, has left some of those forests dangerously crowded.|Para ahli kehutanan agak lebih kritis: karena sangat ingin menanam, regu-regu itu menutupi wilayah luas dengan satu jenis pohon dalam barisan, dan tidak adanya kebakaran alami, yang mereka dilatih untuk memadamkannya, membuat sebagian hutan itu terlalu rapat dan berbahaya.
 ~ freight trains = kereta barang
 ~ enrolled = terdaftar
 ~ earned = mendapat upah
 ~ separate = terpisah
 ~ tents = tenda
 ~ orders = perintah
+~ relieved = meringankan
+~ enormous = sangat besar
 ? ide | What does the passage mainly discuss?
-@ 3,4,10
+@ 3, 4, 10
 = A program that helped both people and the land
 - A plan to teach young soldiers how to fight a war
 - A law that protected the parks from visitors
 - A way of moving goods across the country by train
 ! Bacaan membahas CCC yang menolong pemuda dan alam.
 ? rujuk | The phrase "the two problems" in the passage refers to
-@ 1,2,3
+@ 1, 2, 3
 = lack of work and damage to the land
 - poor food and dangerous trains
 - forest fires and floods in the fields
@@ -155,33 +166,33 @@ r: `
 - building bridges
 ! Mengajar di sekolah desa tidak disebut.
 ? rinci | What criticism of the Corps is mentioned?
-@ 12
+@ 11
 = It did not treat everyone equally.
 - It paid the men too much money.
 - It took men away from the army.
 - It destroyed several old forests.
 ! Perempuan tidak diikutkan dan orang kulit hitam dipisahkan.
 ? hubung | Why did the Corps come to an end?
-@ 13
+@ 12
 = The country had entered a war.
 - The work had all been finished.
 - The men no longer wanted to come.
 - The parks had become too crowded.
 ! Sesudah Pearl Harbor uangnya berhenti.
-? simpul | Why did many of the men later return to the parks?
-@ 14
-= They were proud of what they had done.
-- They wanted to find work there again.
-- They had left some of their tools there.
-- They wanted to plant some more trees.
-! Mereka menunjukkan hasil kerjanya kepada cucu.
 ? kata | The word "separate" in the passage is closest in meaning to
-@ 12
+@ 11
 = different
 - larger
 - hidden
 - new
 ! "Separate camps" berarti kamp yang lain, terpisah.
+? kata | The word "eagerness" in the passage is closest in meaning to
+@ 17
+= strong desire
+- lack of training
+- need for money
+- careful planning
+! Mereka begitu bersemangat menanam sampai memakai satu jenis pohon saja.
 # Ilmu bumi | The Stone of the Sculptors
 > Marble begins its life at the bottom of a warm sea.|Marmer memulai hidupnya di dasar laut yang hangat.
 + The shells of countless small animals pile up there for millions of years and harden into limestone, a gray and rather dull rock in which one can still find the shapes of the shells.|Cangkang hewan kecil yang tak terhitung menumpuk di sana selama jutaan tahun dan mengeras menjadi batu kapur, batu kelabu yang agak kusam, yang masih memperlihatkan bentuk cangkangnya.
@@ -193,17 +204,22 @@ r: `
 > The most famous comes from Carrara, in Italy, where it has been cut since Roman times.|Yang paling terkenal berasal dari Carrara, Italia, tempat marmer dipotong sejak zaman Romawi.
 + Michelangelo spent months in those mountains and chose his blocks himself.|Michelangelo tinggal berbulan-bulan di pegunungan itu dan memilih baloknya sendiri.
 + The Romans drove wooden wedges into cracks and poured water on them; as the wood swelled, it split the rock.|Orang Romawi memasukkan baji kayu ke retakan dan menyiraminya; saat kayunya mengembang, batunya terbelah.
-> The stone has one weakness.|Batu ini punya satu kelemahan.
-+ Even a mild acid dissolves it, as a drop of lemon juice on a kitchen table will show.|Asam lemah pun melarutkannya, seperti yang diperlihatkan setetes air jeruk di meja dapur.
+> The stone has one weakness: even a mild acid dissolves it, as a drop of lemon juice on a kitchen table will show.|Batu ini punya satu kelemahan: asam lemah pun melarutkannya, seperti yang diperlihatkan setetes air jeruk di meja dapur.
 + The rain of modern cities, made sour by smoke, has worn away in a hundred years faces that had lasted for two thousand, and many statues now stand indoors while copies take their place in the square.|Hujan kota modern, yang menjadi asam karena asap, dalam seratus tahun mengikis wajah yang sudah bertahan dua ribu tahun, dan banyak patung sekarang berdiri di dalam ruangan sementara tiruannya menggantikan tempatnya di alun-alun.
+> Conservators are searching for ways to slow this loss.|Para ahli pelestarian mencari cara memperlambat kehilangan ini.
++ One of the more promising methods makes use of living organisms: certain harmless bacteria, when they are supplied with food and sprayed on a damaged surface, deposit a thin layer of the same mineral of which the stone consists, filling the cracks without blocking the pores.|Salah satu cara yang lebih menjanjikan memakai makhluk hidup: bakteri tertentu yang tidak berbahaya, kalau diberi makanan dan disemprotkan pada permukaan yang rusak, mengendapkan lapisan tipis mineral yang sama dengan bahan batunya, mengisi retakan tanpa menyumbat pori-porinya.
++ Others remove black crusts with short pulses of laser light, which are absorbed by the dirt but reflected by the pale stone beneath it, so that the process stops of its own accord as soon as the surface is clean.|Yang lain menghilangkan kerak hitam dengan denyut pendek sinar laser, yang diserap kotoran tetapi dipantulkan batu pucat di bawahnya, sehingga prosesnya berhenti sendiri begitu permukaannya bersih.
++ Earlier generations were less fortunate in their choice of remedies, and many statues have suffered more from the wire brushes, acids, and waxes of well-meaning restorers than from the weather.|Generasi terdahulu kurang beruntung dalam memilih cara, dan banyak patung lebih menderita karena sikat kawat, asam, dan lilin para pemugar yang berniat baik daripada karena cuaca.
 ~ countless = tak terhitung
 ~ limestone = batu kapur
 ~ pressure = tekanan
 ~ veins = urat
 ~ wedges = baji
 ~ dissolves = melarutkan
+~ promising = menjanjikan
+~ absorbed = diserap
 ? ide | What does the passage mainly discuss?
-@ 1,4,6
+@ 1, 4, 6
 = The origin and nature of marble
 - The life of animals in warm seas
 - The mountains of northern Italy
@@ -217,7 +233,7 @@ r: `
 - The grains of a melted rock
 ! Cangkang hewan kecil yang mengeras.
 ? hubung | What changes limestone into marble?
-@ 3,4
+@ 3, 4
 = Heat and pressure deep in the earth
 - Water that flows through the cracks
 - Iron and carbon from the sea
@@ -237,13 +253,6 @@ r: `
 - The stone has the color of real skin.
 - The stone can be cut into thin layers.
 ! Cahaya masuk sedikit dulu sebelum dipantulkan.
-? rinci | What did the Romans use to split the rock?
-@ 10
-= Wet wood
-- Hot iron
-- Lemon juice
-- Heavy blocks
-! Baji kayu yang mengembang karena air.
 ? kata | The word "swelled" in the passage is closest in meaning to
 @ 10
 = became larger
@@ -252,14 +261,14 @@ r: `
 - became softer
 ! "Swelled" berarti mengembang.
 ? rujuk | The word "it" in the phrase "acid dissolves it" in the passage refers to
-@ 11,12
+@ 11
 = the stone
 - the acid
 - the table
 - the wood
 ! Asam melarutkan marmernya.
 ? simpul | What can be inferred about statues in modern cities?
-@ 13
+@ 12
 = Some of those outside are not the originals.
 - Most of them have been painted for protection.
 - Many of them are less than a hundred years old.
@@ -272,6 +281,13 @@ r: `
 - not heavy
 - not old
 ! "Dull" berarti kusam.
+? hubung | Why does cleaning with a laser stop when the dirt is gone?
+@ 15
+= The stone reflects the light.
+- The bacteria absorb the light.
+- The stone becomes too hot.
+- The pores of the stone close.
+! Sinarnya "absorbed by the dirt but reflected by the pale stone beneath it".
 # Seni | A Window into Depth
 > In a medieval picture a king may be twice as large as his servants, not because he stands nearer but because he matters more.|Dalam lukisan abad pertengahan, seorang raja bisa dua kali lebih besar daripada pelayannya, bukan karena berdiri lebih dekat melainkan karena lebih penting.
 + The tables tip forward, and a castle is no taller than the knight beside it.|Mejanya miring ke depan, dan istana tidak lebih tinggi daripada kesatria di sampingnya.
@@ -282,18 +298,23 @@ r: `
 > The rule behind the trick was written down twenty years later by Leon Battista Alberti.|Aturan di balik tipuan itu dituliskan dua puluh tahun kemudian oleh Leon Battista Alberti.
 + Think of the picture, he said, as an open window.|Anggaplah lukisan itu, katanya, sebagai jendela yang terbuka.
 + All lines that run straight away from the viewer, the edges of a road or the boards of a floor, meet at one point on the horizon, and things become smaller at a steady rate as they approach it.|Semua garis yang lurus menjauhi penonton, tepi jalan atau papan lantai, bertemu di satu titik di cakrawala, dan benda-benda mengecil secara teratur saat mendekatinya.
-> Painters were as excited as children.|Para pelukis kegirangan seperti anak-anak.
-+ Paolo Uccello, it is told, sat up all night drawing, and when his wife called him to bed he answered, "Oh, what a sweet thing this perspective is!"|Paolo Uccello, konon, begadang semalaman menggambar, dan saat istrinya memanggilnya tidur ia menjawab, "Oh, betapa manisnya perspektif ini!"
+> Painters were as excited as children: Paolo Uccello, it is told, sat up all night drawing, and when his wife called him to bed he answered, "Oh, what a sweet thing this perspective is!"|Para pelukis kegirangan seperti anak-anak: Paolo Uccello, konon, begadang semalaman menggambar, dan saat istrinya memanggilnya tidur ia menjawab, "Oh, betapa manisnya perspektif ini!"
 + Leonardo used the point for its meaning, too: in his Last Supper every line of the room leads to the head of Christ.|Leonardo juga memakai titik itu untuk maknanya: dalam Perjamuan Terakhir setiap garis ruangan menuju kepala Kristus.
 > For almost five hundred years artists obeyed the rule, until Cézanne and Picasso began to tip the tables again.|Selama hampir lima ratus tahun para seniman mematuhi aturan itu, sampai Cézanne dan Picasso mulai memiringkan mejanya lagi.
+> It would be wrong to suppose that earlier artists, or those of other civilizations, had simply failed to discover the rule.|Keliru kalau dikira bahwa seniman sebelumnya, atau seniman peradaban lain, sekadar gagal menemukan aturan itu.
++ Chinese painters, who were familiar with the way in which distant things appear smaller, deliberately chose a viewpoint that moves, because a landscape on a long scroll was meant to be traveled through rather than seen at a single glance.|Para pelukis Cina, yang mengenal bagaimana benda jauh tampak lebih kecil, sengaja memilih sudut pandang yang bergerak, karena pemandangan pada gulungan panjang dimaksudkan untuk dijelajahi, bukan dilihat dalam sekali pandang.
++ Nor does the method of Alberti correspond exactly to human sight, since we look with two eyes that are never at rest, whereas his window presumes a single eye fixed at one spot.|Cara Alberti juga tidak persis sama dengan penglihatan manusia, karena kita melihat dengan dua mata yang tidak pernah diam, sedangkan jendelanya mengandaikan satu mata yang tetap di satu titik.
++ Linear perspective is perhaps best understood as a brilliant convention, so widely taught, and so faithfully repeated by the camera, that we have come to mistake it for nature.|Perspektif garis mungkin paling tepat dipahami sebagai kesepakatan yang cemerlang, yang begitu luas diajarkan dan begitu setia diulang oleh kamera sehingga kita mengiranya alam yang sebenarnya.
 ~ servants = pelayan
 ~ knight = kesatria
 ~ mirror = cermin
 ~ gasped = terperangah
 ~ horizon = cakrawala
 ~ obeyed = mematuhi
+~ deliberately = dengan sengaja
+~ convention = kesepakatan, kebiasaan
 ? ide | What is the main topic of the passage?
-@ 3,7,9
+@ 3, 7, 9
 = The discovery of a way to show space
 - The building of a cathedral in Florence
 - The clothes worn by kings and servants
@@ -307,7 +328,7 @@ r: `
 - To show that they were rich
 ! "Because he matters more."
 ? simpul | What did Brunelleschi want to prove with the mirror?
-@ 5,6
+@ 5, 6
 = His picture looked just like the real building.
 - His mirror was better than any other in Florence.
 - The real building was larger than the cathedral.
@@ -335,26 +356,19 @@ r: `
 - the window
 ! Benda mengecil saat mendekati titik hilang.
 ? tujuan | Why does the author mention Uccello's wife?
-@ 10,11
+@ 10
 = To show how much the new method excited painters
 - To explain who had first discovered the new method
 - To suggest that painters earned very little money
 - To describe the family life of artists in Florence
 ! Ia begadang karena keasyikan.
 ? hubung | What is special about the lines in the Last Supper?
-@ 12
+@ 11
 = They guide the eye to the main figure.
 - They were drawn before the walls were painted.
 - They do not meet at any single point.
 - They were added by another painter later.
 ! Setiap garis menuju kepala Kristus.
-? simpul | What does the last sentence suggest about Cézanne and Picasso?
-@ 2,13
-= They stopped following the rule.
-- They discovered a better mirror.
-- They painted mostly furniture.
-- They lived during the Middle Ages.
-! "Tip the tables again" berarti kembali mengabaikan perspektif.
 ? kata | The word "steady" in the passage is closest in meaning to
 @ 9
 = regular
@@ -362,6 +376,13 @@ r: `
 - strange
 - secret
 ! "Steady rate" berarti secara teratur.
+? simpul | What does the author conclude about linear perspective?
+@ 15, 16
+= It is a convention rather than a copy of sight.
+- It was first discovered by painters in China.
+- It was given up because it was difficult to learn.
+- It shows exactly what a person with two eyes sees.
+! Penulis menyebutnya "a brilliant convention", dan cara itu tidak persis sama dengan penglihatan manusia.
 # Teknologi | The Machine That Spoke
 > In the autumn of 1877 Thomas Edison gave his mechanic, John Kruesi, a sketch of a small brass cylinder with a handle.|Pada musim gugur 1877 Thomas Edison memberi montirnya, John Kruesi, sketsa silinder kuningan kecil bergagang.
 + Kruesi built it without knowing what it was for.|Kruesi membuatnya tanpa tahu gunanya.
@@ -371,19 +392,24 @@ r: `
 > The needle had pressed the waves of his voice into the metal as tiny hills and valleys.|Jarumnya menekan gelombang suaranya ke logam menjadi bukit dan lembah mungil.
 + When it traveled over them a second time, the plate shook in the same way and gave the sound back.|Saat jarum itu melewatinya untuk kedua kali, pelatnya bergetar dengan cara yang sama dan mengembalikan bunyinya.
 > Edison made a list of ten uses.|Edison membuat daftar sepuluh kegunaan.
-+ At the top stood letters and dictation in offices; books for the blind and the last words of the dying followed.|Yang teratas adalah surat dan dikte di kantor; menyusul buku untuk tunanetra dan kata terakhir orang yang sekarat.
-+ Music came fourth.|Musik ada di urutan keempat.
++ At the top stood letters and dictation in offices; books for the blind and the last words of the dying followed; music came fourth.|Yang teratas adalah surat dan dikte di kantor; menyusul buku untuk tunanetra dan kata terakhir orang yang sekarat; musik ada di urutan keempat.
 + When some dealers put machines in bars, where a coin would buy a song, he complained that this would keep serious customers away.|Saat beberapa pedagang menaruh mesin itu di bar, yang satu koinnya bisa membeli satu lagu, ia mengeluh bahwa itu akan menjauhkan pelanggan serius.
 > It was a German immigrant, Emile Berliner, who made the machine a part of every home.|Imigran Jerman, Emile Berliner, yang membuat mesin itu menjadi bagian setiap rumah.
 + His records were flat, and from one master thousands could be pressed like waffles, whereas each of Edison's early cylinders had to be recorded separately, so that a singer might repeat the same song eighty times in a day.|Piringannya pipih, dan dari satu induk bisa dicetak ribuan seperti wafel, sedangkan setiap silinder awal Edison harus direkam satu per satu, sehingga seorang penyanyi bisa mengulang lagu yang sama delapan puluh kali sehari.
+> The effect of the machine on music itself was profound.|Dampak mesin ini pada musik sendiri sangat dalam.
++ Because an early record could hold no more than three or four minutes of sound, composers of popular songs learned to say everything within that limit, which has remained the normal length of a song long after the technical reason for it disappeared.|Karena piringan awal hanya bisa memuat tiga atau empat menit suara, pencipta lagu populer belajar menyampaikan semuanya dalam batas itu, yang tetap menjadi panjang lagu yang biasa lama sesudah alasan teknisnya hilang.
++ Performers, who could now listen to themselves and to their rivals as often as they wished, began to play with greater precision but perhaps also with less freedom.|Para pemain, yang kini bisa mendengarkan diri sendiri dan pesaingnya sesering yang mereka mau, mulai bermain dengan lebih tepat, tetapi mungkin juga dengan lebih sedikit kebebasan.
++ The bandmaster John Philip Sousa predicted in 1906 that people who could buy music in a box would cease to sing and to play for themselves, and although amateur music has never died out, the piano, which once stood in every respectable parlor, is today a comparatively rare piece of furniture.|Pemimpin orkes John Philip Sousa meramalkan pada 1906 bahwa orang yang bisa membeli musik dalam kotak akan berhenti bernyanyi dan bermain sendiri, dan walaupun musik amatir tidak pernah punah, piano, yang dulu ada di setiap ruang tamu terpandang, sekarang menjadi perabot yang cukup jarang.
 ~ brass = kuningan
 ~ needle = jarum
 ~ valleys = lembah
 ~ dictation = dikte
 ~ customers = pelanggan
 ~ separately = satu per satu
+~ profound = sangat dalam
+~ comparatively = cukup, relatif
 ? ide | What is the main topic of the passage?
-@ 4,8,12
+@ 4, 8, 11
 = The beginnings of recorded sound
 - The education of Thomas Edison
 - The rise of German immigrants
@@ -411,7 +437,7 @@ r: `
 - As numbers on a cylinder
 ! Bukit dan lembah mungil pada kertas timah.
 ? rujuk | The word "them" in the phrase "traveled over them" in the passage refers to
-@ 6,7
+@ 6, 7
 = the hills and valleys
 - the needles
 - the plates
@@ -424,22 +450,15 @@ r: `
 - Lessons in schools
 - News at home
 ! Surat dan dikte kantor ada di urutan teratas.
-? hubung | Why did Edison dislike the machines in bars?
-@ 11
-= He was afraid that they would harm his business.
-- He did not like the songs that were chosen.
-- He did not receive any of the coins himself.
-- He thought that the machines would be broken.
-! Takut pelanggan serius menjauh.
 ? hubung | What was the main advantage of Berliner's records?
-@ 13
+@ 12
 = Many copies could be made from one.
 - They could hold much longer songs.
 - They were made of a cheaper metal.
 - Singers could record them at home.
 ! Dari satu induk dicetak ribuan.
 ? tujuan | Why does the author mention that a singer repeated a song eighty times?
-@ 13
+@ 12
 = To show a weakness of the early cylinders
 - To praise the strong voices of the singers
 - To explain why the songs were so popular
@@ -452,5 +471,12 @@ r: `
 - compared
 - pointed
 ! "Fixed" di sini berarti dipasang.
+? hubung | Why did popular songs become short?
+@ 14
+= Early records could hold only a few minutes.
+- Singers grew tired of repeating long songs.
+- Dealers charged their customers by the minute.
+- Listeners wished to hear many songs in a day.
+! Piringan awal "could hold no more than three or four minutes of sound".
 `
 });

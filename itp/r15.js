@@ -2,8 +2,7 @@ ITP.add(15, "read", {
 r: `
 # Biologi | A Stranger in the Nest
 > In early summer a small brown bird, the reed warbler, may be seen feeding a chick three times its own size.|Pada awal musim panas, seekor burung cokelat kecil, burung gerisik, bisa terlihat menyuapi anak burung yang tiga kali lebih besar dari tubuhnya.
-+ The chick is not its own.|Anak burung itu bukan anaknya.
-+ It is a young cuckoo, and it has already killed the warbler's children.|Itu anak burung kangkok, dan ia sudah membunuh anak-anak si gerisik.
++ The chick is not its own; it is a young cuckoo, and it has already killed the warbler's children.|Anak burung itu bukan anaknya; itu anak burung kangkok, dan ia sudah membunuh anak-anak si gerisik.
 > The European cuckoo never builds a nest.|Burung kangkok Eropa tidak pernah membuat sarang.
 + The female watches from a tree until the owners of a nest have left it, glides down, removes one egg, and lays her own in its place.|Betinanya mengawasi dari pohon sampai pemilik sarang pergi, meluncur turun, mengambil satu telur, dan meletakkan telurnya sendiri sebagai gantinya.
 + The whole visit takes about ten seconds, and she never returns to see what becomes of her child.|Seluruh kunjungannya memakan waktu sekitar sepuluh detik, dan ia tidak pernah kembali melihat nasib anaknya.
@@ -17,82 +16,88 @@ r: `
 + Where cuckoos are common, warblers inspect their eggs carefully and throw out any that look strange.|Di tempat yang banyak kangkoknya, burung gerisik memeriksa telurnya dengan teliti dan membuang yang terlihat aneh.
 + The cuckoos whose eggs are the best copies therefore have the most young, and the copies improve with every generation.|Karena itu kangkok yang telurnya paling mirip punya anak paling banyak, dan tiruannya makin baik setiap generasi.
 + Biologists call this an arms race, one that neither side can win and neither can leave.|Para ahli biologi menyebutnya perlombaan senjata, yang tidak bisa dimenangkan dan tidak bisa ditinggalkan kedua pihak.
+> The relationship is not identical everywhere.|Hubungan ini tidak sama di semua tempat.
++ In parts of Spain another species, the great spotted cuckoo, leaves its eggs with crows, whose chicks are strong enough to survive beside the intruder, and there researchers have observed a surprising effect: nests containing a young cuckoo sometimes succeed more often than nests without one.|Di beberapa bagian Spanyol, spesies lain, kedasih tutul besar, menitipkan telurnya pada gagak, yang anaknya cukup kuat untuk bertahan di samping si penyusup, dan di sana para peneliti mengamati dampak yang mengejutkan: sarang yang berisi anak kedasih kadang lebih sering berhasil daripada sarang tanpa kedasih.
++ The explanation appears to be chemical, for the cuckoo chick, when seized, releases a liquid so foul-smelling that cats and hawks are driven away.|Penjelasannya tampaknya bersifat kimia, sebab anak kedasih, kalau ditangkap, mengeluarkan cairan yang begitu busuk baunya sehingga kucing dan elang menjauh.
++ Whether the guest is a burden or a benefit therefore depends on how many enemies there are in a particular year, a finding that warns biologists against dividing the living world too neatly into villains and victims.|Jadi, apakah tamu itu beban atau keuntungan bergantung pada banyaknya musuh pada tahun tertentu, temuan yang mengingatkan para ahli biologi agar tidak membagi dunia makhluk hidup terlalu rapi menjadi penjahat dan korban.
 ~ chick = anak burung
 ~ glides = meluncur
 ~ hatches = menetas
 ~ naked = telanjang
 ~ deceived = tertipu
 ~ inspect = memeriksa
+~ intruder = penyusup
+~ burden = beban
 ? ide | What is the main topic of the passage?
-@ 4,5,7
+@ 3, 4, 6
 = A bird that lets others raise its young
 - A bird that builds unusually large nests
 - The best way to protect the eggs of small birds
 - The food that parents bring to their chicks
 ! Bacaan membahas kangkok yang menitipkan telurnya.
 ? rinci | What does the female cuckoo do before she lays her egg?
-@ 5
+@ 4
 = She takes an egg out of the nest.
 - She drives the other birds away.
 - She repairs the nest with grass.
 - She calls to the young birds.
 ! Ia mengambil satu telur lalu menaruh telurnya sendiri.
 ? hubung | Why do the owners of the nest often fail to notice the cuckoo's egg?
-@ 7
+@ 6
 = It looks like their own.
 - It is hidden under the others.
 - It is laid during the night.
 - It is smaller than the others.
 ! Warnanya sangat mirip.
 ? kata | The word "naked" in the passage means that the young bird is without
-@ 9
+@ 8
 = feathers
 - food
 - parents
 - strength
 ! "Naked" berarti telanjang, belum berbulu.
 ? rujuk | The word "them" in the phrase "pushes them over the edge" in the passage refers to
-@ 9
+@ 8
 = the other eggs
 - the parents
 - its wings
 - the other cuckoos
 ! Telur-telur lain yang didorong keluar.
 ? hubung | Why do the parents bring so much food?
-@ 10,11
+@ 9, 10
 = They hear the sound of many chicks.
 - They have learned that cuckoos eat a lot.
 - They want the chick to leave quickly.
 - They also feed the female cuckoo.
 ! Panggilan anak kangkok seperti sesarang penuh anak burung.
 ? kata | The word "inspect" in the passage is closest in meaning to
-@ 14
+@ 13
 = examine
 - warm
 - count
 - hide
 ! "Inspect" berarti memeriksa.
-? rinci | What do warblers do where there are many cuckoos?
-@ 14
-= They get rid of eggs that look different.
-- They build their nests in higher trees.
-- They lay their eggs later in the summer.
-- They steal the eggs of the cuckoos.
-! Mereka membuang telur yang terlihat aneh.
 ? hubung | What causes the cuckoos' eggs to become better copies?
-@ 14,15
+@ 13, 14
 = Eggs that look different are thrown out.
 - Cuckoos practice laying their eggs.
 - Warblers teach their young to copy.
 - The color of the nests changes.
 ! Hanya telur yang paling mirip yang lolos dan menetas.
 ? simpul | What does the author mean by "an arms race"?
-@ 16
+@ 15
 = Both birds must keep improving.
 - The birds often fight with each other.
 - The cuckoos will soon disappear.
 - One of the birds has become much stronger.
 ! Tidak ada yang menang dan tidak ada yang bisa berhenti.
+? hubung | How can a young cuckoo benefit a crow's nest in Spain?
+@ 18
+= Its smell keeps enemies away.
+- It brings food to the crow's chicks.
+- It warns the parents of danger.
+- It pushes damaged eggs from the nest.
+! Anak kedasih mengeluarkan cairan berbau busuk sehingga "cats and hawks are driven away".
 # Sejarah Amerika | Starving at Jamestown
 > In May 1607 about a hundred Englishmen tied their ships to the trees on a small island in a Virginia river.|Pada Mei 1607 sekitar seratus orang Inggris menambatkan kapalnya pada pohon di sebuah pulau kecil di sungai Virginia.
 + They named the place Jamestown, after their king.|Mereka menamai tempat itu Jamestown, menurut nama raja mereka.
@@ -108,16 +113,21 @@ r: `
 + Surrounded by Powhatan's warriors, the settlers ate their horses, their dogs, rats, and shoe leather.|Dikepung prajurit Powhatan, para pemukim memakan kuda, anjing, tikus, dan kulit sepatu.
 + Of some three hundred people only about sixty were alive in the spring.|Dari kira-kira tiga ratus orang hanya sekitar enam puluh yang masih hidup pada musim semi.
 + They had already left the fort and were sailing down the river when they met a fleet bringing food and a new governor.|Mereka sudah meninggalkan benteng dan sedang berlayar menuruni sungai saat bertemu armada yang membawa makanan dan gubernur baru.
-> What finally saved the colony was not gold but smoke.|Yang akhirnya menyelamatkan koloni itu bukan emas melainkan asap.
-+ In 1612 John Rolfe planted a sweet kind of tobacco, and soon it was growing even in the streets.|Pada tahun 1612 John Rolfe menanam sejenis tembakau manis, dan tidak lama kemudian tanaman itu tumbuh bahkan di jalan-jalan.
+> What finally saved the colony was not gold but smoke: in 1612 John Rolfe planted a sweet kind of tobacco, and soon it was growing even in the streets.|Yang akhirnya menyelamatkan koloni itu bukan emas melainkan asap: pada tahun 1612 John Rolfe menanam sejenis tembakau manis, dan tidak lama kemudian tanaman itu tumbuh bahkan di jalan-jalan.
+> For a long time the settlers were blamed for their own misery, and their laziness became a favorite theme of schoolbooks.|Lama sekali para pemukim disalahkan atas penderitaan mereka sendiri, dan kemalasan mereka menjadi pokok kesukaan buku pelajaran.
++ Evidence from an unlikely source has softened this judgment.|Bukti dari sumber yang tidak disangka melunakkan penilaian ini.
++ The rings of ancient cypress trees that still stand in the swamps of Virginia show that the colonists had arrived at the beginning of the driest seven years in almost eight centuries, a drought that ruined the harvests of the native people as well and made Powhatan increasingly unwilling to sell what little corn he had.|Lingkaran pohon cypress kuno yang masih berdiri di rawa Virginia menunjukkan bahwa para pemukim tiba pada awal tujuh tahun terkering dalam hampir delapan abad, kemarau yang juga merusak panen penduduk asli dan membuat Powhatan makin enggan menjual sedikit jagung yang dimilikinya.
++ The low level of the river would also have allowed salt water to move farther inland than usual, which may explain why so many of those who drank from it fell ill.|Rendahnya permukaan sungai juga akan membuat air asin masuk lebih jauh ke pedalaman daripada biasanya, yang mungkin menjelaskan mengapa begitu banyak orang yang meminumnya jatuh sakit.
 ~ swamp = rawa
 ~ settlers = pemukim
 ~ patience = kesabaran
 ~ injured = terluka
 ~ fort = benteng
 ~ fleet = armada
+~ misery = penderitaan
+~ inland = ke pedalaman
 ? ide | What does the passage mainly describe?
-@ 1,7,11,15
+@ 1, 7, 11, 15
 = The difficult first years of a colony
 - The search for gold in Virginia
 - The life of a powerful Indian chief
@@ -131,7 +141,7 @@ r: `
 - It was close to other English towns.
 ! Airnya cukup dalam untuk kapal.
 ? simpul | What does the author suggest by the words "that was all that could be said for it"?
-@ 3,4,5
+@ 3, 4, 5
 = The place was a poor choice.
 - The settlers did not talk about the place.
 - The place had never been described before.
@@ -158,13 +168,6 @@ r: `
 - By ordering it from England
 - By growing corn in the streets
 ! Ia berdagang jagung dengan Powhatan.
-? rinci | About how many people survived the winter of 1609?
-@ 13
-= Sixty
-- One hundred
-- Three hundred
-- Fifty
-! "Only about sixty were alive in the spring."
 ? simpul | What would probably have happened if the fleet had arrived a little later?
 @ 14
 = The colony would have been given up.
@@ -173,7 +176,7 @@ r: `
 - Powhatan would have moved into the fort.
 ! Mereka sudah berlayar meninggalkan benteng.
 ? rujuk | The word "it" in the phrase "it was growing" in the passage refers to
-@ 16
+@ 15
 = tobacco
 - gold
 - the colony
@@ -186,14 +189,20 @@ r: `
 - warned in advance
 - led by the hand
 ! "Surrounded" berarti dikepung.
+? simpul | What does the evidence from tree rings suggest about the settlers?
+@ 18
+= Their troubles were caused partly by the weather.
+- They were lazier than historians had thought.
+- They had cut down too many trees near the fort.
+- They arrived much later than the records state.
+! Mereka datang pada awal "the driest seven years in almost eight centuries": sebagian kesulitannya karena cuaca.
 # Antariksa | Rivers on a Dry World
 > Mars today is colder than Antarctica and drier than any desert on Earth.|Mars sekarang lebih dingin daripada Antartika dan lebih kering daripada gurun mana pun di Bumi.
 + Its air is so thin that a glass of water set down on the ground would boil and freeze at almost the same moment.|Udaranya begitu tipis sehingga segelas air yang ditaruh di tanah akan mendidih dan membeku hampir pada saat yang sama.
 > Yet the surface is marked by what look exactly like river valleys.|Namun permukaannya ditandai oleh bentuk yang persis seperti lembah sungai.
 + When the spacecraft Mariner 9 photographed them in 1971, scientists could hardly believe their eyes.|Saat pesawat antariksa Mariner 9 memotretnya pada tahun 1971, para ilmuwan hampir tidak percaya pada mata mereka.
 + There were branching streams, islands shaped by floods, and what seemed to be the shores of lakes.|Ada aliran bercabang, pulau yang dibentuk banjir, dan yang tampak seperti tepi danau.
-> Robots that were later sent to the ground found the proof.|Robot yang kemudian dikirim ke permukaannya menemukan buktinya.
-+ In 2004 the rover Opportunity discovered small gray balls, soon called "blueberries," of a mineral that usually forms in water.|Pada tahun 2004 kendaraan Opportunity menemukan bola-bola kecil abu-abu, yang segera disebut "blueberry", dari mineral yang biasanya terbentuk di air.
+> Robots that were later sent to the ground found the proof: in 2004 the rover Opportunity discovered small gray balls, soon called "blueberries," of a mineral that usually forms in water.|Robot yang kemudian dikirim ke permukaannya menemukan buktinya: pada tahun 2004 kendaraan Opportunity menemukan bola-bola kecil abu-abu, yang segera disebut "blueberry", dari mineral yang biasanya terbentuk di air.
 + In 2012 another rover, Curiosity, rolled over pebbles that were round and smooth, as only pebbles carried by a stream can be.|Pada tahun 2012 kendaraan lain, Curiosity, melewati kerikil yang bulat dan halus, seperti kerikil yang terbawa aliran sungai.
 > So more than three billion years ago there was running water on Mars, perhaps even an ocean.|Jadi lebih dari tiga miliar tahun lalu ada air mengalir di Mars, mungkin bahkan samudra.
 + Where did it go?|Ke mana perginya?
@@ -201,14 +210,20 @@ r: `
 + When the liquid iron inside stopped moving, the magnetic field that had protected Mars disappeared, and the stream of particles from the Sun slowly blew the atmosphere away.|Saat besi cair di dalamnya berhenti bergerak, medan magnet yang melindungi Mars lenyap, dan aliran partikel dari Matahari perlahan meniup atmosfernya pergi.
 > A part of the water remains, frozen at the poles and under the soil.|Sebagian airnya masih ada, membeku di kutub dan di bawah tanah.
 + It would be of great value to travelers, who could drink it, breathe the oxygen in it, and burn the hydrogen to get home.|Air itu akan sangat berharga bagi para pengelana, yang bisa meminumnya, menghirup oksigennya, dan membakar hidrogennya untuk pulang.
+> Running water does not prove that anything ever lived there, but it makes the question reasonable.|Air yang mengalir tidak membuktikan bahwa pernah ada yang hidup di sana, tetapi membuat pertanyaan itu masuk akal.
++ On Earth nearly every stream and lake, however cold, salty, or dark, contains microscopic life, and some organisms survive kilometers below the surface on nothing but rock and moisture.|Di Bumi hampir setiap sungai dan danau, sedingin, seasin, atau segelap apa pun, mengandung kehidupan yang sangat kecil, dan beberapa organisme bertahan berkilo-kilometer di bawah permukaan hanya dengan batu dan kelembapan.
++ The rover Perseverance, which landed in 2021 beside the remains of an ancient river delta, has therefore been collecting samples of mud turned to stone and sealing them in metal tubes, in the hope that a later mission will bring them home for examination.|Karena itu kendaraan penjelajah Perseverance, yang mendarat pada 2021 di samping sisa delta sungai purba, mengumpulkan contoh lumpur yang sudah menjadi batu dan menyegelnya dalam tabung logam, dengan harapan misi berikutnya akan membawanya pulang untuk diperiksa.
++ Even a negative result would be instructive, for if life failed to appear on a planet that once possessed water, warmth, and an atmosphere, its presence on our own would seem a good deal more remarkable.|Hasil negatif pun akan memberi pelajaran, sebab kalau kehidupan tidak muncul di planet yang pernah memiliki air, kehangatan, dan atmosfer, keberadaannya di planet kita akan terasa jauh lebih luar biasa.
 ~ branching = bercabang
 ~ rover = kendaraan penjelajah
 ~ mineral = mineral
 ~ magnetic = magnetik
 ~ particles = partikel
 ~ poles = kutub
+~ examination = pemeriksaan
+~ possessed = memiliki
 ? ide | What does the passage mainly discuss?
-@ 6,9,13
+@ 6, 8, 12
 = The evidence of water on another planet
 - The reasons why Mars is so cold
 - The building of robots for space travel
@@ -221,62 +236,62 @@ r: `
 - To describe an experiment made by a robot
 - To compare the size of Mars with that of the Earth
 ! Air akan mendidih dan membeku hampir bersamaan.
-? rinci | What did the pictures from Mariner 9 show?
-@ 4,5
-= Shapes that water seemed to have made
-- Small gray balls on the ground
-- Large frozen lakes near the poles
-- Clouds above a wide ocean
-! Aliran bercabang, pulau bentukan banjir, tepi danau.
 ? rujuk | The word "them" in the phrase "photographed them" in the passage refers to
-@ 3,4
+@ 3, 4
 = the valleys
 - the scientists
 - the deserts
 - the spacecraft
 ! Yang dipotret adalah bentuk mirip lembah sungai.
 ? hubung | Why were the "blueberries" important?
-@ 7
+@ 6
 = Their mineral usually forms in water.
 - They were the first signs of plants.
 - They came from the center of the planet.
 - They could be used as food by travelers.
 ! Mineralnya biasanya terbentuk di air.
 ? simpul | What can be inferred from the round pebbles?
-@ 8
+@ 7
 = They were moved along by water.
 - They were made by strong winds.
 - They fell from the sky.
 - They were broken by the rover.
 ! Kerikil jadi bulat karena terbawa aliran.
 ? hubung | What caused Mars to lose its atmosphere?
-@ 12
+@ 11
 = Its magnetic field was lost.
 - Its oceans became too warm.
 - It moved farther from the Sun.
 - It was struck by another planet.
 ! Tanpa medan magnet, partikel Matahari meniup atmosfernya.
 ? kata | The word "smooth" in the passage is closest in meaning to
-@ 8
+@ 7
 = not rough
 - not heavy
 - very old
 - very dark
 ! "Smooth" berarti halus, tidak kasar.
 ? kecuali | According to the passage, travelers could use the water on Mars for all of the following EXCEPT
-@ 14
+@ 13
 = growing plants
 - drinking
 - breathing
 - making fuel
 ! Menanam tumbuhan tidak disebut.
 ? kata | The word "remains" in the passage is closest in meaning to
-@ 13
+@ 12
 = is still there
 - is very old
 - moves slowly
 - is hard to see
 ! "Remains" berarti masih ada.
+? hubung | Why has the rover Perseverance been sealing samples in tubes?
+@ 16
+= They may be studied later on Earth.
+- They contain living organisms.
+- They are needed to produce oxygen.
+- They would be damaged by running water.
+! "In the hope that a later mission will bring them home for examination": supaya bisa diteliti di Bumi.
 # Musik | The Ragged Rhythm
 > In the 1890s a new kind of piano music was heard in the saloons of the American Middle West.|Pada tahun 1890-an, sejenis musik piano baru terdengar di kedai minum di Amerika bagian Midwest.
 + The left hand marched along steadily, one-two, one-two, while the right hand played a melody whose accents fell between the beats, as if it were always a little too early or too late.|Tangan kiri berbaris teratur, satu-dua, satu-dua, sementara tangan kanan memainkan melodi yang tekanannya jatuh di antara ketukan, seolah-olah selalu sedikit terlalu cepat atau terlalu lambat.
@@ -289,16 +304,21 @@ r: `
 + Serious critics complained that it would ruin the taste of the young.|Para kritikus serius mengeluh bahwa musik itu akan merusak selera anak muda.
 + Joplin, for his part, thought that it was art, and he printed a warning at the top of his pages: "Do not play this piece fast."|Joplin sendiri menganggapnya seni, dan mencetak peringatan di atas halamannya: "Jangan mainkan lagu ini cepat-cepat."
 > He spent his last years and all his money on an opera, Treemonisha, which was performed once in his lifetime, without costumes or orchestra.|Ia menghabiskan tahun-tahun terakhir dan seluruh uangnya untuk sebuah opera, Treemonisha, yang dipentaskan sekali semasa hidupnya, tanpa kostum atau orkestra.
-+ By his death in 1917 jazz had pushed ragtime aside.|Saat ia meninggal pada tahun 1917, jazz sudah menyingkirkan ragtime.
-+ Half a century later a film made his tunes famous again, and in 1976 the opera brought him, much too late, a Pulitzer Prize.|Setengah abad kemudian sebuah film membuat lagunya terkenal lagi, dan pada tahun 1976 operanya memberinya, sangat terlambat, sebuah Hadiah Pulitzer.
++ By his death in 1917 jazz had pushed ragtime aside; half a century later a film made his tunes famous again, and in 1976 the opera brought him, much too late, a Pulitzer Prize.|Saat ia meninggal pada tahun 1917, jazz sudah menyingkirkan ragtime; setengah abad kemudian sebuah film membuat lagunya terkenal lagi, dan pada tahun 1976 operanya memberinya, sangat terlambat, sebuah Hadiah Pulitzer.
+> Ragtime deserves attention for social as well as musical reasons.|Ragtime layak diperhatikan karena alasan sosial, bukan hanya alasan musik.
++ It was among the first music created by black Americans to become a commercial fashion with the white middle class, at a time when the two groups were legally separated in schools, trains, and theaters throughout the South.|Musik ini termasuk yang pertama diciptakan warga kulit hitam Amerika yang menjadi mode dagang di kalangan kelas menengah kulit putih, pada masa ketika kedua kelompok itu dipisahkan oleh hukum di sekolah, kereta, dan teater di seluruh Selatan.
++ Publishers did not hesitate to exploit the enthusiasm, and many of the pieces that sold best were simplified imitations written by men who had never visited the places where the style was born.|Para penerbit tidak ragu memanfaatkan kegemaran itu, dan banyak lagu yang paling laku adalah tiruan yang disederhanakan, ditulis oleh orang yang tidak pernah mendatangi tempat lahirnya gaya itu.
++ Because few early performances were recorded, modern pianists must rely on the printed pages, which Joplin prepared with unusual care, and on a small number of piano rolls, whose speed and accuracy are uncertain, so that no one can say with confidence how he himself would have sounded.|Karena sedikit pertunjukan awal yang direkam, pianis modern harus mengandalkan halaman cetak, yang disiapkan Joplin dengan sangat teliti, dan sejumlah kecil gulungan piano, yang kecepatan dan ketepatannya tidak pasti, sehingga tidak ada yang bisa mengatakan dengan yakin seperti apa permainannya sendiri.
 ~ steadily = teratur
 ~ accents = tekanan
 ~ beats = ketukan
 ~ modest = sederhana
 ~ ruin = merusak
 ~ tunes = lagu
+~ imitations = tiruan
+~ rely on = mengandalkan
 ? ide | What is the main topic of the passage?
-@ 1,4,10
+@ 1, 4, 10
 = A type of music and its leading composer
 - The invention of the player piano
 - The first opera performed in Texas
@@ -326,14 +346,14 @@ r: `
 - He copied the movements of a player piano.
 ! Ibunya membersihkan rumah yang punya piano.
 ? hubung | Why did Joplin receive money from "Maple Leaf Rag" for the rest of his life?
-@ 6,7
+@ 6, 7
 = He was paid for each copy.
 - He played it in his own store.
 - He won a prize for the piece.
 - He was given a large single payment.
 ! Ia minta satu sen untuk setiap eksemplar.
 ? rujuk | The word "it" in the phrase "it would ruin the taste" in the passage refers to
-@ 8,9
+@ 8, 9
 = the music
 - the paper
 - the player piano
@@ -346,13 +366,6 @@ r: `
 - He wrote mainly for young children.
 - He did not like to hear other pianists.
 ! Ia menganggapnya seni, bukan musik pamer kecepatan.
-? rinci | What is said about the opera Treemonisha?
-@ 11
-= It was performed simply while Joplin was alive.
-- It was the first piece that he sold.
-- It made Joplin a very rich man.
-- It was never finished by the composer.
-! Dipentaskan sekali, tanpa kostum atau orkestra.
 ? kata | The word "modest" in the passage is closest in meaning to
 @ 7
 = not large
@@ -361,19 +374,25 @@ r: `
 - well earned
 ! "A modest income" berarti penghasilan yang tidak besar.
 ? simpul | What does the author mean by "much too late"?
-@ 12,13
+@ 12
 = Joplin was no longer alive to receive the honor.
 - The film had been shown several years before.
 - Jazz had become more popular than opera.
 - The prize was given at the end of the year.
 ! Hadiahnya diberikan 59 tahun setelah ia meninggal.
+? kata | The word "exploit" in the passage is closest in meaning to
+@ 15
+= take advantage of
+- put an end to
+- be ashamed of
+- find fault with
+! Penerbit memanfaatkan kegemaran orang dengan menjual tiruan yang disederhanakan.
 # Ilmu pengetahuan | The Astronomer of Nantucket
 > On the island of Nantucket in the 1830s, men went to sea for years at a time, and everyone understood something about the stars, because ships were guided by them.|Di pulau Nantucket pada tahun 1830-an, para lelaki pergi melaut bertahun-tahun, dan semua orang paham sedikit tentang bintang, karena kapal dipandu olehnya.
 + William Mitchell, a teacher, checked the clocks of the whaling ships by observing the sky, and at the age of twelve his daughter Maria was counting the seconds for him during an eclipse.|William Mitchell, seorang guru, memeriksa jam kapal pemburu paus dengan mengamati langit, dan pada umur dua belas tahun putrinya Maria menghitung detik untuknya saat gerhana.
 > At eighteen she became the librarian of the island.|Pada umur delapan belas ia menjadi pustakawan pulau itu.
 + She read everything on the shelves by day and swept the sky from the roof of her father's house by night.|Ia membaca semua yang ada di rak pada siang hari dan menyapu langit dari atap rumah ayahnya pada malam hari.
-+ On October 1, 1847, she noticed a faint, blurred star where there had been none before.|Pada 1 Oktober 1847, ia melihat bintang redup dan kabur di tempat yang sebelumnya kosong.
-+ It was a comet, and no one had reported it.|Itu komet, dan belum ada yang melaporkannya.
++ On October 1, 1847, she noticed a faint, blurred star where there had been none before; it was a comet, and no one had reported it.|Pada 1 Oktober 1847, ia melihat bintang redup dan kabur di tempat yang sebelumnya kosong; itu komet, dan belum ada yang melaporkannya.
 > The king of Denmark had promised a gold medal to anyone who discovered a comet with a telescope.|Raja Denmark menjanjikan medali emas bagi siapa pun yang menemukan komet dengan teleskop.
 + An astronomer in Rome saw the same one two days later and wrote first, but Mitchell's claim was accepted in the end, and "Miss Mitchell's comet" made her the most famous woman of science in the country.|Seorang astronom di Roma melihat komet yang sama dua hari kemudian dan menulis lebih dulu, tetapi klaim Mitchell akhirnya diterima, dan "komet Nona Mitchell" menjadikannya perempuan ilmuwan paling terkenal di negeri itu.
 > In 1865 she was appointed the first professor of astronomy at Vassar, a new college for women.|Pada tahun 1865 ia diangkat menjadi profesor astronomi pertama di Vassar, perguruan tinggi baru untuk perempuan.
@@ -381,14 +400,20 @@ r: `
 + "Did you learn that from a book," she would ask them, "or did you observe it yourself?"|"Kalian tahu itu dari buku," begitu ia bertanya, "atau mengamatinya sendiri?"
 + When she found out that she was paid much less than younger men, she protested, and she won.|Saat mengetahui bahwa ia dibayar jauh lebih sedikit daripada lelaki yang lebih muda, ia memprotes, dan ia menang.
 > A crater on the Moon bears her name.|Sebuah kawah di Bulan memakai namanya.
+> Mitchell's influence extended well beyond her own observations.|Pengaruh Mitchell jauh melampaui pengamatannya sendiri.
++ More than twenty of her students were later listed in a national directory of distinguished Americans, an extraordinary figure for a period in which many universities refused to admit women at all, and several became professors in their turn.|Lebih dari dua puluh muridnya kemudian tercantum dalam direktori nasional tokoh Amerika, angka yang luar biasa untuk masa ketika banyak universitas sama sekali menolak menerima perempuan, dan beberapa di antaranya menjadi profesor.
++ She led them on long journeys to observe eclipses, including one to Colorado in 1878, partly in order to answer physicians who maintained that serious study would ruin a young woman's health.|Ia memimpin mereka dalam perjalanan jauh untuk mengamati gerhana, termasuk satu ke Colorado pada 1878, antara lain untuk menjawab para dokter yang bersikeras bahwa belajar dengan serius akan merusak kesehatan perempuan muda.
++ In public she was modest about her talents and attributed her success to ordinary ability combined with persistence, yet the notebooks she left behind reveal an ambitious mind, impatient with the limits that custom had placed upon it.|Di depan umum ia rendah hati tentang bakatnya dan menganggap keberhasilannya berasal dari kemampuan biasa yang dipadukan dengan ketekunan, tetapi buku catatan yang ditinggalkannya mengungkapkan pikiran yang ambisius, yang tidak sabar dengan batasan yang dipasang adat.
 ~ eclipse = gerhana
 ~ librarian = pustakawan
 ~ blurred = kabur
 ~ claim = klaim
 ~ appointed = diangkat
 ~ crater = kawah
+~ distinguished = terkemuka
+~ persistence = ketekunan
 ? ide | What is the main purpose of the passage?
-@ 3,8,9
+@ 3, 7, 8
 = To tell about the life of a scientist
 - To explain how comets are formed
 - To describe the island of Nantucket
@@ -416,46 +441,46 @@ r: `
 - reddish
 ! "Faint" berarti redup.
 ? simpul | What can be inferred about the astronomer in Rome?
-@ 8
+@ 7
 = He was not the first to see the comet.
 - He received the medal from the king.
 - He had taught Maria Mitchell in Italy.
 - He never reported what he had seen.
 ! Ia melihatnya dua hari setelah Mitchell.
-? rinci | For what was the gold medal offered?
-@ 7
-= The discovery of a comet
-- The building of a telescope
-- The best book on astronomy
-- The first photograph of the sky
-! Raja Denmark menjanjikan medali untuk penemu komet.
 ? kata | The word "appointed" in the passage is closest in meaning to
-@ 9
+@ 8
 = chosen as
 - replaced by
 - introduced to
 - compared with
 ! "Appointed" berarti diangkat, dipilih untuk jabatan.
 ? kecuali | All of the following are said about Mitchell at Vassar EXCEPT
-@ 9,10,12
+@ 8, 9, 11
 = She wrote several textbooks.
 - She woke her students at night.
 - She did not grade her students.
 - She asked for better pay.
 ! Menulis buku pelajaran tidak disebut.
 ? simpul | What did Mitchell think was most important for her students?
-@ 11
+@ 10
 = Seeing things for themselves
 - Reading as many books as possible
 - Learning facts by heart
 - Getting enough sleep each night
 ! Ia bertanya apakah mereka mengamatinya sendiri.
 ? rujuk | The word "them" in the phrase "she would ask them" in the passage refers to
-@ 10,11
+@ 9, 10
 = her students
 - younger men
 - the clouds
 - her books
 ! Pertanyaan itu ditujukan kepada mahasiswinya.
+? hubung | What was one reason for the journeys on which Mitchell took her students?
+@ 15
+= To show that study did not harm women's health
+- To find a comet that no one had yet reported
+- To collect names for a national directory
+- To persuade universities to build observatories
+! Perjalanan itu menjawab dokter yang mengatakan belajar serius "would ruin a young woman's health".
 `
 });

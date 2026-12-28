@@ -281,6 +281,14 @@ m|Tear off the lid. That part's usually clean, and it can stay. Don't feel bad a
 f|Then the problem is the sign, not the people. "Paper" isn't enough. Why don't you put a picture of a pizza box on it, with a red line through it?|Berarti masalahnya papannya, bukan orangnya. "Kertas" saja tidak cukup. Kenapa tidak ditempeli gambar kotak piza dengan garis merah?
 m|That's not bad. Can you draw?|Boleh juga. Kamu bisa menggambar?
 f|I'm an art major. Give me an hour and a slice of whatever's left.|Aku jurusan seni. Beri aku sejam dan sepotong dari sisa pizanya.
+m|There are three slices left, and they're all yours. How big should the sign be?|Sisa tiga potong, semuanya untukmu. Papannya sebesar apa?
+f|Big enough to read with your hands full. Nobody stops to study a trash can. They've got about two seconds, so it has to be a picture and one word.|Cukup besar untuk dibaca waktu tangan penuh. Tidak ada yang berhenti untuk mempelajari tempat sampah. Waktunya cuma dua detik, jadi harus satu gambar dan satu kata.
+m|We've got the same problem with the coffee cups. People think they're paper, but there's plastic on the inside.|Masalahnya sama dengan gelas kopi. Orang mengira itu kertas, padahal dalamnya ada plastik.
+f|I didn't know that, either! I've been doing it wrong for three years. What about the cans?|Aku juga tidak tahu! Tiga tahun aku salah terus. Kalau kaleng?
+m|Cans are easy. They can be melted again and again, and it takes hardly any energy. If everything were like cans, I'd be out of a job.|Kaleng gampang. Bisa dilebur berkali-kali, dan hampir tidak butuh energi. Kalau semua seperti kaleng, aku tidak punya kerjaan.
+f|Then I'll make three signs, one for each. Green for "yes" and red for "no." Who pays for the paint?|Kalau begitu kubuat tiga papan, masing-masing satu. Hijau untuk "boleh" dan merah untuk "jangan". Catnya siapa yang bayar?
+m|The student council. They gave us fifty dollars in the fall, and nobody's had an idea until now.|Dewan mahasiswa. Musim gugur lalu kami diberi lima puluh dolar, dan baru sekarang ada yang punya ide.
+f|Hand me the pizza, then. I think better when I'm eating.|Kalau begitu sini pizzanya. Aku lebih lancar berpikir sambil makan.
 ? What is the problem with the box?
 = There is oil on it.
 - It is too large.
@@ -315,6 +323,14 @@ m|I was thinking about Peru.|Waktu itu saya sedang memikirkan Peru.
 f|Think about your taxes. There's a drugstore across the street that takes them in five minutes. Come straight back to my window. You won't have to stand in line again.|Pikirkan saja pajak Anda. Ada toko obat di seberang yang bisa memotret dalam lima menit. Langsung kembali ke loket saya. Tidak perlu antre lagi.
 m|You're very kind. Should I pay extra to have it sent faster?|Anda baik sekali. Apa saya perlu bayar lebih supaya lebih cepat?
 f|For a school in Peru? I would. Sixty dollars, and you'll have it in two weeks.|Untuk sekolah di Peru? Kalau saya, iya. Enam puluh dolar, dua minggu jadi.
+m|Then I'll do that. Do you take a check?|Kalau begitu saya ambil itu. Bisa pakai cek?
+f|Yes. Write your date of birth on the back of it. Now, while you're here, let me look at the form. You've left out your mother's maiden name, and you've signed it with a pencil.|Bisa. Tulis tanggal lahirmu di belakangnya. Nah, mumpung di sini, saya periksa formulirnya. Nama gadis ibumu belum diisi, dan kamu tanda tangan pakai pensil.
+m|I was in a hurry. May I borrow your pen?|Saya buru-buru. Boleh pinjam pulpennya?
+f|Here. What sort of school is it?|Ini. Sekolahnya seperti apa?
+m|Two rooms and a kitchen, in a village above eleven thousand feet. The old one fell down in an earthquake. There are fifteen of us going, and I'm supposed to be the carpenter, but I've only ever built shelves.|Dua ruangan dan satu dapur, di desa di atas tiga ribu meter. Yang lama roboh karena gempa. Kami berlima belas, dan katanya saya jadi tukang kayu, padahal baru pernah membuat rak.
+f|A school needs shelves, too. Make sure you see a doctor before you leave. At that height you'll be out of breath just tying your shoes.|Sekolah juga butuh rak. Jangan lupa periksa ke dokter sebelum berangkat. Di ketinggian itu mengikat sepatu saja sudah terengah-engah.
+m|They've told us to arrive three days early and do nothing but drink tea.|Kami disuruh datang tiga hari lebih awal dan cuma minum teh.
+f|It sounds better every minute. Go and get that picture, and don't smile.|Makin lama makin enak kedengarannya. Sana ambil fotonya, dan jangan senyum.
 ? Why is the man going to Peru?
 = To do some construction work
 - To study at a university

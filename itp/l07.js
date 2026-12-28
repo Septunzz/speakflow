@@ -281,6 +281,12 @@ f|That sounds better. When are the colors at their best?|Itu lebih bagus. Kapan 
 m|It changes every year, but usually the first ten days of the month. The tour on October third is nearly full, though. The next one leaves on the tenth.|Tiap tahun berubah, tetapi biasanya sepuluh hari pertama. Namun tur tanggal tiga Oktober hampir penuh. Yang berikutnya berangkat tanggal sepuluh.
 f|I'd rather not take a chance. Is there still a single room on the third?|Saya tidak mau ambil risiko. Masih ada kamar untuk satu orang tanggal tiga?
 m|One. If you leave a deposit today, it's yours.|Satu. Kalau Anda membayar uang muka hari ini, kamar itu milik Anda.
+f|I'll do that. How much is the deposit?|Boleh. Uang mukanya berapa?
+m|A hundred dollars, and the rest is due two weeks before you leave. If you change your mind before the first of September, you get everything back.|Seratus dolar, sisanya dibayar dua minggu sebelum berangkat. Kalau Ibu berubah pikiran sebelum satu September, semuanya kembali.
+f|That sounds fair. What should I pack? I've never been that far north in the fall.|Cukup adil. Saya perlu bawa apa? Saya belum pernah sejauh itu ke utara waktu musim gugur.
+m|Layers. It can be seventy degrees at noon and close to freezing after dark. And bring good shoes for the free afternoons. In Vermont there's a path behind the hotel that goes up to a covered bridge.|Baju berlapis. Siang bisa dua puluh derajat, malam mendekati nol. Dan bawa sepatu yang enak untuk sore bebas. Di Vermont ada jalan setapak di belakang hotel yang naik ke jembatan beratap.
+f|And if it rains the whole week?|Kalau seminggu hujan terus?
+m|Then the colors are even stronger, believe it or not. My wife and I went two years ago in the rain, and it was the best trip we ever took.|Warnanya malah lebih kuat, percaya atau tidak. Dua tahun lalu saya dan istri ke sana waktu hujan, dan itu perjalanan terbaik kami.
 ? What is the main purpose of the woman's trip?
 = To see the fall colors
 - To visit relatives in Boston
@@ -314,6 +320,12 @@ m|I don't mind graphs. Why don't you measure and call out the numbers, and I'll 
 f|Perfect. And we can write the report together. The assistant said they're due every Friday at noon, not a minute later.|Sempurna. Dan laporannya kita tulis bersama. Asisten bilang harus dikumpulkan setiap Jumat siang, tidak boleh lewat semenit pun.
 m|I have a class on Friday mornings. Could we meet on Thursdays after dinner?|Aku ada kelas Jumat pagi. Bisa kita bertemu hari Kamis sesudah makan malam?
 f|Thursdays are fine. Now, where do they keep the safety glasses?|Kamis bisa. Nah, kacamata pengamannya disimpan di mana?
+m|In the gray cabinet by the door, I think. The assistant pointed to it, but I was looking for a place to sit.|Di lemari abu-abu dekat pintu, kayaknya. Tadi asisten menunjuknya, tapi aku sedang cari tempat duduk.
+f|I found the list of rules, at least. No food, no open shoes, and long hair has to be tied back. Did you read the first experiment?|Setidaknya daftar aturannya ketemu. Tidak boleh ada makanan, sepatu terbuka, dan rambut panjang harus diikat. Kamu sudah baca percobaan pertama?
+m|Last night. We heat six different liquids and write down when each one boils. It sounds easy, but one of them catches fire if you get it too hot.|Semalam. Kita memanaskan enam cairan dan mencatat kapan masing-masing mendidih. Kedengarannya mudah, tapi salah satunya terbakar kalau kepanasan.
+f|You'd know all about that. Maybe I should be the one who turns on the burner.|Kamu paling tahu soal itu. Mungkin aku saja yang menyalakan apinya.
+m|Be my guest. I'll stand here with my pencil and my new notebook. And we should do each measurement twice. My brother took this course, and he says they always ask about that.|Silakan. Aku berdiri di sini dengan pensil dan buku catatan baru. Dan tiap pengukuran sebaiknya dua kali. Kakakku pernah ambil mata kuliah ini, katanya itu selalu ditanyakan.
+f|Good to know. All right, partner, glasses first, and then the fire.|Bagus kalau begitu. Oke, partner, kacamata dulu, baru api.
 ? What are the students mainly discussing?
 = How to share their laboratory work
 - How to clean up after an accident

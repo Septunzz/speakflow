@@ -281,6 +281,14 @@ f|All right, the day then. Do you need a deposit?|Baik, yang sehari. Perlu uang 
 m|Just a driver's license, one for both. Here are the locks. Lock the front wheel and the frame together, not only the wheel. Last week a man brought me back one wheel, locked very carefully.|SIM saja, satu untuk berdua. Ini gemboknya. Kunci roda depan dan rangkanya sekaligus, jangan cuma rodanya. Minggu lalu ada yang mengembalikan satu roda, terkunci rapi sekali.
 f|Oh no! And if we get a flat tire?|Aduh! Kalau bannya kempis?
 m|There's a number on the bell. Call, wait where you are, and I'll come with the truck. And ring that bell on the bridge. The ducks think they own it.|Ada nomor di belnya. Telepon, tunggu di tempat, nanti saya datang dengan truk. Dan bunyikan bel itu di jembatan. Bebeknya merasa itu milik mereka.
+f|I'll remember the ducks. Is it hilly? I haven't been on a bike since college.|Akan saya ingat bebeknya. Jalannya berbukit? Sejak kuliah saya tidak naik sepeda.
+m|Flat as a table, except for the street up to the church. Most people push there. The view's worth it, though. You can see all the way to the coast.|Datar seperti meja, kecuali jalan ke gereja. Di sana kebanyakan orang menuntun sepedanya. Tapi pemandangannya sepadan. Kelihatan sampai pantai.
+f|My husband would like that. And where should we have lunch?|Suami saya pasti suka. Makan siangnya di mana?
+m|Not on the main square. You'd be paying for the chairs. Go one street behind it, to the place with the green shutters. There's no sign and no menu. You eat what she's cooked.|Jangan di alun-alun utama. Di sana yang dibayar kursinya. Masuk satu jalan di belakangnya, ke tempat yang jendelanya hijau. Tidak ada papan dan tidak ada menu. Makan saja yang dia masak.
+f|That sounds like an adventure. Is she a friend of yours?|Seru kedengarannya. Teman Bapak?
+m|She's my mother. Tell her that you've got the red bicycles, and she'll give you dessert. Shall I raise that seat for you? Your knee shouldn't bend that much.|Ibu saya. Bilang saja Ibu pakai sepeda merah, nanti dikasih makanan penutup. Sadelnya saya naikkan? Lututnya mestinya tidak menekuk sebanyak itu.
+f|Thank you. That's much better. What time do you close?|Terima kasih. Jauh lebih enak. Tutup jam berapa?
+m|At seven. But if the light's on, ring the bell.|Jam tujuh. Tapi kalau lampunya menyala, bunyikan saja belnya.
 ? Why does the man recommend renting for the whole day?
 = People usually stay longer than they plan.
 - The shop will close early that afternoon.
@@ -314,6 +322,14 @@ m|Then it's fate. You only have to read for three minutes. Last month a guy read
 f|What if my voice shakes?|Kalau suaraku gemetar?
 m|Hold a book under the paper. Paper shakes, books don't. And look at the clock on the back wall. Everyone will think you're looking at the person behind them.|Taruh buku di bawah kertasnya. Kertas bergetar, buku tidak. Dan lihat jam di dinding belakang. Semua orang akan mengira kamu melihat orang di belakangnya.
 f|All right. But if you laugh, I'm reading one about you.|Baiklah. Tetapi kalau kamu tertawa, kubacakan yang tentang kamu.
+m|I'd be honored. When did you start writing, anyway?|Suatu kehormatan. Omong-omong, sejak kapan kamu menulis?
+f|On the bus, in high school. It was an hour each way, and I got sick if I read. So I made up lines in my head and wrote them down at the stops. That's why they're all so short.|Di bus, waktu SMA. Satu jam sekali jalan, dan kalau membaca aku mual. Jadi kususun baris di kepala dan kutulis waktu busnya berhenti. Makanya semuanya pendek.
+m|Short is good. The people who read long ones are the only ones nobody claps for. Have you got anything funny?|Pendek itu bagus. Yang membaca puisi panjang justru satu-satunya yang tidak ditepuki. Ada yang lucu?
+f|There's one about a man who falls asleep on a stranger's shoulder and misses four stops, because the stranger is too polite to wake him.|Ada satu tentang laki-laki yang tertidur di bahu orang asing dan kelewatan empat halte, karena orang asing itu terlalu sopan untuk membangunkannya.
+m|Start with that one! If they laugh in the first minute, your voice will stop shaking by itself.|Mulai dengan itu! Kalau mereka tertawa di menit pertama, suaramu berhenti gemetar sendiri.
+f|You make it sound so easy. What time does it start?|Kamu membuatnya terdengar gampang. Mulai jam berapa?
+m|Eight o'clock, in the basement of the bookstore. I'll save you a seat by the wall. And Hannah, sign up for the bus trip, too, while there's still room. Look at what you're signing this time.|Jam delapan, di ruang bawah tanah toko buku. Kusimpankan kursi dekat dinding. Dan Hannah, daftar juga wisata busnya selagi masih ada tempat. Kali ini lihat dulu apa yang kamu tanda tangani.
+f|I'll read it twice. And then I'll go home and practice on my cat.|Akan kubaca dua kali. Lalu aku pulang dan latihan di depan kucingku.
 ? How did the woman's name get on the list?
 = She signed it by mistake.
 - The man wrote it for her.

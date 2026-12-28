@@ -281,6 +281,14 @@ f|Then they'll need something to do in the evenings.|Kalau begitu mereka butuh s
 m|Exactly. I'm giving them my old chess set. What if you gave them a box of books? One for each week, wrapped, with the date on it.|Tepat. Aku memberi set catur lamaku. Bagaimana kalau kamu memberi sekotak buku? Satu untuk setiap minggu, dibungkus, ada tanggalnya.
 f|Fifty-two books? I'm a student, not a millionaire!|Lima puluh dua buku? Aku mahasiswa, bukan jutawan!
 m|The used bookstore on Pine Street sells them by the pound. And I'm good with paper and tape.|Toko buku bekas di Pine Street menjualnya kiloan. Dan aku jago soal kertas dan selotip.
+f|All right, that I can afford. How do we choose them? I hardly know what Susan likes.|Baiklah, kalau itu aku mampu. Memilihnya bagaimana? Aku hampir tidak tahu Susan suka apa.
+m|That's the beauty of it. In February they'll read anything. But put the good ones in the dark months. Detective stories for December, and something thin for the summer, when they'll be out fishing.|Justru itu enaknya. Bulan Februari mereka akan baca apa saja. Tapi yang bagus taruh di bulan-bulan gelap. Cerita detektif untuk Desember, dan yang tipis untuk musim panas, waktu mereka pergi memancing.
+f|And a cookbook for Mike. He can only make eggs.|Dan buku masak untuk Mike. Dia cuma bisa masak telur.
+m|Believe me, I know. Four years of eggs! We should write something in each one, too, just a line or two. They'll miss hearing from people.|Percayalah, aku tahu. Empat tahun makan telur! Tiap buku sebaiknya kita tulisi juga, satu dua baris saja. Mereka akan rindu kabar orang.
+f|Could we ask the others to do that? If ten of us took five weeks each, it would really be from everybody.|Bagaimana kalau yang lain ikut? Kalau sepuluh orang masing-masing lima minggu, jadinya benar-benar dari semua.
+m|That's even better. I'll call them tonight, and you bring the list of dates. How will they get the box up there, though? It'll weigh a ton.|Itu lebih bagus lagi. Nanti malam kutelepon mereka, kamu bawa daftar tanggalnya. Tapi kardusnya dibawa ke sana bagaimana? Beratnya minta ampun.
+f|They're going by ship, and they're not leaving until August. One more box won't make any difference.|Mereka naik kapal, dan baru berangkat Agustus. Tambah satu kardus tidak ada bedanya.
+m|Perfect. The bookstore opens at nine tomorrow. Bring your strongest bag.|Pas. Toko bukunya buka jam sembilan besok. Bawa tas yang paling kuat.
 ? What do the couple already have enough of?
 = Kitchen machines
 - Books
@@ -315,6 +323,14 @@ f|Perfect. While you're out there, take off that scarf and tie back your hair. T
 m|Where is it?|Di mana?
 f|That's my question to you. When you've got something in your eye, you won't be able to read the signs. Walk it once with your eyes closed. Everyone does.|Itu pertanyaan saya kepadamu. Kalau matamu kemasukan sesuatu, kamu tidak bisa membaca papan petunjuk. Coba jalan ke sana sekali dengan mata tertutup. Semua orang begitu.
 m|All right. I guess I've got some homework before the homework.|Baiklah. Sepertinya ada PR sebelum PR-nya.
+f|You do. And when you come back, read the label on that bottle out loud to me.|Memang. Dan kalau sudah kembali, bacakan label botol itu keras-keras.
+m|Out loud? Why?|Keras-keras? Kenapa?
+f|Because people see what they expect to see. Last spring two students used the wrong acid. The names differ by one letter, and they were in a hurry. All we lost was the ceiling paint, but we still talk about it.|Karena orang melihat apa yang mereka harapkan. Musim semi lalu dua mahasiswa salah pakai asam. Namanya beda satu huruf, dan mereka buru-buru. Yang rusak cuma cat langit-langit, tapi sampai sekarang masih kami bicarakan.
+m|I noticed the spot. I thought it was a leak.|Nodanya saya lihat. Saya kira bocor.
+f|That's what we tell visitors. Now, one more rule. Always pour the acid into the water, slowly, and never the other way around.|Itu yang kami katakan ke tamu. Satu aturan lagi. Selalu tuang asam ke air, pelan-pelan, jangan pernah sebaliknya.
+m|What happens if you do it the other way?|Kalau dibalik apa yang terjadi?
+f|It gets so hot that it jumps out at you. I'll show you behind the glass, once everybody's here. Do you have a partner yet?|Panas sekali sampai menyembur ke arahmu. Nanti saya tunjukkan di balik kaca, kalau semua sudah datang. Sudah punya partner?
+m|Not yet. I was hoping for somebody who's never been in one of your stories.|Belum. Saya berharap dapat yang belum pernah masuk cerita Ibu.
 ? Why can't the man begin his work?
 = His clothes are not safe.
 - He has come at the wrong time.

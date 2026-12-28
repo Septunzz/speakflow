@@ -282,6 +282,14 @@ m|You're joking! What do you want me to do?|Yang benar! Aku harus mengerjakan ap
 f|Put the novels on those tables by the first letter of the author's name. And leave the children's books on the floor.|Taruh novel di meja-meja itu menurut huruf pertama nama pengarangnya. Dan buku anak biarkan di lantai.
 m|On the floor? Won't people step on them?|Di lantai? Apa tidak terinjak?
 f|That's where the children are.|Di situlah anak-anaknya.
+m|Good point. Do you ever get people who buy a whole boxful?|Benar juga. Pernah ada yang memborong satu kardus?
+f|Every year. There's a retired bus driver who fills a shopping cart. He runs a little library out of his garage, for the kids on his street. We let him in ten minutes early, but don't tell anyone.|Tiap tahun. Ada pensiunan sopir bus yang mengisi satu kereta belanja. Dia membuka perpustakaan kecil di garasinya untuk anak-anak di jalannya. Kami izinkan masuk sepuluh menit lebih awal, tapi jangan bilang siapa-siapa.
+m|I won't. What do you do with the money?|Tidak akan. Uangnya untuk apa?
+f|Last year it paid for the new lamps on the second floor. This time we want to fix the old globe in the front hall. It still shows countries that disappeared a hundred years ago.|Tahun lalu untuk lampu baru di lantai dua. Kali ini kami mau memperbaiki globe tua di ruang depan. Di situ masih ada negara yang sudah hilang seratus tahun lalu.
+m|I'd leave it the way it is. That's the best thing about it.|Kalau saya, dibiarkan saja. Justru itu yang paling menarik.
+f|You may be right. And what about the books that aren't sold? Could you drive some of them to the hospital tomorrow? You've got a truck, haven't you?|Mungkin kamu benar. Lalu buku yang tidak terjual, bisa kamu antar sebagian ke rumah sakit besok? Kamu punya truk, kan?
+m|My brother has. I'll ask him. Where did you say the novels go?|Kakak saya yang punya. Nanti saya tanya. Novelnya tadi ditaruh di mana?
+f|On the long tables. And if you find another letter, sing out.|Di meja panjang. Dan kalau ketemu surat lagi, teriak saja.
 ? Where do many of the books come from?
 = People who are leaving their homes
 - Stores that have gone out of business
@@ -317,6 +325,12 @@ m|These feel pretty good. A little stiff.|Yang ini cukup enak. Agak kaku.
 f|They should. Walk up that wooden ramp over there and down again. If your toes touch the front on the way down, they're too small.|Memang begitu. Jalan naik papan miring di sana lalu turun lagi. Kalau jari kaki menyentuh ujung depan saat turun, berarti kekecilan.
 m|They don't. I'll take them.|Tidak kena. Saya ambil.
 f|Good. Now wear them every day until August, even to do the dishes.|Bagus. Sekarang pakai setiap hari sampai Agustus, bahkan saat cuci piring.
+m|My roommate will think I've lost my mind. Do they need any special care?|Teman sekamar saya akan mengira saya gila. Perawatannya khusus?
+f|Brush off the mud, and rub this cream in once a month. And never dry them next to a fire. The leather cracks, and then the water comes in.|Sikat lumpurnya, dan gosok dengan krim ini sebulan sekali. Dan jangan pernah dikeringkan di dekat api. Kulitnya retak, lalu air masuk.
+m|What about those socks? Are they really worth nine dollars?|Kaus kakinya bagaimana? Memang layak sembilan dolar?
+f|A cheap pair will cost you more by the second day. Take two pairs, one to wear and one hanging on your backpack to dry. Where exactly are you going?|Yang murah justru lebih mahal di hari kedua. Ambil dua pasang, satu dipakai dan satu digantung di ransel supaya kering. Kamu mau ke mana tepatnya?
+m|To the White Mountains, from hut to hut, with my father. He's sixty-three, and he's done it six times.|Ke White Mountains, dari pondok ke pondok, dengan ayah saya. Umurnya enam puluh tiga, dan sudah enam kali.
+f|Then let him walk in front. And carry less than you think you need. Everybody comes in here to buy boots, but what hurts them on the third day is the bag.|Kalau begitu biar beliau di depan. Dan bawa lebih sedikit dari yang kamu kira perlu. Semua orang ke sini beli sepatu, padahal yang menyiksa di hari ketiga itu tasnya.
 ? What does the woman ask the man to do first?
 = Change his socks
 - Take off his sneakers

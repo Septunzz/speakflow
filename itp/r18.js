@@ -4,26 +4,30 @@ r: `
 > The naked mole rat will never win a prize for beauty.|Tikus mol telanjang tidak akan pernah memenangkan lomba kecantikan.
 + It is pink, wrinkled, almost blind, and as long as a finger, with two teeth that stick out in front of its closed lips so that it can dig without swallowing earth.|Ia merah muda, keriput, hampir buta, dan sepanjang jari, dengan dua gigi yang mencuat di depan bibirnya yang tertutup supaya bisa menggali tanpa menelan tanah.
 + Yet biologists travel to East Africa to study it, because it breaks almost every rule that mammals follow.|Namun para ahli biologi pergi ke Afrika Timur untuk mempelajarinya, karena ia melanggar hampir setiap aturan yang dianut mamalia.
-> It lives like an ant.|Ia hidup seperti semut.
-+ A colony of seventy or more animals shares a network of tunnels, and only one female, the queen, has young.|Satu koloni berisi tujuh puluh ekor atau lebih berbagi jaringan terowongan, dan hanya satu betina, yaitu ratunya, yang beranak.
+> It lives like an ant: a colony of seventy or more animals shares a network of tunnels, and only one female, the queen, has young.|Ia hidup seperti semut: satu koloni berisi tujuh puluh ekor atau lebih berbagi jaringan terowongan, dan hanya satu betina, yaitu ratunya, yang beranak.
 + The others dig, carry food, clean the rooms, or guard the entrance against snakes.|Yang lain menggali, membawa makanan, membersihkan kamar, atau menjaga pintu masuk dari ular.
 + If a worker is lazy, the queen pushes it along the tunnel with her nose.|Kalau ada pekerja yang malas, ratu mendorongnya di sepanjang terowongan dengan hidungnya.
 + When she dies, several of the larger females fight, sometimes to the death, for her place.|Saat ia mati, beberapa betina yang lebih besar bertarung, kadang sampai mati, memperebutkan tempatnya.
 > There is little fresh air below.|Udara segar di bawah sana sedikit.
 + In an experiment mole rats survived for eighteen minutes with no oxygen at all, by burning a kind of sugar as plants do.|Dalam sebuah percobaan, tikus mol bertahan delapan belas menit tanpa oksigen sama sekali, dengan membakar sejenis gula seperti yang dilakukan tumbuhan.
 + They do not feel the pain of acid on the skin.|Mereka tidak merasakan perihnya asam di kulit.
-> Most surprising is their age.|Yang paling mengejutkan adalah umurnya.
-+ A mouse of the same size is old at three; a mole rat may live for more than thirty years, and its chance of dying does not seem to rise as it gets older.|Tikus biasa seukuran itu sudah tua pada umur tiga tahun; tikus mol bisa hidup lebih dari tiga puluh tahun, dan peluangnya untuk mati tampaknya tidak naik seiring bertambahnya umur.
+> Most surprising is their age: a mouse of the same size is old at three; a mole rat may live for more than thirty years, and its chance of dying does not seem to rise as it gets older.|Yang paling mengejutkan adalah umurnya: tikus biasa seukuran itu sudah tua pada umur tiga tahun; tikus mol bisa hidup lebih dari tiga puluh tahun, dan peluangnya untuk mati tampaknya tidak naik seiring bertambahnya umur.
 + Cancer is extremely rare among them.|Kanker sangat jarang di antara mereka.
 + If doctors could find out why, the ugliest animal in the zoo might do more for us than the most beautiful.|Kalau para dokter bisa menemukan sebabnya, hewan terjelek di kebun binatang bisa jadi lebih berjasa bagi kita daripada yang tercantik.
+> The search for an explanation has already produced some clues.|Pencarian penjelasannya sudah menghasilkan beberapa petunjuk.
++ The cells of the mole rat are coated with an unusually large form of a slippery substance called hyaluronan, which seems to prevent them from crowding together as the cells of a tumor do, and when researchers gave mice the gene responsible for it, the animals developed fewer cancers and lived slightly longer.|Sel tikus mol dilapisi bentuk yang sangat besar dari zat licin bernama hialuronan, yang tampaknya mencegah sel-sel itu berdesakan seperti sel tumor, dan ketika para peneliti memberi tikus gen yang menghasilkannya, hewan itu lebih jarang terkena kanker dan hidup sedikit lebih lama.
++ The improvement was modest, however, and several other mechanisms are certainly involved.|Namun, perbaikannya kecil, dan pasti ada beberapa mekanisme lain yang terlibat.
++ Some biologists suspect that the key lies in the animal's way of life rather than in any single molecule: in a stable, guarded tunnel, where few individuals are killed by enemies, natural selection has had the opportunity to favor a body that is built to last.|Sebagian ahli biologi menduga kuncinya ada pada cara hidup hewan ini, bukan pada satu molekul saja: di terowongan yang stabil dan terjaga, tempat sedikit yang dibunuh musuh, seleksi alam punya kesempatan memilih tubuh yang dibuat untuk bertahan lama.
 ~ wrinkled = keriput
 ~ swallowing = menelan
 ~ lazy = malas
 ~ acid = asam
 ~ extremely = sangat
 ~ tunnels = terowongan
+~ slippery = licin
+~ involved = terlibat
 ? ide | What does the passage mainly discuss?
-@ 3,4,12
+@ 3, 4, 11
 = The remarkable qualities of a small animal
 - The best way to keep mice in a zoo
 - The search for a cure for blindness
@@ -37,61 +41,61 @@ r: `
 - It can eat food that is very hard.
 ! Bibirnya tertutup di belakang gigi, jadi tanah tidak tertelan.
 ? tujuan | Why does the author mention an ant?
-@ 4,5
+@ 4
 = To describe how the animals live together
 - To name an animal that shares the tunnels
 - To show how small the mole rat really is
 - To explain what the mole rat likes to eat
 ! Seperti semut, satu koloni punya satu ratu dan banyak pekerja.
 ? kecuali | All of the following are mentioned as tasks of the workers EXCEPT
-@ 6
+@ 5
 = feeding the queen's young with milk
 - keeping snakes out
 - moving food
 - cleaning
 ! Menyusui anak tidak disebut.
 ? rujuk | The word "she" in the phrase "When she dies" in the passage refers to
-@ 7,8
+@ 6, 7
 = the queen
 - a lazy worker
 - a larger female
 - a biologist
 ! Yang mati lalu diperebutkan tempatnya adalah ratu.
 ? rinci | What did the experiment show?
-@ 10
+@ 9
 = Mole rats can live for a time without oxygen.
 - Mole rats prefer plants that contain sugar.
 - Mole rats need more fresh air than mice.
 - Mole rats cannot dig for more than eighteen minutes.
 ! Mereka bertahan 18 menit tanpa oksigen.
 ? rinci | How does the mole rat differ from a mouse?
-@ 13
+@ 11
 = It lives about ten times as long.
 - It is about ten times as heavy.
 - It has better eyes and ears.
 - It becomes old more quickly.
 ! Tikus biasa 3 tahun, tikus mol lebih dari 30 tahun.
 ? kata | The word "rare" in the passage is closest in meaning to
-@ 14
+@ 12
 = uncommon
 - painful
 - serious
 - harmless
 ! "Rare" berarti jarang.
 ? kata | The word "rise" in the passage is closest in meaning to
-@ 13
+@ 11
 = increase
 - appear
 - change
 - stop
 ! "Rise" berarti naik, bertambah.
-? simpul | What does the last sentence suggest?
-@ 14,15
-= The animal could help medical research.
-- The animal should not be kept in zoos.
-- Beautiful animals are easier to study.
-- Doctors already know why it lives so long.
-! Rahasianya mungkin berguna bagi pengobatan manusia.
+? rinci | What happened to the mice that received a gene from the mole rat?
+@ 15
+= They had cancer less often.
+- They no longer felt pain.
+- They lived as long as mole rats.
+- They began to live in groups.
+! "The animals developed fewer cancers and lived slightly longer."
 # Sejarah Amerika | The Keys of the Typewriter
 > The arrangement of letters on a modern keyboard makes no sense at first sight.|Susunan huruf di papan ketik modern pada pandangan pertama tidak masuk akal.
 + Why should Q stand beside W?|Mengapa Q harus bersebelahan dengan W?
@@ -106,14 +110,20 @@ r: `
 > In the 1880s, as companies grew and paperwork with them, the machine became a success, and it brought a new person into the office.|Pada tahun 1880-an, saat perusahaan tumbuh dan urusan kertas ikut bertambah, mesin itu sukses, dan membawa orang baru ke kantor.
 + In 1870 hardly any secretaries were women; by 1930 almost all of them were.|Pada tahun 1870 hampir tidak ada sekretaris perempuan; menjelang 1930 hampir semuanya perempuan.
 > Better arrangements of the keys have been offered since then, but millions of fingers had already learned the old one, and habit is stronger than logic.|Susunan tombol yang lebih baik sudah ditawarkan sejak itu, tetapi jutaan jari sudah hafal yang lama, dan kebiasaan lebih kuat daripada logika.
+> Economists have found in the keyboard a favorite example of a wider phenomenon.|Para ahli ekonomi menemukan pada papan tik ini contoh kesukaan untuk gejala yang lebih luas.
++ According to this view, an early and perhaps accidental choice can become fixed, not because it is the best but because each new user has a reason to prefer what others already use: typists learned the common arrangement because offices had it, and offices bought it because typists knew it.|Menurut pandangan ini, pilihan awal yang mungkin kebetulan bisa menjadi tetap, bukan karena terbaik, melainkan karena setiap pemakai baru punya alasan memilih yang sudah dipakai orang lain: juru tik mempelajari susunan yang umum karena kantor memakainya, dan kantor membelinya karena juru tik menguasainya.
++ Critics have objected that the famous tests in which a rival keyboard appeared far superior were probably supervised by its own inventor, August Dvorak, and that careful repetitions found only small differences.|Para pengkritik berkeberatan bahwa uji terkenal yang menunjukkan papan tik pesaing jauh lebih unggul mungkin diawasi oleh penemunya sendiri, August Dvorak, dan bahwa pengulangan yang teliti hanya menemukan perbedaan kecil.
++ Whichever side is right, the old order has outlived the metal arms that may have inspired it, and it is now reproduced on sheets of glass where nothing moves and nothing can stick.|Siapa pun yang benar, susunan lama itu bertahan lebih lama daripada lengan logam yang mungkin mengilhaminya, dan kini ditampilkan di atas lembaran kaca, tempat tidak ada yang bergerak dan tidak ada yang bisa macet.
 ~ arrangement = susunan
 ~ editor = penyunting
 ~ capital = huruf besar
 ~ clerk = juru tulis
 ~ offended = tersinggung
 ~ habit = kebiasaan
+~ superior = lebih unggul
+~ supervised = diawasi
 ? ide | What is the main topic of the passage?
-@ 3,7,11
+@ 3, 7, 11
 = The development of a writing machine
 - The history of a newspaper in Milwaukee
 - The work of telegraph operators
@@ -148,7 +158,7 @@ r: `
 - the telegraph
 ! Remington memasarkan mesin tik buatan Sholes.
 ? kecuali | All of the following are true of the machine sold in 1874 EXCEPT
-@ 8,9
+@ 8, 9
 = It could write small letters.
 - It was decorated with flowers.
 - It was expensive.
@@ -161,13 +171,6 @@ r: `
 - They preferred to read printed books.
 - They had not asked for a letter.
 ! Mereka mengira dianggap tidak bisa membaca tulisan tangan.
-? hubung | What made the machine successful in the 1880s?
-@ 11
-= Businesses had more writing to do.
-- The price fell to less than ten dollars.
-- Schools began to teach typing to boys.
-- Handwriting was no longer taught.
-! Perusahaan tumbuh dan urusan kertas bertambah.
 ? kata | The word "habit" in the passage is closest in meaning to
 @ 13
 = what one is used to
@@ -182,6 +185,13 @@ r: `
 - press hard
 - count
 ! "Separate" berarti memisahkan.
+? simpul | What do critics suggest about the famous tests of a rival keyboard?
+@ 16
+= Their results may not have been fair.
+- They were carried out by too few offices.
+- They proved that the old order was harmful.
+- They were never repeated by anyone.
+! Ujinya mungkin diawasi penemunya sendiri, jadi hasilnya bisa berat sebelah.
 # Antariksa | A Clock in the Sky
 > In 1967 Jocelyn Bell was a graduate student at Cambridge, and it was her job to examine the paper that came out of a radio telescope, thirty meters of it every day.|Pada tahun 1967 Jocelyn Bell adalah mahasiswa pascasarjana di Cambridge, dan tugasnya memeriksa kertas yang keluar dari teleskop radio, tiga puluh meter setiap hari.
 + The telescope was a field of posts and wires that she had helped to build with a hammer.|Teleskopnya berupa lapangan tiang dan kawat yang ikut dibangunnya dengan palu.
@@ -190,20 +200,25 @@ r: `
 + Nothing known in the sky behaved in such a way.|Tidak ada benda langit yang dikenal berperilaku seperti itu.
 + For a few weeks the astronomers, half joking, called it LGM-1, for "Little Green Men."|Selama beberapa minggu para astronom, setengah bercanda, menyebutnya LGM-1, singkatan "Manusia Hijau Kecil".
 + Then Bell found a second one in another part of the sky, and it was hardly likely that two distant peoples were calling the Earth at the same moment.|Lalu Bell menemukan yang kedua di bagian langit yang lain, dan hampir tidak mungkin dua bangsa yang jauh memanggil Bumi pada saat bersamaan.
-> The explanation was found within a year.|Penjelasannya ditemukan dalam setahun.
-+ When a very large star explodes, its center may collapse into a ball only twenty kilometers wide that weighs more than the Sun; a teaspoon of it would weigh as much as a mountain.|Saat bintang yang sangat besar meledak, pusatnya bisa runtuh menjadi bola yang lebarnya hanya dua puluh kilometer tetapi lebih berat daripada Matahari; satu sendok tehnya seberat gunung.
+> The explanation was found within a year: when a very large star explodes, its center may collapse into a ball only twenty kilometers wide that weighs more than the Sun; a teaspoon of it would weigh as much as a mountain.|Penjelasannya ditemukan dalam setahun: saat bintang yang sangat besar meledak, pusatnya bisa runtuh menjadi bola yang lebarnya hanya dua puluh kilometer tetapi lebih berat daripada Matahari; satu sendok tehnya seberat gunung.
 + Like a skater who pulls in her arms, it spins faster as it shrinks.|Seperti pemain seluncur es yang merapatkan lengannya, ia berputar makin cepat saat mengecil.
 + A beam of radio waves sweeps around with it like the light of a lighthouse, and each time it passes over us we receive a pulse.|Berkas gelombang radio menyapu berkeliling bersamanya seperti cahaya mercusuar, dan setiap kali melewati kita, kita menerima satu denyut.
 > In 1974 a Nobel Prize was given for the discovery, but it went to Bell's professor, not to her.|Pada tahun 1974 Hadiah Nobel diberikan untuk penemuan ini, tetapi diberikan kepada profesornya, bukan kepada Bell.
 + Many scientists protested; Bell herself said that she was not upset.|Banyak ilmuwan memprotes; Bell sendiri berkata bahwa ia tidak kecewa.
+> Such stars, now called pulsars, have since proved to be among the most useful objects in the sky.|Bintang seperti itu, yang sekarang disebut pulsar, ternyata termasuk benda paling berguna di langit.
++ One of them, discovered in 1974 circling a companion star, was found to be losing energy at exactly the rate predicted by Einstein if the pair were sending out waves of gravity, and this was the first evidence, though indirect, that such waves exist.|Salah satunya, yang ditemukan pada 1974 sedang mengitari bintang pasangannya, ternyata kehilangan energi dengan laju yang persis diramalkan Einstein kalau pasangan itu memancarkan gelombang gravitasi, dan inilah bukti pertama, walaupun tidak langsung, bahwa gelombang itu ada.
++ Small changes in the rhythm of another revealed in 1992 the first planets known outside the solar system.|Perubahan kecil pada irama pulsar lain mengungkapkan pada 1992 planet-planet pertama yang dikenal di luar tata surya.
++ More recently, teams on several continents have timed dozens of the most regular pulsars for more than fifteen years, treating them as a single instrument as large as the galaxy, and have detected a slow trembling of space itself that is probably caused by pairs of enormous black holes.|Belakangan ini, tim di beberapa benua mengukur waktu puluhan pulsar yang paling teratur selama lebih dari lima belas tahun, memperlakukannya sebagai satu alat sebesar galaksi, dan menangkap getaran lambat ruang itu sendiri yang mungkin disebabkan oleh pasangan lubang hitam raksasa.
 ~ hammer = palu
 ~ regular = teratur
 ~ collapse = runtuh
 ~ skater = pemain seluncur es
 ~ beam = berkas
 ~ pulse = denyut
+~ evidence = bukti
+~ revealed = mengungkapkan
 ? ide | What does the passage mainly describe?
-@ 3,4,9
+@ 3, 4, 8
 = The discovery of a new kind of star
 - The life of a professor at Cambridge
 - The search for life on other planets
@@ -217,7 +232,7 @@ r: `
 - Repairing the clocks of the observatory
 ! Ia memeriksa tiga puluh meter kertas setiap hari.
 ? simpul | What was unusual about the signal?
-@ 4,5
+@ 4, 5
 = It was extremely regular.
 - It was louder than all others.
 - It came from a passing car.
@@ -238,40 +253,40 @@ r: `
 - It came from the same part of the sky.
 ! Dua bangsa asing memanggil bersamaan hampir mustahil.
 ? kata | The word "collapse" in the passage is closest in meaning to
-@ 9
+@ 8
 = fall in
 - burn up
 - cool down
 - break away
 ! "Collapse" berarti runtuh ke dalam.
 ? tujuan | Why does the author mention a skater?
-@ 10
+@ 9
 = To explain why the star turns so fast
 - To describe the shape of the star
 - To show how cold the star has become
 - To compare the star with a human being
 ! Seperti pemain seluncur yang merapatkan lengan, putarannya makin cepat.
 ? rujuk | The word "it" in the phrase "a teaspoon of it" in the passage refers to
-@ 9
+@ 8
 = the collapsed ball
 - the Sun
 - a mountain
 - the signal
 ! Satu sendok teh bahan bola itu seberat gunung.
-? rinci | Who received the Nobel Prize for the discovery?
-@ 12
-= Bell's teacher
-- Bell and her professor
-- A group of students
-- The builders of the telescope
-! Hadiahnya diberikan kepada profesornya.
 ? kata | The word "upset" in the passage is closest in meaning to
-@ 13
+@ 12
 = unhappy
 - surprised
 - ready
 - alone
 ! "Upset" berarti kecewa, sedih.
+? letak | Where in the passage does the author mention the discovery of planets beyond the solar system?
+@ 15
+= 15
+- 4
+- 7
+- 10
+! "The first planets known outside the solar system" ditemukan pada 1992 lewat irama pulsar.
 # Seni | Barefoot on the Stage
 > When Isadora Duncan was a girl in San Francisco, she was sent to a ballet teacher.|Saat Isadora Duncan masih kecil di San Francisco, ia disuruh belajar kepada guru balet.
 + She was told to stand on the tips of her toes and asked why.|Ia disuruh berdiri di ujung jari kaki dan bertanya mengapa.
@@ -288,14 +303,20 @@ r: `
 > She refused to be filmed, and so almost nothing of her dancing remains except drawings and memories.|Ia menolak difilmkan, dan karena itu hampir tidak ada yang tersisa dari tariannya selain gambar dan kenangan.
 + She died in 1927 when her long scarf was caught in the wheel of an open car.|Ia meninggal pada tahun 1927 saat selendang panjangnya tersangkut roda mobil terbuka.
 + But modern dance, in which bare feet are now as natural as shoes, begins with her.|Tetapi tari modern, yang sekarang menganggap kaki telanjang sewajar sepatu, bermula darinya.
+> Her legacy has been carried on in an unusual manner.|Warisannya diteruskan dengan cara yang tidak biasa.
++ Six of her pupils, whom the newspapers nicknamed the Isadorables, taught her dances to younger women, who in turn taught them to others, so that several dozen works have been passed from body to body for more than a century without ever having been fixed on film.|Enam muridnya, yang dijuluki surat kabar the Isadorables, mengajarkan tariannya kepada perempuan yang lebih muda, yang kemudian mengajarkannya kepada yang lain, sehingga beberapa puluh karya diteruskan dari tubuh ke tubuh selama lebih dari seabad tanpa pernah direkam dalam film.
++ How closely the present versions resemble the originals is impossible to determine, and some scholars suspect that the movements have become smoother and more polite with each generation.|Seberapa mirip versi sekarang dengan aslinya mustahil dipastikan, dan sebagian ahli menduga gerakannya makin halus dan makin sopan di setiap generasi.
++ Those who perform them reply that an art founded on feeling was never intended to be copied exactly, and that Duncan herself, who seldom danced the same piece twice in the same way, would have been the last to insist on it.|Mereka yang menarikannya menjawab bahwa seni yang didasarkan pada perasaan tidak pernah dimaksudkan untuk ditiru persis, dan bahwa Duncan sendiri, yang jarang menarikan karya yang sama dengan cara yang sama dua kali, akan menjadi orang terakhir yang menuntutnya.
 ~ toes = jari kaki
 ~ barefoot = tanpa alas kaki
 ~ ribs = tulang rusuk
 ~ adored = memuja
 ~ fees = biaya
 ~ scarf = selendang
+~ legacy = warisan
+~ resemble = mirip dengan
 ? ide | What does the passage mainly discuss?
-@ 5,7,15
+@ 5, 7, 15
 = A dancer who created a new style
 - A school for poor children in Russia
 - The training of ballet dancers
@@ -343,13 +364,6 @@ r: `
 - studied
 - feared
 ! "Adored" berarti memuja.
-? hubung | Why was Duncan always in debt?
-@ 12
-= She did not ask her pupils for money.
-- She bought expensive cars and scarves.
-- She paid sculptors to make her portrait.
-- She had borrowed money from students.
-! Sekolahnya tidak memungut biaya.
 ? hubung | Why do we know little today about how Duncan danced?
 @ 13
 = She did not allow anyone to film her.
@@ -364,6 +378,13 @@ r: `
 - a ballet dancer
 - a sculptor
 ! Tari modern bermula dari Duncan.
+? rinci | How have Duncan's dances been preserved?
+@ 17
+= By being taught from one dancer to the next
+- By being written down in special symbols
+- By being filmed secretly at performances
+- By being described in newspapers of her time
+! Tariannya "passed from body to body": diajarkan dari satu penari ke penari berikutnya.
 # Sejarah | From Grass to Corn
 > Corn cannot live without us.|Jagung tidak bisa hidup tanpa kita.
 + Its seeds are packed so tightly under the leaves of the ear that they cannot fall, and if a whole ear drops to the ground, the hundreds of young plants choke one another.|Bijinya terbungkus begitu rapat di bawah kelobot sehingga tidak bisa jatuh, dan kalau satu tongkol utuh jatuh ke tanah, ratusan tanaman mudanya saling mencekik.
@@ -372,22 +393,27 @@ r: `
 > For a long time botanists argued.|Lama sekali para ahli botani berdebat.
 + Some believed in a lost ancestor.|Sebagian percaya ada leluhur yang hilang.
 + Others pointed to teosinte, a wild grass of Mexico, but it hardly looks like a relative: its ear is no longer than a finger and holds only about ten seeds, each in a shell that could break a tooth.|Yang lain menunjuk teosinte, rumput liar Meksiko, tetapi rupanya hampir tidak seperti kerabat: tongkolnya tidak lebih panjang dari jari dan berisi hanya sekitar sepuluh biji, masing-masing dalam cangkang yang bisa mematahkan gigi.
-> The study of genes settled the question.|Penelitian gen menyelesaikan persoalannya.
-+ Corn and teosinte can still have offspring together, and only a few changes separate them.|Jagung dan teosinte masih bisa menghasilkan keturunan bersama, dan hanya sedikit perubahan yang memisahkan keduanya.
+> The study of genes settled the question: corn and teosinte can still have offspring together, and only a few changes separate them.|Penelitian gen menyelesaikan persoalannya: jagung dan teosinte masih bisa menghasilkan keturunan bersama, dan hanya sedikit perubahan yang memisahkan keduanya.
 + All the corn in the world goes back to one valley in southern Mexico, where farmers began to choose the best seeds about nine thousand years ago.|Semua jagung di dunia berasal dari satu lembah di Meksiko selatan, tempat para petani mulai memilih benih terbaik sekitar sembilan ribu tahun lalu.
 > From there it traveled both north and south and was changed again and again to suit deserts, mountains, and short summers.|Dari sana jagung menyebar ke utara dan selatan dan terus-menerus diubah agar cocok dengan gurun, pegunungan, dan musim panas yang pendek.
 + The peoples of North America planted it together with beans and squash.|Bangsa-bangsa di Amerika Utara menanamnya bersama kacang dan labu.
 + The corn gave the beans a pole to climb, the beans fed the soil, and the broad leaves of the squash kept it moist.|Jagung memberi kacang tiang untuk memanjat, kacang menyuburkan tanah, dan daun labu yang lebar menjaganya tetap lembap.
 + They called the three plants sisters.|Mereka menyebut ketiga tanaman itu saudari.
 > Today more corn is grown than any other grain, but most of it is eaten by cattle or turned into fuel, and only a small part is ever seen on a plate.|Sekarang jagung ditanam lebih banyak daripada biji-bijian lain, tetapi sebagian besar dimakan ternak atau diubah menjadi bahan bakar, dan hanya sebagian kecil yang pernah tampak di piring.
+> The spread of the plant was not without its dangers.|Penyebaran tanaman ini bukan tanpa bahaya.
++ When corn was carried to southern Europe and Africa after 1500, it eventually became the daily food of the poor, but many of those who ate little else developed a terrible disease, pellagra, which damages the skin and finally the mind.|Ketika jagung dibawa ke Eropa selatan dan Afrika sesudah 1500, jagung akhirnya menjadi makanan sehari-hari orang miskin, tetapi banyak yang hampir hanya makan jagung terkena penyakit mengerikan, pelagra, yang merusak kulit dan akhirnya pikiran.
++ The peoples of Mexico had rarely suffered from it, because they cooked the grain in water mixed with lime, a process that makes a necessary vitamin available to the body.|Bangsa-bangsa di Meksiko jarang menderita penyakit itu, karena mereka memasak bijinya dalam air bercampur kapur, proses yang membuat vitamin penting bisa diserap tubuh.
++ Europeans had adopted the plant without adopting the recipe, and since they regarded the custom as a mere peculiarity of taste, it was not until the twentieth century that the connection was understood.|Orang Eropa mengambil tanamannya tanpa mengambil resepnya, dan karena mereka menganggap kebiasaan itu sekadar keanehan selera, baru pada abad kedua puluh hubungannya dipahami.
 ~ choke = mencekik
 ~ ancestor = leluhur
 ~ offspring = keturunan
 ~ genes = gen
 ~ pole = tiang
 ~ moist = lembap
+~ suffered from = menderita
+~ peculiarity = keanehan
 ? ide | What is the main topic of the passage?
-@ 4,10,11
+@ 4, 9, 10
 = The origin and spread of corn
 - The danger of eating wild grass
 - The production of fuel from plants
@@ -415,46 +441,46 @@ r: `
 - complicated
 ! "Settled the question" berarti menyelesaikan persoalan.
 ? rujuk | The word "them" in the phrase "separate them" in the passage refers to
-@ 9
+@ 8
 = corn and teosinte
 - genes
 - changes
 - farmers
 ! Hanya sedikit perubahan yang memisahkan jagung dan teosinte.
 ? rinci | Where was corn first grown?
-@ 10
+@ 9
 = In Mexico
 - In North America
 - In a desert
 - Near a high mountain
 ! Di sebuah lembah di Meksiko selatan.
 ? rinci | How did beans help when they were planted with corn?
-@ 13
+@ 12
 = They improved the soil.
 - They held up the corn.
 - They kept insects away.
 - They gave shade to the squash.
 ! "The beans fed the soil."
 ? kata | The word "moist" in the passage is closest in meaning to
-@ 13
+@ 12
 = slightly wet
 - quite warm
 - free of stones
 - rich and dark
 ! "Moist" berarti lembap.
 ? simpul | Why did the peoples of North America call the three plants "sisters"?
-@ 13,14
+@ 12, 13
 = The plants supported one another.
 - The plants belonged to the same family.
 - The plants were grown only by women.
 - The plants had the same kind of leaves.
 ! Ketiganya saling membantu saat tumbuh.
-? rinci | What is most of the corn used for today?
-@ 15
-= Animal food and fuel
-- Bread and breakfast cereal
-- Seeds for the next year
-- Medicine and clothing
-! Sebagian besar dimakan ternak atau jadi bahan bakar.
+? hubung | Why did the peoples of Mexico rarely suffer from pellagra?
+@ 17
+= Their way of cooking released a vitamin.
+- Their corn was grown in richer soil.
+- They ate corn only on special occasions.
+- They had received medicine from Europe.
+! Memasak dengan kapur "makes a necessary vitamin available to the body".
 `
 });

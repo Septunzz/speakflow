@@ -282,6 +282,12 @@ f|That's fine. Do you rent rackets? My sister is visiting, and she didn't bring 
 m|Two dollars an hour. We don't rent shoes, though, and you can't play in running shoes. They leave black marks.|Dua dolar per jam. Tetapi kami tidak menyewakan sepatu, dan tidak boleh main dengan sepatu lari. Meninggalkan bekas hitam.
 f|She'll have to wear mine, then, and I'll watch. Just kidding. We'll work it out.|Berarti dia harus pakai punyaku, dan aku menonton. Bercanda. Nanti kami atur.
 m|OK, court five at seven. If it rains, call this number after six and we'll give you another day.|Oke, lapangan lima jam tujuh. Kalau hujan, telepon nomor ini sesudah jam enam dan kami beri hari lain.
+f|Thank you. How long can we keep the court?|Terima kasih. Lapangannya boleh dipakai berapa lama?
+m|An hour, but if nobody's waiting, I won't chase you off. The players in the tournament will want to warm up from about half past eight.|Satu jam, tapi kalau tidak ada yang menunggu, tidak saya usir. Peserta turnamen akan mulai pemanasan sekitar jam setengah sembilan.
+f|That's plenty. She hasn't played since last summer, and I've got a sore shoulder. Can we watch the tournament afterward?|Cukup sekali. Dia tidak main sejak musim panas lalu, dan bahu saya sakit. Sesudahnya boleh nonton turnamennya?
+m|Sure, it's free. Bring something to sit on, because the benches fill up fast. The women's final is at noon, and one of them is only fifteen.|Boleh, gratis. Bawa alas duduk, karena bangkunya cepat penuh. Final putrinya jam dua belas, dan salah satunya baru lima belas tahun.
+f|Really? My sister will love that. She teaches at a high school. Do you need my name?|Oh ya? Adik saya pasti suka. Dia guru SMA. Perlu nama saya?
+m|Please. And a telephone number, so that I can reach you if the grass crew needs that corner.|Iya. Dan nomor telepon, supaya bisa saya hubungi kalau petugas rumput memakai sisi itu.
 ? Why can't the woman play at ten o'clock?
 = There is a competition at that time.
 - The center opens in the afternoon.
@@ -315,6 +321,12 @@ m|Those are made of animal hair. Beautiful, but not for a beginner. Where I'd sp
 f|You sound as if you paint yourself.|Sepertinya Anda sendiri melukis.
 m|Every Sunday, for forty years. By the way, students get ten percent off. Just show me your class receipt.|Setiap Minggu, selama empat puluh tahun. Oh ya, siswa dapat potongan sepuluh persen. Tunjukkan saja tanda terima kelasnya.
 f|It's in my other bag! Can you keep these for me until tomorrow?|Ada di tas yang satunya! Bisa simpankan ini sampai besok?
+m|Of course. I'll put them behind the counter with your name on them. When does the class begin?|Tentu. Saya taruh di belakang meja dengan namamu. Kelasnya mulai kapan?
+f|Friday evening. I'm a little nervous. The last thing I painted was a fence.|Jumat malam. Saya agak gugup. Terakhir kali yang saya cat itu pagar.
+m|Then you already know how to hold a brush. The hard thing about watercolor is learning when to stop. People see a mistake, they go back to correct it, and it turns to mud. Leave it alone, and by morning it looks as if you'd planned it.|Berarti kamu sudah bisa pegang kuas. Yang sulit dari cat air adalah tahu kapan berhenti. Orang melihat kesalahan, lalu diperbaiki, dan jadinya lumpur. Biarkan saja, besok pagi kelihatan seperti memang disengaja.
+f|I'll write that on the first page of my pad. What should I start with, flowers?|Akan saya tulis di halaman pertama buku saya. Mulai dari apa, bunga?
+m|An egg on a white plate. If you can paint that, you can paint anything. I've been trying for forty years.|Telur di piring putih. Kalau bisa melukis itu, kamu bisa melukis apa saja. Saya sudah mencobanya empat puluh tahun.
+f|I'll bring you mine next week, and you can tell me what's wrong with it.|Minggu depan saya bawa hasilnya, nanti Bapak bilang apa yang kurang.
 ? What does the woman need help with?
 = Choosing materials for a class
 - Finding a good painting teacher

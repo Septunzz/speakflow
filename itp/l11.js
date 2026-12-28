@@ -281,6 +281,12 @@ f|Congratulations! I'm a student, and I need something to get to my hospital tra
 m|It's a small engine. You'll get about thirty-five miles to the gallon. To be honest, though, it needs new tires before winter. I've lowered the price because of that.|Mesinnya kecil. Kira-kira tiga puluh lima mil per galon. Tetapi terus terang, bannya perlu diganti sebelum musim dingin. Karena itu harganya sudah saya turunkan.
 f|I appreciate your telling me. Could I bring a friend to look at it? He's a mechanic.|Terima kasih sudah bilang. Boleh saya ajak teman untuk melihatnya? Dia montir.
 m|Of course. Any evening after six. Just don't ring the bell. The twins will be asleep.|Tentu. Malam apa saja sesudah jam enam. Tetapi jangan bunyikan bel. Si kembar pasti sedang tidur.
+f|I'll knock. How many miles does it have on it?|Nanti saya ketuk. Sudah berapa mil jaraknya?
+m|About ninety thousand, most of them on the highway. My wife drove it to work until last month.|Sekitar sembilan puluh ribu, kebanyakan di jalan tol. Istri saya memakainya ke kantor sampai bulan lalu.
+f|And the price in the paper, is that the lowest you'd go? I've saved up two thousand, but I'll have to buy those tires as well.|Harga di koran itu sudah paling rendah? Tabungan saya dua ribu, tapi saya juga harus beli bannya.
+m|Let's see what your friend says first. If he finds anything I haven't told you about, we'll talk. If he doesn't, I might throw in the snow chains.|Kita lihat dulu kata temanmu. Kalau dia menemukan sesuatu yang belum saya ceritakan, kita bicarakan. Kalau tidak, mungkin saya tambahkan rantai saljunya.
+f|That's kind of you. Would tomorrow at half past six be all right?|Baik sekali. Besok jam setengah tujuh bisa?
+m|Perfect. It's the white house at the end of Maple Street. You can't miss it. There are two of everything on the porch.|Pas. Rumah putih di ujung Maple Street. Pasti kelihatan. Di terasnya semua barang ada dua.
 ? Why is the man selling his car?
 = It is too small for his family.
 - It uses too much gas.
@@ -314,6 +320,12 @@ m|So what will you be doing? Making coffee?|Jadi kamu akan mengerjakan apa? Memb
 f|Probably, for the first few days. But after that each intern works with a reporter. I asked for the science section.|Mungkin, beberapa hari pertama. Tetapi sesudah itu setiap pemagang bekerja dengan seorang wartawan. Aku minta bagian sains.
 m|Science? I thought politics was your thing.|Sains? Kukira kamu sukanya politik.
 f|It is, and that's the reason. I want to learn to write about something I don't already have opinions on. The only trouble is that they don't pay, so I'll have to keep my evening job at the bakery.|Memang, dan justru itu alasannya. Aku mau belajar menulis tentang hal yang belum kupunyai pendapatnya. Masalahnya cuma tidak dibayar, jadi aku harus tetap kerja malam di toko roti.
+m|Isn't that going to be exhausting? The bakery closes at eleven, doesn't it?|Apa tidak capek sekali? Toko rotinya tutup jam sebelas, kan?
+f|Ten in the summer. And I don't have to be at the newspaper before nine thirty, so I'll get some sleep. My parents offered to help with the rent, but I'd like to manage on my own.|Musim panas jam sepuluh. Dan aku tidak perlu di koran sebelum setengah sepuluh, jadi masih bisa tidur. Orang tuaku menawarkan bantu sewa, tapi aku ingin mandiri.
+m|Do interns ever get their names in the paper?|Nama anak magang pernah masuk koran?
+f|If the reporter thinks you've earned it. Last year one of them found out why all the fish in the lake were dying, and it was on the front page for three days. They hired her in the fall.|Kalau wartawannya menganggap layak. Tahun lalu ada yang mengungkap kenapa ikan di danau mati semua, dan beritanya tiga hari di halaman depan. Musim gugurnya dia diterima kerja.
+m|Then I'll start reading the science section. I've never opened it before.|Kalau begitu aku mulai baca bagian sains. Selama ini tidak pernah kubuka.
+f|You can keep me company at the bakery, too. We give away whatever's left at closing time.|Kamu juga bisa menemaniku di toko roti. Waktu tutup, yang sisa kami bagikan.
 ? What are the speakers mainly talking about?
 = The woman's work for the summer
 - The man's job at a newspaper

@@ -279,8 +279,14 @@ f|A blue backpack. I think I left it in the lecture hall in Baker Building yeste
 m|We have about a dozen blue backpacks. Can you tell me what was inside?|Kami punya sekitar selusin ransel biru. Bisa sebutkan apa isinya?
 f|A geography book, a pair of glasses, and a sandwich. Oh, and there's a small wooden fish tied to the zipper. My grandfather made it.|Buku geografi, kacamata, dan roti lapis. Oh, dan ada ikan kayu kecil yang diikat di ritsletingnya. Kakek saya yang membuatnya.
 m|A wooden fish? Then I know exactly which one it is. A cleaner brought it in last night. I'm afraid we had to throw away the sandwich.|Ikan kayu? Kalau begitu saya tahu persis yang mana. Petugas kebersihan membawanya tadi malam. Maaf, roti lapisnya terpaksa kami buang.
-f|I don't mind at all. I'm just glad to have the glasses back. I couldn't read a thing this morning.|Tidak apa-apa sama sekali. Saya senang kacamatanya kembali. Pagi ini saya tidak bisa membaca apa pun.
+f|That's a relief. I'm surprised that anyone turned it in so quickly.|Lega sekali. Saya heran secepat itu ada yang mengantarkannya.
+m|You'd be amazed at how honest people are. Last month somebody brought in an envelope with four hundred dollars in it. The things we never get back are umbrellas.|Orang itu ternyata jujur-jujur. Bulan lalu ada yang mengantar amplop berisi empat ratus dolar. Yang tidak pernah kembali itu payung.
+f|I can imagine. Don't worry about the sandwich, by the way. I'm just glad to have the glasses back. I couldn't read a thing this morning.|Bisa dibayangkan. Omong-omong, roti lapisnya tidak apa-apa. Saya senang kacamatanya kembali. Tadi pagi saya tidak bisa baca apa-apa.
 m|Just show me your student card and sign here, please.|Tunjukkan saja kartu mahasiswa Anda dan tanda tangan di sini.
+f|Here's my card. Do I have to pay anything?|Ini kartunya. Saya harus bayar?
+m|No, but let me give you some advice. Put a piece of paper with your name and telephone number inside. If it hadn't been for that fish, you'd have been here all morning, opening one blue bag after another.|Tidak, tapi saya kasih saran. Selipkan kertas berisi nama dan nomor teleponmu di dalamnya. Kalau bukan karena ikan itu, sepagian kamu di sini membuka tas biru satu per satu.
+f|I'll do it as soon as I get home. What happens to the bags that nobody asks for?|Begitu sampai rumah saya lakukan. Tas yang tidak dicari orang diapakan?
+m|We keep them until the end of the term, and then there's a sale. The money goes to the children's hospital. There. It's all yours, fish and all.|Kami simpan sampai akhir semester, lalu dijual. Uangnya untuk rumah sakit anak. Nah, ini tasmu, lengkap dengan ikannya.
 ? Where did the woman lose her backpack?
 = In a lecture hall
 - In a cafeteria
@@ -314,6 +320,12 @@ m|Is there anything easier? What about geology?|Ada yang lebih mudah? Bagaimana 
 f|My roommate is in geology now. Hardly any math, but you have to learn the names of about a hundred rocks.|Teman sekamarku sekarang di geologi. Hampir tidak ada matematikanya, tetapi kamu harus menghafal nama sekitar seratus batu.
 m|I've always been good at learning names. And I like being outdoors.|Aku selalu pandai menghafal nama. Dan aku suka di luar ruangan.
 f|Then it sounds perfect. They go on field trips almost every week. You should talk to Dr. Moss before the class fills up.|Kalau begitu cocok sekali. Mereka turun ke lapangan hampir setiap minggu. Bicaralah dengan Dr. Moss sebelum kelasnya penuh.
+m|Every week? Where do they go?|Tiap minggu? Ke mana saja?
+f|Mostly to the river and the old quarry. In the spring there's a weekend in the desert. My roommate came back with a sunburn and a suitcase full of stones. I nearly broke my toe on one of them in the dark.|Kebanyakan ke sungai dan bekas tambang batu. Musim semi ada akhir pekan di gurun. Teman sekamarku pulang dengan kulit terbakar dan koper penuh batu. Jari kakiku hampir patah tersandung batunya waktu gelap.
+m|Is Dr. Moss strict? I've heard that he sends people home if they're late.|Dr. Moss galak? Katanya yang terlambat disuruh pulang.
+f|He does, because the bus won't wait. But he's the kind of teacher who remembers your name in the second week. And there's no final examination, just a report on a place that you've studied yourself.|Memang, karena busnya tidak mau menunggu. Tapi dia tipe dosen yang ingat namamu di minggu kedua. Dan tidak ada ujian akhir, cuma laporan tentang tempat yang kamu teliti sendiri.
+m|No exam and no math. Why didn't anyone tell me about this three years ago?|Tanpa ujian dan tanpa matematika. Kenapa tidak ada yang memberi tahu tiga tahun lalu?
+f|Because you never asked. His office is on the second floor, next to the big fish skeleton.|Karena kamu tidak pernah bertanya. Kantornya di lantai dua, di sebelah kerangka ikan besar.
 ? Why does the man need to take a science course?
 = It is required for graduation.
 - He wants to become an astronomer.

@@ -279,8 +279,14 @@ f|You should do it before you bring in your furniture. My brother and I painted 
 m|That's good advice. The truck comes on Sunday, so I have only two days. Do you think that's enough?|Itu nasihat yang bagus. Truknya datang hari Minggu, jadi aku cuma punya dua hari. Menurutmu cukup?
 f|For two rooms, yes. But brown is hard to cover. You'll need a coat of white first, and then the color you want.|Untuk dua ruangan, cukup. Tetapi cokelat sulit ditutup. Kamu butuh satu lapis putih dulu, lalu warna yang kamu mau.
 m|I was thinking of light yellow. I'll go to the store this afternoon.|Aku berpikir kuning muda. Aku akan ke toko sore ini.
-f|Don't buy any brushes. I still have ours, and I'm free on Saturday if you'd like some help.|Jangan beli kuas. Aku masih menyimpan punya kami, dan hari Sabtu aku kosong kalau kamu mau dibantu.
+f|Light yellow will be nice. It gets the morning sun in here, doesn't it?|Kuning muda bagus. Di sini kena matahari pagi, kan?
+m|From about seven to eleven. After that you need a lamp to find the door. Do you know how much paint I'll need?|Kira-kira jam tujuh sampai sebelas. Sesudah itu cari pintu saja perlu lampu. Kamu tahu aku perlu berapa banyak cat?
+f|Measure the walls before you go, and tell them how many windows there are. They'll work it out for you. We guessed, and my brother still has six cans in his garage.|Ukur dindingnya sebelum berangkat, dan bilang ada berapa jendela. Nanti mereka yang hitung. Kami dulu cuma mengira-ngira, dan kakakku masih punya enam kaleng di garasi.
+m|All right. White, yellow, and something to cover the floor with. Anything else? I suppose I'll need two or three brushes.|Baik. Putih, kuning, dan sesuatu untuk menutup lantai. Apa lagi? Kayaknya aku perlu dua atau tiga kuas.
+f|Don't buy any. I still have ours, and I'm free on Saturday if you'd like some help.|Jangan beli. Punya kami masih ada, dan Sabtu aku kosong kalau kamu mau dibantu.
 m|You're a real friend. Lunch is on me.|Kamu sahabat sejati. Makan siang aku yang traktir.
+f|Lunch and an open window. The smell gave me a headache last time.|Makan siang dan jendela terbuka. Terakhir kali baunya bikin aku pusing.
+m|I'll open all three. See you on Saturday, then, in your oldest clothes.|Kubuka ketiganya. Sampai Sabtu, ya, pakai baju paling tua.
 ? What do the speakers mainly discuss?
 = Painting the man's apartment
 - Finding a cheaper place to live
@@ -314,6 +320,12 @@ m|Thank you. Will I take the same examination as the others?|Terima kasih. Apaka
 f|No, that wouldn't be fair, since they've already talked about the questions. I'll give you a different one. It will cover the same chapters, but you'll have to write essays.|Tidak, itu tidak adil, karena mereka sudah membicarakan soalnya. Saya akan beri yang berbeda. Bahannya bab yang sama, tetapi kamu harus menulis esai.
 m|That's fine. I actually prefer essays to multiple choice. When can I do it?|Tidak masalah. Saya malah lebih suka esai daripada pilihan ganda. Kapan saya bisa mengerjakannya?
 f|Come to my office on Thursday at two. And David, you might want to take an earlier train.|Datang ke kantor saya hari Kamis jam dua. Dan David, sebaiknya naik kereta yang lebih pagi.
+m|I certainly will. I'll take the one before six if I have to. How long will the examination be?|Pasti. Kalau perlu saya naik yang sebelum jam enam. Ujiannya berapa lama?
+f|An hour and a half, the same as for the others. There will be three questions, and you choose two. I'm more interested in how you explain things than in how many dates you remember.|Satu setengah jam, sama seperti yang lain. Ada tiga pertanyaan, kamu pilih dua. Saya lebih tertarik pada caramu menjelaskan daripada berapa tanggal yang kamu hafal.
+m|May I bring my notes?|Boleh bawa catatan?
+f|One page, in your own handwriting. I let everyone do that. Most people find that once they've written the page, they no longer need it.|Satu halaman, tulisan tangan sendiri. Semua orang saya izinkan. Kebanyakan merasa setelah menulis halaman itu, mereka tidak perlu lagi melihatnya.
+m|That's a clever trick. And will this delay my grade for the course?|Trik yang cerdik. Lalu apa ini menunda nilai saya?
+f|Not if you come on Thursday. I have to hand in all the grades by Monday morning, so please don't get stuck between two stations again.|Tidak, kalau kamu datang Kamis. Semua nilai harus saya serahkan Senin pagi, jadi tolong jangan terjebak di antara dua stasiun lagi.
 ? Why did the man miss the examination?
 = His train was delayed.
 - He forgot the date of the exam.

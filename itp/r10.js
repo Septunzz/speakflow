@@ -7,23 +7,27 @@ r: `
 + There is no architect and no plan.|Tidak ada arsitek dan tidak ada rancangan.
 + Each worker follows a few basic rules, such as placing its load where others have recently placed theirs, a spot that it recognizes by smell.|Setiap pekerja mengikuti beberapa aturan dasar, misalnya menaruh muatannya di tempat yang lain baru saja menaruh, tempat yang dikenalinya dari baunya.
 + From thousands of such small decisions, walls and arches appear.|Dari ribuan keputusan kecil seperti itu, muncullah dinding dan lengkungan.
-> The insects do not actually live in the tower.|Serangga itu sebenarnya tidak tinggal di menaranya.
-+ Their home, with the royal chamber and the gardens of fungus that feed the colony, lies at or below ground level.|Rumah mereka, dengan kamar ratu dan kebun jamur yang memberi makan koloni, terletak di permukaan atau di bawah tanah.
+> The insects do not actually live in the tower: their home, with the royal chamber and the gardens of fungus that feed the colony, lies at or below ground level.|Serangga itu sebenarnya tidak tinggal di menaranya: rumah mereka, dengan kamar ratu dan kebun jamur yang memberi makan koloni, terletak di permukaan atau di bawah tanah.
 + The tower above it works like a lung.|Menara di atasnya bekerja seperti paru-paru.
 + A million termites use as much oxygen as a cow, and stale air has to be replaced.|Sejuta rayap memakai oksigen sebanyak seekor sapi, dan udara pengap harus diganti.
 + During the day the thin outer walls grow warm faster than the center; at night they cool faster.|Pada siang hari dinding luar yang tipis lebih cepat hangat daripada bagian tengahnya; pada malam hari lebih cepat dingin.
 + These differences keep air moving through the tunnels, up one way and down another, and gases pass through tiny holes in the walls.|Perbedaan ini membuat udara terus bergerak di lorong-lorongnya, naik di satu jalan dan turun di jalan lain, dan gas menembus lubang-lubang kecil di dindingnya.
-> Architects have taken notice.|Para arsitek memperhatikannya.
-+ The Eastgate Centre, an office and shopping building in Harare, Zimbabwe, opened in 1996 without an ordinary cooling system.|Eastgate Centre, gedung kantor dan toko di Harare, Zimbabwe, dibuka tahun 1996 tanpa sistem pendingin biasa.
+> Architects have taken notice: the Eastgate Centre, an office and shopping building in Harare, Zimbabwe, opened in 1996 without an ordinary cooling system.|Para arsitek memperhatikannya: Eastgate Centre, gedung kantor dan toko di Harare, Zimbabwe, dibuka tahun 1996 tanpa sistem pendingin biasa.
 + Its designer, Mick Pearce, borrowed from the termites the idea of storing the cool of the night in heavy walls, and the building uses far less energy than its neighbors.|Perancangnya, Mick Pearce, meminjam dari rayap gagasan menyimpan kesejukan malam di dinding yang berat, dan gedung itu memakai energi jauh lebih sedikit daripada gedung tetangganya.
+> The comparison between the building and the mound should not be pressed too far, however.|Namun, perbandingan antara gedung itu dan sarang rayap tidak boleh dipaksakan terlalu jauh.
++ When the Eastgate Centre was designed, it was widely believed that hot air rose through the mound and escaped from the top like smoke from a chimney, whereas more recent measurements have shown that many towers have no opening at all and that the wind and the daily change of temperature are more important.|Ketika Eastgate Centre dirancang, banyak orang percaya bahwa udara panas naik melalui sarang dan keluar dari puncaknya seperti asap dari cerobong, sedangkan pengukuran yang lebih baru menunjukkan bahwa banyak menara tidak punya lubang sama sekali dan bahwa angin serta perubahan suhu harian lebih berperan.
++ The building, in other words, works well although it was inspired by a theory that turned out to be incomplete.|Dengan kata lain, gedung itu bekerja dengan baik walaupun diilhami teori yang ternyata tidak lengkap.
++ Researchers now hope that a more accurate understanding of the mound, whose walls allow gases to pass while keeping out the heat and the rain, will lead to structures that can breathe without fans.|Para peneliti kini berharap pemahaman yang lebih tepat tentang sarang itu, yang dindingnya bisa dilewati gas tetapi menahan panas dan hujan, akan menghasilkan bangunan yang bisa bernapas tanpa kipas.
 ~ saliva = air liur
 ~ brick = bata
 ~ royal = kerajaan, milik ratu
 ~ lung = paru-paru
 ~ stale = pengap
 ~ tunnels = lorong
+~ inspired by = diilhami oleh
+~ accurate = tepat
 ? ide | What does the passage mainly discuss?
-@ 1,7,9
+@ 1, 7, 8
 = The structure and use of termite towers
 - The damage that termites do to wooden houses
 - The way in which termites choose a queen
@@ -51,47 +55,47 @@ r: `
 - the homes of other termites
 ! "Where others have recently placed theirs" berarti muatan pekerja lain.
 ? tujuan | Why does the author compare the tower to a lung?
-@ 9,10
+@ 8, 9
 = It helps the colony to breathe.
 - It is soft and filled with water.
 - It becomes larger every night.
 - It is located in the center of the nest.
 ! Menara itu mengganti udara pengap dengan udara segar.
-? tujuan | Why does the author mention a cow?
-@ 10
-= To show how much air the colony needs
-- To name an animal that eats termites
-- To explain how the soil becomes fertile
-- To describe the weight of a termite tower
-! Sejuta rayap memakai oksigen sebanyak seekor sapi.
 ? rinci | What keeps the air in the tunnels moving?
-@ 11,12
+@ 10, 11
 = Changes of temperature in the walls
 - Strong winds that blow across the top
 - The wings of the worker termites
 - Water rising from deep in the ground
 ! Dinding luar lebih cepat hangat dan dingin daripada bagian tengah.
 ? kata | The word "tiny" in the passage is closest in meaning to
-@ 12
+@ 11
 = very small
 - very deep
 - hidden
 - round
 ! "Tiny" berarti sangat kecil.
 ? rinci | What is special about the Eastgate Centre?
-@ 14,15
+@ 12, 13
 = It stays cool with little energy.
 - It is built of soil and saliva.
 - It is the tallest building in Harare.
 - It has gardens on every floor.
 ! Gedung itu tidak memakai sistem pendingin biasa.
 ? kata | The word "ordinary" in the passage is closest in meaning to
-@ 14
+@ 12
 = usual
 - noisy
 - simple
 - expensive
 ! "Ordinary" berarti biasa.
+? letak | Where in the passage does the author describe an earlier, mistaken belief about how termite towers work?
+@ 15
+= 15
+- 3
+- 7
+- 10
+! "It was widely believed that hot air rose ... like smoke from a chimney": keyakinan lama yang ternyata keliru.
 # Sejarah Amerika | A Meeting at Seneca Falls
 > In 1840 two American women, Lucretia Mott and Elizabeth Cady Stanton, traveled to London for a great meeting against slavery.|Pada tahun 1840 dua perempuan Amerika, Lucretia Mott dan Elizabeth Cady Stanton, pergi ke London untuk pertemuan besar menentang perbudakan.
 + They were told that women could not take part and had to sit behind a curtain.|Mereka diberi tahu bahwa perempuan tidak boleh ikut serta dan harus duduk di balik tirai.
@@ -101,40 +105,38 @@ r: `
 + They had only a few days to prepare.|Mereka hanya punya beberapa hari untuk bersiap.
 > About three hundred people came to the chapel in Seneca Falls.|Sekitar tiga ratus orang datang ke kapel di Seneca Falls.
 + Stanton read aloud a paper modeled on the Declaration of Independence, but with one important change: "all men and women are created equal."|Stanton membacakan naskah yang mencontoh Deklarasi Kemerdekaan, tetapi dengan satu perubahan penting: "semua laki-laki dan perempuan diciptakan setara".
-+ It listed the wrongs that women suffered.|Naskah itu mendaftar ketidakadilan yang dialami perempuan.
-+ A married woman could not own property, keep her wages, or be sure of her children after a divorce, and no college but one would admit her.|Perempuan yang menikah tidak bisa memiliki harta, menyimpan upahnya, atau yakin mendapat anak-anaknya setelah bercerai, dan hanya satu perguruan tinggi yang mau menerimanya.
++ It listed the wrongs that women suffered: a married woman could not own property, keep her wages, or be sure of her children after a divorce, and no college but one would admit her.|Naskah itu mendaftar ketidakadilan yang dialami perempuan: perempuan yang menikah tidak bisa memiliki harta, menyimpan upahnya, atau yakin mendapat anak-anaknya setelah bercerai, dan hanya satu perguruan tinggi yang mau menerimanya.
 > The demand for the vote seemed so extreme that even Mott feared it would make them ridiculous.|Tuntutan hak pilih tampak begitu ekstrem sehingga Mott pun takut hal itu akan membuat mereka ditertawakan.
 + It was accepted only after Frederick Douglass, a former slave and brilliant speaker, defended it.|Tuntutan itu baru diterima setelah Frederick Douglass, mantan budak dan pembicara ulung, membelanya.
 > Newspapers laughed at the meeting, and some of those who had signed the paper asked to have their names removed.|Koran-koran menertawakan pertemuan itu, dan sebagian yang sudah menandatangani naskahnya minta namanya dihapus.
 + But the ridicule also spread the news, and similar meetings followed every year.|Tetapi ejekan itu juga menyebarkan beritanya, dan pertemuan serupa menyusul setiap tahun.
 + When American women finally voted across the nation in 1920, only one signer of 1848, Charlotte Woodward, was still alive, and she was too ill to go to the polls.|Saat perempuan Amerika akhirnya memberikan suara di seluruh negeri pada tahun 1920, hanya satu penanda tangan tahun 1848, Charlotte Woodward, yang masih hidup, dan ia terlalu sakit untuk pergi ke tempat pemungutan suara.
+> Recent scholars have questioned whether the movement can really be said to have begun on a single afternoon in a single town.|Para ahli belakangan ini mempertanyakan apakah gerakan itu benar-benar bisa dikatakan bermula pada satu sore di satu kota.
++ Women had already spoken in public against slavery and alcohol, had petitioned state legislatures for control of their own property, and in New York had won a limited law on the subject three months before the meeting took place.|Perempuan sudah berbicara di depan umum menentang perbudakan dan alkohol, sudah mengajukan petisi ke dewan negara bagian agar bisa menguasai hartanya sendiri, dan di New York sudah memenangkan undang-undang terbatas tentang hal itu tiga bulan sebelum pertemuan berlangsung.
++ Stanton and her colleague Susan B. Anthony, who later wrote a history of the movement in several thick volumes, had good reasons to place Seneca Falls at its beginning, since rival groups disputed their leadership.|Stanton dan rekannya Susan B. Anthony, yang kemudian menulis sejarah gerakan itu dalam beberapa jilid tebal, punya alasan kuat untuk menempatkan Seneca Falls sebagai awalnya, karena kelompok pesaing mempersoalkan kepemimpinan mereka.
++ The meeting nevertheless deserves its fame, for it was the first to gather the scattered complaints into one document and to state openly that they had a common cause.|Meskipun begitu, pertemuan itu layak terkenal, sebab itulah yang pertama mengumpulkan keluhan yang terpencar dalam satu dokumen dan menyatakan terang-terangan bahwa semuanya punya penyebab yang sama.
 ~ slavery = perbudakan
 ~ curtain = tirai
 ~ frustration = kekesalan
 ~ chapel = kapel
 ~ divorce = perceraian
 ~ polls = tempat pemungutan suara
+~ petitioned = mengajukan petisi
+~ rival = pesaing
 ? ide | What is the passage mainly about?
-@ 3,7,14
+@ 3, 7, 13
 = The beginning of a movement for women's rights
 - The end of slavery in the United States
 - The writing of the Declaration of Independence
 - The role of newspapers in American politics
 ! Pertemuan Seneca Falls memulai gerakan hak perempuan.
 ? hubung | What made Mott and Stanton decide to hold a meeting?
-@ 2,3
+@ 2, 3
 = They were not allowed to take part in London.
 - They wanted to see their friends more often.
 - They were asked to do so by Frederick Douglass.
 - They had read about it in a local newspaper.
 ! Di London mereka disuruh duduk di balik tirai.
-? rinci | How long did the women have to prepare for the meeting?
-@ 6
-= Less than two weeks
-- About three months
-- One whole year
-- Eight years
-! "They had only a few days to prepare."
 ? rinci | What document was used as a model for Stanton's paper?
 @ 8
 = The Declaration of Independence
@@ -143,47 +145,54 @@ r: `
 - The rules of a women's college
 ! Naskahnya mencontoh Deklarasi Kemerdekaan.
 ? kecuali | All of the following are mentioned as problems of married women EXCEPT
-@ 10
+@ 9
 = They could not travel alone.
 - They could not own land or houses.
 - They could not keep the money they earned.
 - They could lose their children.
 ! Bepergian sendiri tidak disebut.
 ? kata | The word "extreme" in the passage is closest in meaning to
-@ 11
+@ 10
 = going too far
 - easy to accept
 - badly written
 - very expensive
 ! Hak pilih dianggap terlalu jauh, bahkan oleh Mott.
 ? rujuk | The word "it" in the phrase "defended it" in the passage refers to
-@ 11,12
+@ 10, 11
 = the demand for the vote
 - the local newspaper
 - the chapel in Seneca Falls
 - the list of names
 ! Yang dibela Douglass adalah tuntutan hak pilih.
 ? simpul | Why did some people probably want their names removed?
-@ 13
+@ 12
 = They were embarrassed by the newspapers.
 - They had not read the paper before signing it.
 - They had been promised money for their names.
 - They planned to hold a different meeting.
 ! Koran menertawakan pertemuan itu, jadi mereka malu.
 ? kata | The word "ridicule" in the passage is closest in meaning to
-@ 14
+@ 13
 = unkind laughter
 - sudden silence
 - serious discussion
 - public support
 ! "Ridicule" berarti ejekan.
 ? tujuan | Why does the author mention Charlotte Woodward?
-@ 15
+@ 14
 = To show how long the change took
 - To name the first woman who voted
 - To describe the youngest person at the meeting
 - To explain why the meeting was held in July
 ! Dari ratusan peserta, hanya dia yang masih hidup 72 tahun kemudian.
+? simpul | What does the author imply about the history written by Stanton and Anthony?
+@ 17
+= It may exaggerate the role of Seneca Falls.
+- It was completed before the meeting took place.
+- It did not mention the demand for the vote.
+- It was written to support rival groups.
+! Mereka "had good reasons to place Seneca Falls at its beginning": ada kepentingan, jadi perannya bisa dibesar-besarkan.
 # Ilmu bumi | A Library of Ice
 > In the middle of Antarctica, snow falls every year and almost none of it melts.|Di tengah Antartika, salju turun setiap tahun dan hampir tidak ada yang mencair.
 + Each layer is buried by the next and pressed into ice, so that the ground under a scientist's feet is a library in which every year has its own page.|Setiap lapisan tertimbun lapisan berikutnya dan tertekan menjadi es, sehingga tanah di bawah kaki ilmuwan adalah perpustakaan yang setiap tahunnya punya halaman sendiri.
@@ -193,20 +202,25 @@ r: `
 + First, dust and ash.|Pertama, debu dan abu.
 + A dark line may mark the eruption of a distant volcano, and a thick, dusty layer shows a dry and windy age.|Garis gelap bisa menandai letusan gunung berapi yang jauh, dan lapisan tebal berdebu menunjukkan zaman yang kering dan berangin.
 + Second, the ice itself is a thermometer, because the water in it contains slightly different kinds of oxygen, depending on how cold it was when the snow fell.|Kedua, es itu sendiri adalah termometer, karena air di dalamnya mengandung jenis oksigen yang sedikit berbeda, tergantung pada seberapa dingin udaranya saat salju turun.
-> The greatest treasure, however, is air.|Namun, harta terbesarnya adalah udara.
-+ As snow turns into ice, it traps small bubbles, and these are actual samples of the ancient atmosphere.|Saat salju berubah menjadi es, ia memerangkap gelembung kecil, dan ini adalah contoh nyata atmosfer purba.
+> The greatest treasure, however, is air: as snow turns into ice, it traps small bubbles, and these are actual samples of the ancient atmosphere.|Namun, harta terbesarnya adalah udara: saat salju berubah menjadi es, ia memerangkap gelembung kecil, dan ini adalah contoh nyata atmosfer purba.
 + When a piece of core is crushed in a laboratory, the air escapes and can be measured.|Saat sepotong inti es dihancurkan di laboratorium, udaranya keluar dan bisa diukur.
 + The results show that the amount of carbon dioxide and the temperature have risen and fallen together through eight ice ages, and that the amount is higher today than at any time in the entire record.|Hasilnya menunjukkan bahwa jumlah karbon dioksida dan suhu naik turun bersama selama delapan zaman es, dan bahwa jumlahnya sekarang lebih tinggi daripada kapan pun dalam seluruh catatan itu.
 > The cores are kept at about minus thirty-six degrees.|Inti es itu disimpan pada suhu sekitar minus tiga puluh enam derajat.
 + Once, in 2017, a freezer in Canada failed, and part of the collection turned into puddles: thousands of years of history were lost in a weekend.|Pernah, pada tahun 2017, sebuah ruang pembeku di Kanada rusak, dan sebagian koleksinya berubah menjadi genangan: ribuan tahun sejarah hilang dalam satu akhir pekan.
+> The search for still older ice continues.|Pencarian es yang lebih tua lagi terus berlanjut.
++ In 2025 a European team working not far from Dome C completed a new core that is thought to reach back at least 1.2 million years, to a time when ice ages followed one another every forty-one thousand years instead of every hundred thousand.|Pada 2025 sebuah tim Eropa yang bekerja tidak jauh dari Dome C menyelesaikan inti es baru yang diperkirakan menjangkau sedikitnya 1,2 juta tahun ke belakang, ke masa ketika zaman es datang setiap empat puluh satu ribu tahun, bukan setiap seratus ribu tahun.
++ Why the rhythm changed is one of the great unsolved problems of climate history, and bubbles of air from the period of transition may show whether a gradual decline in carbon dioxide was responsible.|Mengapa iramanya berubah adalah salah satu masalah besar yang belum terpecahkan dalam sejarah iklim, dan gelembung udara dari masa peralihan itu bisa menunjukkan apakah penurunan karbon dioksida secara perlahan menjadi penyebabnya.
++ The deepest ice is also the most difficult to interpret, since the enormous weight above squeezes thousands of years into a single meter, and heat rising from the ground below may already have melted the lowest and most valuable layers.|Es yang paling dalam juga paling sulit ditafsirkan, karena beban raksasa di atasnya memadatkan ribuan tahun menjadi satu meter, dan panas dari tanah di bawahnya mungkin sudah mencairkan lapisan terbawah yang paling berharga.
 ~ drill = mengebor
 ~ hollow = berongga
 ~ eruption = letusan
 ~ bubbles = gelembung
 ~ crushed = dihancurkan
 ~ puddles = genangan air
+~ transition = peralihan
+~ decline = penurunan
 ? ide | What is the main topic of the passage?
-@ 2,5,9
+@ 2, 5, 9
 = What ice tells scientists about the past
 - How scientists live and work in Antarctica
 - Why the ice in Antarctica does not melt
@@ -241,40 +255,40 @@ r: `
 - They place a thermometer in the hole.
 ! Jenis oksigennya tergantung dinginnya udara saat salju turun.
 ? kata | The word "traps" in the passage is closest in meaning to
-@ 10
+@ 9
 = catches
 - breaks
 - cools
 - creates
 ! "Traps" berarti memerangkap.
 ? rujuk | The word "these" in the phrase "these are actual samples" in the passage refers to
-@ 10
+@ 9
 = bubbles
 - ice ages
 - researchers
 - layers of dust
 ! Gelembung itulah contoh udara purbanya.
 ? rinci | What do the results show about carbon dioxide?
-@ 12
+@ 11
 = It has changed along with the temperature.
 - It has remained the same for eight ice ages.
 - It was higher in the past than it is today.
 - It cannot be measured in very old ice.
 ! Karbon dioksida dan suhu naik turun bersama.
-? simpul | What can be inferred about the ice cores from the last paragraph?
-@ 13,14
-= They cannot be replaced if they melt.
-- They are always kept in Antarctica.
-- They are less valuable than they used to be.
-- They were moved to Canada in 2017.
-! Sejarah ribuan tahun hilang begitu esnya mencair.
 ? kata | The word "failed" in the passage is closest in meaning to
-@ 14
+@ 13
 = stopped working
 - became colder
 - was opened
 - was sold
 ! "A freezer failed" berarti mesinnya rusak.
+? hubung | Why is the deepest ice difficult to interpret?
+@ 17
+= Many centuries are pressed into a thin layer.
+- It contains no bubbles of ancient air.
+- It has been mixed with water from the sea.
+- It breaks when it is brought to the surface.
+! Beban di atasnya "squeezes thousands of years into a single meter".
 # Seni | An Impression of Morning
 > In April 1874 thirty artists who were tired of being refused by the official Salon in Paris rented a photographer's studio and held an exhibition of their own.|Pada April 1874 tiga puluh seniman yang bosan ditolak Salon resmi di Paris menyewa studio seorang fotografer dan mengadakan pameran sendiri.
 + Among the works was a small view of a harbor in the fog by Claude Monet.|Di antara karyanya ada pemandangan kecil pelabuhan berkabut karya Claude Monet.
@@ -282,8 +296,7 @@ r: `
 > A critic named Louis Leroy seized upon the word.|Seorang kritikus bernama Louis Leroy menyambar kata itu.
 + Wallpaper, he wrote, was more finished than this picture, and he mocked the whole group as "Impressionists."|Kertas dinding, tulisnya, lebih selesai daripada gambar ini, dan ia mengejek seluruh kelompok itu sebagai "kaum Impresionis".
 + The painters liked the insult and kept it.|Para pelukis menyukai ejekan itu dan memakainya.
-> What offended the critics was the technique.|Yang menyinggung para kritikus adalah tekniknya.
-+ Painters were supposed to work slowly in a studio, hiding every mark of the brush.|Pelukis seharusnya bekerja perlahan di studio, menyembunyikan setiap bekas kuas.
+> What offended the critics was the technique: painters were supposed to work slowly in a studio, hiding every mark of the brush.|Yang menyinggung para kritikus adalah tekniknya: pelukis seharusnya bekerja perlahan di studio, menyembunyikan setiap bekas kuas.
 + Monet and his friends worked outdoors and quickly, because the light they wanted to catch changed from minute to minute.|Monet dan teman-temannya bekerja di luar ruangan dan cepat, karena cahaya yang mau mereka tangkap berubah dari menit ke menit.
 + Instead of mixing colors on a palette, they placed small strokes of pure color side by side and left it to the eye of the viewer to join them.|Alih-alih mencampur warna di palet, mereka menaruh sapuan kecil warna murni berdampingan dan membiarkan mata penonton menyatukannya.
 + They noticed, too, that shadows are not black but blue or purple.|Mereka juga memperhatikan bahwa bayangan tidak hitam melainkan biru atau ungu.
@@ -291,14 +304,20 @@ r: `
 > The first exhibition lost money, and several of the artists could hardly buy bread.|Pameran pertama merugi, dan beberapa senimannya hampir tidak bisa membeli roti.
 + Only in the 1880s, largely thanks to buyers in the United States, did their fortune change.|Baru pada tahun 1880-an, terutama berkat pembeli dari Amerika Serikat, nasib mereka berubah.
 + Today crowds stand in line to see the picture that was less finished than wallpaper.|Sekarang orang antre untuk melihat gambar yang katanya kurang selesai daripada kertas dinding itu.
+> The style owed as much to industry as to inspiration.|Gaya ini berutang pada industri sebesar utangnya pada ilham.
++ Metal tubes, invented in 1841, kept oil paint fresh for months and allowed artists to carry it into the fields, while chemists supplied brilliant new greens, purples, and yellows that had been unknown to earlier generations.|Tabung logam, yang ditemukan pada 1841, menjaga cat minyak tetap segar selama berbulan-bulan dan memungkinkan seniman membawanya ke alam terbuka, sementara para ahli kimia menyediakan warna hijau, ungu, dan kuning cemerlang yang tidak dikenal generasi sebelumnya.
++ The expanding railroad brought the villages along the Seine within an hour of Paris, and the middle-class families who spent their Sundays there provided both subjects and, in the end, customers.|Rel kereta yang makin luas membuat desa-desa di tepi Sungai Seine bisa dicapai dalam satu jam dari Paris, dan keluarga kelas menengah yang menghabiskan hari Minggu di sana menjadi bahan lukisan dan, pada akhirnya, pembeli.
++ Renoir is said to have remarked that without paint in tubes there would have been no Impressionism, and although the statement is certainly exaggerated, it is a useful reminder that changes in art often depend on humble inventions.|Renoir konon berkata bahwa tanpa cat dalam tabung tidak akan ada Impresionisme, dan walaupun pernyataan itu tentu berlebihan, itu pengingat yang berguna bahwa perubahan dalam seni sering bergantung pada penemuan sederhana.
 ~ harbor = pelabuhan
 ~ fog = kabut
 ~ mocked = mengejek
 ~ insult = hinaan
 ~ strokes = sapuan kuas
 ~ rowing = mendayung
+~ exaggerated = dilebih-lebihkan
+~ humble = sederhana
 ? ide | What is the main topic of the passage?
-@ 6,7,12
+@ 6, 7, 11
 = The beginnings of a new style of painting
 - The rules of the official Salon in Paris
 - The life of the critic Louis Leroy
@@ -333,40 +352,40 @@ r: `
 - They stopped showing their paintings.
 ! Mereka menyukainya dan memakainya.
 ? hubung | Why did Monet and his friends work quickly?
-@ 9
+@ 8
 = The light did not stay the same.
 - They had to share one studio.
 - The weather was usually too cold.
 - They needed to sell many pictures.
 ! Cahaya berubah dari menit ke menit.
 ? rujuk | The word "them" in the phrase "to join them" in the passage refers to
-@ 10
+@ 9
 = strokes of color
 - viewers
 - the painters' friends
 - the eyes
 ! Mata penonton yang menyatukan sapuan-sapuan warna.
 ? kecuali | All of the following are mentioned as subjects of the new paintings EXCEPT
-@ 12
+@ 11
 = famous rulers
 - people in boats
 - people at a dance
 - travelers at a station
 ! Raja justru pokok lukisan gaya lama.
-? rinci | Who helped to improve the artists' situation in the 1880s?
-@ 14
-= American buyers
-- French critics
-- Members of the Salon
-- Owners of bread shops
-! "Largely thanks to buyers in the United States."
 ? kata | The word "fortune" in the passage is closest in meaning to
-@ 14
+@ 13
 = luck
 - style
 - opinion
 - address
 ! "Fortune" di sini berarti nasib.
+? letak | Where in the passage does the author mention a product that made it easier to paint outdoors?
+@ 16
+= 16
+- 3
+- 7
+- 11
+! Tabung logam "allowed artists to carry it into the fields": cat jadi mudah dibawa ke luar.
 # Teknologi | The Invention Factory
 > In 1876 Thomas Edison bought some land in the quiet village of Menlo Park, New Jersey, and put up a long wooden building.|Pada tahun 1876 Thomas Edison membeli tanah di desa sepi Menlo Park, New Jersey, dan mendirikan bangunan kayu panjang.
 + It was filled with chemicals, tools, and batteries, but nothing was sold there.|Isinya bahan kimia, perkakas, dan baterai, tetapi tidak ada yang dijual di sana.
@@ -378,18 +397,23 @@ r: `
 + Edison did not invent the first one; others had made lamps that glowed for a few minutes and then burned out.|Edison bukan yang pertama menemukannya; orang lain sudah membuat lampu yang menyala beberapa menit lalu putus.
 + The problem was to find a thread, or filament, that would last.|Masalahnya adalah menemukan benang, atau filamen, yang tahan lama.
 + His team tested thousands of materials, including coconut hair and the beard of a visitor, and in October 1879 a piece of burned cotton thread glowed for more than thirteen hours.|Timnya menguji ribuan bahan, termasuk sabut kelapa dan jenggot seorang tamu, dan pada Oktober 1879 sepotong benang katun gosong menyala lebih dari tiga belas jam.
-> Edison understood that a lamp alone was useless.|Edison paham bahwa lampu saja tidak ada gunanya.
-+ His workers also had to design switches, meters, safe wires, and a power station, and in 1882 part of New York City was lit from a single building on Pearl Street.|Para pekerjanya juga harus merancang sakelar, meteran, kabel yang aman, dan pembangkit listrik, dan pada tahun 1882 sebagian Kota New York diterangi dari satu gedung di Pearl Street.
+> Edison understood that a lamp alone was useless: his workers also had to design switches, meters, safe wires, and a power station, and in 1882 part of New York City was lit from a single building on Pearl Street.|Edison paham bahwa lampu saja tidak ada gunanya: para pekerjanya juga harus merancang sakelar, meteran, kabel yang aman, dan pembangkit listrik, dan pada tahun 1882 sebagian Kota New York diterangi dari satu gedung di Pearl Street.
 > Menlo Park was closed after a few years, but its method survived.|Menlo Park ditutup setelah beberapa tahun, tetapi caranya bertahan.
 + Almost every large company now has a research laboratory, and some historians consider this Edison's most important invention of all.|Hampir setiap perusahaan besar sekarang punya laboratorium riset, dan sebagian sejarawan menganggap inilah penemuan Edison yang paling penting.
+> The method had its critics.|Cara itu juga dikritik.
++ Nikola Tesla, who worked for Edison briefly, complained that his employer would search for a needle in a haystack by examining every straw, when a little theory and calculation would have saved him most of the labor.|Nikola Tesla, yang sebentar bekerja untuk Edison, mengeluh bahwa majikannya akan mencari jarum di tumpukan jerami dengan memeriksa setiap batang jerami, padahal sedikit teori dan perhitungan bisa menghemat sebagian besar tenaganya.
++ Nor was the credit always distributed fairly, since patents were taken out in Edison's name even when the decisive idea had come from one of his assistants.|Penghargaan juga tidak selalu dibagi dengan adil, karena paten diambil atas nama Edison walaupun gagasan penentunya datang dari salah satu asistennya.
++ The system nevertheless demonstrated that invention could be organized, financed, and scheduled like any other kind of production, and the great industrial laboratories of the twentieth century, from which came nylon, the transistor, and the laser, were built on the same assumption, though they relied far more heavily on trained scientists.|Meskipun begitu, sistem itu membuktikan bahwa penemuan bisa diatur, dibiayai, dan dijadwalkan seperti jenis produksi lain, dan laboratorium industri besar abad kedua puluh, yang melahirkan nilon, transistor, dan laser, dibangun atas anggapan yang sama, walaupun jauh lebih mengandalkan ilmuwan terlatih.
 ~ batteries = baterai
 ~ genius = jenius
 ~ glassblower = peniup kaca
 ~ glowed = menyala
 ~ beard = jenggot
 ~ switches = sakelar
+~ demonstrated = membuktikan, menunjukkan
+~ assumption = anggapan
 ? ide | What does the passage mainly discuss?
-@ 3,5,14
+@ 3, 5, 13
 = A new way of organizing invention
 - The daily life of workers in New York
 - The early years of Thomas Edison's life
@@ -403,7 +427,7 @@ r: `
 - early
 ! "A minor one" dilawankan dengan "a big thing".
 ? rinci | How was Edison's method different from the usual idea of an inventor?
-@ 4,5
+@ 4, 5
 = He worked together with a group of people.
 - He worked only during the daytime.
 - He sold his inventions in his own store.
@@ -424,7 +448,7 @@ r: `
 - They could not be made of glass.
 ! Lampunya menyala beberapa menit lalu putus.
 ? rujuk | The word "one" in the phrase "the first one" in the passage refers to
-@ 7,8
+@ 7, 8
 = electric light
 - laboratory
 - result
@@ -437,26 +461,26 @@ r: `
 - A man's beard
 - Copper wire
 ! Benang katun gosong menyala lebih dari tiga belas jam.
-? hubung | Why did Edison's workers design switches and wires?
-@ 11,12
-= A lamp could not be used without them.
-- New York City had already ordered them.
-- They could be made more cheaply than lamps.
-- The first ones had caused many fires.
-! Lampu saja tidak berguna tanpa sistemnya.
 ? kata | The word "survived" in the passage is closest in meaning to
-@ 13
+@ 12
 = continued to exist
 - was forgotten
 - became illegal
 - was often criticized
 ! "Its method survived" berarti caranya tetap dipakai.
 ? simpul | What do some historians believe was Edison's greatest contribution?
-@ 14
+@ 13
 = The idea of the research laboratory
 - The building on Pearl Street
 - The filament made of cotton
 - The training of young scientists
 ! "Some historians consider this Edison's most important invention."
+? rinci | What criticism did Nikola Tesla make of Edison?
+@ 15
+= He did not make enough use of theory.
+- He did not pay his assistants fairly.
+- He copied the inventions of other people.
+- He tested too few materials before choosing.
+! Menurut Tesla, "a little theory and calculation" sudah bisa menghemat sebagian besar tenaga.
 `
 });

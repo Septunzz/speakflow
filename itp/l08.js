@@ -281,6 +281,12 @@ m|That's encouraging. There's one problem, though. I don't have a piano.|Itu men
 f|Don't buy one yet. The church on Mill Street has two in the basement, and they let my students use them in the evenings.|Jangan beli dulu. Gereja di Mill Street punya dua di ruang bawah tanah, dan murid-murid saya boleh memakainya di malam hari.
 m|Really? For how much?|Benarkah? Berapa bayarnya?
 f|Nothing. They only ask that you play for the children's choir once in a while. Shall we say Tuesday at six for the first lesson?|Gratis. Mereka hanya minta Anda sesekali mengiringi paduan suara anak. Bagaimana kalau pelajaran pertama hari Selasa jam enam?
+m|Tuesday at six is perfect. How much do you charge?|Selasa jam enam pas. Berapa biayanya?
+f|Twenty dollars for forty-five minutes. The first lesson is free. Some people find out that they like the idea of playing more than the playing itself.|Dua puluh dolar untuk empat puluh lima menit. Pertemuan pertama gratis. Ada orang yang ternyata lebih suka membayangkan bermain daripada bermainnya.
+m|That's honest. And how much should I practice?|Jujur sekali. Lalu saya harus latihan seberapa sering?
+f|Twenty minutes every day is better than three hours on Sunday. Your fingers forget faster than your head does. Is there anything special you'd like to be able to play?|Dua puluh menit tiap hari lebih baik daripada tiga jam hari Minggu. Jari lebih cepat lupa daripada kepala. Ada lagu khusus yang ingin bisa kamu mainkan?
+m|There's an old song that my mother used to sing. I don't think it was ever written down, but I can hum it for you.|Ada lagu lama yang dulu sering dinyanyikan ibu saya. Kayaknya tidak pernah ditulis, tapi bisa saya senandungkan.
+f|Then hum it on Tuesday, and we'll write it down together. If you work hard, you'll be playing it for her by Christmas.|Senandungkan hari Selasa, nanti kita tulis bersama. Kalau rajin, Natal nanti kamu sudah bisa memainkannya untuk beliau.
 ? How did the man learn about the lessons?
 = From a notice in a store
 - From a member of a choir
@@ -314,6 +320,12 @@ f|Monday would still be all right, I guess. Can you send them directly to the sc
 m|Yes, and I'd recommend it. Many schools won't accept a copy if the envelope has been opened. Just write the four addresses on this sheet.|Bisa, dan saya sarankan begitu. Banyak sekolah tidak menerima salinan kalau amplopnya sudah dibuka. Tulis saja empat alamatnya di lembar ini.
 f|Oh dear, I have only two of them with me. The others are on my computer at home.|Aduh, saya cuma bawa dua. Yang lain ada di komputer di rumah.
 m|No problem. Call me this afternoon, and I'll add them.|Tidak masalah. Telepon saya sore ini, nanti saya tambahkan.
+f|Thank you. Should I pay now or when they're ready?|Terima kasih. Saya bayar sekarang atau nanti kalau sudah jadi?
+m|Now, please. We take cash or a check, but no cards, I'm afraid. And I need to see your student card.|Sekarang. Kami terima tunai atau cek, tapi maaf, tidak terima kartu. Dan saya perlu lihat kartu mahasiswamu.
+f|Here it is. Will the copies show the class that I'm taking this summer? I'm rather proud of that one.|Ini. Apa salinannya memuat kelas yang saya ambil musim panas ini? Saya cukup bangga dengan yang itu.
+m|Only if the professor has already handed in the grade. If not, it'll just say "in progress." You could wait until it's complete, but I wouldn't, with your first deadline so close.|Hanya kalau dosennya sudah menyerahkan nilai. Kalau belum, tertulis "sedang berjalan". Bisa saja menunggu sampai lengkap, tapi saya tidak menyarankannya, karena tenggat pertamamu sudah dekat.
+f|No, you're right. Is there any way to find out whether they've been sent?|Tidak, Bapak benar. Ada cara mengecek sudah dikirim atau belum?
+m|I'll write my name and number on your receipt. Ask for me on Monday after three, and I'll tell you which mailbag they're in.|Saya tulis nama dan nomor saya di kuitansimu. Tanyakan saya hari Senin sesudah jam tiga, nanti saya beri tahu ada di kantong pos yang mana.
 ? Why does the woman need copies of her grades?
 = She wants to continue her studies.
 - She is applying for a job in an office.

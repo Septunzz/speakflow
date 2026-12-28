@@ -4,7 +4,8 @@
             > Kalimat.|Artinya.                       paragraf baru
             + Kalimat.|Artinya.                       kalimat lanjutan di paragraf yang sama
             ~ kata = arti                             kata penting, bisa ditekan di bacaan
-            ? jenis | Pertanyaan                      lalu "@ nomor kalimat bukti", "= benar", tiga "- pengecoh", "! pembahasan" */
+            ? jenis | Pertanyaan                      lalu "@ nomor kalimat bukti", "= benar", tiga "- pengecoh", "! pembahasan"
+   Jenis letak ("Where in the passage ..."): benar dan pengecohnya berupa nomor kalimat. Di simulasi tampil sebagai nomor baris, di tempat lain sebagai awal kalimatnya. */
 const READING = (() => {
   "use strict";
   const parts = [];
@@ -22,6 +23,11 @@ const READING = (() => {
       if (c === "@") q.at = rest.split(",").map((x) => +x - 1);
       else if (c === "=") q.right = rest; else if (c === "-") q.wrong.push(rest); else if (c === "!") q.why = rest;
     });
+    groups.forEach((x) => x.qs.filter((y) => y.type === "letak").forEach((y) => {
+      y.spots = {};
+      const head = (n) => { const w = x.lines[n - 1].en.split(" "), text = `"${w.slice(0, 6).join(" ").replace(/[,;:.]$/, "")}${w.length > 6 ? " ..." : ""}"`; y.spots[text] = n - 1; return text; };
+      y.right = head(+y.right); y.wrong = y.wrong.map((n) => head(+n));
+    }));
     return groups;
   }
   const part = (id, title, about) => parts.push({ id, title, about, sets: [] });

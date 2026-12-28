@@ -5,22 +5,26 @@ r: `
 + They have been doing so since long before the first dinosaur.|Mereka sudah melakukannya sejak jauh sebelum dinosaurus pertama.
 > The horseshoe crab is not really a crab; its nearest relatives are spiders and scorpions.|Belangkas sebenarnya bukan kepiting; kerabat terdekatnya laba-laba dan kalajengking.
 + It has ten eyes, walks on the bottom of the sea, and uses its long tail not as a weapon but to turn itself over when a wave has thrown it on its back.|Ia punya sepuluh mata, berjalan di dasar laut, dan memakai ekor panjangnya bukan sebagai senjata melainkan untuk membalikkan badan saat ombak membuatnya telentang.
-> Its eggs feed a traveler.|Telurnya memberi makan seorang pengelana.
-+ A small bird called the red knot flies from the southern tip of South America to the Arctic, and it arrives at the bay so thin that it must double its weight in two weeks.|Burung kecil bernama red knot terbang dari ujung selatan Amerika Selatan ke Arktik, dan tiba di teluk itu begitu kurus sehingga harus melipatduakan beratnya dalam dua minggu.
+> Its eggs feed a traveler: a small bird called the red knot flies from the southern tip of South America to the Arctic, and it arrives at the bay so thin that it must double its weight in two weeks.|Telurnya memberi makan seorang pengelana: burung kecil bernama red knot terbang dari ujung selatan Amerika Selatan ke Arktik, dan tiba di teluk itu begitu kurus sehingga harus melipatduakan beratnya dalam dua minggu.
 + When too many crabs were caught for bait in the 1990s, the number of birds fell sharply.|Saat terlalu banyak belangkas ditangkap untuk umpan pada tahun 1990-an, jumlah burungnya turun tajam.
-> Human beings need the animal too.|Manusia juga membutuhkan hewan ini.
-+ Its blood, which is blue because it contains copper instead of iron, turns into a jelly when it touches even a trace of certain bacteria.|Darahnya, yang biru karena mengandung tembaga dan bukan besi, berubah menjadi seperti agar saat menyentuh sedikit saja bakteri tertentu.
+> Human beings need the animal too: its blood, which is blue because it contains copper instead of iron, turns into a jelly when it touches even a trace of certain bacteria.|Manusia juga membutuhkan hewan ini: darahnya, yang biru karena mengandung tembaga dan bukan besi, berubah menjadi seperti agar saat menyentuh sedikit saja bakteri tertentu.
 + Since the 1970s it has been used to make sure that vaccines and needles are clean.|Sejak tahun 1970-an darah itu dipakai untuk memastikan bahwa vaksin dan jarum suntik bersih.
 + Each year hundreds of thousands of crabs are brought to laboratories, give about a third of their blood, and are put back into the sea.|Setiap tahun ratusan ribu belangkas dibawa ke laboratorium, diambil kira-kira sepertiga darahnya, lalu dikembalikan ke laut.
 + Not all of them survive, and companies are beginning to use a substitute made without any animal.|Tidak semuanya selamat, dan perusahaan mulai memakai pengganti yang dibuat tanpa hewan sama sekali.
+> The shift to the artificial substitute has been slower than conservationists had hoped.|Peralihan ke bahan pengganti buatan berjalan lebih lambat daripada yang diharapkan para pelestari.
++ The essential substance was first produced in a laboratory around the turn of the century, and European authorities approved it for general use in 2020, but manufacturers of medicine are understandably reluctant to replace a test that has protected patients for decades.|Zat utamanya pertama kali dibuat di laboratorium sekitar pergantian abad, dan otoritas Eropa menyetujuinya untuk pemakaian umum pada 2020, tetapi pembuat obat bisa dimengerti enggan mengganti uji yang sudah melindungi pasien selama puluhan tahun.
++ In the meantime fishermen on the Atlantic coast are allowed to catch only limited numbers, and volunteers walk the beaches on spring nights to count the animals and to turn over those that have been stranded on their backs.|Sementara itu nelayan di pesisir Atlantik hanya boleh menangkap dalam jumlah terbatas, dan para sukarelawan menyusuri pantai pada malam musim semi untuk menghitung hewan ini dan membalikkan yang terdampar telentang.
++ A creature that has survived several mass extinctions, including the one that destroyed the dinosaurs, may thus owe its future to a change of habit in a few dozen laboratories.|Jadi makhluk yang selamat dari beberapa kepunahan massal, termasuk yang memusnahkan dinosaurus, masa depannya mungkin bergantung pada perubahan kebiasaan di beberapa puluh laboratorium.
 ~ helmets = helm
 ~ crawl = merayap
 ~ scorpions = kalajengking
 ~ bait = umpan
 ~ trace = sedikit sekali
 ~ substitute = pengganti
+~ reluctant = enggan
+~ stranded = terdampar
 ? ide | What is the main topic of the passage?
-@ 2,5,8
+@ 2, 5, 7
 = An ancient animal and its importance
 - The migration of a small seabird
 - The dangers of swimming in Delaware Bay
@@ -48,47 +52,47 @@ r: `
 - It catches small fish.
 ! Ekornya dipakai membalikkan badan.
 ? hubung | Why do red knots stop at Delaware Bay?
-@ 5,6
+@ 5
 = To eat before they continue their trip
 - To lay their eggs in the warm sand
 - To escape from the cold of the Arctic
 - To wait for the winter to end
 ! Mereka harus melipatduakan beratnya dengan makan telur belangkas.
 ? simpul | What can be inferred about the 1990s?
-@ 6,7
+@ 5, 6
 = The birds could not find enough food.
 - The birds caught too many crabs.
 - The crabs moved to another bay.
 - The crabs were given to laboratories.
 ! Belangkasnya habis dijadikan umpan, telurnya berkurang.
-? hubung | Why is the blood of the horseshoe crab blue?
-@ 9
-= It contains copper.
-- It contains bacteria.
-- It has very little oxygen.
-- It has turned into jelly.
-! Mengandung tembaga, bukan besi.
 ? rinci | For what purpose is the blood used?
-@ 10
+@ 8
 = To test medical products
 - To cure sick crabs
 - To feed other animals
 - To color certain cloths
 ! Untuk memastikan vaksin dan jarum suntik bersih.
 ? kata | The word "trace" in the passage is closest in meaning to
-@ 9
+@ 7
 = very small amount
 - dangerous kind
 - clear picture
 - long line
 ! "A trace" berarti jumlah yang sangat sedikit.
 ? kata | The word "substitute" in the passage is closest in meaning to
-@ 12
+@ 10
 = replacement
 - medicine
 - machine
 - container
 ! "Substitute" berarti pengganti.
+? hubung | Why have manufacturers been slow to adopt the artificial substitute?
+@ 12
+= The older test has worked well for a long time.
+- The new substance is not allowed in Europe.
+- The animals can be caught without any limits.
+- The substitute requires even more blood.
+! Mereka enggan mengganti "a test that has protected patients for decades".
 # Sejarah Amerika | The Farmer's Bible
 > In 1890 a farm family in Nebraska could buy only what the local storekeeper had on his shelves, at whatever price he chose to ask.|Pada tahun 1890 keluarga petani di Nebraska hanya bisa membeli apa yang ada di rak penjaga toko setempat, dengan harga berapa pun yang ia minta.
 + Then the mailman began to bring them a store of their own.|Lalu tukang pos mulai membawakan mereka toko sendiri.
@@ -98,27 +102,32 @@ r: `
 > His greatest rival, Richard Sears, had begun by selling watches to railroad workers.|Pesaing terbesarnya, Richard Sears, memulai dengan menjual jam tangan kepada pekerja kereta api.
 + By 1900 the Sears catalog had more than a thousand pages.|Menjelang 1900 katalog Sears punya lebih dari seribu halaman.
 + It offered shoes, stoves, violins, medicines, tombstones, and, from 1908 on, complete houses, which arrived by train as thirty thousand numbered pieces with a book of instructions.|Katalog itu menawarkan sepatu, kompor, biola, obat, batu nisan, dan, sejak 1908, rumah lengkap, yang tiba dengan kereta sebagai tiga puluh ribu potongan bernomor beserta buku petunjuk.
-> For lonely families the big book was more than a store.|Bagi keluarga yang kesepian, buku besar itu lebih dari sekadar toko.
-+ Children learned to read from it and cut out its pictures as paper dolls, and women copied the dresses.|Anak-anak belajar membaca darinya dan menggunting gambarnya menjadi boneka kertas, dan para perempuan meniru gaunnya.
+> For lonely families the big book was more than a store: children learned to read from it and cut out its pictures as paper dolls, and women copied the dresses.|Bagi keluarga yang kesepian, buku besar itu lebih dari sekadar toko: anak-anak belajar membaca darinya dan menggunting gambarnya menjadi boneka kertas, dan para perempuan meniru gaunnya.
 + Sears made his catalog slightly smaller than Ward's, so that in a tidy house it would be placed on top.|Sears membuat katalognya sedikit lebih kecil daripada milik Ward, supaya di rumah yang rapi katalognya ditaruh di atas.
 > Local storekeepers were furious, and in some towns children were given candy for every catalog they brought to be burned.|Para penjaga toko setempat marah besar, dan di beberapa kota anak-anak diberi permen untuk setiap katalog yang mereka bawa untuk dibakar.
 + It did not help.|Itu tidak ada gunanya.
 + When the government began to deliver heavy packages to farms in 1913, orders grew fivefold in a single year.|Saat pemerintah mulai mengantar paket berat ke lahan pertanian pada tahun 1913, pesanan naik lima kali lipat dalam setahun.
+> The system that had conquered distance was eventually defeated by it.|Sistem yang pernah menaklukkan jarak akhirnya dikalahkan olehnya.
++ As automobiles and paved roads spread through the countryside in the 1920s, farm families could drive to town and examine the goods before paying, and both companies responded by opening hundreds of stores of their own.|Ketika mobil dan jalan beraspal menyebar ke pedesaan pada 1920-an, keluarga petani bisa berkendara ke kota dan memeriksa barang sebelum membayar, dan kedua perusahaan menanggapinya dengan membuka ratusan toko sendiri.
++ The general catalog survived as a habit rather than a necessity until 1993, when Sears, which had been losing money on it for years, finally abandoned it.|Katalog umum itu bertahan sebagai kebiasaan, bukan kebutuhan, sampai 1993, ketika Sears, yang sudah bertahun-tahun merugi karenanya, akhirnya menghentikannya.
++ The timing proved unfortunate, for within two or three years the first shops had opened on the Internet, offering an unlimited range of goods, customer opinions, and delivery to the door, in other words, almost exactly what Ward and Sears had promised a century before.|Waktunya ternyata tidak tepat, sebab dalam dua atau tiga tahun toko-toko pertama dibuka di Internet, menawarkan barang tanpa batas, pendapat pelanggan, dan pengantaran sampai pintu, dengan kata lain, hampir persis yang dijanjikan Ward dan Sears seabad sebelumnya.
 ~ complaints = keluhan
 ~ quantities = jumlah
 ~ rival = pesaing
 ~ stoves = kompor
 ~ tidy = rapi
 ~ furious = marah besar
+~ necessity = kebutuhan
+~ abandoned = meninggalkan, menghentikan
 ? ide | What does the passage mainly discuss?
-@ 2,3,7
+@ 2, 3, 7
 = A new way for country people to shop
 - The education of children on farms
 - The building of houses by the railroad
 - The complaints of storekeepers in Chicago
 ! Bacaan membahas belanja lewat katalog pos.
 ? simpul | What does the author mean by "a store of their own"?
-@ 1,2
+@ 1, 2
 = A catalog sent by mail
 - A shop owned by the mailman
 - A room for keeping food
@@ -138,48 +147,48 @@ r: `
 - They would receive a gift with each order.
 - They would get everything within a week.
 ! Yang tidak puas mendapat uangnya kembali.
-? rinci | What did Richard Sears first sell?
-@ 6
-= Watches
-- Houses
-- Shoes
-- Books
-! Ia mulai dengan menjual jam tangan.
 ? kecuali | According to the passage, families used the catalog for all of the following EXCEPT
-@ 10
+@ 9
 = learning to cook
 - making toys
 - teaching children to read
 - getting ideas for clothes
 ! Belajar memasak tidak disebut.
 ? hubung | Why was the Sears catalog a little smaller than Ward's?
-@ 11
+@ 10
 = So that it would lie on top of the other
 - So that it could be mailed more cheaply
 - So that children could carry it easily
 - So that it would not need as much paper
 ! Di rumah yang rapi, buku kecil ditaruh di atas yang besar.
 ? kata | The word "furious" in the passage is closest in meaning to
-@ 12
+@ 11
 = very angry
 - very poor
 - rather proud
 - quite helpful
 ! "Furious" berarti marah besar.
 ? rujuk | The word "It" in the phrase "It did not help" in the passage refers to
-@ 12,13
+@ 11, 12
 = burning the catalogs
 - selling candy to children
 - delivering packages
 - buying from local stores
 ! Upaya membakar katalog tidak ada gunanya.
 ? kata | The word "tidy" in the passage is closest in meaning to
-@ 11
+@ 10
 = neat
 - small
 - modern
 - wealthy
 ! "Tidy" berarti rapi.
+? tujuan | Why does the author mention shops on the Internet?
+@ 17
+= To show that an old idea became successful again
+- To explain why roads were built in the countryside
+- To compare the prices of goods in two centuries
+- To describe the stores that Sears opened in towns
+! Toko Internet menawarkan "almost exactly what Ward and Sears had promised a century before".
 # Ilmu bumi | Ice from a Summer Sky
 > It is one of the oddities of the weather that large pieces of ice fall most often in the warm half of the year.|Salah satu keanehan cuaca adalah bahwa bongkahan es besar paling sering jatuh pada separuh tahun yang hangat.
 + Snow needs a cold ground; hail needs a hot one.|Salju butuh tanah dingin; hujan es butuh tanah panas.
@@ -190,26 +199,31 @@ r: `
 > The stone grows as long as the rising wind can hold it.|Batu es itu membesar selama angin naik masih bisa menahannya.
 + A wind of forty kilometers an hour is enough for a pea; for a stone the size of a baseball it must blow at more than a hundred and fifty.|Angin empat puluh kilometer per jam cukup untuk yang sebesar kacang polong; untuk batu sebesar bola bisbol, angin harus bertiup lebih dari seratus lima puluh.
 + Cut in half, a large hailstone shows rings like an onion, some clear and some milky, each telling of a different part of the cloud.|Kalau dibelah dua, batu es besar memperlihatkan lingkaran seperti bawang, ada yang bening dan ada yang keruh, masing-masing bercerita tentang bagian awan yang berbeda.
-> The heaviest ever found in the United States came down in Vivian, South Dakota, in July 2010.|Yang terberat yang pernah ditemukan di Amerika Serikat jatuh di Vivian, South Dakota, pada Juli 2010.
-+ It weighed almost nine hundred grams and was as wide as a soccer ball.|Beratnya hampir sembilan ratus gram dan selebar bola sepak.
+> The heaviest ever found in the United States came down in Vivian, South Dakota, in July 2010; it weighed almost nine hundred grams and was as wide as a soccer ball.|Yang terberat yang pernah ditemukan di Amerika Serikat jatuh di Vivian, South Dakota, pada Juli 2010; beratnya hampir sembilan ratus gram dan selebar bola sepak.
 > Hail seldom kills people, but in a few minutes it can destroy a field of wheat.|Hujan es jarang membunuh orang, tetapi dalam beberapa menit bisa menghancurkan seladang gandum.
 + Farmers once fired cannons at the clouds, believing that the noise would break the stones.|Para petani dulu menembakkan meriam ke awan, dengan keyakinan bahwa bunyinya akan memecahkan batu es.
 + Some still do, though no experiment has shown that it works.|Sebagian masih melakukannya, walaupun tidak ada percobaan yang membuktikan bahwa cara itu berhasil.
+> More scientific attempts at prevention have produced results that are scarcely easier to interpret.|Upaya pencegahan yang lebih ilmiah memberi hasil yang hampir sama sulitnya ditafsirkan.
++ Since the 1940s airplanes and rockets have been used to scatter tiny crystals of silver iodide in threatening clouds, on the theory that if the available water is shared among a great many grains of ice, none of them will grow large enough to do harm.|Sejak 1940-an pesawat dan roket dipakai untuk menebarkan kristal kecil perak iodida di awan yang mengancam, dengan teori bahwa kalau air yang ada terbagi di antara sangat banyak butir es, tidak satu pun akan tumbuh cukup besar untuk merusak.
++ Some regions and insurance companies are convinced that the method pays for itself, yet controlled experiments have rarely shown a clear effect, largely because no one can know how much hail a particular cloud would have produced if it had been left alone.|Beberapa daerah dan perusahaan asuransi yakin cara ini sepadan dengan biayanya, tetapi percobaan terkendali jarang menunjukkan dampak yang jelas, terutama karena tidak ada yang tahu berapa banyak hujan es yang akan dihasilkan sebuah awan seandainya dibiarkan.
++ For the present, nets stretched above an orchard remain the only protection that can be relied upon.|Untuk sekarang, jaring yang dibentangkan di atas kebun buah tetap menjadi satu-satunya pelindung yang bisa diandalkan.
 ~ oddities = keanehan
 ~ humid = lembap
 ~ countless = tak terhitung
 ~ pea = kacang polong
 ~ milky = keruh seperti susu
 ~ cannons = meriam
+~ scatter = menebarkan
+~ convinced = yakin
 ? ide | What does the passage mainly explain?
-@ 1,3,7
+@ 1, 3, 7
 = How hail is formed
 - How farmers grow wheat
 - Why summers are becoming warmer
 - Where the most snow falls
 ! Bacaan menjelaskan terbentuknya hujan es.
 ? simpul | What does the author find odd about hail?
-@ 1,2
+@ 1, 2
 = It is connected with warm weather.
 - It falls only during the night.
 - It is colder than snow.
@@ -223,14 +237,14 @@ r: `
 - They are larger than ordinary raindrops.
 ! Lebih dingin dari titik beku tetapi masih cair.
 ? rujuk | The word "they" in the phrase "they cover it like paint" in the passage refers to
-@ 5,6
+@ 5, 6
 = the drops of water
 - the grains of ice
 - the clouds
 - the winds
 ! Tetes air melapisi butir es.
 ? hubung | What determines how large a hailstone can become?
-@ 7,8
+@ 7, 8
 = The strength of the wind
 - The color of the cloud
 - The temperature of the soil
@@ -243,13 +257,6 @@ r: `
 - To name a plant that hail destroys
 - To explain why hailstones smell strange
 ! Belahannya memperlihatkan lingkaran seperti bawang.
-? rinci | What happened in South Dakota in 2010?
-@ 10,11
-= A record hailstone was found.
-- A soccer game had to be stopped.
-- A field of wheat was destroyed.
-- An experiment with cannons was made.
-! Batu es terberat di Amerika Serikat.
 ? kata | The word "humid" in the passage is closest in meaning to
 @ 3
 = damp
@@ -258,19 +265,26 @@ r: `
 - quiet
 ! "Humid" berarti lembap.
 ? simpul | What does the author think of firing cannons at the clouds?
-@ 13,14
+@ 12, 13
 = It is probably useless.
 - It is a danger to people nearby.
 - It should be tried by more farmers.
 - It makes the hailstones larger.
 ! Tidak ada percobaan yang membuktikan cara itu berhasil.
 ? kata | The word "seldom" in the passage is closest in meaning to
-@ 12
+@ 11
 = not often
 - not at all
 - by accident
 - at once
 ! "Seldom" berarti jarang.
+? hubung | Why is it difficult to judge whether silver iodide prevents hail?
+@ 16
+= No one knows what an untreated cloud would have done.
+- The crystals are too small to be found in the ice.
+- Airplanes are not able to fly safely near storms.
+- Insurance companies keep the results secret.
+! Tidak ada yang tahu berapa banyak hujan es yang turun "if it had been left alone".
 # Seni | Walls of Colored Light
 > A visitor who enters the cathedral of Chartres, southwest of Paris, on a sunny day sees almost nothing at first.|Pengunjung yang memasuki katedral Chartres, di barat daya Paris, pada hari cerah mula-mula hampir tidak melihat apa-apa.
 + Then, as the eyes grow used to the dark, the walls begin to burn in red and blue.|Lalu, saat mata terbiasa dengan gelap, dindingnya mulai menyala merah dan biru.
@@ -284,21 +298,27 @@ r: `
 + But they also show bakers, shoemakers, and wine sellers at work, for the guilds that paid for a window wished to be seen in it.|Tetapi jendela itu juga memperlihatkan tukang roti, pembuat sepatu, dan penjual anggur sedang bekerja, karena serikat yang membiayai sebuah jendela ingin terlihat di dalamnya.
 > When war came in 1939, the people of Chartres took down every window piece by piece, packed them in more than a thousand boxes, and hid them in the south.|Saat perang datang pada tahun 1939, penduduk Chartres menurunkan setiap jendela sekeping demi sekeping, mengemasnya dalam lebih dari seribu kotak, dan menyembunyikannya di selatan.
 + After the peace it took years to put the light back.|Setelah damai, butuh bertahun-tahun untuk mengembalikan cahayanya.
+> War was not the only threat.|Perang bukan satu-satunya ancaman.
++ Eight centuries of smoke, lichens, and acid rain had covered the glass with a gray crust, and in the 1970s restorers began a campaign of cleaning that lasted several decades and eventually included the stone walls, whose original cream-colored paint was uncovered or renewed.|Delapan abad asap, lumut kerak, dan hujan asam menutupi kacanya dengan kerak abu-abu, dan pada 1970-an para pemugar memulai pembersihan yang berlangsung beberapa puluh tahun dan akhirnya mencakup dinding batunya, yang cat krem aslinya dibuka atau diperbarui.
++ The result divided opinion sharply.|Hasilnya membelah pendapat dengan tajam.
++ Admirers maintained that visitors could at last see what the builders had intended, while critics, accustomed to the darkness, complained that the pale walls reflected so much light that the windows lost their intensity and that the mystery of the interior had been scrubbed away.|Para pengagumnya bersikeras bahwa pengunjung akhirnya bisa melihat apa yang dimaksudkan para pembangunnya, sedangkan pengkritiknya, yang terbiasa dengan kegelapan, mengeluh bahwa dinding pucat itu memantulkan begitu banyak cahaya sehingga jendelanya kehilangan kekuatan warnanya dan bahwa misteri ruang dalamnya sudah digosok habis.
 ~ cathedral = katedral
 ~ arches = lengkungan
 ~ lead = timah hitam
 ~ guilds = serikat pekerja
 ~ strips = batang tipis
 ~ folds = lipatan
+~ maintained = bersikeras, menyatakan
+~ accustomed to = terbiasa dengan
 ? ide | What is the main topic of the passage?
-@ 3,5,6
+@ 3, 5, 6
 = The colored windows of a cathedral
 - The history of the Middle Ages in Paris
 - The way in which bread was once made
 - The dangers of building with glass
 ! Bacaan membahas kaca patri katedral Chartres.
 ? simpul | Why does the visitor see almost nothing at first?
-@ 1,2
+@ 1, 2
 = It is dark inside the building.
 - The sun is shining in his eyes.
 - The windows have been removed.
@@ -332,13 +352,6 @@ r: `
 - To name a tool used by glassmakers
 - To describe the letters in the windows
 ! Garis timah berfungsi seperti garis pena.
-? simpul | Why were the windows called "the Bible of the poor"?
-@ 9
-= They told stories to people who could not read.
-- They were paid for by people with little money.
-- They were given to poor churches after the war.
-- They contained many words from the Bible.
-! Gambarnya menyampaikan cerita bagi yang tidak bisa membaca.
 ? hubung | Why do some windows show people at work?
 @ 10
 = Their guilds had paid for the windows.
@@ -360,6 +373,13 @@ r: `
 - small, deep holes
 - wide, flat plates
 ! "Strips" berarti potongan panjang dan sempit.
+? rinci | What did critics dislike about the cleaning of the cathedral?
+@ 16
+= The bright walls made the windows less striking.
+- The colors of the glass were changed by acid rain.
+- The work was finished too quickly to be careful.
+- The windows were replaced with modern glass.
+! Dinding pucat memantulkan banyak cahaya sehingga "the windows lost their intensity".
 # Sejarah | All Knowledge in One Book
 > The Roman writer Pliny the Elder believed that no time should be lost.|Penulis Romawi Pliny Tua percaya bahwa tidak boleh ada waktu yang terbuang.
 + A servant read aloud to him while he ate and while he was in the bath, and he took notes on everything.|Seorang pelayan membacakan buku untuknya saat ia makan dan saat ia mandi, dan ia mencatat semuanya.
@@ -369,38 +389,36 @@ r: `
 + The makers of the great French encyclopedia of the eighteenth century had another aim.|Para pembuat ensiklopedia besar Prancis pada abad kedelapan belas punya tujuan lain.
 + Its editor, Denis Diderot, wanted "to change the common way of thinking."|Penyuntingnya, Denis Diderot, ingin "mengubah cara berpikir umum".
 + He sent his writers into workshops to learn how glass, paper, and stockings were made, and the machines were shown in nearly three thousand pictures.|Ia mengirim para penulisnya ke bengkel-bengkel untuk mempelajari cara membuat kaca, kertas, dan stoking, dan mesinnya diperlihatkan dalam hampir tiga ribu gambar.
-+ The king forbade the work twice.|Raja dua kali melarang karya itu.
-+ It took Diderot more than twenty years, and he complained that it had cost him his youth.|Diderot butuh lebih dari dua puluh tahun, dan ia mengeluh bahwa karya itu merenggut masa mudanya.
++ The king forbade the work twice; it took Diderot more than twenty years, and he complained that it had cost him his youth.|Raja dua kali melarang karya itu; Diderot butuh lebih dari dua puluh tahun, dan ia mengeluh bahwa karya itu merenggut masa mudanya.
 > In 2001 a third kind of encyclopedia appeared, written on the Internet by anyone who wished to help and corrected by anyone who found a mistake.|Pada tahun 2001 muncul ensiklopedia jenis ketiga, ditulis di internet oleh siapa pun yang mau membantu dan dibetulkan oleh siapa pun yang menemukan kesalahan.
 + Experts predicted chaos.|Para ahli meramalkan kekacauan.
 + When a scientific journal compared forty-two of its articles with those of a famous printed work four years later, however, it found mistakes in both, and not many more in the new one.|Namun, saat sebuah jurnal ilmiah membandingkan empat puluh dua artikelnya dengan artikel sebuah karya cetak terkenal empat tahun kemudian, jurnal itu menemukan kesalahan di keduanya, dan yang baru tidak jauh lebih banyak.
+> Each of these works reflects the assumptions of its age.|Masing-masing karya ini mencerminkan anggapan zamannya.
++ Pliny took for granted that knowledge consisted of a finite number of facts, of which he proudly claimed to have collected twenty thousand; Diderot and his colleagues regarded it as an instrument of power that ought to be taken from the few and given to the many.|Pliny menganggap pasti bahwa pengetahuan terdiri dari sejumlah fakta yang terbatas, yang dengan bangga ia nyatakan sudah ia kumpulkan dua puluh ribu; Diderot dan rekan-rekannya memandangnya sebagai alat kekuasaan yang harus diambil dari yang sedikit dan diberikan kepada yang banyak.
++ The founders of the Internet encyclopedia went further and questioned whether knowledge required authorities at all, although in practice they soon found it necessary to demand published sources and to protect articles on disputed subjects from constant alteration.|Para pendiri ensiklopedia Internet melangkah lebih jauh dan mempertanyakan apakah pengetahuan sama sekali membutuhkan ahli, walaupun dalam praktiknya mereka segera merasa perlu menuntut sumber terbitan dan melindungi artikel tentang pokok yang diperdebatkan dari perubahan terus-menerus.
++ What has not changed is the ancient ambition itself, to gather everything that is known into one place, and the equally ancient discovery that by the time the last page has been written, the first is out of date.|Yang tidak berubah adalah ambisi kuno itu sendiri, yaitu mengumpulkan semua yang diketahui di satu tempat, dan penemuan yang sama kunonya bahwa saat halaman terakhir selesai ditulis, halaman pertama sudah ketinggalan zaman.
 ~ servant = pelayan
 ~ curiosity = rasa ingin tahu
 ~ eruption = letusan
 ~ workshops = bengkel
 ~ forbade = melarang
 ~ chaos = kekacauan
+~ finite = terbatas
+~ alteration = perubahan
 ? ide | What does the passage mainly discuss?
-@ 3,6,11
+@ 3, 6, 10
 = Attempts to collect human knowledge
 - The work of servants in ancient Rome
 - The influence of kings on science
 - The advantages of printed books
 ! Bacaan membandingkan tiga jenis ensiklopedia.
 ? tujuan | Why does the author mention that someone read to Pliny in the bath?
-@ 1,2
+@ 1, 2
 = To show that he used every minute
 - To explain why he became ill
 - To suggest that he could not read
 - To describe the homes of rich Romans
 ! Ia percaya tidak boleh ada waktu terbuang.
-? rinci | How did Pliny die?
-@ 4
-= He went too near a volcano.
-- He was attacked by an elephant.
-- He took a dangerous medicine.
-- He drowned during a storm.
-! Ia berlayar mendekati letusan Vesuvius.
 ? simpul | What does the author suggest about Pliny's book?
 @ 5
 = It was not always reliable.
@@ -409,7 +427,7 @@ r: `
 - It was written by his servants.
 ! Isinya termasuk manusia tanpa kepala dan kuda bersayap.
 ? rujuk | The word "He" in the phrase "He sent his writers" in the passage refers to
-@ 7,8
+@ 7, 8
 = Diderot
 - Pliny
 - the king
@@ -430,25 +448,32 @@ r: `
 - praised
 ! "Forbade" berarti melarang.
 ? rinci | What was new about the encyclopedia of 2001?
-@ 11
+@ 10
 = Anyone could write for it.
 - It was the first to have pictures.
 - It was sold at a very low price.
 - Only scientists could correct it.
 ! Ditulis dan dibetulkan oleh siapa pun.
 ? kata | The word "chaos" in the passage is closest in meaning to
-@ 12
+@ 11
 = complete disorder
 - great success
 - strong protest
 - sudden change
 ! "Chaos" berarti kekacauan.
 ? rinci | What did the scientific journal find?
-@ 13
+@ 12
 = Both works contained errors.
 - The new work was much worse.
 - The printed work had no mistakes.
 - The articles had been copied.
 ! Kesalahan ditemukan di keduanya.
+? kata | The phrase "took for granted" in the passage is closest in meaning to
+@ 14
+= assumed
+- denied
+- hoped
+- discovered
+! "Took for granted": menganggap sudah pasti tanpa mempertanyakannya.
 `
 });

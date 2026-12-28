@@ -280,6 +280,12 @@ m|I started with a day in the life of a street musician. He was great for two da
 f|Oh no! What about the bakery on Second Street? The owner starts work at three in the morning. By six the whole street smells of bread.|Aduh! Bagaimana dengan toko roti di Second Street? Pemiliknya mulai kerja jam tiga pagi. Jam enam seluruh jalan sudah wangi roti.
 m|That could be beautiful, with the light changing outside the window. Do you know the owner?|Itu bisa indah, dengan cahaya yang berubah di luar jendela. Kamu kenal pemiliknya?
 f|She's my aunt. I'll ask her tonight, but I'm sure she'll say yes. She loves attention.|Dia bibiku. Nanti malam kutanya, tapi pasti mau. Dia suka jadi pusat perhatian.
+m|Wouldn't I be in her way? Those ovens must be hot, and I'd be moving around with a camera and a lamp.|Apa aku tidak mengganggu? Ovennya pasti panas, dan aku mondar-mandir bawa kamera dan lampu.
+f|Leave the lamp at home. She'd never allow it. But she has a high stool in the corner where I used to sit when I was little. You can see everything from there, and nobody trips over you.|Lampunya tinggal saja. Bibi tidak akan mengizinkan. Tapi ada bangku tinggi di sudut, tempatku duduk waktu kecil. Dari situ semua kelihatan, dan tidak ada yang tersandung.
+m|And how would you end the story? The teacher says the last picture is the one people remember.|Lalu ceritanya diakhiri bagaimana? Kata dosenku, gambar terakhir yang paling diingat orang.
+f|There's an old man who's always the first customer. He buys one roll, sits on the bench outside, and shares it with the birds. If I were you, I'd end with him.|Ada kakek yang selalu jadi pembeli pertama. Dia beli satu roti, duduk di bangku luar, dan membaginya dengan burung. Kalau aku jadi kamu, kuakhiri dengan dia.
+m|You should have been the one to take this class. The pictures are due in two weeks, so could we go this Friday?|Harusnya kamu yang ikut kelas ini. Fotonya dikumpulkan dua minggu lagi, jadi bisa Jumat ini?
+f|If you can get up that early. I'll pick you up at half past two.|Kalau kamu sanggup bangun sepagi itu. Kujemput jam setengah tiga.
 ? What must the man do for his class?
 = Tell a story using only photographs.
 - Write about a musician.
@@ -312,7 +318,13 @@ f|How many hours a day do you spend in front of the screen?|Berapa jam sehari di
 m|Lately? Ten, maybe twelve. I'm finishing my thesis.|Belakangan ini? Sepuluh, mungkin dua belas. Saya sedang menyelesaikan skripsi.
 f|It might be your eyes, then. When did you last have them tested?|Mungkin mata Anda. Kapan terakhir diperiksa?
 m|I can't remember. High school, I think.|Saya lupa. SMA, kayaknya.
-f|The eye clinic has an opening at two today. It's free with your student insurance. In the meantime, look away from the screen every twenty minutes.|Klinik mata ada jadwal kosong jam dua hari ini. Gratis dengan asuransi mahasiswa. Sementara itu, alihkan pandangan dari layar tiap dua puluh menit.
+f|That's a long time ago. Do you get enough sleep?|Itu sudah lama sekali. Tidurmu cukup?
+m|Five hours, if I'm lucky. My thesis is due at the end of the month, and I still have two chapters to write.|Lima jam, kalau beruntung. Tesis saya harus selesai akhir bulan, dan masih dua bab lagi.
+f|That doesn't help, of course. And are you taking anything for the pain?|Itu tentu tidak membantu. Kamu minum obat untuk nyerinya?
+m|Just coffee. A friend gave me some pills, but they made me so sleepy that I couldn't work.|Cuma kopi. Teman memberi saya pil, tapi bikin mengantuk sampai tidak bisa kerja.
+f|Please don't take other people's pills. The eye clinic has an opening at two today. It's free with your student insurance. In the meantime, look away from the screen every twenty minutes.|Tolong jangan minum obat orang lain. Klinik mata ada jadwal kosong jam dua hari ini. Gratis dengan asuransi mahasiswa. Sementara itu, alihkan pandangan dari layar setiap dua puluh menit.
+m|Every twenty minutes? I'll forget. Once I start writing, I don't even hear the telephone.|Setiap dua puluh menit? Pasti lupa. Kalau sudah menulis, telepon pun tidak kedengaran.
+f|Then set a kitchen timer and put it on the other side of the room, so that you have to get up to turn it off. Look out of the window at something far away for half a minute. And if the headache is still there on Monday, come back and see the doctor.|Kalau begitu pasang alarm dapur dan taruh di seberang ruangan, supaya kamu harus bangun mematikannya. Pandang sesuatu yang jauh di luar jendela setengah menit. Kalau Senin masih sakit kepala, kembali ke sini dan temui dokter.
 ? What is wrong with the man?
 = His head has been hurting.
 - He has a high fever.

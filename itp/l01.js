@@ -278,8 +278,14 @@ f|Yes, but they're running about an hour behind. I'm Carol, by the way.|Iya, tap
 m|I'm Peter. Which show are you trying out for?|Aku Peter. Kamu audisi untuk acara apa?
 f|The evening news. I'm studying journalism, and I need experience before I apply for an internship. How about you?|Berita malam. Aku kuliah jurnalistik dan butuh pengalaman sebelum melamar magang. Kamu?
 m|I just want to play jazz records. My grandfather left me more than three hundred of them, and it seems a shame to keep them in boxes.|Aku cuma ingin memutar piringan hitam jaz. Kakekku mewariskan lebih dari tiga ratus, dan sayang kalau cuma disimpan di kardus.
+f|Three hundred! Have you listened to all of them?|Tiga ratus! Sudah kamu dengarkan semua?
+m|About half so far. Some are so scratched that they sound like rain. But there's one from 1938, recorded at a dance, where you can hear people laughing and ordering drinks between the songs.|Baru separuh. Sebagian begitu tergores sampai bunyinya seperti hujan. Tapi ada satu dari 1938, direkam di pesta dansa, yang di antara lagunya terdengar orang tertawa dan memesan minuman.
 f|That's wonderful. I think the only free time slot is five in the morning, though.|Bagus sekali. Tapi kayaknya slot yang kosong cuma jam lima pagi.
 m|That's fine with me. I deliver newspapers, so I'm up at four anyway.|Tidak apa-apa. Aku mengantar koran, jadi jam empat memang sudah bangun.
+f|You're braver than I am. Do you know what they make you do in there?|Kamu lebih berani dariku. Kamu tahu di dalam disuruh apa?
+m|You read a short text, and then you have to talk for three minutes about anything you like. A friend of mine described his breakfast, and they took him.|Membaca teks pendek, lalu bicara tiga menit tentang apa saja. Temanku menceritakan sarapannya, dan dia diterima.
+f|Three minutes! I've practiced one news report so often that my roommate knows it by heart, but nobody told me about the talking.|Tiga menit! Aku sudah melatih satu berita sampai teman sekamarku hafal, tapi tidak ada yang memberi tahu soal bicara itu.
+m|Then tell them about your roommate. Look, the line's moving.|Kalau begitu ceritakan teman sekamarmu. Lihat, antreannya maju.
 ? What are the students waiting to do?
 = Try out for the campus radio station.
 - Interview for an internship.
@@ -313,6 +319,12 @@ f|Near the fountain, because there's a bench.|Dekat air mancur, karena ada bangk
 m|Try the edge of the woods instead. Birds like places where two kinds of environment meet, because there's more to eat.|Coba di tepi hutan. Burung suka tempat pertemuan dua jenis lingkungan, karena makanannya lebih banyak.
 f|I see. Do I need special equipment?|Oh begitu. Saya perlu alat khusus?
 m|Just binoculars. You can borrow a pair from the department. And wear dull colors. That red jacket can be seen from a mile away.|Teropong saja. Kamu bisa pinjam di jurusan. Dan pakai warna kusam. Jaket merah itu kelihatan dari jauh.
+f|I never thought of that. How long should I stay in one place?|Tidak terpikir oleh saya. Berapa lama saya harus diam di satu tempat?
+m|At least twenty minutes. When you arrive, everything goes quiet, because they've noticed you. If you sit still, they'll forget about you after a while. Most students walk around too much and see nothing but tails.|Paling sedikit dua puluh menit. Waktu kamu datang, semuanya diam karena mereka melihatmu. Kalau kamu duduk tenang, lama-lama mereka lupa. Kebanyakan mahasiswa terlalu banyak berjalan dan cuma melihat ekornya.
+f|And if I can't tell what kind of bird it is?|Kalau saya tidak tahu itu burung apa?
+m|Don't reach for the book right away. Draw it first, even badly. Write down the size, the shape of the beak, and what it was doing. The bird will be gone in ten seconds, but the book isn't going anywhere.|Jangan langsung buka buku. Gambar dulu, walaupun jelek. Catat ukurannya, bentuk paruhnya, dan sedang apa. Burungnya hilang dalam sepuluh detik, tapi bukunya tidak ke mana-mana.
+f|All right. I'll try again tomorrow, and I'll leave the jacket at home.|Baik. Besok saya coba lagi, dan jaketnya saya tinggal di rumah.
+m|Good. Bring me your drawings on Friday, and we'll see how many you can name.|Bagus. Bawa gambarmu hari Jumat, nanti kita lihat berapa yang bisa kamu sebutkan namanya.
 ? What is the woman's problem?
 = She has not seen many kinds of birds.
 - She does not like getting up early.

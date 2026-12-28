@@ -12,24 +12,29 @@ r: `
 + Every week or two, the squirrel warms itself for several hours before cooling down again.|Setiap satu atau dua minggu, tupai itu menghangatkan diri selama beberapa jam sebelum mendingin lagi.
 + These brief periods consume most of its winter fuel, and biologists are still debating their purpose.|Masa singkat ini menghabiskan sebagian besar bahan bakar musim dinginnya, dan ahli biologi masih memperdebatkan tujuannya.
 + One proposal is that the brain needs real sleep, which it cannot get while the body is so cold.|Salah satu dugaan adalah bahwa otak membutuhkan tidur yang sebenarnya, yang tidak bisa didapatnya selagi tubuh sedingin itu.
-> Bears are a special case.|Beruang adalah kasus khusus.
-+ They spend the entire winter in dens without eating or drinking, but their temperature falls only a few degrees, so they can wake quickly if disturbed.|Mereka menghabiskan musim dingin di sarang tanpa makan atau minum, tetapi suhu tubuhnya hanya turun beberapa derajat, sehingga mereka bisa cepat bangun kalau terganggu.
+> Bears are a special case: they spend the entire winter in dens without eating or drinking, but their temperature falls only a few degrees, so they can wake quickly if disturbed.|Beruang adalah kasus khusus: mereka menghabiskan musim dingin di sarang tanpa makan atau minum, tetapi suhu tubuhnya hanya turun beberapa derajat, sehingga mereka bisa cepat bangun kalau terganggu.
 + Remarkably, a bear loses hardly any muscle strength after months of lying still.|Hebatnya, beruang hampir tidak kehilangan kekuatan otot setelah berbulan-bulan berbaring diam.
 + Medical researchers hope that understanding this ability will help patients who must stay in bed for a long time.|Para peneliti kedokteran berharap pemahaman tentang kemampuan ini akan membantu pasien yang harus berbaring lama di tempat tidur.
+> The signal that sends an animal into its winter sleep differs from one species to another.|Tanda yang membuat hewan memulai tidur musim dinginnya berbeda dari satu spesies ke spesies lain.
++ Some respond directly to falling temperatures or to a shortage of food, whereas others, such as certain ground squirrels, follow an internal calendar so reliable that they prepare to hibernate on schedule even when they are kept in a laboratory with constant warmth, light, and nourishment.|Sebagian langsung menanggapi suhu yang turun atau kekurangan makanan, sedangkan yang lain, seperti tupai tanah tertentu, mengikuti kalender dalam tubuh yang begitu andal sehingga mereka bersiap hibernasi tepat waktu walaupun dipelihara di laboratorium dengan kehangatan, cahaya, dan makanan yang tetap.
++ Such a rhythm was advantageous as long as the seasons arrived at predictable times.|Irama seperti itu menguntungkan selama musim datang pada waktu yang bisa diperkirakan.
++ As winters grow shorter, however, some animals now emerge from their burrows several weeks earlier than they did half a century ago, occasionally to find the ground still covered with snow and nothing to eat.|Namun, karena musim dingin makin pendek, beberapa hewan sekarang keluar dari liangnya beberapa minggu lebih awal daripada setengah abad lalu, dan kadang mendapati tanah masih tertutup salju tanpa ada makanan.
 ~ dramatically = secara drastis
 ~ squirrel = tupai
 ~ fuel = bahan bakar
 ~ dens = sarang hewan
 ~ muscle = otot
+~ shortage = kekurangan
+~ emerge = keluar, muncul
 ? ide | What is the main purpose of the passage?
-@ 2,5,8
+@ 2, 5, 8
 = To explain what happens to animals during hibernation
 - To compare the winter habits of birds and squirrels
 - To describe the ways in which animals find food during the winter
 - To argue that hibernation is dangerous
 ! Bacaan menjelaskan apa yang terjadi di dalam tubuh saat hibernasi, lalu memberi contoh tupai dan beruang.
 ? rinci | According to the passage, how does hibernation differ from ordinary sleep?
-@ 4,5
+@ 4, 5
 = The body slows down much more.
 - The animal does not need any stored fat.
 - It takes place only during the coldest nights of the year.
@@ -56,13 +61,6 @@ r: `
 - regular
 - mysterious
 ! "Brief" berarti singkat. Kalimat sebelumnya menyebut hanya beberapa jam.
-? hubung | Why might hibernating squirrels warm themselves every week or two?
-@ 11
-= To let the brain sleep
-- To look for more food outside
-- To protect their young from the cold
-- To keep the soil around them from freezing
-! Salah satu dugaan: otak butuh tidur sungguhan, dan itu tidak bisa terjadi saat tubuh sangat dingin.
 ? simpul | What does the passage suggest about the warm periods?
 @ 10
 = Scientists do not fully understand them.
@@ -71,26 +69,33 @@ r: `
 - They were discovered by medical researchers in hospitals.
 ! "Biologists are still debating their purpose" berarti sebabnya belum pasti.
 ? rinci | Why are bears described as a special case?
-@ 13
+@ 12
 = Their bodies stay fairly warm.
 - They wake up every day in order to drink.
 - They do not store any fat in autumn.
 - They hibernate in groups rather than alone.
 ! Suhu tubuh beruang hanya turun beberapa derajat, tidak seperti tupai tanah.
 ? kata | The word "Remarkably" in the passage is closest in meaning to
-@ 14
+@ 13
 = Surprisingly
 - Unfortunately
 - Gradually
 - Obviously
 ! "Remarkably" menandai sesuatu yang mengherankan: berbulan-bulan diam tetapi ototnya tetap kuat.
 ? tujuan | Why does the author mention patients who must stay in bed?
-@ 15
+@ 14
 = To show how research on bears could be useful
 - To prove that people are able to hibernate as well
 - To explain how doctors discovered hibernation in bears
 - To warn readers about the effects of sleeping too much
 ! Kemampuan beruang menjaga ototnya bisa membantu pasien yang lama berbaring.
+? rinci | What is unusual about certain ground squirrels kept in a laboratory?
+@ 16
+= They prepare to hibernate although conditions do not change.
+- They stop hibernating as soon as food is always available.
+- They hibernate only when the light has been turned off.
+- They wake up several weeks earlier than wild ones do.
+! Mereka tetap bersiap hibernasi "even when they are kept in a laboratory with constant warmth, light, and nourishment".
 # Sejarah Amerika | Ten Days to California
 > In 1860 a letter sent from New York to California usually traveled by ship or by stagecoach and took at least three weeks to arrive.|Pada tahun 1860, surat yang dikirim dari New York ke California biasanya menempuh perjalanan dengan kapal atau kereta kuda dan butuh paling sedikit tiga minggu untuk tiba.
 + That spring, three businessmen from Missouri promised to deliver mail across the western half of the continent in only ten days.|Musim semi itu, tiga pengusaha dari Missouri berjanji mengantarkan surat melintasi separuh barat benua itu hanya dalam sepuluh hari.
@@ -104,17 +109,22 @@ r: `
 + In March 1861 they carried the text of President Lincoln's first speech to California in less than eight days, a record for the service.|Pada Maret 1861, mereka membawa naskah pidato pertama Presiden Lincoln ke California dalam waktu kurang dari delapan hari, sebuah rekor bagi layanan itu.
 > Despite its fame, the Pony Express was a financial failure.|Walaupun terkenal, Pony Express gagal secara keuangan.
 + A letter cost five dollars at first, far more than ordinary people could afford, and even that price did not cover the expenses.|Awalnya sepucuk surat berbiaya lima dolar, jauh di atas kemampuan orang biasa, dan harga setinggi itu pun tidak menutup biayanya.
-+ The final blow came from technology.|Pukulan terakhir datang dari teknologi.
-+ On October 24, 1861, workers joined the telegraph lines from east and west, and a message could suddenly cross the country in minutes.|Pada 24 Oktober 1861, para pekerja menyambungkan kabel telegraf dari timur dan barat, dan sebuah pesan tiba-tiba bisa melintasi negeri itu dalam hitungan menit.
++ The final blow came from technology: on October 24, 1861, workers joined the telegraph lines from east and west, and a message could suddenly cross the country in minutes.|Pukulan terakhir datang dari teknologi: pada 24 Oktober 1861, para pekerja menyambungkan kabel telegraf dari timur dan barat, dan sebuah pesan tiba-tiba bisa melintasi negeri itu dalam hitungan menit.
 + Two days later the Pony Express announced its end, after only eighteen months.|Dua hari kemudian Pony Express mengumumkan penutupannya, setelah baru delapan belas bulan.
+> Why, then, is so brief and unprofitable an enterprise remembered at all?|Lalu, mengapa usaha yang begitu singkat dan tidak menguntungkan ini masih diingat?
++ Part of the answer lies with William Cody, better known as Buffalo Bill, whose traveling show presented the Pony Express to audiences in America and Europe for more than three decades after 1883 and turned its riders into national heroes.|Sebagian jawabannya ada pada William Cody, yang lebih dikenal sebagai Buffalo Bill, yang pertunjukan kelilingnya menampilkan Pony Express kepada penonton di Amerika dan Eropa selama lebih dari tiga dasawarsa sesudah 1883 dan menjadikan para penunggangnya pahlawan nasional.
++ Since the company itself left few records, later writers relied heavily on the recollections of elderly men, some of whom had probably never carried the mail.|Karena perusahaan itu sendiri meninggalkan sedikit catatan, penulis sesudahnya sangat mengandalkan kenangan orang-orang tua, yang sebagian mungkin tidak pernah mengantar surat.
++ Historians therefore treat the more colorful stories with suspicion, although none of them disputes the essential achievement: the service proved that the central route across the mountains could be used throughout the year, a fact that the builders of the first transcontinental railroad did not overlook.|Karena itu para sejarawan memandang cerita yang terlalu seru dengan curiga, walaupun tidak ada yang membantah pencapaian utamanya: layanan itu membuktikan bahwa jalur tengah melintasi pegunungan bisa dipakai sepanjang tahun, fakta yang tidak diabaikan para pembangun rel lintas benua pertama.
 ~ stagecoach = kereta kuda angkutan umum
 ~ continent = benua
 ~ galloped = memacu kuda
 ~ snowstorms = badai salju
 ~ expenses = biaya
 ~ blow = pukulan
+~ relied heavily on = sangat mengandalkan
+~ overlook = mengabaikan
 ? ide | What does the passage mainly discuss?
-@ 3,4,11
+@ 3, 4, 11
 = A famous mail service that did not last long
 - The history of the telegraph in California
 - The life of young men in the American West
@@ -135,19 +145,12 @@ r: `
 - examine
 ! "Deliver mail" berarti mengantarkan surat.
 ? hubung | Why did the company build so many stations?
-@ 5,6
+@ 5, 6
 = So that riders could change horses often
 - So that customers could send letters from many towns
 - So that the mail could be sorted along the way
 - So that travelers had a safe place to spend the night
 ! Di setiap pos ada kuda segar, supaya kecepatannya terjaga.
-? rinci | What did customers do to help keep the mail light?
-@ 8
-= They wrote their letters on thin paper.
-- They sent only one letter a month.
-- They wrote messages of fewer than ten words.
-- They folded their letters several times.
-! "Customers wrote on very thin paper."
 ? tujuan | Why does the author mention President Lincoln's speech?
 @ 10
 = To give an example of the riders' greatest speed
@@ -163,14 +166,14 @@ r: `
 - look forward to
 ! "Afford" berarti mampu membayar.
 ? simpul | What can be inferred about the money the company received from letters?
-@ 11,12
+@ 11, 12
 = It was less than the cost of running the service.
 - It came mainly from people who lived in Missouri.
 - It was enough to pay the riders but not the station owners.
 - It increased after the telegraph was completed.
 ! "Even that price did not cover the expenses" berarti pendapatannya lebih kecil daripada biayanya.
 ? rinci | What finally ended the Pony Express?
-@ 13,14
+@ 13
 = The completion of the telegraph
 - The loss of a large bag of mail
 - The beginning of a war in the West
@@ -183,6 +186,13 @@ r: `
 - dry regions
 - attacks on the way
 ! Yang disebut hanya gurun, badai salju, dan serangan.
+? letak | Where in the passage does the author explain why some accounts of the Pony Express may be unreliable?
+@ 17
+= 17
+- 5
+- 8
+- 12
+! Penulis mengandalkan kenangan orang tua yang "had probably never carried the mail", jadi ceritanya belum tentu benar.
 # Ilmu bumi | A Chain of Islands
 > The islands of Hawaii lie in the middle of the Pacific Ocean, thousands of kilometers from the nearest continent.|Kepulauan Hawaii terletak di tengah Samudra Pasifik, ribuan kilometer dari benua terdekat.
 + Most of the world's volcanoes stand along the edges of the great plates that make up the Earth's crust, but Hawaii is nowhere near an edge.|Sebagian besar gunung berapi dunia berdiri di sepanjang tepi lempeng-lempeng besar yang membentuk kerak Bumi, tetapi Hawaii sama sekali tidak dekat dengan tepi.
@@ -195,23 +205,28 @@ r: `
 > The ages of the islands support this idea.|Usia pulau-pulaunya mendukung gagasan ini.
 + Kauai, in the northwest, is about five million years old, while the island of Hawaii, in the southeast, is less than one million years old and still has active volcanoes.|Kauai, di barat laut, berumur sekitar lima juta tahun, sedangkan pulau Hawaii, di tenggara, berumur kurang dari satu juta tahun dan masih memiliki gunung berapi aktif.
 + Beyond Kauai the chain continues under water, for old islands are worn down by waves and gradually sink.|Di luar Kauai rantai itu berlanjut di bawah air, karena pulau-pulau tua terkikis ombak dan perlahan tenggelam.
-> The process has not stopped.|Prosesnya belum berhenti.
-+ About thirty kilometers southeast of Hawaii, a young volcano is growing on the sea floor.|Sekitar tiga puluh kilometer di tenggara Hawaii, sebuah gunung berapi muda sedang tumbuh di dasar laut.
+> The process has not stopped: about thirty kilometers southeast of Hawaii, a young volcano is growing on the sea floor.|Prosesnya belum berhenti: sekitar tiga puluh kilometer di tenggara Hawaii, sebuah gunung berapi muda sedang tumbuh di dasar laut.
 + Its top is still nearly a thousand meters below the waves, and it will probably not become an island for tens of thousands of years.|Puncaknya masih hampir seribu meter di bawah ombak, dan mungkin baru menjadi pulau puluhan ribu tahun lagi.
+> Not all geologists are satisfied with the simplest version of the theory.|Tidak semua ahli geologi puas dengan versi paling sederhana dari teori ini.
++ If a hot spot never moved, every chain of islands in the Pacific should point in exactly the same direction at the same period, yet careful measurements of magnetism in the rocks of the older, sunken volcanoes indicate that the Hawaiian source itself drifted southward before settling near its present position.|Kalau titik panas tidak pernah bergerak, semua rantai pulau di Pasifik seharusnya menunjuk arah yang persis sama pada masa yang sama, tetapi pengukuran teliti atas kemagnetan batuan gunung api tua yang sudah tenggelam menunjukkan bahwa sumber panas Hawaii sendiri bergeser ke selatan sebelum menetap di dekat letaknya sekarang.
++ The sharp bend in the chain, some 3,500 kilometers northwest of the active volcanoes, was long explained as the result of a sudden change in the movement of the plate, but it may partly reflect this earlier drift.|Belokan tajam pada rantai itu, sekitar 3.500 kilometer di barat laut gunung api yang aktif, lama dijelaskan sebagai akibat perubahan mendadak gerakan lempeng, tetapi mungkin sebagian mencerminkan pergeseran ini.
++ The basic idea, however, remains the most convincing explanation available, and similar chains have been identified in the Atlantic and Indian Oceans.|Namun, gagasan dasarnya tetap menjadi penjelasan paling meyakinkan yang ada, dan rantai serupa sudah ditemukan di Samudra Atlantik dan Hindia.
 ~ crust = kerak bumi
 ~ geologists = ahli geologi
 ~ fingernail = kuku jari
 ~ melted = cair karena panas
 ~ sink = tenggelam
+~ drifted = bergeser
+~ convincing = meyakinkan
 ? ide | What is the main topic of the passage?
-@ 4,5,9
+@ 4, 5, 9
 = How the Hawaiian Islands were formed
 - Why visitors are attracted to the volcanoes of Hawaii
 - The life and work of J. Tuzo Wilson
 - The dangers of living near active volcanoes
 ! Bacaan menjelaskan pembentukan kepulauan Hawaii dengan gagasan titik panas.
 ? hubung | Why were the volcanoes of Hawaii a puzzle to geologists?
-@ 2,3
+@ 2, 3
 = They are located far from the edge of any plate.
 - They are much taller than other volcanoes in the world.
 - They have never produced any melted rock.
@@ -246,19 +261,12 @@ r: `
 - replace
 ! Usia pulau mendukung, artinya cocok dengan gagasan itu.
 ? simpul | What can be inferred about islands located between Kauai and Hawaii?
-@ 8,10
+@ 8, 10
 = They are younger than Kauai.
 - They are older than any other island in the chain.
 - They have the most active volcanoes in the Pacific.
 - They are moving toward the southeast.
 ! Makin ke tenggara makin muda. Pulau di antara keduanya lebih muda daripada Kauai.
-? rinci | What happens to the oldest islands in the chain?
-@ 11
-= They disappear below the sea.
-- They return to the place of the hot spot.
-- They become part of the nearest continent.
-- They are covered by fresh lava from new volcanoes.
-! Pulau tua terkikis ombak dan perlahan tenggelam.
 ? kata | The word "gradually" in the passage is closest in meaning to
 @ 11
 = little by little
@@ -267,12 +275,19 @@ r: `
 - in most cases
 ! "Gradually" berarti sedikit demi sedikit.
 ? rinci | What does the passage say about the young volcano southeast of Hawaii?
-@ 13,14
+@ 12, 13
 = Its top is still far below the surface.
 - It became an island about a thousand years ago.
 - It stopped growing after a recent earthquake.
 - It is located directly under the island of Kauai.
 ! Puncaknya masih hampir seribu meter di bawah permukaan laut.
+? rinci | According to the passage, what have measurements of magnetism shown?
+@ 15
+= The source of heat has not always been in one place.
+- The plate stopped moving for several million years.
+- The older volcanoes are still active under the water.
+- All chains of islands point in the same direction.
+! "The Hawaiian source itself drifted southward": sumber panasnya pernah bergeser.
 # Seni | Flowers and Bones
 > Georgia O'Keeffe grew up on a farm in Wisconsin and decided at the age of twelve that she would be an artist.|Georgia O'Keeffe tumbuh di sebuah pertanian di Wisconsin dan pada umur dua belas tahun memutuskan bahwa ia akan menjadi seniman.
 + She studied in Chicago and New York, but the careful copying of nature that her teachers demanded soon bored her, and for a few years she stopped painting altogether.|Ia belajar di Chicago dan New York, tetapi peniruan alam yang teliti yang diminta gurunya segera membuatnya bosan, dan selama beberapa tahun ia berhenti melukis sama sekali.
@@ -287,14 +302,20 @@ r: `
 + There she collected the white bones of animals from the desert and painted them floating against a blue sky.|Di sana ia mengumpulkan tulang-tulang putih hewan dari gurun dan melukisnya melayang di depan langit biru.
 + Critics thought the bones were about death, but she disagreed; to her they were simply beautiful shapes, "strangely more living than the animals walking around."|Para kritikus mengira tulang itu tentang kematian, tetapi ia tidak setuju; baginya itu hanyalah bentuk-bentuk indah, "anehnya lebih hidup daripada hewan yang berjalan di sekitar."
 + She settled there permanently in 1949 and worked until she was in her nineties, even after her sight had begun to fail.|Ia menetap di sana pada tahun 1949 dan bekerja sampai umur sembilan puluhan, bahkan setelah penglihatannya mulai melemah.
+> O'Keeffe resisted almost every label that critics attached to her.|O'Keeffe menolak hampir semua sebutan yang diberikan para kritikus kepadanya.
++ When male reviewers insisted on finding hidden messages about womanhood in her flowers, she replied that they were describing their own thoughts rather than hers, and she declined to take part in exhibitions limited to women, on the grounds that she was not the best woman painter but simply one of the best painters.|Ketika para pengulas laki-laki bersikeras menemukan pesan tersembunyi tentang keperempuanan dalam lukisan bunganya, ia menjawab bahwa mereka sedang menggambarkan pikiran mereka sendiri, bukan pikirannya, dan ia menolak ikut pameran khusus perempuan dengan alasan bahwa ia bukan pelukis perempuan terbaik, melainkan salah satu pelukis terbaik.
++ Her independence extended to her working habits as well.|Kemandiriannya juga terlihat dalam kebiasaan kerjanya.
++ In New Mexico she removed the back seat of her car and turned the front one around so that it could serve as a studio, in which she painted for hours, protected from the fierce sun, the wind, and the bees.|Di New Mexico ia melepas jok belakang mobilnya dan memutar jok depan sehingga mobil itu bisa menjadi studio, tempat ia melukis berjam-jam, terlindung dari matahari yang terik, angin, dan lebah.
 ~ demanded = menuntut
 ~ spirit = semangat
 ~ permission = izin
 ~ floating = melayang
 ~ critics = kritikus
 ~ sight = penglihatan
+~ declined = menolak
+~ fierce = terik, ganas
 ? ide | What is the passage mainly about?
-@ 1,8,10
+@ 1, 8, 10
 = The career of an American painter
 - The influence of deserts on American painting
 - The history of an art gallery in New York
@@ -322,14 +343,14 @@ r: `
 - That a good painting looks like a photograph
 ! Menurut Dow, gambar harus mengungkapkan perasaan lewat susunan garis, bentuk, dan warna.
 ? rujuk | The word "them" in the phrase "he hung them" in the passage refers to
-@ 5,6
+@ 5, 6
 = the drawings
 - the photographs
 - the paintings of flowers
 - the friends
 ! Yang dipajang Stieglitz adalah gambar-gambar O'Keeffe tahun 1915.
 ? simpul | What can be inferred about O'Keeffe's first meeting with Stieglitz?
-@ 6,7
+@ 6, 7
 = She was angry with him.
 - She wanted him to take her photograph.
 - She thanked him for buying her drawings.
@@ -349,23 +370,22 @@ r: `
 - followed
 - frightened
 ! "Suited her perfectly" berarti sangat cocok, jadi ia senang.
-? rinci | What did the bones mean to O'Keeffe?
-@ 12
-= They were attractive forms.
-- They were a sign of danger in the desert.
-- They were a reminder of her childhood farm.
-- They were a way of thinking about death.
-! Baginya tulang itu "simply beautiful shapes". Yang mengaitkannya dengan kematian adalah kritikus.
 ? kecuali | All of the following places are mentioned as part of O'Keeffe's life EXCEPT
-@ 1,2,10
+@ 1, 2, 10
 = California
 - New York
 - Chicago
 - Wisconsin
 ! California tidak disebut sama sekali.
+? letak | Where in the passage does the author describe how O'Keeffe adapted a vehicle for her work?
+@ 17
+= 17
+- 5
+- 9
+- 11
+! "She removed the back seat of her car" supaya mobilnya bisa dipakai sebagai studio.
 # Sejarah | Writing on Clay
-> The oldest known writing was not used for poems or prayers.|Tulisan tertua yang diketahui tidak dipakai untuk puisi atau doa.
-+ It was used to count sheep.|Tulisan itu dipakai untuk menghitung domba.
+> The oldest known writing was not used for poems or prayers; it was used to count sheep.|Tulisan tertua yang diketahui tidak dipakai untuk puisi atau doa; tulisan itu dipakai untuk menghitung domba.
 > More than five thousand years ago, the cities of Sumer, in what is now southern Iraq, had grown so large that officials could no longer remember who had paid grain to the temple or how many animals each family owned.|Lebih dari lima ribu tahun lalu, kota-kota di Sumeria, di wilayah yang sekarang Irak selatan, sudah tumbuh begitu besar sehingga para pejabat tidak bisa lagi mengingat siapa yang sudah menyerahkan gandum ke kuil atau berapa hewan milik tiap keluarga.
 + They began to draw small pictures on pieces of wet clay: a head of barley, a fish, a jar.|Mereka mulai menggambar gambar kecil di kepingan tanah liat basah: bulir jelai, ikan, kendi.
 + When the clay dried, the record could be stored for years.|Saat tanah liatnya kering, catatan itu bisa disimpan bertahun-tahun.
@@ -373,87 +393,92 @@ r: `
 + Instead of drawing, they pressed the end of a cut reed into the surface, leaving marks shaped like small wedges.|Alih-alih menggambar, mereka menekankan ujung buluh yang dipotong ke permukaannya, sehingga meninggalkan tanda berbentuk baji kecil.
 + For this reason modern scholars named the script cuneiform, from the Latin word for "wedge."|Karena itu para sarjana modern menamai aksara itu cuneiform, dari kata Latin untuk "baji".
 + As the signs became simpler, they no longer looked like the objects they had once represented.|Makin sederhana tandanya, makin tidak mirip lagi dengan benda yang dulu diwakilinya.
-> A more important change followed.|Perubahan yang lebih penting menyusul.
-+ Scribes discovered that a sign could stand for a sound as well as for a thing, which allowed them to write names, verbs, and finally whole sentences.|Para juru tulis menemukan bahwa satu tanda bisa mewakili bunyi, bukan hanya benda, sehingga mereka bisa menulis nama, kata kerja, dan akhirnya kalimat utuh.
+> A more important change followed: scribes discovered that a sign could stand for a sound as well as for a thing, which allowed them to write names, verbs, and finally whole sentences.|Perubahan yang lebih penting menyusul: para juru tulis menemukan bahwa satu tanda bisa mewakili bunyi, bukan hanya benda, sehingga mereka bisa menulis nama, kata kerja, dan akhirnya kalimat utuh.
 + Laws, letters, school exercises, and the story of the hero Gilgamesh were all recorded in this way.|Hukum, surat, latihan sekolah, dan kisah pahlawan Gilgamesh semuanya dicatat dengan cara ini.
 > Cuneiform was adopted by many neighboring peoples and remained in use for about three thousand years.|Cuneiform diambil oleh banyak bangsa tetangga dan tetap dipakai selama sekitar tiga ribu tahun.
 + Then it was forgotten until the nineteenth century, when scholars learned to read it again.|Lalu ia terlupakan sampai abad kesembilan belas, saat para sarjana belajar membacanya lagi.
 + Because clay does not rot, and because fire only makes it harder, hundreds of thousands of tablets have survived.|Karena tanah liat tidak membusuk, dan karena api justru membuatnya makin keras, ratusan ribu lempeng masih bertahan.
+> The recovery of the script was itself a remarkable achievement.|Terbacanya kembali tulisan itu merupakan pencapaian yang luar biasa.
++ On a cliff at Behistun, in western Iran, King Darius of Persia had ordered an account of his victories to be carved in three languages, all of them written in cuneiform signs, high above the road.|Di sebuah tebing di Behistun, Iran barat, Raja Darius dari Persia memerintahkan kisah kemenangannya dipahat dalam tiga bahasa, semuanya ditulis dengan tanda paku, tinggi di atas jalan.
++ In the 1830s and 1840s a British officer, Henry Rawlinson, risked his life on ladders and narrow ledges to copy the inscription, and once the Persian version had been deciphered, the names of kings and places that it contained served as a key to the other two.|Pada tahun 1830-an dan 1840-an seorang perwira Inggris, Henry Rawlinson, mempertaruhkan nyawanya di atas tangga dan tepian sempit untuk menyalin prasasti itu, dan begitu versi Persianya terpecahkan, nama raja dan tempat di dalamnya menjadi kunci untuk dua versi lainnya.
++ Scholars gradually found themselves able to read the daily business of a civilization that had been known until then only through brief references in the Bible and in the works of Greek historians.|Perlahan para ahli bisa membaca urusan sehari-hari sebuah peradaban yang sampai saat itu hanya dikenal lewat sebutan singkat di Alkitab dan karya sejarawan Yunani.
 ~ temple = kuil
 ~ barley = jelai
 ~ scribes = juru tulis
 ~ reed = buluh
 ~ rot = membusuk
 ~ tablets = lempeng tanah liat bertulisan
+~ inscription = prasasti
+~ deciphered = dipecahkan, dibaca
 ? ide | What does the passage mainly discuss?
-@ 1,6,10
+@ 1, 5, 9
 = The development of an early writing system
 - The religious life of the people of Sumer
 - The methods used by modern scholars to read old laws
 - The use of clay in ancient buildings
 ! Bacaan mengikuti perkembangan tulisan dari gambar kecil sampai cuneiform yang lengkap.
 ? tujuan | Why does the author mention sheep?
-@ 1,2
+@ 1
 = To show that writing began for practical reasons
 - To describe the most common picture in Sumerian poems
 - To explain what the people of Sumer usually ate
 - To suggest that farmers invented the first alphabet
 ! Tulisan pertama dipakai untuk menghitung ternak, bukan untuk sastra. Jadi alasannya praktis.
-? hubung | Why did officials in Sumer need written records?
-@ 3
-= There was too much information to remember.
-- The temple would not accept grain without a letter.
-- They wanted to teach children how to read and write.
-- Families often moved from one city to another.
-! Kotanya sudah begitu besar sehingga para pejabat tidak bisa lagi mengingat semuanya.
 ? hubung | Why did the scribes stop drawing pictures?
-@ 6
+@ 5
 = Clay was not suitable for curved lines.
 - Wet clay had become difficult to find in the south.
 - Their neighbors could not understand the pictures.
 - Drawing used up too many reeds.
 ! "Curved lines are hard to draw in clay."
 ? kata | The word "script" in the passage is closest in meaning to
-@ 8
+@ 7
 = writing
 - tool
 - story
 - language
 ! "Script" di sini berarti aksara, sistem tulisannya.
 ? rujuk | The word "they" in the phrase "they had once represented" in the passage refers to
-@ 9
+@ 8
 = the signs
 - the scribes
 - the objects
 - the scholars
 ! Yang dulu mewakili benda-benda adalah tanda-tandanya.
 ? rinci | What made it possible to write complete sentences?
-@ 11
+@ 9
 = Signs began to represent sounds.
 - Scribes learned to draw smaller pictures.
 - The number of signs was greatly increased.
 - Paper took the place of clay in most schools.
 ! Satu tanda bisa mewakili bunyi, jadi nama dan kata kerja pun bisa ditulis.
 ? kata | The word "adopted" in the passage is closest in meaning to
-@ 13
+@ 11
 = taken over
 - made fun of
 - translated
 - prohibited
 ! "Adopted by many neighboring peoples" berarti diambil dan dipakai oleh mereka.
 ? simpul | What does the passage suggest about clay tablets that were in burning buildings?
-@ 15
+@ 13
 = They may have been preserved by the fire.
 - They were usually carried outside in time by the scribes.
 - They could no longer be read after the fire.
 - They turned into a soft, wet material.
 ! Api justru membuat tanah liat makin keras, jadi lempengnya bisa makin awet.
 ? rinci | When did people begin to read cuneiform again?
-@ 14
+@ 12
 = In the nineteenth century
 - About three thousand years ago
 - When the cities of Sumer grew larger
 - Soon after the story of Gilgamesh was written
 ! "Forgotten until the nineteenth century, when scholars learned to read it again."
+? hubung | How did the Persian version of the inscription help scholars?
+@ 16
+= Its names could be recognized in the other versions.
+- It explained how the cuneiform signs were formed.
+- It was carved lower on the cliff than the others.
+- It had already been translated by Greek historians.
+! Nama raja dan tempat di versi Persia "served as a key to the other two".
 `
 });

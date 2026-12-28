@@ -281,6 +281,12 @@ f|Would I have to pay the difference?|Saya harus bayar selisihnya?
 m|Normally, yes. Eight dollars. But I haven't sold those seats in a month, so let's forget about it.|Biasanya ya. Delapan dolar. Tetapi kursi itu sebulan tidak laku, jadi lupakan saja.
 f|How kind of you! Tuesday it is. Is it true that the main actress is leaving?|Baik sekali! Selasa saja. Benar aktris utamanya mau keluar?
 m|Saturday's her last night. Tuesday you'll see her sister. Between you and me, she's the better one.|Sabtu malam terakhirnya. Selasa Anda akan melihat adiknya. Rahasia ya, dia justru lebih bagus.
+f|Really? The newspaper hardly mentions her.|Masa? Di koran dia hampir tidak disebut.
+m|The man from the newspaper always leaves after the first act. In the last scene she has to sit at a table for two minutes and say nothing, and you can hear people crying in the balcony.|Orang korannya selalu pulang sesudah babak pertama. Di adegan terakhir dia harus duduk di meja dua menit tanpa bicara, dan dari balkon terdengar orang menangis.
+f|Now I'm almost glad that my husband caught a cold. What time does it begin on Tuesday?|Saya jadi hampir senang suami saya pilek. Hari Selasa mulainya jam berapa?
+m|Half an hour earlier than tonight, at seven thirty. If you come late, you'll have to wait in the hall until the first break, so give yourself time to park. The garage on Third Street is closed this month.|Setengah jam lebih awal daripada malam ini, jam tujuh tiga puluh. Kalau terlambat, Ibu harus menunggu di lorong sampai jeda pertama, jadi sediakan waktu untuk parkir. Gedung parkir di Third Street tutup bulan ini.
+f|We'll take the bus. Do I need to bring these old tickets back?|Kami naik bus saja. Tiket lama ini perlu saya bawa lagi?
+m|No, I'll tear them up now. Here are the new ones, row five, seats eleven and twelve. Tell your husband to drink plenty of tea.|Tidak, saya sobek sekarang. Ini yang baru, baris lima, kursi sebelas dan dua belas. Suruh suami Ibu banyak minum teh.
 ? Why doesn't the woman want to see the play that evening?
 = Her husband is not well.
 - She has bad seats.
@@ -314,6 +320,12 @@ m|Were there a lot of volcanoes?|Banyak gunung berapi?
 f|Eleven. All with baking soda. You could always tell which ones had been built by the parents. I asked one boy how his machine worked, and he said, "I don't know. Ask my dad."|Sebelas. Semuanya pakai soda kue. Selalu kelihatan mana yang dibuat orang tuanya. Kutanya seorang anak bagaimana mesinnya bekerja, dan dia bilang, "Tidak tahu. Tanya ayahku."
 m|Who won?|Siapa yang menang?
 f|A girl who wanted to know whether her dog understood words or only the tone of her voice. She said the word "bath" in a happy voice two hundred times and wrote down what he did. No machine, no colors, just a good question.|Anak perempuan yang mau tahu apakah anjingnya memahami kata atau cuma nada suaranya. Ia mengucapkan kata "mandi" dengan suara riang dua ratus kali dan mencatat apa yang dilakukan anjingnya. Tanpa mesin, tanpa warna, cuma pertanyaan yang bagus.
+m|And what did she find out?|Lalu hasilnya apa?
+f|That he came for the voice, not for the word. When she said "bath" as if it were "dinner," he ran to her every time. When she said "dinner" in an angry voice, he hid under the bed.|Bahwa dia datang karena suaranya, bukan katanya. Waktu dia bilang "mandi" dengan nada seperti "makan malam", anjingnya selalu lari mendekat. Waktu dia bilang "makan malam" dengan suara marah, anjingnya sembunyi di bawah ranjang.
+m|Poor thing. How old is she?|Kasihan. Umurnya berapa?
+f|Nine. I asked her what she'd do differently, and she said she'd try it with a cat, but the cat wouldn't come for either one. I wrote that down for my own students.|Sembilan. Kutanya apa yang akan dia ubah, katanya mau coba dengan kucing, tapi kucingnya tidak akan datang untuk dua-duanya. Itu kucatat untuk murid-muridku sendiri.
+m|I wish our physics reports were like that. Mine always end with "more research is needed."|Andai laporan fisika kita seperti itu. Punyaku selalu diakhiri "perlu penelitian lebih lanjut".
+f|So does everybody's. They're looking for judges for the middle school in March, by the way. There's a lunch in it for you.|Semua orang juga begitu. Omong-omong, bulan Maret mereka cari juri untuk SMP. Kamu dapat makan siang.
 ? Why was the woman at an elementary school?
 = To help choose the best projects
 - To teach a class in physics

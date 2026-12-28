@@ -281,6 +281,12 @@ f|What would I have to do at first?|Apa yang harus kulakukan pada awalnya?
 m|New members read the weather and the campus news for a few weeks. After that you can plan a show of your own. Mine is about jazz, but we don't have anything on books yet, and you study literature.|Anggota baru membacakan cuaca dan berita kampus selama beberapa minggu. Setelah itu kamu bisa merancang acaramu sendiri. Acaraku tentang jazz, tetapi kami belum punya acara tentang buku, padahal kamu kuliah sastra.
 f|A book show! I'd love that. How do I sign up?|Acara buku! Aku mau sekali. Bagaimana cara mendaftarnya?
 m|There's a meeting on Thursday at five, in the basement of the arts building. Bring a short text, and we'll record your voice so you can hear how you sound.|Ada pertemuan hari Kamis jam lima, di ruang bawah tanah gedung seni. Bawa teks pendek, dan kami akan merekam suaramu supaya kamu bisa mendengar sendiri.
+f|My voice? Do I have to?|Suaraku? Harus?
+m|Everybody hates it the first time. I thought I sounded like my little brother. But Ms. Grant, who runs the station, can tell you in five minutes what to work on. With me it was speed. I talked as if the building were on fire.|Semua orang benci waktu pertama. Menurutku suaraku seperti adikku. Tapi Bu Grant, yang memimpin stasiun, bisa bilang dalam lima menit apa yang harus dilatih. Aku dulu soal kecepatan. Aku bicara seolah-olah gedungnya kebakaran.
+f|How much time does it take every week? I've got four classes and a job in the library.|Seminggu makan waktu berapa lama? Aku ada empat mata kuliah dan kerja di perpustakaan.
+m|About three hours in the beginning. An hour on the air takes me two hours to prepare, but I'd be listening to those records anyway.|Awalnya sekitar tiga jam. Satu jam siaran butuh dua jam persiapan, tapi memang aku tetap akan mendengarkan musiknya.
+f|And I'd be reading the books anyway. All right, I'll see you on Thursday.|Dan aku tetap akan membaca bukunya. Baiklah, sampai Kamis.
+m|Come a little early. The basement is easy to find, but the right door isn't.|Datang agak awal. Ruang bawah tanahnya mudah dicari, tapi pintu yang benar tidak.
 ? Why does the radio station need new people?
 = Some of its announcers are leaving the university.
 - The station is moving to a larger building.
@@ -311,9 +317,15 @@ f|Let me see. You were parked in Lot C, behind the science building. Your permit
 m|I know, but Lot F was closed yesterday. There were trucks everywhere, and a man was painting new lines.|Saya tahu, tetapi Lahan F ditutup kemarin. Ada truk di mana-mana, dan ada orang yang mengecat garis baru.
 f|Ah, yes, the repairs. We sent a message to all the drivers last week. It said to use Lot D until Friday.|Ah, ya, perbaikannya. Kami mengirim pesan ke semua pengemudi minggu lalu. Isinya, gunakan Lahan D sampai hari Jumat.
 m|I never received any message. I changed my address in September, though. Maybe you still have the old one.|Saya tidak pernah menerima pesan apa pun. Tetapi saya mengganti alamat bulan September. Mungkin Anda masih menyimpan yang lama.
-f|That's exactly what happened. I'm looking at it now. Well, since you couldn't have known, I'll cancel the ticket.|Itulah yang terjadi. Saya sedang melihatnya sekarang. Nah, karena Anda tidak mungkin tahu, saya batalkan tilangnya.
-m|Thank you! I was afraid I'd have to pay thirty dollars.|Terima kasih! Saya takut harus membayar tiga puluh dolar.
-f|Just fill in this card with your new address, and please remember, Lot D until Friday.|Isi saja kartu ini dengan alamat baru Anda, dan tolong ingat, Lahan D sampai hari Jumat.
+f|That's exactly what happened. I'm looking at it now.|Persis itu yang terjadi. Saya sedang melihat datanya.
+m|You mean the letter went to my old apartment?|Maksudnya suratnya dikirim ke apartemen saya yang lama?
+f|It did, and it came back to us on Monday. It should have been put on my desk, but I'm afraid it was put in a drawer.|Iya, dan kembali ke kami hari Senin. Mestinya ditaruh di meja saya, tapi malah masuk laci.
+m|So what about the ticket? I was afraid I'd have to pay thirty dollars.|Jadi surat tilangnya bagaimana? Saya takut harus bayar tiga puluh dolar.
+f|Since you couldn't have known, I'll cancel it. Just fill in this card with your new address, and please remember, Lot D until Friday.|Karena kamu memang tidak mungkin tahu, saya batalkan. Isi saja kartu ini dengan alamat barumu, dan tolong ingat, Lahan D sampai Jumat.
+m|Thank you! Is Lot D the one behind the stadium? That's a long way from my classes.|Terima kasih! Lahan D yang di belakang stadion? Jauh sekali dari kelas saya.
+f|It's about a fifteen minute walk, but there's a free bus every ten minutes in the morning. It stops right in front of the science building.|Jalan kaki sekitar lima belas menit, tapi pagi ada bus gratis tiap sepuluh menit. Berhentinya persis di depan gedung sains.
+m|And on Saturday I can go back to my usual place?|Lalu Sabtu saya boleh kembali ke tempat biasa?
+f|If the paint is dry. Look for the sign at the entrance before you drive in. And by the way, the new spaces are a little wider, so nobody should scratch your doors anymore.|Kalau catnya sudah kering. Lihat papan di pintu masuk sebelum mobilmu masuk. Omong-omong, tempat barunya sedikit lebih lebar, jadi pintumu tidak akan tergores lagi.
 ? Why did the man come to the office?
 = To discuss a parking ticket
 - To buy a permit for his new car

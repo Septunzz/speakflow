@@ -211,6 +211,8 @@ h2 + .fold { border-top: 1px solid var(--border); margin-top: 14px; }
 .tx-play { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .tx-play [hidden] { display: none; }
 .tx-rules { padding-left: 20px; display: grid; gap: 6px; max-width: 62ch; }
+.tx-ex { padding-left: 24px; display: grid; gap: 4px; }
+.tx-ex li:first-child { font-weight: 600; }
 .tx-status { color: var(--text-muted); font-variant-numeric: tabular-nums; position: sticky; top: -22px; background: var(--bg); padding: 6px 0; z-index: 1; }
 .tq-q { display: flex; gap: 14px; padding: 0 0 8px 10px; font-size: 1.12rem; }
 .tq-q b { font-weight: 600; min-width: 26px; text-align: center; }

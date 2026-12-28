@@ -281,6 +281,12 @@ f|The Iranian one on Wednesday. It's about a boy who tries to return a notebook 
 m|I work on Wednesdays. What about the weekend?|Rabu aku kerja. Kalau akhir pekan?
 f|On Saturday there's a Japanese comedy, and the director will be there to answer questions afterward. It's going to be crowded, though. We'd better get our tickets today.|Sabtu ada komedi Jepang, dan sutradaranya akan hadir menjawab pertanyaan sesudahnya. Tetapi pasti ramai. Sebaiknya kita beli tiketnya hari ini.
 m|A comedy sounds perfect. I'll pay if you go and stand in line.|Komedi cocok sekali. Aku yang bayar kalau kamu yang antre.
+f|You're on. But let me see your student card. They take three dollars off for students, and they check every one.|Setuju. Tapi mana kartu mahasiswamu? Ada potongan tiga dolar untuk mahasiswa, dan semuanya dicek.
+m|Here. Try to get seats near the middle. In the front row I can't read and watch at the same time.|Ini. Usahakan dapat kursi di tengah. Di baris depan aku tidak bisa baca sambil nonton.
+f|I'll do my best. Do you want to ask the director something? You can write your question on a card and give it to them before the show.|Kuusahakan. Kamu mau tanya sesuatu ke sutradaranya? Pertanyaannya bisa ditulis di kartu dan diserahkan sebelum film mulai.
+m|I'd like to know how you translate a joke. Half the jokes I know don't even work in English.|Aku ingin tahu cara menerjemahkan lelucon. Separuh lelucon yang kutahu dalam bahasa Inggris pun tidak lucu.
+f|That's true, especially when you tell them. The show starts at eight. Shall we eat something first?|Benar, terutama kalau kamu yang cerita. Filmnya mulai jam delapan. Makan dulu, yuk?
+m|There's a noodle place across from the theater. Seven o'clock, and don't lose the tickets.|Ada kedai mi di seberang bioskop. Jam tujuh, dan jangan sampai tiketnya hilang.
 ? Why isn't the man sure about going to the festival?
 = He does not understand foreign languages.
 - He does not like to watch sad stories.
@@ -314,6 +320,12 @@ m|I like that. I'll take the last three. They're the hardest, but I worked in a 
 f|Good. I'll take the first three, and Leo can have the middle. Shall we meet on Wednesday at my place?|Bagus. Aku tiga yang pertama, dan Leo yang tengah. Kita bertemu hari Rabu di tempatku?
 m|Your roommate practices the violin. Let's use the study room in the dormitory.|Teman sekamarmu latihan biola. Pakai ruang belajar asrama saja.
 f|You're right. I'll reserve it. And Greg, leave your football magazine at home.|Benar juga. Aku yang pesan. Dan Greg, tinggalkan majalah bolamu di rumah.
+m|Very funny. How long should each of us talk?|Lucu sekali. Tiap orang bicara berapa lama?
+f|Twenty minutes a chapter, no more. And then five minutes for questions. If nobody has a question, the speaker has to ask one.|Dua puluh menit per bab, tidak lebih. Lalu lima menit tanya jawab. Kalau tidak ada yang bertanya, yang menjelaskan harus bertanya.
+m|That makes three hours, and I haven't even counted the breaks. We'd better start right after lunch.|Itu tiga jam, dan istirahatnya belum dihitung. Sebaiknya mulai habis makan siang.
+f|One o'clock, then. I'll copy the outlines of the lectures. Professor Hill puts them in the library, and hardly anybody knows about it.|Jam satu, ya. Aku fotokopi ringkasan kuliahnya. Profesor Hill menaruhnya di perpustakaan, dan hampir tidak ada yang tahu.
+m|Now you tell me! I could have used those before the midterm.|Baru bilang sekarang! Padahal sebelum ujian tengah semester aku butuh sekali.
+f|You were at the game that day. I'll call Leo tonight and tell him what he's got to read. He won't be happy about chapter five.|Waktu itu kamu nonton pertandingan. Nanti malam kutelepon Leo dan kuberi tahu bagiannya. Dia tidak akan senang dengan bab lima.
 ? What was the problem the last time they studied together?
 = They did not finish the material.
 - They could not find a quiet room.

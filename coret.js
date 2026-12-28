@@ -1,5 +1,6 @@
 /* Stabilo, pena, dan penghapus di atas bacaan, seperti menandai buku.
    Stabilo menempel ke kata. Pena bebas, tetapi setiap titiknya diikat ke kata terdekat, jadi coretannya ikut pindah kalau ukuran huruf atau lebar layar berubah.
+   stamp: tanda isi bacaan. Kalau bacaannya diperbarui, coretan lama dibuang karena letak katanya sudah berubah.
    Tersimpan per bacaan di learn.coret: ["s", warna, kata awal, kata akhir] atau ["p", warna, [kata, x, y, kata, x, y, ...]] dengan x dan y dalam perseratus tinggi huruf. */
 const createCoret = (ctx) => {
   "use strict";
@@ -29,12 +30,12 @@ const createCoret = (ctx) => {
   }
 
   /** root: kotak ber-position relative yang memuat kalimat bertanda data-s. key: id bacaan. fresh: mulai tanpa coretan lama. */
-  function attach({ root, key, fresh = false, onTool = () => {}, onLines = null }) {
+  function attach({ root, key, stamp = 0, fresh = false, onTool = () => {}, onLines = null }) {
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "ct-ink");
     svg.setAttribute("aria-hidden", "true");
     root.append(svg);
-    if (fresh) delete learn().coret[key];
+    if (fresh || (learn().coret[key] && (learn().coret[key].n || 0) !== stamp)) delete learn().coret[key];
     let items = ((learn().coret[key] || {}).l || []).slice();
     let words = [], rows = [], em = 18;
     let tool = null, live = null;
@@ -71,7 +72,7 @@ const createCoret = (ctx) => {
       rows.sort((a, b) => a.mid - b.mid);
     }
     /** Nomor baris (mulai dari 1) tempat huruf ke-at di kalimat ke-s berada. */
-    const lineOf = (s, at) => { const w = words.find((x) => x.s === s && at < x.to); return w ? rows.indexOf(w.boxes[0].row) + 1 : 0; };
+    const lineOf = (s, at, end = false) => { const w = words.find((x) => x.s === s && at < x.to); return w ? rows.indexOf(w.boxes[end ? w.boxes.length - 1 : 0].row) + 1 : 0; }; // end: baris akhir kata yang terpotong tanda hubung
     /** Kata yang paling dekat dengan satu titik. */
     function near(x, y, row = null) {
       const line = row || rows.reduce((a, r) => (!a || Math.abs(r.mid - y) < Math.abs(a.mid - y) ? r : a), null);
@@ -128,7 +129,7 @@ const createCoret = (ctx) => {
     // ---------- Menyimpan ----------
     function store() {
       const all = learn().coret;
-      if (items.length) all[key] = { at: Date.now(), l: items }; else delete all[key];
+      if (items.length) all[key] = { at: Date.now(), n: stamp, l: items }; else delete all[key];
       const order = Object.keys(all).sort((a, b) => all[b].at - all[a].at);
       let sum = 0;
       order.forEach((k) => { sum += JSON.stringify(all[k]).length; if (sum > KEEP && k !== key) delete all[k]; });

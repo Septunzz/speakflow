@@ -281,6 +281,12 @@ f|That's no problem. The cats are in another building. We ask people to come at 
 m|Tuesdays are good for me. I have no classes then.|Selasa cocok untuk saya. Saya tidak ada kuliah.
 f|Perfect. First there's a short training on Saturday morning. Wear old clothes and strong shoes. And one warning: most of our volunteers end up taking a dog home.|Cocok. Pertama ada pelatihan singkat Sabtu pagi. Pakai baju lama dan sepatu yang kuat. Dan satu peringatan: kebanyakan sukarelawan kami akhirnya membawa pulang anjing.
 m|My landlord wouldn't be happy about that.|Pemilik rumah saya tidak akan senang.
+f|That's what they all say. Do you live far from here?|Semua orang bilang begitu. Rumahmu jauh dari sini?
+m|About twenty minutes by bike. I go right past here on my way to the library.|Sekitar dua puluh menit naik sepeda. Kalau ke perpustakaan saya lewat sini.
+f|Good. On Saturday you'll learn how to put on a collar without getting your fingers bitten and how to read a dog's ears. Most accidents happen because people look only at the tail.|Bagus. Sabtu nanti kamu belajar memasang kalung tanpa jarimu digigit, dan cara membaca telinga anjing. Kebanyakan kecelakaan terjadi karena orang cuma melihat ekornya.
+m|Really? I thought a moving tail meant that a dog was happy.|Oh ya? Saya kira ekor yang bergerak berarti anjingnya senang.
+f|Sometimes it means "stay where you are." Come and meet Biscuit. He's been here the longest, almost two years. He's old, and he's deaf in one ear, so nobody asks for him.|Kadang artinya "jangan mendekat". Ayo kenalan dengan Biscuit. Dia paling lama di sini, hampir dua tahun. Sudah tua dan satu telinganya tuli, jadi tidak ada yang mau.
+m|Hello, Biscuit. Oh, he's leaning on my leg. Maybe I should talk to my landlord after all.|Halo, Biscuit. Wah, dia bersandar di kaki saya. Mungkin saya memang harus bicara dengan pemilik rumah.
 ? Why did the man come to the shelter?
 = He would like to work there without pay.
 - He wants to find a home for two dogs.
@@ -314,6 +320,12 @@ m|I hope that won't hurt me.|Semoga itu tidak merugikan saya.
 f|On the contrary. Everyone gets good grades. A student who can defend an idea is something I can write about. When do you need it?|Sebaliknya. Semua orang nilainya bagus. Mahasiswa yang bisa mempertahankan gagasan adalah hal yang bisa saya tulis. Kapan perlunya?
 m|The first one is due on December fifteenth.|Yang pertama batasnya lima belas Desember.
 f|Then get me two things by the end of this week: a copy of that paper, because I've forgotten the details, and a page about what you want to study and why. I don't write letters about people I have to guess about.|Kalau begitu beri saya dua hal sebelum akhir minggu ini: salinan makalah itu, karena saya lupa rinciannya, dan satu halaman tentang apa yang mau kamu pelajari dan kenapa. Saya tidak menulis surat tentang orang yang harus saya tebak-tebak.
+m|That's fair. You'll have both by Thursday. Should I mention that I changed my major?|Baik. Kamis keduanya sudah ada di Ibu. Perlu saya sebutkan bahwa saya pindah jurusan?
+f|Yes, and say what made you do it. People who read these applications see a hundred straight lines a day. A curve wakes them up, provided you can explain it.|Perlu, dan jelaskan alasannya. Orang yang membaca lamaran melihat seratus garis lurus sehari. Belokan membuat mereka terbangun, asal kamu bisa menjelaskannya.
+m|It was your class, actually. I used to think that science was a list of facts.|Sebenarnya karena kelas Ibu. Dulu saya kira sains itu daftar fakta.
+f|Now you're trying to improve the letter. Which school is your first choice?|Nah, sekarang kamu mau memperbagus suratnya. Pilihan pertamamu yang mana?
+m|The one in Edinburgh, but it's the hardest to get into, and I'd need a scholarship.|Yang di Edinburgh, tapi paling sulit masuknya, dan saya perlu beasiswa.
+f|I taught there for a year. I'll write to that one by hand. And Ben, have somebody else read your page before you give it to me. You always leave out the word "not."|Saya pernah setahun mengajar di sana. Yang itu saya tulis tangan. Dan Ben, minta orang lain membaca halamanmu sebelum diserahkan. Kamu selalu ketinggalan kata "tidak".
 ? What does the student want?
 = A letter for his applications
 - A better grade for his paper

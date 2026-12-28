@@ -282,6 +282,14 @@ m|Kenya. My bank account says the hospital. I've got loans to pay back.|Kenya. K
 f|Did you ask the hospital if they'd wait? My cousin's company held her job for a year. They said she'd come back worth twice as much.|Sudah tanya apa rumah sakitnya mau menunggu? Perusahaan sepupuku menahan posisinya setahun. Kata mereka, dia akan pulang dengan nilai dua kali lipat.
 m|It never crossed my mind. The worst they can say is no.|Tidak pernah terpikir olehku. Paling buruk mereka bilang tidak.
 f|And the lender will usually let you wait, too, if you're working for a clinic like that. Call them both before lunch, while you're brave.|Dan pemberi pinjaman biasanya juga mau menunggu, kalau kamu bekerja di klinik seperti itu. Telepon keduanya sebelum makan siang, mumpung berani.
+m|What if the hospital says no and I've already turned them down?|Kalau rumah sakit menolak dan aku sudah telanjur menolak mereka?
+f|You won't have turned anybody down. You're asking a question. Tell them exactly what you told me, and ask how soon they need an answer.|Kamu belum menolak siapa-siapa. Kamu cuma bertanya. Ceritakan persis seperti yang kamu ceritakan padaku, dan tanya kapan mereka perlu jawaban.
+m|You ought to do this for a living. The woman who interviewed me was very friendly, actually. She'd worked in India when she was my age.|Kamu cocok jadi konsultan. Sebenarnya yang mewawancaraiku ramah sekali. Waktu seumurku dia pernah kerja di India.
+f|And you're only telling me this now? Ask for her! What would you be doing in Kenya?|Dan kamu baru bilang sekarang? Minta bicara dengan dia! Di Kenya kamu akan mengerjakan apa?
+m|Mostly vaccinations, and teaching two local nurses to use an old X-ray machine. The nearest doctor comes on Tuesdays, by motorcycle, if the river isn't too high.|Kebanyakan vaksinasi, dan mengajari dua perawat setempat memakai mesin rontgen tua. Dokter terdekat datang tiap Selasa naik motor, kalau sungainya tidak terlalu tinggi.
+f|You'd learn more in that year than in five years here. And I'd have somebody to visit.|Setahun di sana kamu belajar lebih banyak daripada lima tahun di sini. Dan aku jadi punya orang untuk dikunjungi.
+m|You hate flying.|Kamu kan benci naik pesawat.
+f|I hate that long face more. There's the telephone. I'll go and get us some coffee.|Aku lebih benci muka murung itu. Itu teleponnya. Aku beli kopi dulu.
 ? What is the man's problem?
 = He has to choose between two offers.
 - He has not found any work yet.
@@ -315,6 +323,14 @@ m|Really? I nearly bought them separately to save four dollars.|Sungguh? Saya ha
 f|You'd be sleeping on a bench tonight. Here, I'm writing it on the back. Show this to the man in the red cap when you get there.|Kalau begitu malam ini Anda tidur di bangku. Ini, saya tulis di belakangnya. Tunjukkan ke petugas bertopi merah saat Anda sampai.
 m|You've saved my day. Is there a place to eat that isn't too expensive?|Anda menyelamatkan hari saya. Ada tempat makan yang tidak terlalu mahal?
 f|Go out the side door and across the street. That's where we eat.|Keluar lewat pintu samping, lalu menyeberang. Kami makan di situ.
+m|Will I hear it over there if the train comes in early?|Kalau keretanya datang lebih awal, dari sana kedengaran?
+f|It won't be early, believe me. But look at the big board before you order dessert. If the number turns green, you've got ten minutes.|Tidak akan lebih awal, percayalah. Tapi lihat papan besar sebelum pesan makanan penutup. Kalau nomornya hijau, waktumu sepuluh menit.
+m|And my bags? I've got two suitcases and a guitar.|Tas saya bagaimana? Ada dua koper dan satu gitar.
+f|There are lockers behind the stairs, a dollar for the whole day. The guitar won't fit, though. Give it to me. I'll put it under the desk.|Di belakang tangga ada loker, satu dolar seharian. Tapi gitarnya tidak muat. Titipkan saya saja. Saya taruh di bawah meja.
+m|That's very kind. I'm playing at my sister's birthday tomorrow night. She'll be forty.|Baik sekali. Besok malam saya main di ulang tahun kakak saya. Umurnya empat puluh.
+f|Then you'd better let her know that you'll be late. There's a telephone next to the newspaper stand. If they put you on the night train, you'll be in Denver by four tomorrow afternoon.|Kalau begitu kabari dulu bahwa kamu terlambat. Ada telepon di sebelah kios koran. Kalau dapat kereta malam, besok jam empat sore kamu sudah di Denver.
+m|That still gives me time to change my shirt. What's good over there?|Masih sempat ganti baju. Di sana yang enak apa?
+f|The bean soup, and the pie if there's any left. And tell them you're from window six. They'll hurry.|Sup kacangnya, dan painya kalau masih ada. Bilang dari loket enam, nanti dipercepat.
 ? Why is the train late?
 = The weather is bad.
 - The engine has broken down.

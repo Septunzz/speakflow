@@ -281,6 +281,12 @@ f|That's me. I just found out that I can't graduate without passing the swimming
 m|You're not alone. It's only fifty yards, and nobody times you. You can even do it on your back.|Anda tidak sendirian. Cuma lima puluh yard, dan tidak dihitung waktunya. Bahkan boleh gaya punggung.
 f|What if I'm not ready by May?|Kalau bulan Mei saya belum siap?
 m|In eleven years I've lost only one student, and he moved to Arizona. Bring a towel and a lock for the locker. Leave the fear at home.|Dalam sebelas tahun saya cuma kehilangan satu murid, itu pun dia pindah ke Arizona. Bawa handuk dan gembok untuk loker. Takutnya tinggalkan di rumah.
+f|I'll try. What do we do in the first lesson? Do I have to jump in?|Akan saya coba. Pertemuan pertama ngapain? Harus melompat?
+m|Nobody jumps before the third week. On Thursday you'll sit on the edge, put your face in the water, and blow bubbles. It looks silly, but once you can breathe out under water, the rest is just practice.|Tidak ada yang melompat sebelum minggu ketiga. Kamis nanti kamu duduk di tepi, celupkan wajah, dan tiup gelembung. Kelihatannya konyol, tapi begitu bisa membuang napas di air, sisanya tinggal latihan.
+f|When I was six, my cousin pushed me into a lake. I've never put my head under since then.|Waktu umur enam, sepupu saya mendorong saya ke danau. Sejak itu kepala saya tidak pernah masuk air.
+m|Then we'll go slowly. You can stand up anywhere in the small pool, and I'll be in the water with you. How many people have you told about this?|Kalau begitu pelan-pelan saja. Di kolam kecil kamu bisa berdiri di mana pun, dan saya ada di air bersamamu. Sudah berapa orang yang kamu ceritai soal ini?
+f|You're the second. The first was my roommate, and she laughed.|Kamu yang kedua. Yang pertama teman sekamar saya, dan dia tertawa.
+m|Bring her in May. She can hold your towel while you swim your fifty yards.|Ajak dia bulan Mei. Dia bisa memegang handukmu waktu kamu berenang lima puluh yard.
 ? Why can't the woman take the Tuesday class?
 = There are no more places.
 - It begins too early for her.
@@ -314,6 +320,14 @@ f|Do dogs really chase you?|Benar anjing suka mengejar?
 m|One did, for six years. I tried biscuits, I tried singing. Then the family went on vacation, and I brought him his food every day. After that he carried the newspaper for me.|Ada satu, selama enam tahun. Saya coba biskuit, saya coba bernyanyi. Lalu keluarganya berlibur, dan saya yang memberinya makan setiap hari. Sesudah itu dia yang membawakan koran saya.
 f|That's a wonderful story. What's the best part of the job?|Cerita yang bagus. Apa bagian terbaik dari pekerjaan ini?
 m|See that blue door? Mrs. Hale is ninety. If yesterday's mail is still in her box, I knock. That's not in the rules, but it's the job.|Lihat pintu biru itu? Bu Hale umurnya sembilan puluh. Kalau surat kemarin masih di kotaknya, saya ketuk. Itu tidak ada di aturan, tetapi itulah pekerjaannya.
+f|Have you ever had to go in?|Pernah sampai harus masuk?
+m|Twice. Once she'd fallen in the kitchen. The other time she'd simply gone to the movies, and she was very angry with me about the window.|Dua kali. Sekali beliau jatuh di dapur. Yang satu lagi beliau cuma pergi ke bioskop, dan marah sekali kepada saya soal jendelanya.
+f|Oh dear! What about the weather? You must have some terrible days.|Aduh! Kalau cuaca bagaimana? Pasti ada hari-hari yang berat.
+m|People always ask about snow. Snow's fine. It's the first hot week in June that gets me, with all those summer catalogs. A full bag weighs thirty-five pounds.|Orang selalu tanya soal salju. Salju tidak masalah. Yang berat itu minggu panas pertama bulan Juni, dengan semua katalog musim panas. Satu tas penuh beratnya enam belas kilo.
+f|Will you miss it when you retire?|Nanti kalau pensiun, Bapak akan rindu?
+m|I'll miss the talking. I've got four years left. My wife says I'll go on walking the same street anyway, just without the bag. Now, are you going to print the part about the window?|Saya akan rindu mengobrolnya. Tinggal empat tahun lagi. Kata istri saya, saya tetap akan menyusuri jalan yang sama, cuma tanpa tas. Nah, bagian soal jendela itu mau kamu muat?
+f|Only if Mrs. Hale lets me.|Hanya kalau Bu Hale mengizinkan.
+m|Then ask her yourself. She's waving at us.|Kalau begitu tanya sendiri. Beliau sedang melambai ke kita.
 ? Why is the woman talking to the man?
 = She is writing an article.
 - She has lost a letter.

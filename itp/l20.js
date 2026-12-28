@@ -281,6 +281,12 @@ m|I couldn't tell a robin from a rooster.|Aku tidak bisa membedakan burung robin
 f|Nobody can, at first. He taught us to put words to the songs. One bird says, "Drink your tea." Another says, "Who cooks for you?" After that you never forget them.|Awalnya tidak ada yang bisa. Dia mengajari kami memberi kata pada nyanyiannya. Seekor burung berkata, "Drink your tea." Yang lain berkata, "Who cooks for you?" Sesudah itu tidak akan lupa.
 m|Do I need binoculars to come along?|Aku perlu teropong kalau mau ikut?
 f|They lend them out. What you need is a warm hat and a good alarm clock.|Mereka meminjamkannya. Yang kamu butuhkan topi hangat dan jam beker yang bagus.
+m|I've got the hat, at least. Where do you meet?|Topinya sudah ada, setidaknya. Kumpulnya di mana?
+f|At the boat ramp, the second Sunday of every month. Nobody talks for the first ten minutes. You just stand there in the dark, and it's as if somebody were turning on one radio after another.|Di dermaga, hari Minggu kedua tiap bulan. Sepuluh menit pertama tidak ada yang bicara. Berdiri saja dalam gelap, dan rasanya seperti ada yang menyalakan radio satu demi satu.
+m|That sounds better than my alarm. And what does the club do with all those numbers?|Kedengarannya lebih enak daripada jam bekerku. Lalu angka-angka itu dipakai untuk apa?
+f|We send them to a university in New York. They collect lists from all over the country, so they can tell which kinds are disappearing. The swallows at our lake come nine days earlier than they did when the club began.|Kami kirim ke universitas di New York. Mereka mengumpulkan daftar dari seluruh negeri, jadi ketahuan jenis mana yang menghilang. Burung layang-layang di danau kami datang sembilan hari lebih awal daripada waktu klub ini berdiri.
+m|Nine days! So it isn't only a hobby.|Sembilan hari! Jadi bukan cuma hobi.
+f|It is until you've done it for a year. I'll pick you up at ten to five on the twelfth. If your light isn't on, I'm throwing stones at your window.|Awalnya hobi, sampai kamu jalani setahun. Tanggal dua belas kujemput jam lima kurang sepuluh. Kalau lampumu belum menyala, jendelamu kulempari kerikil.
 ? Why does the club meet so early?
 = The birds are singing then.
 - The lake is less crowded.
@@ -313,6 +319,12 @@ m|What happens if I go below that?|Kalau kurang dari itu bagaimana?
 f|We charge ten dollars. A lot of first-year students learn that in October. May I see some identification and a proof of your address?|Kena sepuluh dolar. Banyak mahasiswa baru mengetahuinya di bulan Oktober. Boleh lihat identitas dan bukti alamat?
 m|Here's my passport. I moved into the dormitory yesterday, so I don't have any letters with that address yet.|Ini paspor saya. Saya baru pindah ke asrama kemarin, jadi belum ada surat dengan alamat itu.
 f|The housing office can give you a letter. It takes five minutes, and they're used to it.|Kantor asrama bisa memberi surat. Lima menit saja, dan mereka sudah biasa.
+m|That's easy, then. Does the account come with a card I can use in other cities? My family lives in Oregon.|Gampang kalau begitu. Rekeningnya dapat kartu yang bisa dipakai di kota lain? Keluarga saya di Oregon.
+f|It does. It takes about a week to arrive. At our own machines it's free, but other banks will charge you two dollars each time. So take out what you need for the week, not ten dollars every evening.|Dapat. Kira-kira seminggu baru sampai. Di mesin kami gratis, tapi bank lain memotong dua dolar tiap kali. Jadi ambil sekalian untuk seminggu, jangan sepuluh dolar tiap malam.
+m|My sister could have used that advice. And how do I put money in?|Kakak saya mestinya dengar saran itu. Lalu cara setornya bagaimana?
+f|Here at the window, by mail, or through the machine. If you have a job on campus, they can send your pay straight to us. Then you'd never have to worry about the fifty dollars.|Di loket ini, lewat pos, atau lewat mesin. Kalau kamu kerja di kampus, gajinya bisa langsung dikirim ke kami. Jadi tidak perlu khawatir soal lima puluh dolar itu.
+m|I start in the library on Monday, so that would be ideal.|Senin saya mulai kerja di perpustakaan, jadi itu pas sekali.
+f|Then ask them for the pay form while you're at it. Do the letter first, though. Without it I can't open anything.|Sekalian minta formulir gajinya di sana. Tapi suratnya dulu. Tanpa itu saya tidak bisa membuka rekening.
 m|All right, I'll be back this afternoon. Are you open until five?|Baik, saya kembali sore ini. Buka sampai jam lima?
 f|Until four. But the machine outside never closes.|Sampai jam empat. Tetapi mesin di luar tidak pernah tutup.
 ? What does the man want to do?

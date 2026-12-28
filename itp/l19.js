@@ -281,6 +281,12 @@ f|There is, but the piano won't fit. The last movers took it through the window 
 m|Then we'll need four men instead of two, and it'll cost a hundred and eighty dollars. I'd also have to come and look at the window first.|Kalau begitu butuh empat orang, bukan dua, dan biayanya seratus delapan puluh dolar. Saya juga harus datang melihat jendelanya dulu.
 f|You can come tomorrow after five. Will you tune it, too? It always sounds terrible after a move.|Besok sesudah jam lima bisa. Sekalian disetem? Bunyinya selalu jelek sesudah dipindahkan.
 m|We only carry them, ma'am. But let it stand for two weeks before you call anyone. The wood has to get used to the new room.|Kami cuma mengangkut, Bu. Tetapi biarkan dua minggu dulu sebelum memanggil tukang setem. Kayunya harus terbiasa dengan ruangan baru.
+f|I didn't know that. I've always had it done the day after.|Saya baru tahu. Selama ini selalu saya setem besoknya.
+m|That's why it never lasts. And keep it away from the heater and out of the sun. Put it against an inside wall if you can.|Makanya tidak pernah tahan lama. Dan jauhkan dari pemanas dan sinar matahari. Kalau bisa taruh di dinding dalam.
+f|There's a good place next to the bookcase. How long will the whole job take?|Ada tempat bagus di sebelah rak buku. Semuanya makan waktu berapa lama?
+m|Two hours at the old place, if the wind isn't blowing, and half an hour at the new one. We'll need the street in front of the window, so you should ask the city for a sign that keeps the cars away.|Dua jam di tempat lama, kalau tidak ada angin, dan setengah jam di tempat baru. Kami perlu jalan di depan jendela itu, jadi sebaiknya Ibu minta papan larangan parkir ke pemerintah kota.
+f|By Saturday? Is there enough time?|Sebelum Sabtu? Sempat?
+m|If you call this afternoon. Ask for the traffic office, and tell them it's for a piano. They'll laugh, but they'll do it. I'll see you tomorrow at a quarter past five.|Kalau Ibu telepon sore ini. Minta bagian lalu lintas, dan bilang untuk piano. Mereka akan tertawa, tapi dikerjakan. Besok saya datang jam lima lewat seperempat.
 ? What is the woman's problem?
 = A large object must be moved.
 - Her new apartment is too small.
@@ -314,6 +320,12 @@ m|What do you mean?|Maksudnya?
 f|It asks whether the new medicine works. You wrote "2.4." That's a number, not an answer. Statistics is really about telling a story with numbers. You're a historian. You should be good at this.|Soalnya bertanya apakah obat barunya manjur. Kamu menulis "2,4". Itu angka, bukan jawaban. Statistika sebenarnya soal bercerita dengan angka. Kamu calon sejarawan. Harusnya kamu jago.
 m|Nobody ever put it that way. How often can I come?|Belum pernah ada yang menjelaskannya begitu. Seberapa sering aku boleh datang?
 f|Twice a week, and it's free. But bring your own calculator. People keep walking off with mine.|Dua kali seminggu, dan gratis. Tetapi bawa kalkulator sendiri. Punyaku terus terbawa orang.
+m|I'll put my name on mine. Can we look at chapter four now, or do I need an appointment?|Punyaku akan kuberi nama. Bisa bahas bab empat sekarang, atau harus buat janji?
+f|You're lucky, it's quiet today. What's in chapter four? Oh, averages. Here's one for you. Nine people in a room earn thirty thousand a year. Then a movie star walks in. What's the average now?|Beruntung, hari ini sepi. Bab empat tentang apa? Oh, rata-rata. Ini soal untukmu. Sembilan orang di satu ruangan berpenghasilan tiga puluh ribu setahun. Lalu masuk bintang film. Sekarang rata-ratanya berapa?
+m|A couple of million, I suppose. But that doesn't describe anybody in the room.|Dua jutaan, mungkin. Tapi itu tidak menggambarkan siapa pun di ruangan itu.
+f|Exactly! And you've just explained in one sentence why we need the median. The number in the middle doesn't care about movie stars.|Tepat! Dan barusan kamu menjelaskan dalam satu kalimat kenapa kita perlu median. Angka yang di tengah tidak peduli bintang film.
+m|Why doesn't the book say it like that?|Kenapa bukunya tidak menjelaskan begitu?
+f|Because the book was written by somebody who was never lost. Now write down what you just told me, in your own words. That's your first answer.|Karena yang menulis bukunya tidak pernah kebingungan. Sekarang tulis yang barusan kamu bilang, dengan kata-katamu sendiri. Itu jawaban pertamamu.
 ? Why did the man choose the statistics course?
 = He thought that he would not have to write.
 - He needed it for his major.

@@ -282,6 +282,14 @@ f|I know. But a lens like this isn't made anymore, and it's better than the new 
 m|How soon can you have it ready? I'm photographing my sister's graduation on the twentieth.|Kapan bisa selesai? Saya mau memotret wisuda adik saya tanggal dua puluh.
 f|That's cutting it close. Our repairman is away until the eighteenth. I'll tell you what. I'll lend you one from the shop, in case yours isn't finished.|Waktunya mepet. Tukang servis kami pergi sampai tanggal delapan belas. Begini saja. Saya pinjamkan satu dari toko, kalau-kalau punya Anda belum selesai.
 m|You would? You've just made a customer for life.|Sungguh? Anda baru saja mendapat pelanggan seumur hidup.
+f|Don't thank me until you've tried it. The one I'm lending you is older than you are. Do you know how to set the light by hand?|Jangan berterima kasih dulu sebelum mencobanya. Yang saya pinjamkan ini lebih tua darimu. Kamu bisa mengatur cahayanya dengan tangan?
+m|More or less. My grandfather taught me on a camera like that.|Kurang lebih. Kakek mengajari saya dengan kamera seperti itu.
+f|Good. Then take it out this weekend and shoot a whole roll before the big day, so there won't be any surprises. Where's the ceremony going to be?|Bagus. Akhir pekan ini bawa keluar dan habiskan satu rol sebelum hari besarnya, supaya tidak ada kejutan. Upacaranya di mana?
+m|Outdoors, on the lawn in front of the old library, at noon.|Di luar, di halaman depan perpustakaan lama, jam dua belas siang.
+f|Noon's the worst light there is. Everybody gets black holes for eyes under those square hats. After the speeches, take her under a tree, or stand her next to a white wall.|Cahaya paling jelek itu tengah hari. Di bawah topi persegi itu mata semua orang jadi lubang hitam. Sesudah pidato, ajak dia ke bawah pohon, atau berdiri dekat dinding putih.
+m|I'd never have thought of that. Should I pay you now?|Tidak terpikir oleh saya. Saya bayar sekarang?
+f|Half now and half when it's done. And next time you go to the beach, keep the camera in a plastic bag.|Separuh sekarang, separuh kalau sudah selesai. Dan lain kali ke pantai, simpan kameranya di kantong plastik.
+m|Next time I go to the beach, I'm leaving it at home.|Lain kali ke pantai, kameranya saya tinggal di rumah.
 ? What happened to the camera?
 = Sand got into it.
 - It fell into water.
@@ -314,6 +322,14 @@ m|There's an old railroad bridge near my grandparents' house. They closed it whe
 f|Now, that's a topic. Why did one bridge fail? Was it the steel, the river, or the money? You could finish that by April.|Nah, itu baru topik. Kenapa sebuah jembatan gagal? Bajanya, sungainya, atau uangnya? Itu bisa selesai bulan April.
 m|But would anybody care about one small bridge?|Tetapi apa ada yang peduli pada satu jembatan kecil?
 f|There are forty thousand of the same age in this country. If you can explain one, a lot of people will care. Start with the county records. And write me one page by Monday. One.|Ada empat puluh ribu yang seumur di negeri ini. Kalau kamu bisa menjelaskan satu, banyak yang peduli. Mulai dari arsip daerah. Dan tulis satu halaman untuk saya sebelum Senin. Satu saja.
+m|One page. Can I still use the Romans?|Satu halaman. Orang Romawinya masih boleh dipakai?
+f|In a footnote, if you must. Where are you going to look first?|Di catatan kaki, kalau terpaksa. Kamu mau cari ke mana dulu?
+m|My grandfather kept all the newspapers from that year. He says a man came every spring to hit the bridge with a hammer and listen to it, and one year he didn't come.|Kakek saya menyimpan semua koran tahun itu. Katanya tiap musim semi ada orang yang datang memukul jembatan dengan palu dan mendengarkannya, dan suatu tahun orang itu tidak datang.
+f|That's wonderful! Find out who sent him and why they stopped. I suspect you'll end up reading about money. Do you know anyone in civil engineering?|Bagus sekali! Cari tahu siapa yang mengutusnya dan kenapa berhenti. Dugaan saya, ujungnya kamu membaca soal uang. Kamu kenal orang di teknik sipil?
+m|My roommate. He can explain steel to me, but I can't always follow him.|Teman sekamar saya. Dia bisa menjelaskan soal baja, tapi saya tidak selalu paham.
+f|Then make him explain it until you can explain it to me. That's half of your second chapter.|Suruh dia menjelaskan sampai kamu bisa menjelaskannya ke saya. Itu sudah separuh bab duamu.
+m|I feel as if I could start tonight.|Rasanya saya bisa mulai malam ini.
+f|Do. But go out there with a camera before the snow comes. A bridge looks different when you've stood under it.|Mulailah. Tapi datangi dulu dengan kamera sebelum salju turun. Jembatan terlihat berbeda kalau kamu pernah berdiri di bawahnya.
 ? What is the student's problem?
 = His subject is too large.
 - He has lost his notes.

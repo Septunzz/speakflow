@@ -281,6 +281,12 @@ f|Where do you live while you're there?|Kamu tinggal di mana selama di sana?
 m|In a cabin with five other people. No television, no telephone. The first week you think you'll go crazy. After that you don't want to go home.|Di pondok dengan lima orang lain. Tidak ada televisi, tidak ada telepon. Minggu pertama rasanya mau gila. Sesudah itu tidak mau pulang.
 f|Do they need anyone else? I was going to work in my uncle's office again, but I spent all last summer looking out of the window.|Masih butuh orang? Tadinya aku mau kerja di kantor pamanku lagi, tetapi musim panas lalu aku cuma memandangi jendela.
 m|The restaurant always needs people. You'd have to apply by Friday, though.|Restorannya selalu butuh orang. Tetapi kamu harus melamar sebelum Jumat.
+f|That's the day after tomorrow! What do they ask for?|Itu lusa! Syaratnya apa saja?
+m|A letter and the name of someone you've worked for. You can carry plates, can't you?|Surat dan nama orang yang pernah mempekerjakanmu. Kamu bisa bawa piring, kan?
+f|I've never tried, except at home. But I can add up a bill faster than any machine. That's all I ever did for my uncle, apart from looking out of the window.|Belum pernah, kecuali di rumah. Tapi aku bisa menjumlah tagihan lebih cepat dari mesin mana pun. Cuma itu kerjaku di kantor paman, selain memandang ke luar jendela.
+m|Leave the window out of the letter. The pay isn't great, but the room costs almost nothing, and on your day off you can walk for hours without meeting anyone but deer.|Bagian jendelanya jangan ditulis di surat. Bayarannya tidak besar, tapi kamarnya hampir gratis, dan hari libur kamu bisa jalan berjam-jam tanpa bertemu siapa pun selain rusa.
+f|My uncle won't be pleased. But he's got a new secretary now, so he can get along without me.|Pamanku tidak akan senang. Tapi dia sudah punya sekretaris baru, jadi bisa tanpa aku.
+m|Then write it tonight, and I'll send it along with my papers in the morning. And help me with these trees, will you? Ask me one.|Kalau begitu tulis malam ini, besok pagi kukirim bersama berkasku. Dan bantu aku dengan pohon-pohon ini, ya? Coba tanya satu.
 ? What will the man do this summer?
 = Guide visitors in a park
 - Work in his uncle's office
@@ -316,6 +322,12 @@ m|My thesis is in there! It's a hundred and twenty pages.|Skripsi saya di dalam 
 f|Don't you have a copy anywhere else?|Anda tidak punya salinan di tempat lain?
 m|I was going to make one this weekend.|Rencananya akhir pekan ini.
 f|Everybody was. I can probably save it, but I can't promise. In the meantime, stop pressing that button.|Semua orang juga begitu. Mungkin bisa saya selamatkan, tetapi tidak bisa janji. Sementara itu, jangan tekan-tekan lagi tombolnya.
+m|I haven't touched it since breakfast. What are the chances, honestly?|Sejak sarapan tidak saya sentuh. Jujur saja, peluangnya berapa?
+f|For the machine, about half. For your files, much better. Tea usually stops at the keys and never reaches the part where everything's stored. When is the thesis due?|Untuk komputernya, kira-kira separuh. Untuk datamu, jauh lebih baik. Teh biasanya berhenti di tombol dan tidak sampai ke bagian penyimpanan. Tesisnya kapan dikumpulkan?
+m|In two weeks. My professor has a printed copy of the first four chapters, but the last one is only in there.|Dua minggu lagi. Profesor saya punya cetakan empat bab pertama, tapi bab terakhir cuma ada di situ.
+f|Then I'll start with the files, and I'll call you tonight, whatever happens. Write your number on this card. And here, take this. It's a memory stick, and it costs less than a cup of tea.|Kalau begitu saya mulai dari datanya, dan malam ini saya telepon, apa pun hasilnya. Tulis nomormu di kartu ini. Dan ini, ambil. Alat penyimpan kecil, harganya lebih murah dari secangkir teh.
+m|I'll never put a cup on my desk again.|Saya tidak akan pernah menaruh cangkir di meja lagi.
+f|Yes, you will. Just use one with a lid.|Pasti akan lagi. Pakai saja yang ada tutupnya.
 ? What probably caused the problem?
 = A drink was spilled.
 - The button was broken.

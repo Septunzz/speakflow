@@ -281,6 +281,12 @@ f|That's him. He's seven. He knows all the moons by name.|Itu dia. Umurnya tujuh
 m|All of them? Then I've got something better than a movie. The big telescope is on the roof. During the day we use it to look at the sun, with a special filter, and nobody ever comes. If you stay until dark, I'll turn it to Saturn myself.|Semuanya? Kalau begitu saya punya yang lebih bagus daripada film. Teleskop besarnya ada di atap. Siang hari kami pakai untuk melihat matahari, dengan saringan khusus, dan tidak pernah ada yang datang. Kalau kalian menunggu sampai gelap, saya sendiri yang mengarahkannya ke Saturnus.
 f|You'd do that? What do we owe you?|Anda mau? Berapa kami harus bayar?
 m|Nothing. Just let me watch his face.|Tidak usah. Biarkan saya melihat wajahnya saja.
+f|That's very generous. Won't you get into trouble for staying so late?|Baik sekali. Nanti Bapak tidak kena masalah karena pulang selarut itu?
+m|My boss would stay, too, if she were here. She's got a photograph of that meteorite on her desk, next to her children. It fell through the roof of a barn in 1938, and the farmer used it for years to hold the door open.|Kalau atasan saya ada, dia juga ikut. Di mejanya ada foto meteorit itu, di sebelah foto anak-anaknya. Batu itu menembus atap lumbung tahun 1938, dan petaninya memakainya bertahun-tahun untuk menahan pintu.
+f|He'll want to hear that story. What can we do until it gets dark? It's only half past two.|Dia pasti mau dengar cerita itu. Sampai gelap kami bisa apa? Baru jam setengah tiga.
+m|Start on the roof, while the sun's still high. You'll see dark spots on it, and some of them are bigger than the Earth. Then there's a room downstairs where he can find out what he'd weigh on Jupiter.|Mulai dari atap, selagi matahari masih tinggi. Akan kelihatan bintik gelap, sebagian lebih besar daripada Bumi. Lalu di bawah ada ruangan tempat dia bisa tahu beratnya di Jupiter.
+f|He'll tell you before he gets on the scale. Is it cold up there at night?|Sebelum naik timbangan pun dia sudah bisa memberi tahu. Malam di atas dingin?
+m|Very. We can't heat the dome, because warm air makes the picture shake. There are some old coats behind the door. They're all too big for him, but he won't care.|Sangat. Kubahnya tidak bisa dihangatkan, karena udara hangat membuat gambarnya bergoyang. Di balik pintu ada mantel lama. Semuanya kebesaran, tapi dia tidak akan peduli.
 ? Why can't the woman see the three o'clock show?
 = Some equipment is not working.
 - There are no more tickets.
@@ -314,6 +320,14 @@ m|Have you? What happened?|Memangnya iya? Ada apa?
 f|I took a course on the Silk Road last spring because it fit my schedule. Now I read about it for fun, at two in the morning. I've never done that with accounting.|Musim semi lalu saya ambil kuliah Jalur Sutra karena jadwalnya cocok. Sekarang saya membacanya untuk senang-senang, jam dua pagi. Dengan akuntansi tidak pernah begitu.
 m|That's a pretty good test. You're only in your second year, so you wouldn't lose much time. But let me suggest something. Keep business as a minor. Museums and foundations need people who can read an old letter and a budget.|Itu tes yang lumayan bagus. Kamu baru tingkat dua, jadi tidak banyak rugi waktu. Tetapi saya usul sesuatu. Tetap ambil bisnis sebagai minor. Museum dan yayasan butuh orang yang bisa membaca surat kuno dan anggaran.
 f|My father might even smile at that.|Ayah saya mungkin malah tersenyum.
+m|Is he very disappointed?|Beliau kecewa sekali?
+f|He runs a hardware store, and he'd always hoped that I'd take it over. Paul can't stand the place. He faints when he smells paint.|Beliau punya toko bahan bangunan, dan selalu berharap saya yang meneruskan. Paul tidak tahan di sana. Mencium cat saja dia pingsan.
+m|Then you might tell him this. Last year one of our history graduates wrote the story of a shoe factory that was about to close. The owners sold the book along with the shoes, and they're still in business.|Kalau begitu ceritakan ini. Tahun lalu lulusan sejarah kami menulis kisah pabrik sepatu yang hampir tutup. Pemiliknya menjual bukunya bersama sepatunya, dan sampai sekarang masih jalan.
+f|Really? My great-grandfather opened that store in 1911. There are boxes in the attic that nobody's ever looked at.|Oh ya? Buyut saya membuka toko itu tahun 1911. Di loteng ada kardus-kardus yang belum pernah dibuka orang.
+m|There's your first research paper. Fill in this form, have it signed by Professor Lang in history, and bring it back before the end of the month. After that you'd have to wait until the fall.|Itu makalah pertamamu. Isi formulir ini, minta tanda tangan Profesor Lang di jurusan sejarah, dan kembalikan sebelum akhir bulan. Lewat itu harus menunggu sampai musim gugur.
+f|Do I have to give up the class on taxes? It's nearly over, and I've got a good grade in it.|Kelas pajaknya harus saya tinggalkan? Sudah hampir selesai, dan nilai saya bagus.
+m|Finish it. It'll count toward the minor. And say hello to your brother, if I ever learn to tell your names apart.|Selesaikan. Itu dihitung untuk minornya. Dan salam untuk kakakmu, kalau saya sudah bisa membedakan nama kalian.
+f|It's easy. He's the one who never comes to see you.|Gampang. Dia yang tidak pernah datang menemui Bapak.
 ? What mistake does the man make?
 = He confuses the woman with someone else.
 - He forgets the time of the appointment.

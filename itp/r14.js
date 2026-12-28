@@ -4,8 +4,7 @@ r: `
 > An owl that leaves its branch at midnight makes almost no sound at all.|Burung hantu yang meninggalkan dahannya di tengah malam hampir tidak bersuara sama sekali.
 + The wings of most birds disturb the air and produce a rushing noise, but the front edge of an owl's feathers is divided like the teeth of a comb, and the surface is as soft as velvet.|Sayap kebanyakan burung mengacaukan udara dan menimbulkan desir, tetapi tepi depan bulu burung hantu terbelah seperti gigi sisir, dan permukaannya selembut beledu.
 + The air is broken into small, quiet streams.|Udaranya terpecah menjadi aliran kecil yang tenang.
-> Silence serves two purposes.|Kesunyian itu ada dua gunanya.
-+ The mouse does not hear the owl, and the owl can go on hearing the mouse.|Tikus tidak mendengar burung hantu, dan burung hantu tetap bisa mendengar tikus.
+> Silence serves two purposes: the mouse does not hear the owl, and the owl can go on hearing the mouse.|Kesunyian itu ada dua gunanya: tikus tidak mendengar burung hantu, dan burung hantu tetap bisa mendengar tikus.
 + In many species one ear is placed higher than the other, so that a sound from below reaches one of them a tiny fraction of a second earlier or more loudly.|Pada banyak spesies, satu telinga terletak lebih tinggi daripada yang lain, sehingga bunyi dari bawah mencapai salah satunya sepersekian detik lebih awal atau lebih keras.
 + From this difference the bird knows the exact spot.|Dari perbedaan ini burung itu tahu tempat persisnya.
 + In experiments, barn owls caught mice in a completely dark room.|Dalam percobaan, burung serak menangkap tikus di ruangan yang gelap total.
@@ -14,14 +13,20 @@ r: `
 + A person who tried this would cut off the flow of blood to the brain; the owl has wide spaces in the bones of its neck through which the vessels can slide.|Orang yang mencobanya akan memutus aliran darah ke otak; burung hantu punya ruang lebar di tulang lehernya tempat pembuluhnya bisa bergeser.
 > Farmers have reason to be grateful.|Petani punya alasan untuk berterima kasih.
 + One family of barn owls may eat three thousand mice and rats in a year, and in some countries nesting boxes are now set up in the fields in place of poison.|Satu keluarga burung serak bisa memakan tiga ribu tikus dalam setahun, dan di beberapa negara kotak sarang kini dipasang di ladang sebagai pengganti racun.
+> Engineers have studied the owl's wing for decades in the hope of building quieter machines.|Para insinyur mempelajari sayap burung hantu selama puluhan tahun dengan harapan membuat mesin yang lebih senyap.
++ Blades with a comblike edge have been tested on fans and wind turbines, and in some trials the noise was reduced considerably without a serious loss of power.|Bilah dengan tepi seperti sisir sudah diuji pada kipas dan turbin angin, dan dalam beberapa percobaan suaranya berkurang banyak tanpa kehilangan tenaga yang berarti.
++ The bird itself pays a price for its silence, however: the velvet surface that softens the sound also absorbs water, so that most owls hunt poorly in heavy rain and may go hungry during a long period of wet weather.|Namun, burung itu sendiri membayar harga untuk kesenyapannya: permukaan beludru yang meredam suara juga menyerap air, sehingga kebanyakan burung hantu sulit berburu saat hujan lebat dan bisa kelaparan selama cuaca basah yang panjang.
++ The fish owls of Asia and Africa, whose prey cannot hear them approach through the air, have largely lost these special feathers, an exception that strongly supports the view that silence evolved for the sake of hunting.|Burung hantu ikan di Asia dan Afrika, yang mangsanya tidak bisa mendengar mereka mendekat lewat udara, sebagian besar kehilangan bulu khusus ini, pengecualian yang sangat mendukung pandangan bahwa kesenyapan berkembang demi berburu.
 ~ branch = dahan
 ~ comb = sisir
 ~ velvet = beledu
 ~ skull = tengkorak
 ~ vessels = pembuluh
 ~ grateful = berterima kasih
+~ prey = mangsa
+~ absorbs = menyerap
 ? ide | What does the passage mainly discuss?
-@ 1,5,9
+@ 1, 4, 8
 = Features that help owls to hunt
 - Differences between owls and eagles
 - The dangers of using poison on farms
@@ -35,61 +40,61 @@ r: `
 - To compare owls with other birds of prey
 ! Tepi bulunya terbelah seperti gigi sisir.
 ? hubung | How does silent flight help an owl's hearing?
-@ 5
+@ 4
 = Its own noise does not cover other sounds.
 - It allows the owl to fly closer to the ground.
 - It makes mice run about more loudly.
 - It keeps the wind out of the owl's ears.
 ! Burung hantu tetap bisa mendengar tikusnya.
 ? rujuk | The word "them" in the phrase "one of them" in the passage refers to
-@ 6
+@ 5
 = the ears
 - the species
 - the sounds
 - the mice
 ! Bunyi mencapai salah satu telinga lebih dulu.
 ? rinci | What is unusual about the ears of many owls?
-@ 6
+@ 5
 = They are not at the same height.
 - They can be turned in any direction.
 - They are covered with thick skin.
 - They are larger than the eyes.
 ! Satu telinga lebih tinggi daripada yang lain.
 ? simpul | What did the experiments with barn owls show?
-@ 8
+@ 7
 = They can hunt by hearing alone.
 - They cannot see in a dark room.
 - They hunt better in groups.
 - They prefer mice to other food.
 ! Mereka menangkap tikus dalam gelap total.
 ? kata | The word "fixed" in the passage is closest in meaning to
-@ 9
+@ 8
 = unable to move
 - recently repaired
 - deeply hidden
 - partly closed
 ! "Fixed in the skull" berarti terpasang tetap.
 ? hubung | Why can an owl turn its head so far without harm?
-@ 11
+@ 10
 = Its blood vessels have room to move.
 - Its brain needs very little blood.
 - Its neck contains only a few bones.
 - Its head is lighter than its body.
 ! Pembuluhnya bisa bergeser di ruang lebar tulang leher.
 ? kata | The word "grateful" in the passage is closest in meaning to
-@ 12
+@ 11
 = thankful
 - careful
 - angry
 - proud
 ! "Grateful" berarti berterima kasih.
-? rinci | Why are nesting boxes placed in some fields?
-@ 13
-= To attract owls that eat mice
-- To protect mice from owls
-- To store poison safely
-- To count the birds in the area
-! Burung serak menggantikan racun tikus.
+? tujuan | Why does the author mention the fish owls of Asia and Africa?
+@ 16
+= To support a theory about why most owls are silent
+- To give an example of owls that hunt in the rain
+- To explain how engineers reduced the noise of fans
+- To show that owls are found on every continent
+! Pengecualian itu "strongly supports the view that silence evolved for the sake of hunting".
 # Sejarah Amerika | The Moving Line
 > In 1908 it took a team of skilled men more than twelve hours to build one automobile.|Pada tahun 1908 satu tim pekerja terampil butuh lebih dari dua belas jam untuk membuat satu mobil.
 + The car stood still while the workers walked around it, fetching parts and filing them until they fit.|Mobilnya diam di tempat sementara para pekerja berjalan mengelilinginya, mengambil suku cadang dan mengikirnya sampai pas.
@@ -101,19 +106,24 @@ r: `
 > In 1913 the frame of the Model T was pulled slowly across the factory floor by a rope.|Pada tahun 1913 rangka Model T ditarik perlahan melintasi lantai pabrik dengan tali.
 + Each worker stood in one place and did one job, such as tightening a certain bolt, as the car went by.|Setiap pekerja berdiri di satu tempat dan melakukan satu tugas, misalnya mengencangkan baut tertentu, saat mobilnya lewat.
 + By the following year the time had fallen to about an hour and a half, and the price fell with it, from 850 dollars to less than 300 in the 1920s.|Tahun berikutnya waktunya turun menjadi sekitar satu setengah jam, dan harganya ikut turun, dari 850 dolar menjadi kurang dari 300 pada tahun 1920-an.
-> The workers hated it.|Para pekerja membencinya.
-+ The same movement, repeated thousands of times a day, was exhausting, and in 1913 Ford had to hire fifty-two thousand men to keep fourteen thousand jobs filled.|Gerakan yang sama, diulang ribuan kali sehari, sangat melelahkan, dan pada tahun 1913 Ford harus mempekerjakan lima puluh dua ribu orang agar empat belas ribu posisi tetap terisi.
+> The workers hated it: the same movement, repeated thousands of times a day, was exhausting, and in 1913 Ford had to hire fifty-two thousand men to keep fourteen thousand jobs filled.|Para pekerja membencinya: gerakan yang sama, diulang ribuan kali sehari, sangat melelahkan, dan pada tahun 1913 Ford harus mempekerjakan lima puluh dua ribu orang agar empat belas ribu posisi tetap terisi.
 + In January 1914 he surprised the country by offering five dollars a day, twice the usual wage.|Pada Januari 1914 ia mengejutkan negeri itu dengan menawarkan lima dolar sehari, dua kali upah biasa.
 + The next morning ten thousand people were waiting at the gates.|Keesokan paginya sepuluh ribu orang menunggu di gerbang.
 > Within a few years many of the workers were driving the cars they made.|Dalam beberapa tahun banyak pekerja mengendarai mobil buatan mereka sendiri.
+> The generous wage came with conditions.|Upah yang murah hati itu disertai syarat.
++ To qualify for the full amount, workers had to satisfy investigators from the company's so-called Sociological Department, who visited their homes, asked about their savings and their drinking, and urged immigrants to attend classes in English.|Supaya berhak atas jumlah penuh, pekerja harus memuaskan pemeriksa dari bagian yang disebut Departemen Sosiologi perusahaan, yang mendatangi rumah mereka, menanyakan tabungan dan kebiasaan minum mereka, dan mendesak imigran mengikuti kelas bahasa Inggris.
++ Many accepted the intrusion as the price of a better life, but others resented it, and within a few years the department had lost most of its importance.|Banyak yang menerima campur tangan itu sebagai harga untuk hidup yang lebih baik, tetapi yang lain membencinya, dan dalam beberapa tahun bagian itu kehilangan sebagian besar perannya.
++ Ford's stubborn attachment to a single model proved equally costly: by the middle of the 1920s his rivals were offering a choice of colors, styles, and easy payments, and in 1927 the company had to close its factories for months in order to replace the car that had made it famous.|Keterikatan keras kepala Ford pada satu model terbukti sama mahalnya: pada pertengahan 1920-an para pesaingnya menawarkan pilihan warna, gaya, dan cicilan ringan, dan pada 1927 perusahaan itu harus menutup pabriknya berbulan-bulan untuk mengganti mobil yang membuatnya terkenal.
 ~ fetching = mengambil
 ~ model = model
 ~ chain = rantai
 ~ bolt = baut
 ~ exhausting = sangat melelahkan
 ~ wage = upah
+~ intrusion = campur tangan, gangguan
+~ stubborn = keras kepala
 ? ide | What is the main topic of the passage?
-@ 1,8,10
+@ 1, 8, 10
 = A new method of making cars
 - The life of farmers in America
 - The rise in the price of automobiles
@@ -127,14 +137,14 @@ r: `
 - The parts were ordered from Chicago.
 ! Mobilnya diam, pekerjanya yang berjalan.
 ? hubung | Why did Ford make only one model?
-@ 3,4
+@ 3, 4
 = To keep the price low
 - To please his engineers
 - To compete with railroads
 - To give his workers more freedom
 ! Ia ingin mobil yang terjangkau bagi petani.
 ? simpul | What did the engineers learn from the slaughterhouses?
-@ 6,7
+@ 6, 7
 = The work could be brought to the worker.
 - Meat should be sold in the factory.
 - Machines could replace all of the men.
@@ -147,41 +157,41 @@ r: `
 - painting
 - looking for
 ! "Tightening a bolt" berarti mengencangkan baut.
-? rinci | How long did it take to put together a car in 1914?
-@ 10
-= About ninety minutes
-- Less than one hour
-- More than twelve hours
-- About five hours
-! "About an hour and a half."
 ? kata | The word "exhausting" in the passage is closest in meaning to
-@ 12
+@ 11
 = very tiring
 - very noisy
 - badly paid
 - dangerous
 ! "Exhausting" berarti sangat melelahkan.
 ? simpul | Why does the author mention that fifty-two thousand men were hired in 1913?
-@ 11,12
+@ 11
 = To show that many workers soon left
 - To show that the factory was growing fast
 - To show that cars had become more popular
 - To show that the work was difficult to learn
 ! Butuh 52.000 orang untuk 14.000 posisi berarti banyak yang berhenti.
 ? hubung | What happened after the wage was raised?
-@ 13,14
+@ 12, 13
 = Many people wanted to work for Ford.
 - The price of the car went up again.
 - The factory had to close its gates.
 - Other companies stopped making cars.
 ! Sepuluh ribu orang menunggu di gerbang.
 ? rujuk | The word "they" in the phrase "the cars they made" in the passage refers to
-@ 15
+@ 14
 = the workers
 - the farmers
 - the engineers
 - the gates
 ! Pekerja mengendarai mobil buatan mereka sendiri.
+? kata | The word "resented" in the passage is closest in meaning to
+@ 17
+= were angry about
+- were proud of
+- forgot about
+- took part in
+! Dilawankan dengan "accepted the intrusion": yang lain marah karenanya.
 # Ilmu bumi | Reading the Rings
 > In 1901 an astronomer named Andrew Douglass began to look at tree stumps.|Pada tahun 1901 seorang astronom bernama Andrew Douglass mulai mengamati tunggul pohon.
 + He was interested in the Sun, whose spots increase and decrease every eleven years, and he wondered whether trees had kept a record of its effect on the weather.|Ia tertarik pada Matahari, yang bintiknya bertambah dan berkurang setiap sebelas tahun, dan bertanya-tanya apakah pohon menyimpan catatan pengaruhnya pada cuaca.
@@ -192,19 +202,24 @@ r: `
 > This gave Douglass a second idea.|Ini memberi Douglass gagasan kedua.
 + The outer rings of an old beam might match the inner rings of a living tree, and an older beam might match the first.|Lingkaran luar sebuah balok tua bisa cocok dengan lingkaran dalam pohon hidup, dan balok yang lebih tua bisa cocok dengan yang pertama.
 + Piece by piece, one could build a calendar that went back far beyond the age of any single tree.|Sepotong demi sepotong, orang bisa menyusun kalender yang mundur jauh melampaui umur satu pohon mana pun.
-> For years there was a gap in it.|Selama bertahun-tahun ada celah di dalamnya.
-+ Then, in June 1929, a burned piece of wood was dug up in Arizona that joined the two halves.|Lalu, pada Juni 1929, sepotong kayu hangus digali di Arizona dan menyambungkan kedua belahannya.
+> For years there was a gap in it; then, in June 1929, a burned piece of wood was dug up in Arizona that joined the two halves.|Selama bertahun-tahun ada celah di dalamnya; lalu, pada Juni 1929, sepotong kayu hangus digali di Arizona dan menyambungkan kedua belahannya.
 + In a single evening Douglass was able to tell the archaeologists the age of ruins at which they had been guessing for decades: Pueblo Bonito, the most famous, had been built between the years 919 and 1130.|Dalam satu malam Douglass bisa memberi tahu para arkeolog umur reruntuhan yang selama puluhan tahun hanya mereka tebak: Pueblo Bonito, yang paling terkenal, dibangun antara tahun 919 dan 1130.
 > Today the method reaches back more than twelve thousand years.|Sekarang metode ini menjangkau lebih dari dua belas ribu tahun ke belakang.
 + It is used to date paintings on wood, to study droughts, and even to catch the thieves of valuable trees.|Metode ini dipakai untuk menentukan umur lukisan di atas kayu, mempelajari kekeringan, dan bahkan menangkap pencuri pohon berharga.
+> The same rings have recently acquired an unexpected second use.|Lingkaran yang sama belakangan ini mendapat kegunaan kedua yang tidak terduga.
++ In 2012 a Japanese physicist, Fusa Miyake, reported that the amount of radioactive carbon in ancient cedars had jumped abruptly between the years 774 and 775, evidently because an extraordinary burst of particles, probably from the Sun, had struck the atmosphere.|Pada 2012 seorang fisikawan Jepang, Fusa Miyake, melaporkan bahwa jumlah karbon radioaktif di pohon aras kuno melonjak mendadak antara tahun 774 dan 775, rupanya karena semburan partikel yang luar biasa, mungkin dari Matahari, menghantam atmosfer.
++ Since such a signal is present in every tree that was alive at the time, wherever it grew, it serves as a kind of stamp: a beam that contains it can be dated to the exact year even if its pattern of rings matches no known calendar.|Karena tanda seperti itu ada di setiap pohon yang hidup pada masa itu, di mana pun tumbuhnya, tanda itu berguna seperti cap: balok yang memuatnya bisa ditentukan tahunnya dengan tepat walaupun pola lingkarannya tidak cocok dengan kalender mana pun yang dikenal.
++ With the help of a similar event in 993, archaeologists were able to show in 2021 that Vikings had been cutting wood in Newfoundland in the year 1021, the earliest certain date for Europeans in America.|Dengan bantuan peristiwa serupa pada tahun 993, para arkeolog bisa menunjukkan pada 2021 bahwa bangsa Viking menebang kayu di Newfoundland pada tahun 1021, tanggal pasti paling awal untuk orang Eropa di Amerika.
 ~ stumps = tunggul pohon
 ~ spots = bintik
 ~ beam = balok
 ~ gap = celah
 ~ ruins = reruntuhan
 ~ droughts = kekeringan
+~ abruptly = mendadak
+~ evidently = rupanya
 ? ide | What is the main topic of the passage?
-@ 3,9,13
+@ 3, 9, 12
 = Using tree rings to measure time
 - Protecting old trees from thieves
 - Studying the spots on the Sun
@@ -239,40 +254,40 @@ r: `
 - They grow at the same height.
 ! Semuanya mengalami cuaca yang sama.
 ? rujuk | The word "it" in the phrase "a gap in it" in the passage refers to
-@ 9,10
+@ 9, 10
 = the calendar
 - a living tree
 - the old beam
 - the region
 ! Celahnya ada pada kalender yang disusun.
 ? rinci | Why was the piece of wood found in 1929 important?
-@ 11
+@ 10
 = It connected two parts of the record.
 - It was the oldest wood ever found.
 - It proved that the ruins had burned.
 - It came from a tree that was still alive.
 ! Kayu itu menyambungkan kedua belahan kalender.
-? simpul | What can be inferred about archaeologists before 1929?
-@ 12
-= They did not know exactly how old the ruins were.
-- They had asked Douglass to stop his research.
-- They believed that the ruins were built of stone.
-- They had never visited Pueblo Bonito.
-! Selama puluhan tahun mereka hanya menebak.
 ? kecuali | All of the following are mentioned as modern uses of the method EXCEPT
-@ 14
+@ 13
 = predicting earthquakes
 - learning about dry periods
 - finding the age of paintings
 - helping to solve crimes
 ! Ramalan gempa tidak disebut.
 ? kata | The word "valuable" in the passage is closest in meaning to
-@ 14
+@ 13
 = worth a lot of money
 - very tall
 - hard to cut
 - growing wild
 ! "Valuable" berarti berharga mahal.
+? hubung | Why is the signal reported by Miyake useful for dating wood?
+@ 16
+= It is found in trees all over the world.
+- It is found only in Japanese cedars.
+- It makes the rings of a tree much wider.
+- It returns regularly every eleven years.
+! Tandanya "is present in every tree that was alive at the time, wherever it grew".
 # Seni | Houses That Lie Down
 > Around 1900 most well-to-do American families lived in tall, narrow houses divided into many small rooms, with a roof full of points and towers.|Sekitar tahun 1900 kebanyakan keluarga Amerika yang berada tinggal di rumah tinggi sempit yang terbagi menjadi banyak kamar kecil, dengan atap penuh ujung runcing dan menara.
 + The young architect Frank Lloyd Wright thought them ridiculous on the wide, flat land around Chicago.|Arsitek muda Frank Lloyd Wright menganggapnya konyol di tanah lebar dan datar di sekitar Chicago.
@@ -284,17 +299,22 @@ r: `
 + He designed the carpets, the lamps, and the chairs as well, and it is said that when he visited clients he moved the furniture back to where he had put it.|Ia juga merancang karpet, lampu, dan kursinya, dan konon saat mengunjungi kliennya ia mengembalikan perabot ke tempat yang ditentukannya.
 + His chairs were handsome rather than comfortable; he admitted that he had been black and blue from sitting on them.|Kursinya lebih indah daripada nyaman; ia mengaku badannya memar-memar karena mendudukinya.
 > The best known of these buildings, the Robie House in Chicago, was finished in 1910.|Yang paling terkenal dari bangunan ini, Robie House di Chicago, selesai pada tahun 1910.
-+ Twice it was nearly torn down.|Dua kali bangunan itu hampir dirobohkan.
-+ On the second occasion, in 1957, Wright, then almost ninety, came to defend it himself.|Pada kali kedua, tahun 1957, Wright, yang saat itu hampir sembilan puluh tahun, datang sendiri untuk membelanya.
++ Twice it was nearly torn down; on the second occasion, in 1957, Wright, then almost ninety, came to defend it himself.|Dua kali bangunan itu hampir dirobohkan; pada kali kedua, tahun 1957, Wright, yang saat itu hampir sembilan puluh tahun, datang sendiri untuk membelanya.
 + Today it belongs to the world's cultural heritage, and the open plan has become so common that few people wonder who thought of it.|Sekarang bangunan itu termasuk warisan budaya dunia, dan denah terbuka sudah begitu umum sehingga sedikit orang yang bertanya siapa penggagasnya.
+> Wright's principles were more admired than imitated by his wealthy neighbors, but they traveled far.|Prinsip Wright lebih banyak dikagumi daripada ditiru oleh para tetangganya yang kaya, tetapi menyebar jauh.
++ A luxurious collection of his drawings, published in Berlin in 1910 and 1911, was studied eagerly by young European architects, several of whom later became leaders of the modern movement, and during long stays in Tokyo he both influenced Japanese builders and deepened a debt to their traditional houses that he was slow to acknowledge.|Kumpulan mewah gambarnya, yang terbit di Berlin pada 1910 dan 1911, dipelajari dengan penuh minat oleh arsitek muda Eropa, yang beberapa di antaranya kemudian memimpin gerakan modern, dan selama tinggal lama di Tokyo ia memengaruhi para pembangun Jepang sekaligus makin berutang pada rumah tradisional mereka, utang yang lambat ia akui.
++ The houses themselves have proved demanding possessions.|Rumah-rumah itu sendiri ternyata harta yang merepotkan.
++ Their wide roofs tend to sag and leak, and owners have been known to spend more on repairs than the building originally cost, a fact that the architect met with characteristic confidence: a client who complained that water was dripping on his head is said to have been advised to move his chair.|Atapnya yang lebar cenderung melendut dan bocor, dan pemiliknya kadang mengeluarkan biaya perbaikan lebih besar daripada harga awal bangunannya, kenyataan yang dihadapi sang arsitek dengan percaya diri yang khas: seorang klien yang mengeluh air menetes di kepalanya konon disarankan memindahkan kursinya.
 ~ prairie = padang rumput
 ~ accentuate = menonjolkan
 ~ mortar = adukan semen
 ~ clients = klien
 ~ torn = dirobohkan
 ~ heritage = warisan
+~ eagerly = dengan penuh minat
+~ acknowledge = mengakui
 ? ide | What does the passage mainly discuss?
-@ 2,4,6
+@ 2, 4, 6
 = A new style of house and its architect
 - The furniture of American families
 - The growth of the city of Chicago
@@ -315,7 +335,7 @@ r: `
 - describe
 ! "Accentuate" berarti menonjolkan.
 ? simpul | Why does the author say that the houses "seem to lie down"?
-@ 4,5
+@ 4, 5
 = They are low and wide.
 - They have been damaged.
 - They are partly underground.
@@ -329,7 +349,7 @@ r: `
 - the lines
 ! Adukan berada di antara batu bata.
 ? simpul | What did Wright mean when he said that he "broke the box"?
-@ 6,7
+@ 6, 7
 = He removed the walls between some rooms.
 - He threw away his first drawings.
 - He used round forms instead of square ones.
@@ -349,20 +369,20 @@ r: `
 - They were his best work.
 - They cost more than the house.
 ! Badannya memar karena mendudukinya.
-? hubung | Why did Wright come to the Robie House in 1957?
-@ 11,12
-= To prevent its destruction
-- To live there with his family
-- To finish the last of its rooms
-- To celebrate his ninetieth birthday
-! Rumah itu hampir dirobohkan, dan ia datang membelanya.
 ? kata | The word "common" in the passage is closest in meaning to
-@ 13
+@ 12
 = widespread
 - cheap
 - simple
 - old
 ! "Common" berarti umum, banyak dipakai.
+? simpul | What can be inferred about the houses that Wright built?
+@ 15, 16
+= They are expensive to maintain.
+- They are too small for modern families.
+- They were copied from houses in Europe.
+- They were seldom admired by architects.
+! Atapnya melendut dan bocor, dan biaya perbaikannya bisa melebihi harga awal rumahnya.
 # Teknologi | The Cold Kitchen
 > Until about 1920 an American kitchen was kept cool by a man with a horse.|Sampai sekitar tahun 1920 dapur Amerika dijaga tetap dingin oleh seorang lelaki dengan kudanya.
 + Several times a week he carried a heavy block of ice into the house and put it in a wooden cupboard, the icebox, while children gathered around his wagon to beg for chips.|Beberapa kali seminggu ia membawa balok es berat ke dalam rumah dan menaruhnya di lemari kayu, kotak es, sementara anak-anak berkumpul di sekitar gerobaknya meminta serpihan.
@@ -375,35 +395,33 @@ r: `
 > The first machines for the home, sold in the 1910s, cost more than a car, and the gases they used were poisonous.|Mesin pertama untuk rumah, yang dijual pada tahun 1910-an, lebih mahal daripada mobil, dan gas yang dipakainya beracun.
 + Families sometimes left theirs outside on the porch.|Keluarga-keluarga kadang menaruhnya di teras.
 + A safe gas was found in 1928, prices fell, and by 1944 eighty-five percent of American homes owned one.|Gas yang aman ditemukan pada tahun 1928, harga turun, dan menjelang 1944 delapan puluh lima persen rumah di Amerika memilikinya.
-> The safe gas later proved to have a danger of its own.|Gas yang aman itu belakangan terbukti punya bahayanya sendiri.
-+ In the 1970s scientists discovered that, high in the atmosphere, it destroys the ozone that protects us from the Sun, and since 1987 nations have agreed to give it up.|Pada tahun 1970-an ilmuwan menemukan bahwa, jauh di atas atmosfer, gas itu merusak ozon yang melindungi kita dari Matahari, dan sejak 1987 negara-negara sepakat meninggalkannya.
+> The safe gas later proved to have a danger of its own: in the 1970s scientists discovered that, high in the atmosphere, it destroys the ozone that protects us from the Sun, and since 1987 nations have agreed to give it up.|Gas yang aman itu belakangan terbukti punya bahayanya sendiri: pada tahun 1970-an ilmuwan menemukan bahwa, jauh di atas atmosfer, gas itu merusak ozon yang melindungi kita dari Matahari, dan sejak 1987 negara-negara sepakat meninggalkannya.
+> The cold has changed not only what people eat but also where and how they live.|Pendinginan mengubah bukan hanya apa yang dimakan orang, tetapi juga di mana dan bagaimana mereka hidup.
++ Meat, milk, and vegetables can be produced wherever conditions are most favorable and consumed thousands of kilometers away, cities can grow far beyond the reach of local farms, and vaccines that would spoil within hours can be delivered to remote villages, provided that the chain of refrigeration is never broken.|Daging, susu, dan sayur bisa dihasilkan di tempat yang keadaannya paling cocok dan dimakan ribuan kilometer jauhnya, kota bisa tumbuh jauh melebihi jangkauan ladang setempat, dan vaksin yang akan rusak dalam beberapa jam bisa dikirim ke desa terpencil, asalkan rantai pendinginannya tidak pernah putus.
++ The benefits, however, are unevenly distributed.|Namun, manfaatnya tidak terbagi rata.
++ In parts of Africa and South Asia as much as a third of the harvest decays before it reaches a customer, while in richer countries, where almost every household owns a refrigerator, a comparable share is thrown away after purchase, often because it has been forgotten at the back of a shelf.|Di beberapa bagian Afrika dan Asia Selatan sampai sepertiga hasil panen membusuk sebelum sampai ke pembeli, sedangkan di negara yang lebih kaya, tempat hampir setiap rumah punya kulkas, bagian yang sebanding dibuang sesudah dibeli, sering karena terlupakan di belakang rak.
 ~ cupboard = lemari
 ~ sweat = keringat
 ~ evaporates = menguap
 ~ voyage = pelayaran
 ~ poisonous = beracun
 ~ porch = teras
+~ provided that = asalkan
+~ unevenly = tidak merata
 ? ide | What is the main topic of the passage?
-@ 3,7,11
+@ 3, 7, 11
 = The history of artificial cooling
 - The sale of ice to children
 - The transport of meat by sea
 - The protection of the ozone layer
 ! Bacaan membahas sejarah mesin pendingin.
 ? rinci | How was food kept cool in most homes before 1920?
-@ 1,2
+@ 1, 2
 = Ice was delivered to the house.
 - Food was placed outside at night.
 - A pump brought cold water inside.
 - Meat was stored in a nearby factory.
 ! Tukang es mengantar balok es beberapa kali seminggu.
-? tujuan | Why does the author mention sweat?
-@ 4
-= To give a familiar example of cooling
-- To describe the hard work of the iceman
-- To explain why kitchens were so hot
-- To show the effect of poisonous gases
-! Keringat yang menguap mendinginkan kulit, sama seperti cairan di kulkas.
 ? rinci | What happens to the liquid inside the box of a refrigerator?
 @ 5
 = It becomes a gas.
@@ -419,28 +437,28 @@ r: `
 - storm
 ! "Voyage" berarti pelayaran.
 ? simpul | What did the ship of 1882 prove?
-@ 7,8
+@ 7, 8
 = Meat could be sold very far from where it was produced.
 - Sailing ships were faster than people had thought.
 - Lamb from New Zealand tasted better than English lamb.
 - Large machines could not be used at sea.
 ! Setelah 98 hari dagingnya masih bagus.
 ? rujuk | The word "theirs" in the passage refers to
-@ 9,10
+@ 9, 10
 = their refrigerators
 - their cars
 - their gases
 - their families
 ! Yang ditaruh di teras adalah kulkas mereka.
 ? hubung | Why did some families keep the machine on the porch?
-@ 9,10
+@ 9, 10
 = They were afraid of the gas.
 - It was too large for the kitchen.
 - It was cooler outside the house.
 - They wanted their neighbors to see it.
 ! Gas yang dipakai beracun.
 ? hubung | Why was the gas found in 1928 given up later?
-@ 12,13
+@ 12
 = It harms the atmosphere.
 - It can catch fire easily.
 - It became too expensive.
@@ -453,5 +471,12 @@ r: `
 - was tested
 - refused
 ! "Proved to have" berarti ternyata punya.
+? letak | Where in the passage does the author mention a medical benefit of refrigeration?
+@ 14
+= 14
+- 4
+- 8
+- 11
+! "Vaccines that would spoil within hours can be delivered to remote villages": manfaat di bidang kesehatan.
 `
 });

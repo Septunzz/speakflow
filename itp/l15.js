@@ -281,6 +281,12 @@ m|That sounds like the bread in our cafeteria.|Kedengarannya seperti roti di kan
 f|Very funny. What I liked best were the letters. One is from a boy who complains that his father went to the city without him. He says he won't eat until his father takes him along.|Lucu sekali. Yang paling kusuka surat-suratnya. Ada satu dari anak yang mengeluh ayahnya pergi ke kota tanpa dia. Katanya dia tidak mau makan sampai ayahnya mengajaknya.
 m|Some things never change. Mind if I come in with you?|Ada hal yang tidak pernah berubah. Boleh aku ikut masuk?
 f|Come on, then. It's half past eleven. We have to hurry.|Ayo. Sudah setengah dua belas. Kita harus cepat.
+m|What exactly do you have to write about?|Kamu harus menulis tentang apa tepatnya?
+f|One object, any one we like. Five pages on who made it, who used it, and how it got here. Everybody's going to choose the gold mask, so I'm taking a wooden comb. Two of its teeth are missing.|Satu benda, bebas. Lima halaman tentang siapa pembuatnya, siapa pemakainya, dan bagaimana sampai ke sini. Semua orang pasti memilih topeng emas, jadi aku pilih sisir kayu. Dua giginya hilang.
+m|Five pages on a comb? What is there to say?|Lima halaman tentang sisir? Apa yang bisa dibahas?
+f|More than you'd think. The wood came from Lebanon, hundreds of miles away. So somebody paid a lot for it, and somebody was careless with it. And it was found in a child's grave.|Lebih banyak dari dugaanmu. Kayunya dari Lebanon, ratusan mil jauhnya. Jadi ada yang membayar mahal, dan ada yang ceroboh. Dan sisir itu ditemukan di makam anak-anak.
+m|Now I want to see the comb, too. Do they let you take pictures?|Sekarang aku jadi ingin lihat sisirnya. Boleh memotret?
+f|Not with a flash. I made a drawing last time, over somebody's shoulder. Hurry up, the line's already at the door.|Tidak boleh pakai lampu kilat. Kemarin aku menggambarnya dari balik bahu orang. Cepat, antreannya sudah sampai pintu.
 ? Why has the woman come back to the museum?
 = She could not see the exhibit well before.
 - She left her history notes there on Saturday.
@@ -313,6 +319,12 @@ m|That's me, I'm afraid. I'm in a play, and I can only learn my lines when I'm m
 f|I see. Well, quiet hours start at ten, and I've got a class at eight. Couldn't you be a barefoot actor?|Begitu. Jam tenang mulai pukul sepuluh, dan aku ada kelas jam delapan. Tidak bisa jadi aktor tanpa alas kaki?
 m|Of course. I'm really sorry. The play opens next Friday, so after that you won't hear a thing. Let me give you two tickets.|Tentu. Aku benar-benar minta maaf. Pentasnya mulai Jumat depan, jadi sesudah itu kamu tidak akan dengar apa-apa. Kuberi dua tiket.
 f|That's nice of you. At least I'll finally find out what the horse was saying.|Baik sekali. Setidaknya akhirnya aku tahu si kuda bicara apa.
+m|There's no horse, unfortunately. It's a play about a general who's afraid of thunder. I've got eleven pages of talking to myself.|Sayangnya tidak ada kudanya. Ini drama tentang jenderal yang takut guntur. Aku punya sebelas halaman bicara sendiri.
+f|Eleven pages! How do you remember it all?|Sebelas halaman! Bagaimana kamu mengingat semuanya?
+m|I tie each part to a place in the room. The battle is at the window, and the letter to his wife is by the sink. If I stand still, I can't get past the first page.|Tiap bagian kukaitkan dengan satu tempat di kamar. Pertempurannya di jendela, dan surat untuk istrinya di dekat wastafel. Kalau diam, halaman pertama saja tidak lewat.
+f|My sister does that with chemistry. Have you tried the laundry room? It's empty after nine, and the floor is concrete. You could march around in there all night.|Adikku begitu juga untuk kimia. Sudah coba ruang cuci? Sesudah jam sembilan kosong, dan lantainya beton. Kamu bisa berbaris semalaman di sana.
+m|That's a great idea. The dryers might even do for the thunder.|Ide bagus. Mesin pengeringnya malah bisa jadi gunturnya.
+f|There you are. And if you need somebody to hold the script, knock on 204. Before ten, please.|Nah, kan. Dan kalau perlu orang untuk memegang naskahnya, ketuk 204. Sebelum jam sepuluh, ya.
 ? What is the woman complaining about?
 = The sound of footsteps
 - Loud music at night

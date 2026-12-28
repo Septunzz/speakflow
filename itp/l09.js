@@ -281,6 +281,12 @@ f|That's a deal. I'm here every weekend. What about tools?|Setuju. Aku di sini t
 m|There's a shed with everything you need. The only rule is no chemicals, because some of the vegetables go to a kitchen that feeds homeless people.|Ada gudang yang isinya lengkap. Aturannya cuma satu, tidak boleh bahan kimia, karena sebagian sayurnya diberikan ke dapur yang memberi makan tunawisma.
 f|What a good idea. I'll bring some bean seeds tomorrow. My father sends me more than I can count.|Bagus sekali. Besok kubawa benih kacang. Ayahku mengirimiku banyak sekali.
 m|Great. But come early. By noon it's too hot to dig.|Bagus. Tetapi datanglah pagi-pagi. Siang sudah terlalu panas untuk mencangkul.
+f|I'll be there at seven. On the farm that was late. What else are you growing?|Jam tujuh aku sudah di sana. Di pertanian itu sudah siang. Kamu tanam apa lagi?
+m|Peppers and onions so far. I tried lettuce last month, but the rabbits had it for breakfast. The man next to me has put up a little fence, and now they come to me instead.|Sejauh ini paprika dan bawang. Bulan lalu aku coba selada, tapi habis jadi sarapan kelinci. Tetangga petakku pasang pagar kecil, dan sekarang mereka pindah ke petakku.
+f|My father hangs up old spoons on a string. The noise keeps them away, and it doesn't cost anything.|Ayahku menggantung sendok bekas di tali. Bunyinya mengusir mereka, dan tidak keluar biaya.
+m|Spoons! I never would have thought of that. The cafeteria throws away a box of them every term.|Sendok! Tidak pernah terpikir. Kantin membuang satu kotak tiap semester.
+f|Then ask them for some. And we should plant the beans next to the corn, if there is any. They climb up it, so you don't need sticks.|Minta saja. Dan kacangnya sebaiknya ditanam di samping jagung, kalau ada. Dia merambat di situ, jadi tidak perlu tongkat.
+m|There isn't, but there could be. I can see I've made a good bargain.|Belum ada, tapi bisa ada. Kelihatannya aku untung besar.
 ? What are the speakers mainly discussing?
 = Growing vegetables at the university
 - Working in a kitchen for poor people
@@ -315,6 +321,10 @@ m|I start work at nine. How long would it take?|Saya mulai kerja jam sembilan. K
 f|About an hour. You'd better tell your boss you'll be late. We can do the cleaning at the same time, so you won't have to come again on Thursday.|Sekitar satu jam. Sebaiknya beri tahu atasan Anda bahwa Anda akan terlambat. Pembersihannya bisa sekalian, jadi Anda tidak perlu datang lagi hari Kamis.
 m|That would be great. And what can I eat until then?|Bagus sekali. Lalu saya boleh makan apa sampai besok?
 f|Soft things, and chew on the other side.|Yang lembut, dan kunyah di sisi yang lain.
+m|All right. Is there anything I can do about the sharp edge? I keep biting myself.|Baik. Ada yang bisa saya lakukan dengan tepi yang tajam itu? Lidah saya kena terus.
+f|You can buy a kind of soft wax at any drugstore. Press a small piece over the tooth, and take it out before you brush. It won't look pretty, but it helps.|Di apotek ada semacam lilin lunak. Tempelkan sedikit di giginya, dan lepaskan sebelum sikat gigi. Tidak bagus dilihat, tapi menolong.
+m|I'll do that on my way home. And will my insurance pay for this?|Nanti saya beli waktu pulang. Lalu asuransi saya menanggung ini?
+f|It usually pays for most of it. Bring your card, and come ten minutes early, because there's a new form to fill in. If the tooth starts to hurt badly during the night, call this number. Dr. Wong lives upstairs, and she'd rather be woken up than see you in the hospital.|Biasanya sebagian besar ditanggung. Bawa kartunya, dan datang sepuluh menit lebih awal, karena ada formulir baru. Kalau malam sakit sekali, telepon nomor ini. Dr. Wong tinggal di atas, dan beliau lebih suka dibangunkan daripada melihat Anda di rumah sakit.
 ? Why does the man call the office?
 = He has damaged a tooth.
 - He wants to cancel a cleaning.

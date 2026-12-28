@@ -282,6 +282,14 @@ f|Ten minutes on the bed, and then you rest for fifteen. Your body replaces the 
 m|There goes my excuse for losing. Who gets the blood?|Hilang sudah alasan kalahku. Darahnya untuk siapa?
 f|Today the hospital needs it for a little girl who's having heart surgery. One bag can help three people, you know.|Hari ini rumah sakit butuh untuk gadis kecil yang operasi jantung. Satu kantong bisa menolong tiga orang, lho.
 m|All right. Where's that sandwich?|Baiklah. Mana roti lapisnya?
+f|On the blue table. The turkey's better than the cheese.|Di meja biru. Yang kalkun lebih enak daripada keju.
+m|Before I go, can I ask you one more thing? I had a cold two weeks ago. Does that matter?|Sebelum ke sana, boleh tanya satu lagi? Dua minggu lalu saya pilek. Masalah?
+f|Not if you've been well for a week. Write it down on the form, and also any medicine you've taken this month. We'd rather know too much than too little.|Tidak, kalau sudah sehat seminggu. Tulis di formulir, juga obat yang kamu minum bulan ini. Lebih baik kami tahu terlalu banyak daripada terlalu sedikit.
+m|All right. And what do you do so that people don't look at the needle?|Baik. Supaya orang tidak melihat jarumnya, biasanya bagaimana?
+f|We talk to them. Ask for Maria. She'll want to know everything about your mother, your classes, and your girlfriend, and by the time you've answered, it's over. I've seen football players come out laughing.|Kami ajak bicara. Minta Maria. Dia akan tanya semuanya soal ibumu, kuliahmu, dan pacarmu, dan begitu selesai menjawab, sudah beres. Saya pernah lihat pemain futbol keluar sambil tertawa.
+m|I don't have a girlfriend.|Saya tidak punya pacar.
+f|Don't tell Maria that, or you'll be here all day. She's got two nieces.|Jangan bilang ke Maria, nanti kamu seharian di sini. Keponakannya dua.
+m|Thanks for the warning. See you in half an hour.|Terima kasih peringatannya. Sampai setengah jam lagi.
 ? How does the man feel at the beginning of the conversation?
 = Nervous
 - Angry
@@ -315,6 +323,12 @@ f|I'll remember that. I'm studying Portuguese, and I understand everything when 
 m|Then don't start with the dialogues. We have a set of songs from Brazil. Listen without the words first, then with the words, and then sing along. The booths are soundproof.|Kalau begitu jangan mulai dari dialog. Kami punya kumpulan lagu dari Brasil. Dengarkan dulu tanpa liriknya, lalu dengan lirik, lalu ikut bernyanyi. Biliknya kedap suara.
 f|Lucky for everybody else. Can I take the songs home?|Untung bagi yang lain. Lagunya boleh dibawa pulang?
 m|For one night. Just leave me your student card.|Semalam saja. Tinggalkan kartu mahasiswanya.
+f|Here it is. Can I ask you something? How long did it take you to understand people when they talk fast?|Ini. Boleh tanya? Berapa lama sampai kamu mengerti orang yang bicara cepat?
+m|I learned Japanese, and it took me a year. For months I tried to catch every word, and I always lost the end of the sentence. Then my teacher told me to stop doing that and to listen for the words they say loudest. Those are the ones that matter.|Aku belajar bahasa Jepang, dan perlu setahun. Berbulan-bulan aku mencoba menangkap semua kata, dan akhir kalimatnya selalu hilang. Lalu guruku menyuruh berhenti begitu dan mendengarkan kata yang diucapkan paling keras. Itu yang penting.
+f|Nobody's ever told me that. I'll try it with the songs. Is there anyone around here I could talk to in Portuguese?|Belum pernah ada yang bilang begitu. Akan kucoba dengan lagunya. Ada orang di sini yang bisa kuajak bicara bahasa Portugis?
+m|There's a table in the cafeteria on Wednesdays at noon, with a little green flag on it. Two students from Lisbon and a cook from Brazil. The rule is no English until the dessert.|Tiap Rabu siang ada meja di kantin dengan bendera hijau kecil. Dua mahasiswa dari Lisbon dan juru masak dari Brasil. Aturannya tidak boleh bahasa Inggris sampai makanan penutup.
+f|I'd be silent through the whole meal.|Aku pasti diam sepanjang makan.
+m|Everyone is, the first time. Take a photograph with you. It's easier to talk about something you can point at.|Semua begitu waktu pertama. Bawa foto. Lebih gampang bicara tentang sesuatu yang bisa ditunjuk.
 ? What was wrong with the woman's machine?
 = It had not been connected correctly.
 - It had been broken by another student.
@@ -337,7 +351,7 @@ m|For one night. Just leave me your student card.|Semalam saja. Tinggalkan kartu
 = Learning with music
 - Taking a trip to Brazil
 - Changing to an easier course
-- Speaking with other students
+- Writing down every word
 ! Lagu-lagu Brasil: dengar, baca liriknya, lalu bernyanyi.
 `,
 c: `

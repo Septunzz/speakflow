@@ -163,8 +163,8 @@ const createLearn = (ctx) => {
     if (!r || (learn().simAt && learn().simAt.id === ITP.idOf(skill, n))) return startPack(skill, n);
     withPack(skill, n, (test) => {
       const s = L.itpScore(r.last, skill), all = L.packReview(learn(), test), bad = all.filter((x) => !x.ok).length;
-      const sure = bad === r.of - r.last; // hasil yang sangat lama tidak menyimpan jawaban tiap soal
-      sheet(`<h2>${packName(skill, n)}</h2><p>Terakhir <b>${r.last} dari ${r.of}</b> benar, perkiraan skor ${s.low} sampai ${s.high}.${r.n > 1 ? ` Sudah ${r.n} kali dikerjakan, terbaik ${r.best}.` : ""}</p>`, [
+      const same = L.packSame(learn(), test), sure = same && bad === r.of - r.last; // hasil yang sangat lama tidak menyimpan jawaban tiap soal
+      sheet(`<h2>${packName(skill, n)}</h2><p>Terakhir <b>${r.last} dari ${r.of}</b> benar, perkiraan skor ${s.low} sampai ${s.high}.${r.n > 1 ? ` Sudah ${r.n} kali dikerjakan, terbaik ${r.best}.` : ""}</p>${same ? "" : "<p>Soal paket ini sudah diperbarui sejak kamu mengerjakannya, jadi pembahasan yang lama tidak bisa dibuka lagi.</p>"}`, [
         ...(sure ? [["Lihat pembahasan", "btn-primary", () => exam.review({ test, all })]] : []),
         ...(sure && bad ? [[`Latih ${bad} soal yang salah`, "btn-ghost", () => againPack(skill, n)]] : []),
         ["Kerjakan ulang", "btn-ghost", () => startPack(skill, n)]
@@ -431,6 +431,7 @@ const createLearn = (ctx) => {
     ["Kata ganti", 'The word "they" refers to ...', "Lihat kalimat sebelumnya. Cari benda yang jumlahnya cocok: <i>it</i> untuk satu, <i>they</i> untuk banyak."],
     ["Simpulan", "What can be inferred about ...?", "Jawabannya tidak tertulis langsung, tetapi pasti benar kalau bacaannya benar. Jangan memakai pengetahuan dari luar bacaan."],
     ["Tujuan penulis", "Why does the author mention ...?", "Tanyakan: kalimat itu dipakai untuk apa? Memberi contoh, membandingkan, atau membuktikan?"],
+    ["Letak informasi", "Where in the passage does the author ...?", "Pilihannya nomor baris. Cari kata kuncinya dengan membaca cepat, lalu cocokkan nomor barisnya."],
     ["Sebab dan hubungan", "Why did ...?", "Cari penandanya: <i>because</i>, <i>since</i>, <i>so</i>, <i>therefore</i>, <i>however</i>. Sebab dan akibatnya biasanya ada di kalimat yang sama atau berdekatan."]
   ];
   function renderReading() {

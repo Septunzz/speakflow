@@ -281,6 +281,12 @@ m|Isn't it expensive?|Tidak mahal?
 f|That's the surprising thing. I pay the same tuition as here, and rent is lower. The airplane ticket is the only extra cost, and my grandparents are giving me that.|Itu yang mengejutkan. Uang kuliahnya sama dengan di sini, dan sewanya lebih murah. Biaya tambahannya cuma tiket pesawat, dan itu diberi kakek nenekku.
 m|Maybe I should go, too. Is it too late?|Mungkin aku juga harus ikut. Sudah terlambat?
 f|For Spain, yes. But they still have places in Chile. Talk to Mrs. Ruiz in the international office before Friday.|Untuk Spanyol, ya. Tetapi masih ada tempat untuk Chile. Bicaralah dengan Bu Ruiz di kantor internasional sebelum Jumat.
+m|I'll go and see her today. What are you going to study over there?|Hari ini kutemui. Di sana kamu akan belajar apa?
+f|Three classes in the mornings, all in Spanish: art history, a literature course, and one on the geography of the south. The afternoons are free, because everything closes and the whole town takes a nap.|Tiga kelas pagi, semuanya berbahasa Spanyol: sejarah seni, sastra, dan satu tentang geografi wilayah selatan. Sorenya bebas, karena semua tutup dan sekota tidur siang.
+m|I'm good at naps. Aren't you worried about the first few weeks?|Aku jago tidur siang. Kamu tidak khawatir dengan minggu-minggu pertama?
+f|Of course. My teacher says you're tired all the time at first, just from listening. Then one day somebody tells a joke, and you laugh before you've translated it.|Tentu. Kata guruku, awalnya capek terus, cuma karena mendengarkan. Lalu suatu hari ada yang melucu, dan kamu tertawa sebelum menerjemahkannya.
+m|What are you taking for the family?|Kamu bawa apa untuk keluarganya?
+f|Maple syrup and a book of pictures of our town in the snow. The children have never seen any. And cards. The grandmother likes to play, and I'm told she cheats.|Sirup maple dan buku foto kota kita waktu bersalju. Anak-anaknya belum pernah lihat salju. Dan kartu. Neneknya suka main, dan katanya curang.
 ? Why isn't the woman staying in Spain for a year?
 = It would delay her graduation.
 - It would cost her too much.
@@ -314,6 +320,14 @@ f|He's never going to find it, and you're the one paying. Listen, I work in the 
 m|All my meals? What would I have to do?|Semua makananku? Aku harus mengerjakan apa?
 f|Mostly wash pots. It's hot and wet, and nobody will ever thank you.|Kebanyakan mencuci panci. Panas dan basah, dan tidak ada yang akan berterima kasih.
 m|I have a roommate. I'm used to that. Whom do I talk to?|Aku punya teman sekamar. Aku sudah biasa. Aku harus bicara dengan siapa?
+f|Mr. Dawson. He's the tall man with the white hat, over by the soup. Tell him I sent you.|Pak Dawson. Yang tinggi pakai topi putih, dekat sup itu. Bilang aku yang menyuruh.
+m|What are the hours? I've got a biology lab on Saturday mornings until eleven.|Jamnya kapan? Sabtu pagi aku ada praktikum biologi sampai jam sebelas.
+f|Then ask for the evening shift. It starts at four and ends when the floor is dry, usually around nine. You'll eat before you start, and there's always something left over to take home.|Minta giliran sore saja. Mulai jam empat dan selesai kalau lantainya sudah kering, biasanya sekitar jam sembilan. Kamu makan dulu sebelum mulai, dan selalu ada sisa untuk dibawa pulang.
+m|For my roommate, you mean?|Maksudmu untuk teman sekamarku?
+f|Don't you dare! Leave that boy alone for a week, and you'll be surprised at how quickly he finds the card.|Awas, ya! Biarkan anak itu seminggu, kamu akan heran secepat apa kartunya ketemu.
+m|He'd probably starve first. But you're right. Do I need anything special to wear?|Mungkin dia kelaparan dulu. Tapi kamu benar. Aku perlu pakai apa?
+f|Shoes that don't slip. They'll give you an apron and a pair of gloves. Now go, before he disappears into the back.|Sepatu yang tidak licin. Nanti diberi celemek dan sarung tangan. Sana, sebelum dia masuk ke belakang.
+m|Thanks. Watch my apple, will you?|Makasih. Titip apelku, ya?
 ? Why is the man eating so little?
 = He has no money left on his card.
 - He is trying to lose weight.

@@ -281,6 +281,12 @@ m|It was a Friday, the day of the big snowfall. I remember because my gloves wer
 f|Then it was the nineteenth. We had only one person working that evening, so a mistake is quite possible. Would you mind walking up to the third floor with me? If it's on the shelf, I'll clear your card right away.|Berarti tanggal sembilan belas. Malam itu hanya ada satu petugas, jadi mungkin saja ada kesalahan. Keberatan naik ke lantai tiga bersama saya? Kalau ada di rak, kartu Anda langsung saya bersihkan.
 m|I'd be happy to. And if it's not there?|Dengan senang hati. Kalau tidak ada di sana?
 f|Then we'll give it another week. No one will ask you to pay before then.|Kalau begitu kita tunggu seminggu lagi. Tidak ada yang akan meminta Anda membayar sebelum itu.
+m|That's fair. I felt terrible when the machine started beeping. Everyone in the line was staring at me.|Adil. Saya malu sekali waktu mesinnya berbunyi. Semua yang antre melihat saya.
+f|It does that to me, too, and I work here. Between you and me, those machines were bought to save time, and we've spent most of the winter repairing them.|Saya juga pernah dibunyikan, padahal kerja di sini. Terus terang, mesin itu dibeli untuk menghemat waktu, dan sepanjang musim dingin kami malah sibuk memperbaikinya.
+m|Is there any way to get a receipt when I return something?|Ada cara supaya dapat bukti waktu mengembalikan?
+f|There is, if you bring the book to this desk instead of using the box. We'll print you a slip with the date on it. After a snowstorm, I'd recommend it.|Ada, kalau bukunya kamu bawa ke meja ini, bukan lewat kotak. Kami cetakkan kertas bertanggal. Sesudah badai salju, itu saya sarankan.
+m|I'll remember that. It had a gray cover, by the way, with a gull on the back.|Akan saya ingat. Omong-omong, sampulnya abu-abu, ada gambar camar di belakangnya.
+f|That helps. The bird books fill two whole walls up there. Let's take the elevator.|Itu membantu. Buku burung di atas memenuhi dua dinding. Ayo naik lift.
 ? What problem does the man have?
 = The library's records show he has a late book.
 - He has lost his library card in the snow.
@@ -314,6 +320,12 @@ f|Is it difficult?|Sulit tidak?
 m|Not really. The teacher used to work on a ship, cooking for two hundred sailors. She says the only secret is a sharp knife and plenty of patience. The hard part is cleaning up afterward.|Tidak juga. Gurunya dulu bekerja di kapal, memasak untuk dua ratus pelaut. Katanya satu-satunya rahasia adalah pisau tajam dan banyak kesabaran. Yang sulit justru membersihkannya sesudah itu.
 f|Do you think I could join? I'm tired of eating sandwiches.|Menurutmu aku bisa ikut? Aku bosan makan roti lapis.
 m|There's one place left. But you'd have to buy your own knife, and next week we're doing fish.|Tinggal satu tempat. Tetapi kamu harus membeli pisau sendiri, dan minggu depan kami memasak ikan.
+f|Why? What's so special about fish?|Kenapa? Ada apa dengan ikan?
+m|You have to clean it yourself, head and all. She showed us with a trout last night, and one of the students had to go outside for some air. He's a football player, too.|Harus kamu bersihkan sendiri, termasuk kepalanya. Semalam dia mencontohkan dengan ikan trout, dan satu peserta sampai keluar cari udara. Padahal pemain futbol.
+f|I grew up near a lake. My grandmother taught me that when I was seven. How much does the class cost?|Aku besar di dekat danau. Nenek mengajariku waktu umur tujuh. Biaya kelasnya berapa?
+m|Sixty dollars for ten evenings, and that includes the food. We eat whatever we make, so I've saved a lot on dinners already.|Enam puluh dolar untuk sepuluh malam, sudah termasuk bahannya. Kami makan hasil masakan sendiri, jadi aku sudah banyak hemat makan malam.
+f|That's less than I spend on sandwiches. Where do I sign up?|Lebih murah dari uang roti lapisku. Daftarnya di mana?
+m|At the front desk, before Friday. Here, try some soup first. If you still want to join after that, you're serious.|Di meja depan, sebelum Jumat. Ini, cicipi dulu supnya. Kalau sesudah itu masih mau ikut, berarti kamu serius.
 ? Why did the man begin to take the class?
 = To improve his eating habits
 - To get a job on a large ship
