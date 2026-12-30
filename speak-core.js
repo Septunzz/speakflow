@@ -6,6 +6,8 @@ const SpeakCore = (() => {
   const C = node ? require("./coach-core.js") : CoachCore;
   const L = node ? require("./learn-core.js") : LearnCore;
   const M = node ? require("./speaking.js") : SPEAKING;
+  const H = node ? require("./harian.js") : HARIAN;
+  const G = node ? require("./grammar.js") : GRAMMAR, FORMS = G.FORMS;
 
   // ---------- Kata ----------
   const tokens = (t) => C.normalize(L.digitsToWords(t)).split(" ").filter(Boolean);
@@ -170,7 +172,7 @@ const SpeakCore = (() => {
       if (C.wordCount(s) <= 18) { out.push(s); return; }
       let cur = "";
       s.replace(SEAM, "\n$1").split("\n").forEach((p) => {
-        if (C.wordCount(cur) >= 7 && CLAUSE.test(cur) && !(/^and I\b/i.test(p) && BOTH.test(cur))) { out.push(cur.replace(/[,;]$/, "")); cur = p.replace(/^(?:and then|and so|and|but then|but|so|then),?\s+/i, ""); cur = cur.charAt(0).toUpperCase() + cur.slice(1); }
+        if (C.wordCount(cur) >= 7 && CLAUSE.test(cur) && !(C.wordCount(cur) <= 18 && G.linked(`${cur} ${p}`)) && !(/^and I\b/i.test(p) && BOTH.test(cur))) { out.push(cur.replace(/[,;]$/, "")); cur = p.replace(/^(?:and then|and so|and|but then|but|so|then),?\s+/i, ""); cur = cur.charAt(0).toUpperCase() + cur.slice(1); }
         else cur = cur ? `${cur} ${p}` : p;
       });
       if (cur) out.push(cur);
@@ -395,7 +397,90 @@ const SpeakCore = (() => {
     return pool[Math.floor(rng() * pool.length)];
   }
 
-  return { M, STAGES, tokens, fit, opens, pattern, diff, lights, taboo, guessed, covers, repeatScore, stats, sentences, rapor, levelName, misheard, soundPos, soundSide, clear, grade, pairSay, gradePair, indo, mixed, gloss, mixOf, byId, stepDone, stageCount, classOf, currentClass, finish, keepReport, markHard, draw };
+  // ---------- Soal harian ----------
+  const NEG = /^(?:not|no|never|nothing|nobody)$/;
+  /** wake, woke, woken: kata kerja yang sama dalam bentuk lain. */
+  const VERB_OF = {};
+  L.VERBS.forEach((t) => t.words.forEach((w) => { const v = w.en.split(" ")[0]; [v, ...L.v23(w).flatMap((x) => x.split(" / ")).map((x) => x.split(" ")[0])].forEach((x) => { (VERB_OF[x] = VERB_OF[x] || new Set()).add(v); }); }));
+  FORMS.forEach((f) => f.forEach((x) => { (VERB_OF[x] = VERB_OF[x] || new Set()).add(f[0]); }));
+  const form = (a, b) => same(a, b) || (!!VERB_OF[a] && !!VERB_OF[b] && [...VERB_OF[a]].some((v) => VERB_OF[b].has(v)));
+  /** Nama tempat, orang, dan kata daerah sering salah ditulis pengenal suara, jadi tidak ikut menentukan. */
+  const NAMED = /^(?:lamongan|dimas|portland|surabaya|malang|jakarta|pare|kediri|borobudur|bali|indonesia|alex|eid|wi|fi|wifi|kebaya|soto|durian)$/;
+  /** Letak pasangan tiap kata target di dalam ucapan, -1 kalau tidak ada. */
+  function places(target, said) {
+    const hit = align(target, said), out = [];
+    let j = 0;
+    target.forEach((t, i) => { if (!hit[i]) return out.push(-1); while (!near(t, said[j])) j++; out.push(j++); });
+    return out;
+  }
+  /** Kalimat yang jawabannya sudah tertentu. Artikel yang hilang masih boleh, tetapi akhiran, kata "tidak", dan kata tambahan diperiksa. */
+  function match(text, accepted) {
+    const said = tokens(text).filter((w) => !FILLER.test(w)), one = accepted.map((a) => {
+      const want = tokens(a), at = places(want, said), r = fit(text, [a]);
+      const ends = want.filter((t, i) => at[i] >= 0 && t !== said[at[i]] && form(t, said[at[i]]) && t.length > 2);
+      const gone = want.filter((t, i) => at[i] < 0 && SMALL.has(t) && !LIGHT.has(t) && t !== "that"); // is, to, dan sejenisnya tidak boleh hilang
+      const lost = want.filter((t, i) => at[i] < 0 && !LIGHT.has(t) && t !== "that"), blur = lost.filter((t) => NAMED.test(t)).length;
+      const extra = said.filter((w, i) => !at.includes(i) && !LIGHT.has(w) && !/^(?:yes|and|really|just|now|then|alex)$/.test(w));
+      const neg = want.filter((w) => NEG.test(w)).length === said.filter((w) => NEG.test(w)).length;
+      return { a, ends, gone, ok: lost.length === blur && !ends.length && neg && extra.length <= Math.max(1, Math.floor(want.length / 5)) + 2 * blur, full: want.join(" ") === said.join(" "), score: r.score - 0.05 * (ends.length + gone.length) - 0.05 * extra.length - (neg ? 0 : 0.2) };
+    });
+    const best = one.reduce((x, y) => ((y.ok - x.ok || y.score - x.score) > 0 ? y : x));
+    return best.ok || best.score >= 0.6 ? best : one[0]; // jauh dari semuanya: tunjukkan yang paling umum
+  }
+  const PASTQ = /\b(?:did|was|were)\b/i;
+  /** Menilai satu soal harian tanpa AI: {ok, kind, aim, ends, fix}. kind: indo, pendek, pola, beda, kurang, akhiran, grammar. */
+  function judge(x, text) {
+    const said = tokens(text).filter((w) => !FILLER.test(w));
+    if (C.isIndonesian(text)) return { ok: false, kind: "indo" };
+    if (x.ok) {
+      const m = match(text, x.ok), fix = C.checkGrammar(text);
+      if (m.ok && !fix) return { ok: true, aim: m.a, full: m.full };
+      return { ok: false, kind: m.ends.length && m.score > 0.6 ? "akhiran" : fix && match(fix.better, x.ok).ok ? "grammar" : m.gone.length && m.score > 0.7 ? "kurang" : "beda", aim: m.a, ends: m.ends, gone: m.gone, fix };
+    }
+    if (said.length < (x.start ? Math.max(3, Math.min(...x.start.split(" / ").map((s) => tokens(s).filter((w) => !LIGHT.has(w)).length)) + 1) : 4)) return { ok: false, kind: "pendek" };
+    const past = !!x.q && PASTQ.test(x.q[0]) && !/\b(?:would|if)\b/i.test(x.q[0]);
+    /** Pembukanya harus terucap. Artikel yang hilang dibahas di koreksinya. */
+    const opened = (t) => x.start.split(" / ").some((s) => { const want = tokens(s), all = tokens(t), at = places(want, all), on = at.filter((i) => i >= 0); return want.filter((w, i) => at[i] < 0 && !LIGHT.has(w)).length <= (want.length > 3 ? 1 : 0) && on.length && !all.slice(on[0], on[on.length - 1]).some((w, i) => /^(?:am|is|are|was|were|not)$/.test(w) && !on.includes(on[0] + i)); });
+    const list = sentences(text).map((s, i) => [s, C.checkGrammar(s, { past: past && !i })]);
+    const all = list.map(([s, f]) => (f ? f.better : s)).join(" ");
+    if (x.start && !opened(text) && !opened(all)) return { ok: false, kind: "pola" };
+    if (!list.some(([, f]) => f)) return { ok: true };
+    return { ok: false, kind: "grammar", fix: { original: String(text).trim(), better: all, whyId: [...new Set(list.filter(([, f]) => f).map(([, f]) => f.whyId))].slice(0, 2).join(" ") }, parts: list.filter(([, f]) => f).map(([, f]) => f) };
+  }
+  const BACK = 4; // paling banyak soal lama yang ikut keluar lagi
+  const oldOnes = (learn, fixes, today) => [
+    Object.entries(learn.speak.lupa).filter(([id, x]) => H.byId[id] && x.due <= today).sort((a, b) => a[1].due.localeCompare(b[1].due)).map(([id]) => id),
+    L.pendingFixes(learn, fixes, 18).map((f) => ({ original: f.original, better: f.better, whyId: f.whyId || "" }))
+  ];
+  /** Paket berikutnya: yang belum pernah, lalu yang paling lama tidak dikerjakan. */
+  const nextDaily = (learn) => H.SETS.map((s) => s.n).sort((a, b) => (learn.speak.sets[a] || "").localeCompare(learn.speak.sets[b] || "") || a - b)[0];
+  /** Soal hari ini. Yang belum selesai dilanjutkan, dan yang pernah salah ikut keluar lagi. */
+  function daily(learn, fixes, today = L.dayKey(), more = false) {
+    const now = learn.speak.daily;
+    if (now && now.date === today && now.list.every((q) => typeof q !== "string" || H.byId[q]) && !(more && now.at >= now.list.length)) return now;
+    const set = H.SETS.find((s) => s.n === nextDaily(learn)), [forgot, said] = oldOnes(learn, fixes, today);
+    const mine = new Set(set.items.map((x) => x.id)), old = [];
+    const a = forgot.filter((id) => !mine.has(id)), b = [...said];
+    while (old.length < BACK && (a.length || b.length)) { if (b.length) old.push(b.shift()); if (a.length && old.length < BACK) old.push(a.shift()); }
+    const drop = new Set(set.items.filter((x) => x.kind === "arti").slice(-old.length || Infinity).map((x) => x.id));
+    const list = set.items.filter((x) => !drop.has(x.id)).map((x) => x.id);
+    old.forEach((q, i) => list.splice(1 + i * 5, 0, q));
+    return (learn.speak.daily = { date: today, n: set.n, title: set.title, point: set.point, list, at: 0, res: [] });
+  }
+  /** Isi satu soal. Yang berupa objek adalah kalimat user yang pernah dikoreksi. */
+  const question = (q) => (typeof q === "string" ? H.byId[q] : { id: "", kind: "lama", ok: [q.better], said: q.original, why: q.whyId });
+  /** first: benar di percobaan pertama. Yang salah keluar lagi besok, lalu hilang setelah dua kali benar di hari berbeda. */
+  function keepDaily(learn, q, first, today = L.dayKey()) {
+    if (typeof q !== "string") { if (first) learn.fixed[q.better] = (learn.fixed[q.better] || 0) + 1; return; }
+    const lupa = learn.speak.lupa, x = H.byId[q];
+    if (!x.ok) return; // kalimat bebas sudah tersimpan lewat koreksinya
+    if (!first) lupa[q] = { due: L.shift(today, 1), s: 0 };
+    else if (lupa[q]) { if (lupa[q].s >= 1) delete lupa[q]; else lupa[q] = { due: L.shift(today, 3), s: 1 }; }
+  }
+  /** Semua kalimat yang masih perlu diulang, tanpa menunggu giliran besok. */
+  const missed = (learn, fixes) => { const [, said] = oldOnes(learn, fixes, ""); return [...said, ...Object.keys(learn.speak.lupa).filter((id) => H.byId[id])]; };
+
+  return { M, H, STAGES, judge, match, daily, question, keepDaily, missed, nextDaily, tokens, fit, opens, pattern, diff, lights, taboo, guessed, covers, repeatScore, stats, sentences, rapor, levelName, misheard, soundPos, soundSide, clear, grade, pairSay, gradePair, indo, mixed, gloss, mixOf, byId, stepDone, stageCount, classOf, currentClass, finish, keepReport, markHard, draw };
 })();
 
 if (typeof module !== "undefined") module.exports = SpeakCore;

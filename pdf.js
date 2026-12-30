@@ -1,4 +1,4 @@
-/* Menyimpan bacaan menjadi PDF untuk belajar ulang: bacaan dengan coretan yang sama, soalnya kosong lagi, dan kunci jawaban di halaman belakang.
+/* Menyimpan bacaan dan soal structure menjadi PDF untuk belajar ulang: coretannya sama seperti di layar, soalnya kosong lagi, dan kunci jawaban di halaman belakang.
    PDF-nya disusun sendiri di perangkat pembaca tanpa pustaka luar. Hurufnya Times dan Helvetica bawaan PDF, jadi berkasnya kecil, tajam saat dicetak, dan tulisannya bisa disalin.
    Bentuk tandanya dari coret.js. Semua ukuran dalam titik (1/72 inci), dan y dihitung dari atas halaman. */
 const createPdf = (coret) => {
@@ -117,8 +117,8 @@ const createPdf = (coret) => {
   // ---------- Bacaan ----------
   /** Kata-kata bacaan, dipotong sama seperti coret.js di layar. */
   const tokens = (lines) => lines.flatMap((l, s) => [...l.en.matchAll(/\S+/g)].map((m, i) => ({ s, from: m.index, to: m.index + m[0].length, text: m[0], para: !i && (l.start || !s) })));
-  /** Baris bacaan: sama dengan di layar kalau ada coretan bebas, selain itu selebar LINE. */
-  function rowsOf(words, saved) {
+  /** Baris bacaan: sama dengan di layar kalau ada coretan bebas, selain itu selebar room. step: jarak dari baris sebelumnya di kertas. */
+  function rowsOf(words, saved, { room = () => LINE, step = (r) => PITCH + (r.para ? GAP : 0) } = {}) {
     const space = WIDTH.T[0] / 1000;
     const starts = [], tops = [];
     if (saved) for (let i = 0; i < saved.length; i += 2) { starts.push(saved[i]); tops.push(saved[i + 1] / 100); }
@@ -126,32 +126,23 @@ const createPdf = (coret) => {
     const first = new Set(starts), rows = [];
     words.forEach((w, i) => {
       const wide = measure("T", 1, w.text), row = rows[rows.length - 1];
-      const fresh = !row || w.para || (sound ? first.has(i) : row.w + space + wide > LINE);
-      if (fresh) rows.push({ a: i, b: i, w: wide, para: w.para }); else { w.x = row.w + space; row.w = w.x + wide; row.b = i; }
+      const fresh = !row || w.para || (sound ? first.has(i) : row.w + space + wide > room(w.s));
+      if (fresh) rows.push({ a: i, b: i, w: wide, para: w.para, s: w.s }); else { w.x = row.w + space; row.w = w.x + wide; row.b = i; }
       if (fresh) w.x = 0;
       w.w = wide; w.row = rows.length - 1;
     });
     rows.forEach((r, i) => {
       const was = rows[i - 1];
-      r.top = was ? was.top + PITCH + (r.para ? GAP : 0) : 0;
+      r.top = was ? was.top + step(r, was) : 0;
       r.seen = was ? was.seen + SCREEN.pitch + (r.para ? SCREEN.gap : 0) : 0;
     });
     if (sound && rows.length === starts.length) rows.forEach((r, i) => { r.seen = tops[i]; });
     return rows;
   }
-  /** Menulis satu bacaan dengan nomor baris dan semua tandanya. under: kata yang digarisbawahi tipis (kosakata bacaan santai). Hasilnya: pencari nomor baris. */
-  function passage(p, { lines, marks, under = [] }) {
-    const words = tokens(lines), rows = rowsOf(words, marks.r);
-    const wide = Math.max(...rows.map((r) => r.w)), tall = rows[rows.length - 1].top + TALL;
-    // Coretan yang dibuat di HP barisnya sempit, jadi bacaannya dibagi dua kolom
-    const pair = (FULL - 26) / 2 - GUT, two = rows.length > 45 && wide * 10.5 <= pair;
-    const colW = two ? pair : FULL - GUT;
-    const pt = [12, 11.5, 11, 10.5].find((s) => wide * s <= colW && (tall * s) / (two ? 2 : 1) + (two ? 20 : 0) <= p.room()) || Math.min(11, colW / wide);
-    if (two) p.split(2);
-    const fit = two && (tall * pt) / 2 + 20 <= p.room() ? (tall / 2) * pt + 10 : Infinity; // kedua kolomnya dibuat sama tinggi
-
+  /** Letak setiap kata dan bentuk semua tandanya di kertas. left: awal baris kalimat ke-s. */
+  function laid(words, rows, marks, pt, left) {
     const bands = rows.map((r) => ({ t: r.top * pt, b: (r.top + TALL) * pt }));
-    const boxed = words.map((w) => ({ ...w, boxes: [{ l: GUT + w.x * pt, r: GUT + (w.x + w.w) * pt, t: bands[w.row].t, b: bands[w.row].b, row: bands[w.row] }] }));
+    const boxed = words.map((w) => ({ ...w, boxes: [{ l: left(w.s) + w.x * pt, r: left(w.s) + (w.x + w.w) * pt, t: bands[w.row].t, b: bands[w.row].b, row: bands[w.row] }] }));
     /** Letak satu titik coretan bebas: dicari dulu barisnya di layar, lalu dipindah ke baris yang sama di kertas. */
     const place = (w, x, y) => {
       const see = rows[w.row].seen + y;
@@ -169,6 +160,20 @@ const createPdf = (coret) => {
       return parts.length ? { d: parts.map(coret.curve).join(""), c: m[1], t: Math.min(...ys), b: Math.max(...ys) } : null;
     }).filter(Boolean);
     const glow = marks.l.filter((m) => m[0] === "s").flatMap((m) => geo.bands(m[2], m[3]).map((b) => ({ ...b, c: m[1] })));
+    return { bands, boxed, pens, glow };
+  }
+  /** Menulis satu bacaan dengan nomor baris dan semua tandanya. under: kata yang digarisbawahi tipis (kosakata bacaan santai). Hasilnya: pencari nomor baris. */
+  function passage(p, { lines, marks, under = [] }) {
+    const words = tokens(lines), rows = rowsOf(words, marks.r);
+    const wide = Math.max(...rows.map((r) => r.w)), tall = rows[rows.length - 1].top + TALL;
+    // Coretan yang dibuat di HP barisnya sempit, jadi bacaannya dibagi dua kolom
+    const pair = (FULL - 26) / 2 - GUT, two = rows.length > 45 && wide * 10.5 <= pair;
+    const colW = two ? pair : FULL - GUT;
+    const pt = [12, 11.5, 11, 10.5].find((s) => wide * s <= colW && (tall * s) / (two ? 2 : 1) + (two ? 20 : 0) <= p.room()) || Math.min(11, colW / wide);
+    if (two) p.split(2);
+    const fit = two && (tall * pt) / 2 + 20 <= p.room() ? (tall / 2) * pt + 10 : Infinity; // kedua kolomnya dibuat sama tinggi
+
+    const { bands, boxed, pens, glow } = laid(words, rows, marks, pt, () => GUT);
 
     for (let i = 0; i < rows.length;) {
       const from = i, zero = bands[i].t;
@@ -199,23 +204,71 @@ const createPdf = (coret) => {
     return (s, at, last = false) => { const w = words.find((k) => k.s === s && at < k.to); return w ? w.row + 1 : 0; };
   }
 
+  // ---------- Soal structure ----------
+  const STEM = 24, OPT = 46; // awal kalimat soal dan awal pilihannya
+  /** Satu soal structure: kalimatnya, pilihannya, dan semua tandanya. Error analysis: hurufnya di bawah bagian yang bergaris bawah. */
+  function asked(p, q, no) {
+    const stem = q.cut ? q.cut.join("") : q.q.replace("___", "______"), lines = [{ en: stem, start: true }, ...(q.cut ? [] : q.options.map((o) => ({ en: o, start: true })))];
+    const saved = coret.saved(q.id, L.inkSize(q)), words = tokens(lines), left = (s) => (s ? OPT : STEM);
+    let pt = 11.5;
+    const rows = rowsOf(words, saved.r, { room: (s) => (FULL - left(s)) / 11.5, step: (r, was) => (q.cut ? 2.35 : !r.para ? 1.4 : was.s ? 1.5 : 1.75) });
+    pt = Math.min(pt, ...rows.map((r) => (FULL - left(r.s)) / r.w));
+    const { bands, boxed, pens, glow } = laid(words, rows, saved, pt, left), base = (r) => (r.top + UP) * pt;
+    const lined = []; // garis bawah tiap bagian, terpotong kalau bagiannya terbagi dua baris
+    if (q.cut) q.cut.reduce((at, text, i) => {
+      if (i % 2) {
+        const parts = new Map();
+        words.forEach((w) => {
+          const from = Math.max(at, w.from), to = Math.min(at + text.length, w.to);
+          if (from >= to) return;
+          const x = STEM + w.x * pt + measure("T", pt, stem.slice(w.from, from)), end = x + measure("T", pt, stem.slice(from, to)), row = rows[w.row], was = parts.get(row);
+          parts.set(row, was ? [was[0], end] : [x, end]);
+        });
+        const all = [...parts], [row, [x, end]] = all.reduce((a, b) => (b[1][1] - b[1][0] > a[1][1] - a[1][0] ? b : a));
+        lined.push({ all, letter: ABCD[(i - 1) / 2], x: (x + end) / 2, y: base(row) + 11.5 });
+      }
+      return at + text.length;
+    }, 0);
+    return { h: (rows[rows.length - 1].top + TALL) * pt + (q.cut ? 7 : 0), after: q.cut ? 9 : 13, draw: (x, y) => {
+      glow.forEach((b) => p.rect(x + b.l - 1.5, y + b.t, b.r - b.l + 3, b.b - b.t, INK.s[b.c]));
+      p.text("TB", 11.5, x, y + base(rows[0]), String(no));
+      rows.forEach((r) => { p.text("T", pt, x + left(r.s), y + base(r), words.slice(r.a, r.b + 1).map((w) => w.text).join(" ")); if (r.s && r.para) p.text("T", pt, x + STEM, y + base(r), `(${ABCD[r.s - 1]})`); });
+      lined.forEach((u) => { u.all.forEach(([r, [a, b]]) => p.rect(x + a, y + base(r) + 1.8, b - a, 0.7, BLACK)); p.text("H", 8, x + u.x - measure("H", 8, u.letter) / 2, y + u.y, u.letter); });
+      pens.forEach((m) => p.stroke(m.d, x, y, pt * 0.12, INK.p[m.c]));
+    } };
+  }
+  /** Kunci satu soal structure: hurufnya, alasannya, dan kalimat yang benar. */
+  function solved(p, q, no, said, ok) {
+    const small = { font: "H", pt: 9.5, color: BLACK }, bold = (text) => ({ font: "TB", pt: 11, text, color: BLACK }), pick = said[q.id];
+    const mine = !(q.id in ok) || ok[q.id] ? "" : pick ? ` Waktu itu kamu memilih ${ABCD[q.options.indexOf(pick)]}.` : pick === "" ? " Waktu itu tidak dijawab." : " Waktu itu jawabanmu belum tepat.";
+    const [before, right, rest] = q.full;
+    return stack([
+      para(p, q.cut ? [bold(`${ABCD[q.answer]}. ${q.right} `), { ...small, text: q.fix ? "diganti " : "harus dihapus" }, ...(q.fix ? [bold(q.fix)] : [])] : [bold(`${ABCD[q.answer]}. ${q.right}`)], { width: FULL, lead: 14, indent: 24, hang: { font: "TB", pt: 11, text: String(no), color: GREY } }),
+      para(p, [{ ...small, text: q.why }, ...(mine ? [{ ...small, text: mine, color: RED }] : [])], { width: FULL, lead: 12.8, indent: 24, after: 1.5 }),
+      para(p, [{ font: "T", pt: 10.5, text: before, color: BLACK }, ...(right ? [{ font: "TB", pt: 10.5, text: right, color: BLACK }] : []), { font: "T", pt: 10.5, text: rest, color: BLACK }].filter((r) => r.text), { width: FULL, lead: 13, indent: 24 }),
+      ...(q.arti ? [para(p, [{ ...small, text: q.arti, color: GREY }], { width: FULL, lead: 12.8, indent: 24 })] : [])
+    ], 9);
+  }
+
   // ---------- Isi ----------
   const long = (d = new Date()) => d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
   const stampOf = (lines) => lines.reduce((sum, l) => sum + l.en.length, 0);
+  const OWN = "Soalnya ditulis sendiri mengikuti susunan TOEFL, jadi bukan soal resmi. TOEFL dan TOEFL ITP adalah merek dagang ETS.";
+  const source = (list) => (list.find((x) => x.from) || { from: OWN }).from;
   const lineName = ([a, b]) => (a === b ? `Line ${a}` : `Lines ${a}-${b}`);
 
-  /** groups: bacaan soal yang sudah disiapkan (L.prepGroups), said: pilihan tiap soal, ok: benar atau salah, text: bacaan santai tanpa soal. */
-  function build({ title, about = "", groups = [], said = {}, ok = {}, text = null }) {
+  /** groups: bacaan soal yang sudah disiapkan (L.prepGroups), said: pilihan tiap soal, ok: benar atau salah, text: bacaan santai tanpa soal, sheets: soal structure per bagian ({ kind, name, qs }). */
+  function build({ title, about = "", groups = [], said = {}, ok = {}, text = null, sheets = [] }) {
     const p = paper();
     p.page();
     const head = (s, pt = 16) => p.put(para(p, [{ font: "HB", pt, text: s, color: BLACK }], { width: FULL, lead: pt * 1.3, after: 4 }));
     const note = (s, after = 14) => p.put(para(p, [{ font: "H", pt: 9.5, text: s, color: GREY }], { width: FULL, lead: 13, after }));
-    const total = L.qCount(groups);
+    const total = L.qCount(groups) + sheets.reduce((sum, s) => sum + s.qs.length, 0), marked = (qs) => { const knew = qs.filter((q) => q.id in ok); return knew.length === total ? `Waktu kamu mengerjakannya: ${knew.filter((q) => ok[q.id]).length} dari ${total} benar.` : ""; };
     let keyPage = 0;
 
     head(title);
-    if (about) note(about, groups.length ? 2 : 14);
-    if (groups.length) { p.text("H", 9.5, SIDE, p.y + 9.9, () => `Kunci jawaban dan pembahasannya mulai halaman ${keyPage}. Coba kerjakan dulu tanpa melihatnya.`, GREY); p.y += 27; }
+    if (about) note(about, total ? 2 : 14);
+    if (total) { p.text("H", 9.5, SIDE, p.y + 9.9, () => `Kunci jawaban dan pembahasannya mulai halaman ${keyPage}. Coba kerjakan dulu tanpa melihatnya.`, GREY); p.y += 27; }
 
     let no = 1;
     const done = groups.map((g, i) => {
@@ -234,7 +287,7 @@ const createPdf = (coret) => {
       p.split(2);
       g.qs.forEach((q, k) => {
         const w = p.col.w, a = L.askedAt(g, q), line = a && lineOf(a.line, a.from);
-        const ask = line ? q.q.replace(" in the passage", ` in line ${line}`) : q.q;
+        const ask = `${line ? q.q.replace(" in the passage", ` in line ${line}`) : q.q}${q.pic ? " (Gambarnya ada di aplikasi.)" : ""}`;
         p.put(stack([
           para(p, [{ font: "T", pt: 11, text: ask, color: BLACK }], { width: w, lead: 13.6, indent: 20, after: 3, hang: { font: "TB", pt: 11, text: String(first + k), color: BLACK } }),
           ...q.options.map((o, j) => para(p, [{ font: "T", pt: 11, text: option(q, o), color: BLACK }], { width: w, lead: 13.6, indent: 41, after: 1.5, hang: { font: "T", pt: 11, x: 20, text: `(${ABCD[j]})`, color: BLACK } }))
@@ -248,8 +301,7 @@ const createPdf = (coret) => {
       p.page();
       keyPage = p.no;
       head("Kunci jawaban dan pembahasan");
-      const knew = groups.flatMap((g) => g.qs).filter((q) => q.id in ok);
-      note(knew.length === total ? `Waktu kamu mengerjakannya: ${knew.filter((q) => ok[q.id]).length} dari ${total} benar.` : "Nomor barisnya mengikuti bacaan di PDF ini.");
+      note(marked(groups.flatMap((g) => g.qs)) || "Nomor barisnya mengikuti bacaan di PDF ini.");
       done.forEach(({ g, first, spot, option }) => {
         const name = para(p, [{ font: "TB", pt: 13, text: g.title, color: BLACK }], { width: FULL, lead: 17 });
         g.qs.forEach((q, k) => {
@@ -265,11 +317,28 @@ const createPdf = (coret) => {
         });
         p.y += 10;
       });
-      if (p.room() < 170) p.page(); else p.y += 8;
-      head("Arti bacaan");
+      const known = groups.filter((g) => g.lines[0].id);
+      if (known.length) {
+        if (p.room() < 170) p.page(); else p.y += 8;
+        head("Arti bacaan");
+        p.y += 6;
+        known.forEach((g) => meaning(p, g.title, g.lines, g.words.map((w) => [w.en, w.id])));
+      }
+      note(source(groups), 0);
+    }
+
+    if (sheets.length) {
+      const HOW = { pilih: "Pilih jawaban yang melengkapi kalimatnya.", salah: "Pilih satu bagian bergaris bawah yang salah." };
+      const each = (act) => sheets.reduce((k, s) => { s.qs.forEach((q, i) => act(s, q, k + i, !i)); return k + s.qs.length; }, 1);
+      const name = (s) => para(p, [{ font: "TB", pt: 14, text: s.name, color: BLACK }], { width: FULL, lead: 18, after: 3 });
+      each((s, q, k, first) => { const b = asked(p, q, k); if (first && k > 1) p.y += 8; p.put(first ? stack([name(s), para(p, [{ font: "H", pt: 9.5, text: HOW[s.kind], color: GREY }], { width: FULL, lead: 13, after: 9 }), b], b.after) : b); });
+      p.page();
+      keyPage = p.no;
+      head("Kunci jawaban dan pembahasan");
+      note(marked(sheets.flatMap((s) => s.qs)) || "Kalimat yang benar ditulis di bawah pembahasannya.");
+      each((s, q, k, first) => { const b = solved(p, q, k, said, ok); if (first && k > 1) p.y += 8; p.put(first && sheets.length > 1 ? stack([{ ...name(s), after: 7 }, b], b.after) : b); });
       p.y += 6;
-      groups.forEach((g) => meaning(p, g.title, g.lines, g.words.map((w) => [w.en, w.id])));
-      note("Soalnya ditulis sendiri mengikuti susunan TOEFL, jadi bukan soal resmi. TOEFL dan TOEFL ITP adalah merek dagang ETS.", 0);
+      note(source(sheets.flatMap((s) => s.qs)), 0);
     }
 
     if (text) {

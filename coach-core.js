@@ -84,13 +84,12 @@ const CoachCore = (() => {
     [new RegExp(`\\b(i am|i'm|he is|she is|he's|she's) (${JOBS})\\b`, "gi"), (m, s, j) => `${s} ${/^[aeiou]/i.test(j) ? "an" : "a"} ${j}`, "Pekerjaan untuk satu orang butuh \"a\" atau \"an\"."],
     // "Without it don't we ..." dan "people near it have ...": pelakunya bukan "it"
     [new RegExp(`(?<!\\b${NEAR} )\\b(he|she|it) don't\\b(?! (?:i|you|we|they)\\b)`, "gi"), "$1 doesn't", "Untuk he, she, it, pakai \"doesn't\"."],
-    [new RegExp(`(?<!\\b${NEAR} )\\b(he|she|it) have\\b(?! (?:i|you|we|they)\\b)`, "gi"), "$1 has", "Untuk he, she, it, pakai \"has\"."],
+    [new RegExp(`(?<!\\b${NEAR} )\\b(?<!\\b(?:does|did|do|will|would|can|could|should|might|must|may|doesn't|didn't) )(he|she|it) have\\b(?! (?:i|you|we|they)\\b)`, "gi"), "$1 has", "Untuk he, she, it, pakai \"has\"."],
     [/^((?:yes|no|well|and|but)[, ]+)?(i|we|they|he|she|you) (have|has) ever (?=[a-z]+)/gi, (m, p, s, h) => `${p || ""}${s} ${h} `, "\"Ever\" dipakai di pertanyaan. Untuk \"pernah\" di kalimat biasa, cukup have + kata kerja bentuk ketiga."],
     [/\bwill can\b/gi, "will be able to", "\"Akan bisa\" adalah \"will be able to\", karena will dan can tidak bisa berdampingan."],
     [new RegExp(`\\b(?:i am|i'm) (always|usually|often|sometimes|never) (${VERBS}|wake|get|take|make|drink|read|write|help|buy|like|enjoy)\\b`, "gi"), "I $1 $2", "Kalau sudah ada kata kerja, \"am\" tidak dipakai."],
     [/\b(?:i am|i'm) (?:very|really|so) (enjoy|love|want|need|miss|agree|understand)\b/gi, "I really $1", "Untuk \"sangat\" sebelum kata kerja, pakai \"really\" tanpa \"am\"."],
     [/\b(use|uses|using) ((?:a|an|my|his|her|our|their) )?(?=(?:\w+ )?(?:jacket|shirt|t-shirt|uniform|hat|shoes|clothes|dress|hijab|jeans)\s*(?:$|[.,!?]|(?:because|when|if|and|to|in|on|at|every|for|today|while|so|but)\b))/gi, (m, v, d) => `${{ use: "wear", uses: "wears", using: "wearing" }[v.toLowerCase()]} ${d || ""}`, "Untuk pakaian, \"memakai\" adalah \"wear\", bukan \"use\"."],
-    [new RegExp(`(^|\\band |\\bbut |\\bbecause |\\. )(he|she|my (?:father|mother|brother|sister|friend)) (${keys(THIRD)})\\b`, "gi"), (m, p, s, v) => `${p}${s} ${THIRD[v.toLowerCase()]}`, "Pelakunya satu orang (he/she), jadi kata kerjanya ditambah s."],
     [new RegExp(`\\bdidn't (${Object.values(PAST).join("|")})\\b`, "gi"), (m, v) => { const b = Object.keys(PAST).find((k) => PAST[k] === v.toLowerCase()); return `didn't ${b}`; }, "Setelah \"didn't\", kata kerjanya kembali ke bentuk dasar."],
     [new RegExp(`\\b(yesterday|last night|last week|last month)( i| we| they| he| she) (${keys(PAST)})\\b`, "gi"), (m, t, s, v) => `${t}${s} ${PAST[v.toLowerCase()]}`, "Kejadiannya sudah lewat, jadi pakai kata kerja bentuk lampau."],
     [new RegExp(`\\b(i|we|they) (${keys(PAST).replace("have|do|", "")})\\b(?=[^.?!]*\\b(?:yesterday|last night|last week|last month)\\b)`, "gi"), (m, s, v) => `${s} ${PAST[v.toLowerCase()]}`, "Kejadiannya sudah lewat, jadi pakai kata kerja bentuk lampau."],
@@ -99,11 +98,10 @@ const CoachCore = (() => {
     [/\bi not (know|like|have|understand|want|think)\b/gi, "I don't $1", "Untuk \"tidak\" sebelum kata kerja, pakai \"don't\"."],
     [/\bi don't can\b/gi, "I can't", "\"Tidak bisa\" cukup \"can't\"."],
     [/(?<!\b(?:the|a) )\b(can|must|should|will) to ([a-z]+)\b/gi, "$1 $2", "Setelah can, must, should, will langsung kata kerja, tanpa \"to\"."],
-    [/\bdiscuss about\b/gi, "discuss", "\"Discuss\" sudah berarti membahas tentang, jadi tanpa \"about\"."],
+    [/\b(discuss(?:ed|es|ing)?) about\b/gi, "$1", "\"Discuss\" sudah berarti membahas tentang, jadi tanpa \"about\"."],
     [/\bmarried with\b/gi, "married to", "Pasangannya \"married to\"."],
     [/\bmore (better|easier|bigger|cheaper|faster|harder)\b/gi, "$1", "Kata ini sudah berarti \"lebih\", jadi \"more\" tidak perlu."],
-    [/\bmy (friend|brother|sister|teacher|father|mother) (he|she)\b/gi, "my $1", "Pelakunya cukup disebut satu kali."],
-    [/\bpeople is\b/gi, "people are", "\"People\" berarti banyak orang, jadi pakai \"are\"."],
+    [/(?<!\b(?:with|to|for|from|by|of|about|than) )\bmy (friend|brother|sister|teacher|father|mother) (he|she)\b/gi, "my $1", "Pelakunya cukup disebut satu kali."],
     [/\bi have ([0-9]+|[a-z]+) years old\b/gi, "I am $1 years old", "Umur memakai \"I am\", bukan \"I have\"."],
     [/\b(i am|i'm)( very| so| really)? boring\b(?! (?:person|guy|man|woman|teacher|student))/gi, "$1$2 bored", "\"Boring\" berarti membosankan. Kalau kamu yang merasa bosan, pakai \"bored\"."],
     [/\b(?:have|has) (?:been|gone) to ([^.?!,]*\b(?:yesterday|last (?:night|week|month|year)|ago)\b)/gi, "went to $1", "Kalau waktunya sudah lewat dan disebut, misalnya \"last year\", pakai bentuk lampau: \"went\"."],
@@ -118,17 +116,25 @@ const CoachCore = (() => {
     [/\bgo to home\b/gi, "go home", "\"Home\" tidak memakai \"to\"."]
   ];
 
-  function checkGrammar(text) {
-    let better = String(text).trim();
-    const why = [];
-    RULES.forEach(([re, to, reason]) => {
-      const next = better.replace(re, to);
-      if (next !== better) { better = next; if (!why.includes(reason)) why.push(reason); }
-    });
-    if (!why.length) return null;
+  const MORE = typeof module !== "undefined" ? require("./grammar.js") : GRAMMAR; // aturan yang lebih lengkap, di berkasnya sendiri
+  /** past: pertanyaannya tentang waktu lampau, jadi jawabannya juga harus lampau. */
+  function checkGrammar(text, { past = false } = {}) {
+    let better = String(text).trim().replace(/’/g, "'");
+    const said = better, why = [];
+    const late = past && (better = MORE.asPast(better)) !== said;
+    if (late) why.push("Pertanyaannya tentang waktu yang sudah lewat, jadi pakai kata kerja bentuk lampau.");
+    for (let k = 0; k < 2; k++) { // dua putaran, karena satu perbaikan bisa membuka kesalahan berikutnya
+      const was = better;
+      [...RULES, ...MORE].forEach(([re, to, reason]) => {
+        const next = better.replace(re, to);
+        if (next !== better) { better = next; if (reason && !why.includes(reason)) why.push(reason); }
+      });
+      if (better === was) break;
+    }
+    if (better === said) return null;
     better = better.replace(/\bi\b/g, "I");
     better = better.charAt(0).toUpperCase() + better.slice(1);
-    return { original: String(text).trim(), better, whyId: why.slice(0, 2).join(" ") };
+    return { original: String(text).trim(), better, whyId: why.slice(0, 2).join(" "), ...(late && { past: true }) };
   }
 
   // ---------- Perintah pendek yang dijawab langsung tanpa AI ----------
@@ -165,13 +171,19 @@ const CoachCore = (() => {
     return all[all.length - 1];
   }
 
-  function createGuide(day) { return { day, step: 0, turn: 0, askedFull: false }; }
+  function createGuide(day) { return { day, step: 0, turn: 0, askedFull: false, deep: 0, asked: [], used: [] }; }
+  const FOLLOW = typeof module !== "undefined" ? require("./sambung.js") : SAMBUNG;
+  /** Pertanyaan untuk Alex, bukan jawaban yang kebetulan diawali kata tanya. */
+  const ASKING = /^(?:(?:and|but|so|okay|alex|well) )?(?:(?:what|where|when|why|who|which|how)(?: (?:old|many|much|long|often|time|kind of \w+|\w+))? (?:is|are|do|does|did|was|were|can|will|would|about)|(?:do|are|can|have|did|would|will|were|could) you|is your|does your)\b/;
 
   function guidedReply(guide, text, name) {
     const t = normalize(text);
     const pick = (k) => REACT[k][guide.turn++ % REACT[k].length];
     const current = () => guide.day.q[Math.max(0, guide.step - 1)];
-    const next = () => (guide.step < guide.day.q.length ? guide.day.q[guide.step++] : null);
+    const next = () => {
+      while (guide.hush && guide.step < guide.day.q.length && /\bparents\b/.test(guide.day.q[guide.step][0])) guide.step += 1; // sesudah kabar duka, jangan bertanya soal orang tua
+      return guide.step < guide.day.q.length ? guide.day.q[guide.step++] : null;
+    };
     const join = (a, b) => ({ replyEn: `${a[0]} ${b[0]}`, replyId: `${a[1]} ${b[1]}`, done: false });
 
     if (/\b(bye|goodbye|see you|good night)\b/.test(t)) {
@@ -199,17 +211,32 @@ const CoachCore = (() => {
       if (/\b(what|where|who|how|do you|are you|can you)\b/.test(t) && words <= 12) return join(react, ["What about you?", "Bagaimana denganmu?"]);
     }
     else if (/\b(how about you|what about you|and you)\b/.test(t)) react = guide.day.alex;
+    else if (!guide.day.role && !guide.day.hints && ASKING.test(t) && /\b(?:you|your|alex)\b/.test(t) && words <= 14) return { replyEn: FOLLOW.DUNNO[guide.turn % 2][0], replyId: FOLLOW.DUNNO[guide.turn++ % 2][1], done: false };
     else if (words <= 2 && !guide.askedFull) {
       guide.askedFull = true;
       const r = pick("short");
       return { replyEn: r[0], replyId: r[1], done: false };
     }
+    // Menanggapi isi jawabannya, lalu bertanya sekali lagi tentang hal itu sebelum pindah ke pertanyaan berikutnya.
+    const hit = !react && !guide.day.role && !guide.day.hints && FOLLOW.find(String(text).split(/[.!?]+/).map(normalize).filter(Boolean), { asked: guide.asked, used: guide.used, coming: [...guide.day.q.map((q) => q[0]), guide.day.open[0]] });
+    if (hit) {
+      react = hit.say;
+      if (hit.topic === "duka" && /\b(?:father|mother|dad|mom|parents)\b/.test(t)) guide.hush = true;
+      if (hit.say) guide.used = [...guide.used, hit.say[0]];
+      if (hit.ask && (!guide.deep || (hit.heavy && guide.deep < 2))) {
+        guide.deep = (guide.deep || 0) + 1; guide.askedFull = false;
+        guide.asked = [...guide.asked, hit.ask[0]];
+        return hit.say ? join(hit.say, hit.ask) : { replyEn: hit.ask[0], replyId: hit.ask[1], done: false };
+      }
+    }
+    if (react) { /* sudah ada tanggapannya */ }
     else if (/\b(sad|tired|sick|bad|died|lost|difficult|hard|stressed|angry|afraid|scared|not good|not happy)\b/.test(t)) react = pick("sad");
     else if (/\b(happy|excited|great|love|fun|amazing|wonderful|beautiful|proud)\b/.test(t)) react = pick("happy");
     else if (/\b(because|so that|reason)\b/.test(t)) react = pick("reason");
     else if (words >= 14) react = pick("long");
     else react = pick("other");
     guide.askedFull = false;
+    guide.deep = 0;
 
     const q = next();
     if (q) return join(react, q);
@@ -264,6 +291,13 @@ const CoachCore = (() => {
     [/\byour family\b|\b(brother|sister|brothers|sisters)\b.*\byou\b|\bdo you have (any )?(brother|sister|sibling)/, ["I have a younger sister. Her name is Emma, and she is a nurse.", "Saya punya adik perempuan. Namanya Emma, dan dia perawat."]],
     [/\bare you (married|single)\b|\bgirlfriend\b/, ["I'm single. My students ask me that every week!", "Saya masih lajang. Murid saya menanyakan itu tiap minggu!"]],
     [ASKS_IF_AI, ["I'm an AI speaking partner, so you can practice without being shy.", "Saya teman bicara AI, jadi kamu bisa latihan tanpa malu."]],
+    [/\b(?:do you (?:like|drink)|your favorite) (?:some )?(?:coffee|drink|tea)\b/, ["Yes, I drink too much coffee!", "Ya, saya terlalu banyak minum kopi!"]],
+    [/\bdo you (?:like|play|watch) (?:football|soccer)\b/, ["I enjoy watching it with my students, but I don't know much about it.", "Saya suka menontonnya bersama murid-murid, tetapi tidak tahu banyak."]],
+    [/\bare you (?:afraid|scared)\b|\bwhat are you (?:afraid|scared) of\b/, ["Yes, I'm afraid of geckos. Please don't laugh!", "Ya, saya takut cicak. Tolong jangan tertawa!"]],
+    [/\bhow do you (?:go|get) to work\b|\bdo you have a (?:car|bike|bicycle|motorcycle)\b/, ["I ride an old bicycle to work.", "Saya naik sepeda tua ke tempat kerja."]],
+    [/\bwhat did you study\b|\byour (?:major|college|university)\b/, ["I studied English literature in college.", "Dulu saya kuliah sastra Inggris."]],
+    [/\bwhy (?:did|do) you (?:move|come|live|stay|like living)\b/, ["I wanted to teach, and I fell in love with this small town.", "Saya ingin mengajar, lalu jatuh cinta pada kota kecil ini."]],
+    [/\bdo you miss\b/, ["Yes, I miss my sister, so I call her every weekend.", "Ya, saya rindu adik saya, jadi saya meneleponnya tiap akhir pekan."]],
     [/\byour dream\b/, ["I dream of opening a small book cafe.", "Saya bermimpi membuka kafe buku kecil."]],
     [/\bcan you speak indonesian\b|\bdo you speak indonesian\b/, ["A little, but I often mix up words. Let's use English!", "Sedikit, tetapi saya sering tertukar kata. Yuk pakai bahasa Inggris!"]]
   ];

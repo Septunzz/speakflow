@@ -897,7 +897,7 @@
     if (fillerCount > 3) tips.push(`Ada ${fillerCount} kata pengisi seperti um dan like.`);
     if (wordCount >= 15) {
       addProgress(25, true);
-      for (let i = 0; i < LearnCore.VOICE; i++) countVoice();
+      for (let i = 0; i < 5; i++) countVoice();
     }
 
     $("freeAdvice").textContent = tips.join(" ");

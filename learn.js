@@ -169,37 +169,90 @@ const createLearn = (ctx) => {
       sheet(`<h2>${packName(skill, n)}</h2><p>Terakhir <b>${r.last} dari ${r.of}</b> benar, perkiraan skor ${s.low} sampai ${s.high}.${r.n > 1 ? ` Sudah ${r.n} kali dikerjakan, terbaik ${r.best} dari ${r.bestOf || r.of}.` : ""}</p>${same ? "" : "<p>Soal paket ini sudah diperbarui sejak kamu mengerjakannya, jadi pembahasan yang lama tidak bisa dibuka lagi.</p>"}`, [
         ...(sure ? [["Lihat pembahasan", "btn-primary", () => exam.review({ test, all })]] : []),
         ...(sure && bad ? [[`Latih ${bad} soal yang salah`, "btn-ghost", () => againPack(skill, n)]] : []),
-        ...(skill === "read" ? [["Simpan PDF dengan coretanmu", "btn-ghost", () => packPdf(n)]] : []),
+        ...(skill !== "listen" ? [["Simpan PDF dengan coretanmu", "btn-ghost", () => packPdf(skill, n)]] : []),
         ["Kerjakan ulang", "btn-ghost", () => startPack(skill, n)]
       ]);
     });
   }
+  // Soal dari buku milik sendiri, hanya kalau berkasnya ada di laptop
+  const books = (skill) => L.BANK[skill].tests.filter((t) => t.book);
+  const bookHalf = (t) => { const a = learn()[L.halfOf(t)]; return a && a.id === t.id && a.left > 0 && a.v === L.packSign(t) ? a : null; };
+  const unseen = (t, seen = false) => t.groups.map((g) => ({ ...g, qs: g.qs.filter((q) => q.id in learn().ans === seen) })).filter((g) => g.qs.length);
+  function bookTest(skill, t) {
+    exam[SKILL[skill].test]({ test: t, onFinish: (answers, extra) => { L.saveTest(learn(), t.id, answers, today(), extra); return award({}, 60); } });
+  }
+  function bookDrill(skill, t, groups = unseen(t)) {
+    const list = books(skill), next = list[list.indexOf(t) + 1];
+    practice(skill, groups, `Buku ETS, tes ${t.name}`, () => (next && unseen(next).length ? { label: `Lanjut: tes ${next.name}`, act: () => bookDrill(skill, next) } : null));
+  }
+  function book(skill, id) {
+    const t = L.SETS[id], s = L.setStat(learn(), t), half = bookHalf(t), r = learn().toefl[id], bad = unseen(t, true).map((g) => ({ ...g, qs: g.qs.filter((q) => !learn().ans[q.id]) })).filter((g) => g.qs.length), left = s.of - s.seen;
+    sheet(`<h2>${esc(t.title)}</h2><p>${skill === "struct" ? "40 soal: 15 pilihan ganda dan 25 error analysis." : "50 soal dari 5 bacaan."}${s.seen ? ` Sudah dijawab ${s.seen} soal, <b>${s.right} benar</b>.` : ""}${r ? ` Simulasi terakhir <b>${r.last} dari ${r.of}</b>.` : ""}</p><p>Latihan langsung dibahas per soal dan boleh berhenti kapan saja. Simulasi memakai waktu ujian, dan pembahasannya di akhir.</p>`, [
+      [left === s.of ? "Latihan" : left ? `Lanjut latihan, sisa ${left} soal` : "Ulangi latihan dari awal", "btn-primary", () => bookDrill(skill, t, left ? unseen(t) : t.groups)],
+      [half ? `Lanjutkan simulasi, sisa ${clock(half.left)}` : `Simulasi, ${t.minutes} menit`, "btn-ghost", () => bookTest(skill, t)],
+      ...(bad.length ? [[`Latih ${L.qCount(bad)} soal yang salah`, "btn-ghost", () => bookDrill(skill, t, bad)]] : []),
+      ...(r && L.packSame(learn(), t) ? [["Lihat pembahasan simulasi", "btn-ghost", () => exam.review({ test: t, all: L.packReview(learn(), t) })]] : []),
+      ...(s.seen ? [["Simpan PDF dengan coretanmu", "btn-ghost", () => bookPdf(t)]] : [])
+    ]);
+  }
+  /** Yang sudah dijawab saja, supaya kunci soal yang belum dikerjakan tidak ikut terbuka. */
+  function bookPdf(t) {
+    const groups = unseen(t, true), qs = groups.flatMap((g) => g.qs), ok = Object.fromEntries(qs.map((q) => [q.id, !!learn().ans[q.id]]));
+    savePdf(t.skill === "struct" ? exam.structPaper(t.title, `${qs.length} soal.`, qs, {}, ok) : { title: t.title, about: `${qs.length} soal.`, groups: L.prepGroups(groups), ok });
+  }
+  function bookPart(skill) {
+    const list = books(skill);
+    if (!list.length) return "";
+    const now = list.find((t) => bookHalf(t)) || list.find((t) => { const s = L.setStat(learn(), t); return s.seen && s.seen < s.of; }) || list.find((t) => unseen(t).length);
+    const cells = list.map((t) => { const s = L.setStat(learn(), t), text = !s.seen ? "baru" : s.seen < s.of ? `sisa ${s.of - s.seen}` : `${s.right}/${s.of}`; return `<button class="set${t === now ? " next" : ""}" data-act="book:${skill}-${t.id}" aria-label="Buku ETS, tes ${t.name}, ${!s.seen ? "belum dikerjakan" : s.seen < s.of ? `tersisa ${s.of - s.seen} soal` : `benar ${s.right} dari ${s.of}`}"><b>${t.name}</b><span>${text}</span></button>`; }).join("");
+    return `<h2>Soal dari buku ETS</h2>
+      <p class="note">Soal resmi dari buku latihan ETS milikmu, ${list.length} tes. Hanya ada di laptop ini, tidak di web.</p>
+      <ul class="rows"><li class="row tall"><div class="row-t"><h3>Tes ${list[0].name} sampai ${list[list.length - 1].name}</h3><p>${skill === "struct" ? "Setiap tes 40 soal: 15 pilihan ganda dan 25 error analysis." : "Setiap tes 50 soal dari lima bacaan."} Bisa dilatih dengan pembahasan langsung, atau disimulasikan ${list[0].minutes} menit.</p></div><div class="sets">${cells}</div></li></ul>`;
+  }
   // PDF untuk belajar ulang
   const savePdf = (spec) => { try { toast(`Tersimpan di folder Download: ${exam.pdf.save(spec)}`); } catch (e) { console.error(e); toast("PDF-nya gagal dibuat. Muat ulang halamannya, lalu coba lagi."); } };
-  const packPdf = (n) => withPack("read", n, (test) => {
+  const packPdf = (skill, n) => withPack(skill, n, (test) => {
     const r = learn().toefl[test.id], all = L.packReview(learn(), test);
     savePdf(exam.packPaper(test, L.packSame(learn(), test) && all.filter((x) => x.ok).length === r.last ? all : null));
   });
   /** id: nomor paket, bacaan soal, atau bacaan santai. */
   function pdf(id) {
-    if (/^\d+$/.test(id)) return packPdf(+id);
+    if (/^\d+$/.test(id)) return packPdf("read", +id);
+    if (id.startsWith("struct-")) { const k = id.slice(7); return +k ? packPdf("struct", +k) : structPdf(k); }
     if (L.readById[id]) return savePdf({ title: `Bacaan ${L.readById[id].title}`, text: L.readById[id] });
+    if (L.SETS[id] && L.SETS[id].book) return bookPdf(L.SETS[id]);
     const g = L.GROUP[id];
     savePdf({ title: `Reading ${g.title}`, about: `${g.qs.length} soal.`, groups: L.prepGroups([g]), ok: Object.fromEntries(g.qs.filter((q) => q.id in learn().ans).map((q) => [q.id, !!learn().ans[q.id]])) });
   }
+  const bookList = (skill, inked) => books(skill).filter((t) => L.setStat(learn(), t).seen).map((t) => ({ id: t.id, title: `Buku ETS, tes ${t.name}`, text: `${L.setStat(learn(), t).seen} soal yang sudah dijawab`, at: t.groups.map((g) => learn().seen[g.id] || "").sort().pop(), ink: inked.some((k) => k.startsWith(t.id)) }));
   /** Semua yang sudah dikerjakan di halaman Reading, yang terbaru di atas. */
   function pdfList() {
     const l = learn(), inked = Object.keys(l.coret);
     return [
       ...L.PACKS.filter((n) => l.toefl[ITP.idOf("read", n)]).map((n) => ({ id: n, title: `Simulasi ITP paket ${n}`, text: "50 soal dari 5 bacaan", at: l.toefl[ITP.idOf("read", n)].at, ink: inked.some((k) => k.startsWith(`${ITP.idOf("read", n)}a`)) })),
-      ...L.BANK.read.groups.filter((g) => g.qs.some((q) => q.id in l.ans)).map((g) => ({ id: g.id, title: en(g.title), text: `${g.qs.length} soal`, at: l.seen[g.id] || "", ink: inked.includes(g.id) })),
+      ...bookList("read", inked),
+      ...L.BANK.read.groups.filter((g) => !g.from && g.qs.some((q) => q.id in l.ans)).map((g) => ({ id: g.id, title: en(g.title), text: `${g.qs.length} soal`, at: l.seen[g.id] || "", ink: inked.includes(g.id) })),
       ...L.READS.filter((t) => l.baca[t.id]).map((t) => ({ id: t.id, title: en(t.title), text: "Bacaan tanpa soal", at: L.dayKey(new Date(l.baca[t.id].at)), ink: inked.includes(t.id) }))
     ].sort((a, b) => b.at.localeCompare(a.at));
   }
-  function pdfRows() {
-    const all = pdfList(), show = (x) => row({ title: x.title, text: `${x.text}${x.ink ? ", ada coretanmu" : ""}.`, state: x.at ? new Date(`${x.at}T00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : "", act: `pdf:${x.id}`, label: "Simpan PDF" });
-    if (!all.length) return '<p class="muted">Belum ada. Selesaikan satu bacaan dulu, lalu tombol PDF-nya muncul di sini.</p>';
-    return `<ul class="rows">${all.slice(0, 3).map(show).join("")}</ul>${all.length > 3 ? `<details class="fold"><summary>Yang lebih lama <span>${all.length - 3} bacaan</span></summary><ul class="rows">${all.slice(3).map(show).join("")}</ul></details>` : ""}`;
+  /** Soal structure di luar paket: yang sudah dijawab hari ini, atau semua yang pernah dicoret. */
+  const structAsked = (k) => { const l = learn(), all = k === "hari" ? L.drillToday(l, "struct").all : L.BANK.struct.groups; return all.flatMap((g) => g.qs).filter((q) => (k === "hari" ? q.id in l.ans : l.coret[q.id] && l.coret[q.id].n === L.inkSize(q))); };
+  function structPdf(k) {
+    const qs = structAsked(k);
+    savePdf(exam.structPaper(k === "hari" ? `Structure TOEFL, ${exam.pdf.long()}` : "Structure, soal yang dicoret", `${qs.length} soal.`, qs, {}, Object.fromEntries(qs.filter((q) => q.id in learn().ans).map((q) => [q.id, !!learn().ans[q.id]]))));
+  }
+  function structList() {
+    const l = learn(), inked = Object.keys(l.coret), now = structAsked("hari"), marked = structAsked("coret");
+    return [
+      ...(now.length ? [{ id: "struct-hari", title: "Soal harian hari ini", text: `${now.length} soal pilihan ganda`, at: today(), ink: now.some((q) => inked.includes(q.id)) }] : []),
+      ...(marked.length ? [{ id: "struct-coret", title: "Semua soal yang kamu coret", text: `${marked.length} soal, di luar paket`, at: "", ink: false }] : []),
+      ...[...bookList("struct", inked), ...L.PACKS.filter((n) => l.toefl[ITP.idOf("struct", n)]).map((n) => { const r = l.toefl[ITP.idOf("struct", n)]; return { id: `struct-${n}`, title: `Simulasi ITP paket ${n}`, text: `${r.of} soal`, at: r.at, ink: inked.some((k) => k.startsWith(`${ITP.idOf("struct", n)}a`) || k.startsWith(`${ITP.idOf("struct", n)}b`)) }; })].sort((a, b) => b.at.localeCompare(a.at))
+    ];
+  }
+  function pdfRows(all = pdfList(), none = "Belum ada. Selesaikan satu bacaan dulu, lalu tombol PDF-nya muncul di sini.", unit = "bacaan") {
+    const show = (x) => row({ title: x.title, text: `${x.text}${x.ink ? ", ada coretanmu" : ""}.`, state: x.at ? new Date(`${x.at}T00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : "", act: `pdf:${x.id}`, label: "Simpan PDF" });
+    if (!all.length) return `<p class="muted">${none}</p>`;
+    return `<ul class="rows">${all.slice(0, 3).map(show).join("")}</ul>${all.length > 3 ? `<details class="fold"><summary>Yang lebih lama <span>${all.length - 3} ${unit}</span></summary><ul class="rows">${all.slice(3).map(show).join("")}</ul></details>` : ""}`;
   }
   function missed(skill) {
     let n = 0;
@@ -213,7 +266,7 @@ const createLearn = (ctx) => {
   const page = (id, html) => { const p = $(`tab-${id}`); p.innerHTML = html; return p; };
   const wire = (root, map) => on(root, "[data-act]", (b) => { const [k, v] = b.dataset.act.split(":"); map[k](v); });
   const two = (f) => (v) => { const i = v.indexOf("-"); return f(v.slice(0, i), v.slice(i + 1)); };
-  const go = { verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
+  const go = { verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), book: two(book), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), daily: (more) => speak.daily(more === "lagi"), wrong: () => speak.missed(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
 
   const entry = (w) => { const [b, c] = L.v23(w); return `<p class="entry-w" lang="en">${esc(w.en)}</p><p class="entry-f" lang="en">${esc(w.en)}, ${esc(b)}, ${esc(c)}</p><p class="entry-id">${esc(w.id)}</p><p class="entry-x"><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><button class="btn btn-ghost" data-say="${esc(`${w.en}. ${w.ex}`)}">${SPEAKER}Dengar</button>`; };
   const nextDay = () => Math.min(30, [...Array(30)].findIndex((_, i) => !state.campDone.includes(i + 1)) + 1 || 30);
@@ -237,7 +290,7 @@ const createLearn = (ctx) => {
   // ---------- 30 paket ITP ----------
   const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
   const halfPack = (skill) => { const a = learn()[L.HALF[skill]], w = a && a.left > 0 && ITP.where(a.id); return w && w.skill === skill ? { n: w.n, left: a.left } : null; };
-  const PACK_ABOUT = { listen: "50 soal, sekitar 25 menit: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.", struct: "50 soal, 31 menit: 20 pilihan ganda dan 30 error analysis.", read: "50 soal, 55 menit, dari lima bacaan. Ada nomor baris, stabilo, dan pena." };
+  const PACK_ABOUT = { listen: "50 soal, sekitar 25 menit: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.", struct: "50 soal, 31 menit: 20 pilihan ganda dan 30 error analysis. Ada stabilo dan pena.", read: "50 soal, 55 menit, dari lima bacaan. Ada nomor baris, stabilo, dan pena." };
   /** Paket 50 soal untuk hari ini: yang belum selesai, atau yang berikutnya. */
   function packRow(skill, { title = "TOEFL lengkap, 50 soal", main = false } = {}) {
     const l = learn(), half = halfPack(skill), n = half ? half.n : L.nextPack(l, skill), id = (k) => ITP.idOf(skill, k);
@@ -251,7 +304,7 @@ const createLearn = (ctx) => {
     return `<ul class="rows"><li class="row tall"><div class="row-t"><h3>${done ? `${done} dari ${L.PACKS.length} paket selesai` : `Paket 1 sampai ${L.PACKS.length}`}</h3><p>Boleh pilih yang mana saja. Paket yang sudah dikerjakan bisa dibuka lagi untuk melihat pembahasannya.</p></div><div class="sets">${cells}</div></li></ul>`;
   }
   const simRows = (skill) => L.BANK[skill].tests.map((t) => { const r = learn().toefl[t.id]; return row({ title: esc(t.title), text: esc(t.about), state: r ? `${r.last} dari ${r.of}` : "", act: `sim:${skill}-${t.id}`, label: r ? "Ulangi" : "Mulai" }); }).join("");
-  const ETS = '<p class="fine">Semua soal di sini ditulis sendiri mengikuti susunan yang dijelaskan ETS, jadi bukan soal resmi. TOEFL, TOEFL ITP, dan TOEFL iBT adalah merek dagang ETS. Tanpa kerja sama atau persetujuan ETS.</p>';
+  const ETS = `<p class="fine">${books("read").length ? "Selain soal dari buku ETS, semua" : "Semua"} soal di sini ditulis sendiri mengikuti susunan yang dijelaskan ETS, jadi bukan soal resmi. TOEFL, TOEFL ITP, dan TOEFL iBT adalah merek dagang ETS. Tanpa kerja sama atau persetujuan ETS.</p>`;
 
   // ---------- Bacaan santai ----------
   const baca = createBaca({ state, save, kit: player.kit, award, coret: exam.coret, pdf: exam.pdf });
@@ -281,7 +334,7 @@ const createLearn = (ctx) => {
     const fresh = !Object.keys(l.words).length && !Object.keys(l.ans).length;
     const show = v.next[0] || v.list[0];
     const root = page("today", `<div class="two"><div>
-      ${state.greeted ? "" : `<form id="hello" class="hello"><h2>Baru pertama ke sini?</h2><p>Setiap hari ada verb baru, 20 soal listening, 20 soal structure, dan 15 soal reading seperti TOEFL, paket TOEFL lengkap 50 soal, dan ngobrol dengan Alex. Gratis dan tanpa daftar. Kemajuanmu disimpan di browser ini saja.</p>
+      ${state.greeted ? "" : `<form id="hello" class="hello"><h2>Baru pertama ke sini?</h2><p>Setiap hari ada verb baru, 20 soal listening, 20 soal structure, dan 15 soal reading seperti TOEFL, 20 soal speaking, dan paket TOEFL lengkap 50 soal. Gratis dan tanpa daftar. Kemajuanmu disimpan di browser ini saja.</p>
         <label for="helloName">Alex memanggilmu siapa?</label><div class="hello-row"><input id="helloName" class="text-input" maxlength="20" autocomplete="given-name" placeholder="Nama panggilan" /><button class="btn btn-ghost">Simpan</button><button type="button" id="helloSkip" class="link-btn">Lewati</button></div></form>`}
       <h1>${new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })}</h1>
       <p class="lead">${!first ? "Semua tugas hari ini sudah beres. Sisanya bebas, atau istirahat." : fresh ? "Setiap hari ada lima tugas. Kerjakan dari atas, dan boleh dicicil." : `${["Satu", "Dua", "Tiga", "Empat", "Lima"][Object.values(q).filter((x) => !x.done).length - 1]} tugas lagi untuk hari ini.`}</p>
@@ -290,11 +343,15 @@ const createLearn = (ctx) => {
         ${drillRow("listen", q.listening, first === q.listening, "Listening")}
         ${drillRow("struct", q.structure, first === q.structure, "Structure")}
         ${drillRow("read", q.reading, first === q.reading, "Reading")}
-        ${row({ title: "Speaking", text: talkNow ? `Kelas ${talkNow.day}. ${partTitle(talkNow)}` : `Ngobrol dengan Alex: ${esc(CAMP_DAYS[day - 1].t)}`, state: `${q.speaking.have} dari ${q.speaking.need} kalimat`, done: q.speaking.done, act: talkNow ? partAct(talkNow) : `talk:${day}`, label: talkNow && talkNow.part !== "alex" ? "Mulai" : "Ngobrol", main: first === q.speaking })}
+        ${speakRow(q.speaking, first === q.speaking, "Speaking")}
+      </ul>
+      <h2>Kelas speaking</h2>
+      <ul class="rows">
+        ${row({ title: `Kelas ${talkNow ? talkNow.day : day}`, text: talkNow ? partTitle(talkNow) : `Ngobrol dengan Alex: ${esc(CAMP_DAYS[day - 1].t)}`, act: talkNow ? partAct(talkNow) : `talk:${day}`, label: talkNow && talkNow.part !== "alex" ? "Mulai" : "Ngobrol", main: !first })}
       </ul>
       <h2>TOEFL lengkap hari ini</h2>
       <p class="note">Satu paket berisi 50 soal dengan waktu, seperti di ujian aslinya. Satu bagian sehari sudah bagus. Ketiganya sekaligus sekitar dua jam.</p>
-      <ul class="rows">${L.SKILLS.map((k) => packRow(k, { title: SKILL[k].name, main: !first })).join("")}</ul>
+      <ul class="rows">${L.SKILLS.map((k) => packRow(k, { title: SKILL[k].name })).join("")}</ul>
       <h2>Bacaan hari ini</h2>
       <p class="note">${readToday()}</p>
       <ul class="rows">${readRow(L.nextRead(l), { next: true })}</ul>
@@ -381,7 +438,16 @@ const createLearn = (ctx) => {
     const weak = r.list.filter((x) => x.score).sort((a, b) => a.score - b.score)[0];
     return row({ title: "Rapor terakhir", text: `${esc(r.title)}: ${num(r.avg)} dari 5, ${esc(r.level.toLowerCase())}.${weak && weak.score < 5 ? ` Yang paling perlu dilatih: ${esc(weak.name.toLowerCase())}.` : ""}`, act: "tab:progress", label: "Lihat semua" });
   }
+  /** 20 soal speaking hari ini: membuat kalimat sendiri, dan yang pernah salah keluar lagi. */
+  function speakRow(q, main, title = `${L.DAILY.speak} soal harian`) {
+    const d = learn().speak.daily, now = d && d.date === today() ? d : null, half = now && now.at > 0 && now.at < now.list.length, over = now && now.at >= now.list.length;
+    const set = now || SpeakCore.H.SETS.find((s) => s.n === SpeakCore.nextDaily(learn()));
+    return row({ title, text: over ? `Paket ${now.n} selesai: ${now.res.filter((r) => r === 2).length} dari ${now.list.length} langsung benar. Masih kuat? Ambil ${L.DAILY.speak} soal lagi.` : `${esc(set.title)}. Polanya: ${esc(set.point)}.`,
+      state: `${q.have} dari ${q.need}`, done: q.done, act: over ? "daily:lagi" : "daily", label: over ? `Tambah ${L.DAILY.speak} soal` : half ? "Lanjut" : `Kerjakan ${L.DAILY.speak} soal`, main });
+  }
+  const wrongRow = (title) => { const n = SpeakCore.missed(learn(), state.fixes).length; return n ? row({ title, text: "Ucapkan yang benar. Setelah dua kali benar, kalimatnya hilang dari daftar ini.", state: `${n} kalimat`, act: "wrong", label: "Ulangi" }) : ""; };
   function renderSpeaking() {
+    const q = L.quests(learn()).find((x) => x.kind === "speaking");
     const l = learn(), c = theClass(), done = (x) => SpeakCore.stepDone(l, x.id);
     const hard = Object.keys(l.speak.hard).length, learned = L.vocabToday(l).list.filter((w) => l.vocab[w.en]).length;
     const list = (items) => `<div class="themes">${items.map((x) => `<button data-act="step:${x.id}"><span>${esc(x.title)}</span><em>${done(x) ? "selesai" : ""}</em></button>`).join("")}</div>`;
@@ -392,10 +458,13 @@ const createLearn = (ctx) => {
         ${groups.length ? groups.map(([t, how, items]) => `<div class="sp-group"><h3>${t}</h3><p class="note">${how}</p>${list(items)}</div>`).join("") : `<div class="sp-group">${list(s.items)}</div>`}
         ${EXTRA[s.stage] ? `<ul class="rows">${EXTRA[s.stage].map(([title, text, act]) => row({ title, text, act, label: "Buka" })).join("")}</ul>` : ""}</details>`;
     };
-    const root = page("speaking", `<h1>Speaking</h1><p class="lead">Belajar dulu, latihan, baru bicara. Satu kelas berisi empat bagian, dan nilaimu keluar di akhir.</p>
+    const root = page("speaking", `<h1>Speaking</h1><p class="lead">Setiap hari ada dua latihan: ${L.DAILY.speak} soal membuat kalimat sendiri dengan koreksi langsung, lalu satu kelas berisi empat bagian.</p>
       ${Ears.web ? '<ul class="rows" id="spEar"></ul>' : ""}
+      <h2>Latihan hari ini</h2>
+      <ul class="rows">${speakRow(q, !q.done)}${wrongRow("Kalimat yang pernah salah")}</ul>
+      <p class="note under">Kamu menerjemahkan, menjawab, bertanya, dan membuat kalimat sendiri. Begitu selesai bicara, kesalahannya langsung ditunjukkan, lalu kamu mengucapkan yang benar. Besok yang salah keluar lagi.</p>
       <div class="head"><h2>Kelas ${c.day} dari 30</h2><label class="pick">Pilih kelas <select id="spClass" class="select-input">${Array.from({ length: 30 }, (_, i) => { const n = SpeakCore.classOf(l, i + 1, state.campDone).done; return `<option value="${i + 1}"${i + 1 === c.day ? " selected" : ""}>Kelas ${i + 1}${n === 4 ? ", selesai" : n ? `, ${n} dari 4` : ""}</option>`; }).join("")}</select></label></div>
-      <ul class="rows">${c.rows.map((r) => row({ title: partTitle(r), text: partText({ ...r, day: c.day }), done: r.done, act: partAct({ ...r, day: c.day }), label: r.done ? "Ulangi" : r.part === "alex" ? "Ngobrol" : "Mulai", main: r === c.next })).join("")}</ul>
+      <ul class="rows">${c.rows.map((r) => row({ title: partTitle(r), text: partText({ ...r, day: c.day }), done: r.done, act: partAct({ ...r, day: c.day }), label: r.done ? "Ulangi" : r.part === "alex" ? "Ngobrol" : "Mulai", main: q.done && r === c.next })).join("")}</ul>
       ${c.next ? "" : `<p class="note under">Kelas ${c.day} sudah selesai.</p>`}
       <h2>Latihan cepat</h2>
       <ul class="rows">
@@ -482,18 +551,22 @@ const createLearn = (ctx) => {
   }
 
   // ---------- Structure ----------
-  const tips = (list) => `<dl>${list.map(([n, ex, tip]) => `<div><dt>${esc(n)}</dt><dd><span lang="en">${esc(ex).replace("___", '<span class="gap" role="img" aria-label="titik-titik"></span>').replace(/\[(.+?)\]/, "<u>$1</u>")}</span><br>${tip.replace(/<i>/g, '<i lang="en">')}</dd></div>`).join("")}</dl>`;
+  const tips = (list) => `<dl>${list.map(([n, ex, tip]) => `<div><dt>${esc(n)}</dt><dd><span lang="en">${esc(ex).replace("___", '<span class="gap" role="img" aria-label="titik-titik">......</span>').replace(/\[(.+?)\]/, "<u>$1</u>")}</span><br>${tip.replace(/<i>/g, '<i lang="en">')}</dd></div>`).join("")}</dl>`;
   function renderStructure() {
     const q = L.quests(learn()).find((x) => x.kind === "structure"), real = ITP.REAL;
     const root = page("structure", `<h1>Structure</h1><p class="lead">Setiap hari ada dua latihan: ${L.DAILY.struct} soal pilihan ganda dengan pembahasan langsung, lalu satu paket TOEFL lengkap berisi 50 soal, dengan error analysis.</p>
       <h2>Latihan hari ini</h2>
       <ul class="rows">${drillRow("struct", q, !q.done, `${L.DAILY.struct} soal harian`)}${packRow("struct", { main: q.done })}${missRow("struct", "Soal yang pernah salah")}</ul>
-      <p class="note under">Di soal harian, materinya dicampur, jadi kamu harus mengenali sendiri apa yang ditanyakan. Sesudah menjawab, langsung muncul pembahasan, kalimat yang benar, dan artinya.</p>
+      <p class="note under">Di soal harian, materinya dicampur, jadi kamu harus mengenali sendiri apa yang ditanyakan. Sesudah menjawab, langsung muncul pembahasan, kalimat yang benar, dan artinya. Stabilo dan pena ada di atas soal, untuk menandai subjek, verb, atau pilihan yang dicoret.</p>
       <details class="fold how"><summary>Cara mengerjakan pilihan ganda <span>${STRUCT.TOPICS.length} materi</span></summary>${tips(STRUCT.TOPICS.map(([, n, , ex, tip]) => [n, ex, tip]))}</details>
       <details class="fold how"><summary>Cara mencari yang salah di error analysis <span>${STRUCT.ERRORS.length} jenis</span></summary>${tips(STRUCT.ERRORS.map(([, n, ex, tip]) => [n, ex, tip]))}</details>
+      ${bookPart("struct")}
       <h2>TOEFL lengkap, ${L.PACKS.length} paket</h2>
       <p class="note">Setiap paket berisi 20 soal pilihan ganda dan 30 soal error analysis, waktunya 31 menit. Ujian ITP yang asli berisi ${real.of} soal dalam ${real.minutes} menit, jadi pilihan itu juga ada di halaman mulainya. Boleh berhenti di tengah dan dilanjutkan nanti.</p>
       ${packGrid("struct")}
+      <h2>PDF untuk belajar ulang</h2>
+      <p class="note">Soal yang sudah dikerjakan bisa disimpan jadi PDF. Coretanmu tetap ada, dan kunci jawabannya di halaman belakang.</p>
+      ${pdfRows(structList(), "Belum ada. Kerjakan beberapa soal dulu, lalu tombol PDF-nya muncul di sini.", "paket")}
       <h2>Latihan per materi</h2>
       <p class="note">Sepuluh soal per latihan. Mulai dari materi yang paling sering salah.</p>
       <ul class="rows">${partRows("struct")}</ul>
@@ -525,6 +598,7 @@ const createLearn = (ctx) => {
       <p class="note">Satu bacaan sepanjang TOEFL ITP dengan 10 soal, lalu satu bacaan akademik dengan 5 soal. Kalau salah, jawaban benarnya langsung ditunjukkan, lengkap dengan kalimat buktinya. Pakai stabilo atau pena untuk menandai kalimat pokoknya.</p>
       <ul class="rows">${drillRow("read", q, read && !q.done, `${L.DAILY.read} soal harian`)}${packRow("read", { main: read && q.done })}${missRow("read", "Soal yang pernah salah")}</ul>
       <details class="fold how"><summary>Cara mengerjakan tiap jenis soal <span>${HOW.length} jenis</span></summary><dl>${HOW.map(([n, ex, tip]) => `<div><dt>${n}</dt><dd><span lang="en">${esc(ex)}</span><br>${tip.replace(/<i>/g, '<i lang="en">')}</dd></div>`).join("")}</dl></details>
+      ${bookPart("read")}
       <h2>TOEFL lengkap, ${L.PACKS.length} paket</h2>
       <p class="note">Waktunya berjalan dan pembahasannya muncul di akhir. Kalau dikerjakan satu paket sehari, cukup untuk sebulan.</p>
       ${packGrid("read")}
@@ -679,7 +753,7 @@ const createLearn = (ctx) => {
     const days = Array.from({ length: 7 }, (_, i) => L.shift(today(), -i));
     const nm = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
     const cell = (n) => (n ? n : '<span class="nil">0</span>');
-    const tests = Object.entries(l.toefl).map(([id, r]) => { const w = ITP.where(id), t = w ? null : L.SETS[id]; return w || t ? { r, title: w ? packName(w.skill, w.n) : t.title, skill: w && w.skill } : null; }).filter(Boolean).sort((a, b) => b.r.at.localeCompare(a.r.at));
+    const tests = Object.entries(l.toefl).map(([id, r]) => { const w = ITP.where(id), t = w ? null : L.SETS[id]; return w || t ? { r, title: w ? packName(w.skill, w.n) : t.title, skill: (w || t).skill } : null; }).filter(Boolean).sort((a, b) => b.r.at.localeCompare(a.r.at));
     // Ketepatan per jenis soal, dari jawaban terakhir setiap soal
     const kinds = {};
     const tally = (k, type, ok, n) => { const name = (k === "listen" ? exam.KINDS : k === "struct" ? STRUCT.NAMES : exam.TYPES)[type]; if (!name) return; const x = kinds[`${k} ${name}`] = kinds[`${k} ${name}`] || { skill: SKILL[k].name, name, n: 0, ok: 0 }; x.n += n; x.ok += ok; };

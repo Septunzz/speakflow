@@ -686,7 +686,7 @@ Most frogs lay their eggs ___ fresh water.|in|at|of|to|Kebanyakan katak bertelur
 The giant panda eats ___ but bamboo.|almost nothing|nothing almost|almost not|not almost|Panda raksasa hampir tidak makan apa pun selain bambu.|"Almost" diletakkan di depan "nothing". "Nothing but" berarti hanya.
 The new computer is ___ the old one, but it is much faster.|the same size as|same size as|the same size than|as same size as|Komputer baru itu seukuran dengan yang lama, tetapi jauh lebih cepat.|Pola tetapnya "the same + benda + as".
 `);
-  return { parts, tests: [], pack, TOPICS, ERRORS, NAMES };
+  return { parts, tests: [], pack, mark, TOPICS, ERRORS, NAMES };
 })();
 
 if (typeof module !== "undefined") module.exports = STRUCT;

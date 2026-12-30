@@ -390,11 +390,12 @@ const createSpeak = (ctx) => {
       kit.state("done", { mic: () => n < tries && !run.typing && mic.node.click() });
       if (v.tone) (v.tone === "ok" ? sfx.ok : sfx.no)();
       more.replaceChildren(...(v.show || []));
-      mic.off(x.timer ? "Ulangi jawaban" : "Jawab lagi");
-      mic.calm(true);
-      if (n >= tries) { mic.node.classList.add("hidden"); swap.classList.add("hidden"); input.disabled = true; }
-      foot({ tone: v.tone, msg: v.msg, label: "Lanjut", act: leave, side: mineSide(r) });
-      mainFocus();
+      const retry = !!v.again && n < tries; // salah: yang benar diucapkan dulu, baru lanjut
+      mic.off(retry ? v.again : x.timer ? "Ulangi jawaban" : "Jawab lagi");
+      mic.calm(!retry);
+      if (n >= tries || v.last) { mic.node.classList.add("hidden"); swap.classList.add("hidden"); input.disabled = true; }
+      foot({ tone: v.tone, msg: v.msg, label: retry ? "Lanjut dulu" : "Lanjut", weak: retry, act: leave, side: mineSide(r) });
+      if (!retry) mainFocus(); else if (run.typing) { input.value = ""; input.focus(); } else mic.node.focus({ preventScroll: true });
     }
     async function begin() {
       if (live) return endTake();
@@ -876,11 +877,11 @@ const createSpeak = (ctx) => {
   };
 
   // ---------- Membuka latihan ----------
-  async function play(x, make) {
+  async function play(x, make, from = null) {
     const mine = run = kit.begin({ item: x, onClose: drop, typing: !canTalk(), takes: [], said: [], quiz: [], pairs: [], cases: [], repeat: [], drill: null, asked: 0, spoken: 0 });
     const screens = make(), of = screens.length - 1;
     for (let i = 0; i <= of; i++) {
-      if (i < of) kit.progress(i, of, `${i + 1} dari ${of}`);
+      if (i < of) { const at = from ? from.at + i : i, all = from ? from.of : of; kit.progress(at, all, `${at + 1} dari ${all}`); }
       if (screens[i + 1] && screens[i + 1].warm) screens[i + 1].warm();
       await screens[i]();
       if (run !== mine) return;
@@ -915,5 +916,64 @@ const createSpeak = (ctx) => {
       () => finish(x, { title: "Setoran selesai", lines: [`<b>${run.cases.filter(Boolean).length} dari ${list.length}</b> kata sudah kamu pakai di kalimat sendiri`], base: 15 })]);
   }
 
-  return { open, hard, deposit, _debug: () => ({ run, live }) };
+  // ---------- 20 soal harian ----------
+  const TOLD = {
+    indo: () => ["Coba dalam bahasa Inggris.", ""],
+    pendek: () => ["Terlalu pendek.", "Tambahkan siapa, di mana, kapan, atau alasannya."],
+    pola: (x) => ["Pembukanya belum dipakai.", starts(x)],
+    akhiran: (x, g) => ["Hampir. Bentuk katanya belum tepat.", `Perhatikan: ${g.ends.map((w) => `<b lang="en">${esc(w)}</b>`).join(", ")}`],
+    kurang: (x, g) => ["Hampir. Ada kata yang kurang.", `Yang kurang: ${g.gone.map((w) => `<b lang="en">${esc(w)}</b>`).join(", ")}`],
+    grammar: (x, g) => ["Maksudnya sudah sampai. Lebih tepat begini:", g.fix && g.fix.whyId && x.ok ? esc(g.fix.whyId) : ""],
+    beda: () => ["Belum sama. Yang biasa diucapkan:", ""]
+  };
+  const ASK = {
+    arti: (x) => ["Ucapkan dalam bahasa Inggris", [group("pl-ask", el("strong", "sp-case", esc(x.ask)))]],
+    tanya: (x) => ["Sekarang kamu yang bertanya", [group("pl-ask", el("strong", "sp-case", esc(x.ask)))]],
+    jawab: (x) => ["Jawab dengan kalimatmu sendiri", asked(x.q, fold("Lihat contoh jawaban", models([x.model])))()],
+    pola: (x) => ["Buat kalimatmu sendiri", [group("pl-ask", el("strong", "sp-case", esc(x.ask))), note(starts(x)), fold("Lihat contoh", models([x.model]))]],
+    lama: (x) => ["Kalimatmu yang pernah salah", [group("pl-ask", el("small", "", "Dulu kamu bilang:"), el("strong", "sp-old", eng(x.said))), x.why && note(esc(x.why)), note("Sekarang ucapkan yang benar.")]]
+  };
+  /** Satu soal. done(benar di percobaan pertama, benar setelah diperbaiki) dipanggil sesudah layarnya ditinggalkan. */
+  const daily1 = (q, done) => {
+    const x = K.question(q), title = ASK[x.kind](x)[0];
+    let first = null, fixed = false;
+    const screen = answer({ title, sec: 20, quiet: 1.5, tries: 3, say: x.q ? x.q[0] : "", voice: "f", build: () => ASK[x.kind](x)[1],
+      check: async (r, n) => {
+        let g = K.judge(x, r.text);
+        const fix = g.kind === "grammar" && !x.ok ? g.parts : [];
+        if (!x.ok && g.ok && smart()) { const { fixes } = await proofread([r]); if (fixes.length) { fix.push(...fixes); g = { ok: false, kind: "grammar" }; } }
+        if (!x.ok && (g.ok || g.kind === "grammar") && fix.some((f) => K.misheard(r.words || [], f))) { const real = fix.filter((f) => !K.misheard(r.words || [], f)); fix.length = 0; fix.push(...real); if (!fix.length) g = { ok: true }; }
+        if (n === 1) { first = g.ok; keepFixes(fix.filter((f) => !f.past)); } // tanpa pertanyaannya, "I eat" bukan kesalahan
+        fixed = fixed || g.ok;
+        if (g.ok) return { tone: "ok", last: true, msg: `${head(n > 1 ? "Sekarang sudah benar." : x.ok ? "Benar." : "Kalimat yang bagus.")}${g.aim && !g.full ? `<span>Lengkapnya: ${eng(g.aim)}</span>` : ""}`, show: x.model ? [fold("Contoh jawaban lain", models([x.model]))] : [] };
+        const [h, more] = TOLD[g.kind](x, g);
+        const show = g.aim ? [models([[g.aim, x.kind === "arti" ? x.ask : ""]])] : fix.length ? fix.map(fixCard) : g.kind === "pendek" || g.kind === "indo" ? [fold("Lihat contoh", models([x.model]))] : [];
+        return { tone: "warn", msg: `${head(h)}${more ? `<span>${more}</span>` : ""}`, show, again: g.aim || fix.length ? "Ucapkan yang benar" : "Jawab lagi" };
+      } });
+    return Object.assign(async () => { await screen(); done(first, fixed); }, { warm: screen.warm });
+  };
+  /** Soal hari ini, dicicil juga boleh: berhenti di tengah, lalu dilanjutkan dari nomor yang sama. */
+  function daily(more = false) {
+    if (!canTalk() && !Ears.web && Ears.status.stt === "memuat") return toast("Alex masih bersiap mendengar. Tunggu beberapa detik, lalu tekan lagi.");
+    const l = learn(), d = K.daily(l, state.fixes, L.dayKey(), more), of = d.list.length, x = { id: "harian", title: "Soal harian selesai", free: true };
+    save();
+    play(x, () => [...d.list.slice(d.at).map((q) => daily1(q, (first, fixed) => {
+      d.res.push(first ? 2 : fixed ? 1 : 0); d.at += 1;
+      if (first !== null) { L.count(l, "speakq"); K.keepDaily(l, q, first); }
+      if (d.at >= of) l.speak.sets[d.n] = d.date;
+      save();
+    })), () => {
+      const n = (k) => d.res.filter((r) => r === k).length;
+      finish(x, { title: x.title, base: 30, lines: [`<b>${n(2)} dari ${of}</b> langsung benar`, ...(n(1) ? [`<b>${n(1)}</b> benar setelah diperbaiki`] : []), ...(n(0) ? [`<b>${n(0)}</b> belum`] : [])], nodes: [n(2) < of && note("Yang tadi salah keluar lagi di soal harian berikutnya, sampai kamu lancar.")].filter(Boolean) });
+    }], { at: d.at, of });
+  }
+  /** Mengulang semua kalimat yang pernah salah. */
+  function missed() {
+    const l = learn(), list = K.missed(l, state.fixes).slice(0, 20), x = { id: "pernah-salah", title: "Kalimat yang pernah salah", free: true };
+    if (!list.length) return toast("Tidak ada kalimat yang perlu diulang.");
+    let good = 0;
+    play(x, () => [...list.map((q) => daily1(q, (first) => { if (first !== null) { good += first; L.count(l, "speakq"); K.keepDaily(l, q, first); } save(); })), () => finish(x, { title: "Ulangan selesai", base: 20, lines: [`<b>${good} dari ${list.length}</b> langsung benar`] })]);
+  }
+
+  return { open, hard, deposit, daily, missed, _debug: () => ({ run, live }) };
 };
