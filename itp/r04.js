@@ -1,18 +1,18 @@
 ITP.add(4, "read", {
 r: `
 # Biologi | Farmers Under the Ground
-> Long before people planted the first fields, ants had already invented farming.|Jauh sebelum manusia menanami ladang pertama, semut sudah menemukan pertanian.
-+ Leafcutter ants, which live in the warm regions of the Americas, can be seen marching in long lines, each carrying a piece of leaf above its head like a green umbrella.|Semut pemotong daun, yang hidup di daerah hangat benua Amerika, bisa dilihat berbaris panjang, masing-masing membawa sepotong daun di atas kepalanya seperti payung hijau.
-> For many years naturalists assumed that the ants ate the leaves or used them to keep rain out of the nest.|Selama bertahun-tahun, para ahli alam mengira semut itu memakan daunnya atau memakainya untuk menahan hujan dari sarang.
-+ In 1874 the English naturalist Thomas Belt dug into a nest in Nicaragua and discovered the truth.|Pada tahun 1874, naturalis Inggris Thomas Belt menggali sebuah sarang di Nikaragua dan menemukan kenyataannya.
-+ The ants chew the leaves into a soft paste and spread it in underground rooms, where a gray fungus grows on it.|Semut mengunyah daunnya menjadi bubur lembut dan menyebarkannya di ruang-ruang bawah tanah, tempat jamur abu-abu tumbuh di atasnya.
-+ This fungus, not the leaves, is the food on which the whole colony depends.|Jamur inilah, bukan daunnya, makanan yang menjadi tumpuan seluruh koloni.
-> The garden requires constant attention: workers remove dirt, pull out unwanted kinds of fungus, and carry waste to special rooms far from the crop.|Kebun itu membutuhkan perhatian terus-menerus: para pekerja membuang kotoran, mencabuti jenis jamur yang tidak diinginkan, dan membawa sampah ke ruang khusus yang jauh dari tanamannya.
-+ On their bodies they even carry bacteria that produce a kind of medicine against garden diseases.|Di tubuhnya mereka bahkan membawa bakteri yang menghasilkan semacam obat terhadap penyakit kebun.
-> Labor is divided by size: the largest ants are soldiers, medium ones cut the leaves, and the tiniest, which can move easily among the threads of fungus, act as gardeners.|Pekerjaan dibagi menurut ukuran tubuh: semut terbesar menjadi tentara, yang sedang memotong daun, dan yang terkecil, yang bisa bergerak leluasa di antara benang jamur, bertugas sebagai tukang kebun.
-+ A mature nest may contain several million ants and reach eight meters into the ground.|Sarang yang sudah dewasa bisa berisi beberapa juta semut dan mencapai delapan meter ke dalam tanah.
-> The partnership is so old that neither side can live alone.|Kerja sama itu sudah begitu tua sehingga kedua pihak tidak bisa hidup sendiri.
-+ When a young queen leaves to start a new colony, she takes along a small piece of the fungus in her mouth, just as a pioneer family might carry seeds to a distant land.|Saat ratu muda pergi untuk memulai koloni baru, ia membawa sepotong kecil jamur di mulutnya, seperti keluarga perintis yang membawa benih ke negeri yang jauh.
+> Long before human beings planted the first fields, ants had already invented agriculture.|Jauh sebelum manusia menanami ladang pertama, semut sudah menemukan pertanian.
++ Leafcutter ants, which inhabit the tropical regions of the Americas, can be seen marching in long columns, each carrying a fragment of leaf above its head like a green umbrella.|Semut pemotong daun, yang hidup di daerah hangat benua Amerika, bisa dilihat berbaris panjang, masing-masing membawa sepotong daun di atas kepalanya seperti payung hijau.
+> For many years naturalists assumed that the ants consumed the leaves or employed them to keep rain out of the nest.|Selama bertahun-tahun, para ahli alam mengira semut itu memakan daunnya atau memakainya untuk menahan hujan dari sarang.
++ In 1874 the English naturalist Thomas Belt excavated a nest in Nicaragua and discovered the truth.|Pada tahun 1874, naturalis Inggris Thomas Belt menggali sebuah sarang di Nikaragua dan menemukan kenyataannya.
++ The ants chew the leaves into a soft paste and spread it in underground chambers, where a grayish fungus grows on it.|Semut mengunyah daunnya menjadi bubur lembut dan menyebarkannya di ruang-ruang bawah tanah, tempat jamur abu-abu tumbuh di atasnya.
++ This fungus, not the leaves, is the nourishment on which the entire colony depends.|Jamur inilah, bukan daunnya, makanan yang menjadi tumpuan seluruh koloni.
+> The garden requires incessant attention: workers remove dirt, eliminate undesirable varieties of fungus, and transport waste to special chambers far from the crop.|Kebun itu membutuhkan perhatian terus-menerus: para pekerja membuang kotoran, mencabuti jenis jamur yang tidak diinginkan, dan membawa sampah ke ruang khusus yang jauh dari tanamannya.
++ On their bodies they even carry bacteria that manufacture a kind of medicine against garden diseases.|Di tubuhnya mereka bahkan membawa bakteri yang menghasilkan semacam obat terhadap penyakit kebun.
+> Labor is divided according to size: the largest ants are soldiers, those of intermediate size cut the leaves, and the tiniest, which can move easily among the threads of fungus, act as gardeners.|Pekerjaan dibagi menurut ukuran tubuh: semut terbesar menjadi tentara, yang sedang memotong daun, dan yang terkecil, yang bisa bergerak leluasa di antara benang jamur, bertugas sebagai tukang kebun.
++ A mature nest may contain several million ants and extend eight meters into the ground.|Sarang yang sudah dewasa bisa berisi beberapa juta semut dan mencapai delapan meter ke dalam tanah.
+> The partnership is so ancient that neither side can live alone.|Kerja sama itu sudah begitu tua sehingga kedua pihak tidak bisa hidup sendiri.
++ When a young queen departs to establish a new colony, she transports a small piece of the fungus in her mouth, just as a pioneer family might carry seeds to a distant territory.|Saat ratu muda pergi untuk memulai koloni baru, ia membawa sepotong kecil jamur di mulutnya, seperti keluarga perintis yang membawa benih ke negeri yang jauh.
 > Biologists have recently traced the history of this arrangement by comparing the genes of the ants with those of the fungus.|Belakangan ini para ahli biologi menelusuri sejarah hubungan ini dengan membandingkan gen semut dan gen jamurnya.
 + The evidence suggests that farming began only once, more than fifty million years ago, among ants that gathered dead plant material, and that the habit of cutting fresh leaves appeared much later, when one group of farmers came to depend on a fungus that was no longer found growing wild.|Buktinya menunjukkan bahwa pertanian ini hanya bermula sekali, lebih dari lima puluh juta tahun lalu, di antara semut yang mengumpulkan sisa tumbuhan mati, dan bahwa kebiasaan memotong daun segar muncul jauh kemudian, ketika satu kelompok petani bergantung pada jamur yang tidak lagi tumbuh liar.
 + The success of the system has consequences for the surrounding forest.|Keberhasilan sistem ini berdampak pada hutan di sekitarnya.
@@ -24,7 +24,11 @@ r: `
 ~ threads = benang
 ~ pioneer = perintis
 ~ consequences = akibat, dampak
-~ enrich = menyuburkan
+~ excavated = menggali
+~ incessant = tanpa henti
+~ eliminate = menyingkirkan
+~ intermediate = menengah
+~ departs = berangkat
 ? ide | What is the main topic of the passage?
 @ 1, 5, 6
 = Ants that grow their own food
@@ -53,13 +57,13 @@ r: `
 - the nest
 - the truth
 ! Yang disebarkan adalah bubur daun.
-? kata | The word "constant" in the passage is closest in meaning to
+? kata | The word "incessant" in the passage is closest in meaning to
 @ 7
 = continuous
 - careful
 - occasional
 - additional
-! "Constant" berarti terus-menerus.
+! "Incessant" berarti terus-menerus, tanpa henti.
 ? kecuali | All of the following are mentioned as ways of caring for the garden EXCEPT
 @ 7, 8
 = bringing water from outside
@@ -96,19 +100,19 @@ r: `
 - 10
 ! Ruang sampah semut "enrich the soil and allow new trees to take root": itu manfaatnya bagi hutan.
 # Sejarah Amerika | Free Land
-> In 1862, in the middle of the Civil War, President Lincoln signed one of the most generous laws in American history.|Pada tahun 1862, di tengah Perang Saudara, Presiden Lincoln menandatangani salah satu undang-undang paling murah hati dalam sejarah Amerika.
-+ The Homestead Act offered 160 acres of public land to almost any adult who would live on it, build a house, and farm the soil for five years.|Undang-Undang Homestead menawarkan 160 ekar (sekitar 65 hektare) tanah negara kepada hampir setiap orang dewasa yang mau tinggal di sana, membangun rumah, dan menggarap tanahnya selama lima tahun.
-+ The only cost was a small fee.|Biayanya hanya ongkos pendaftaran yang kecil.
-> The offer was open to groups that had rarely been able to own land: single women, new immigrants, and, after the war, former slaves.|Tawaran itu terbuka bagi golongan yang jarang bisa memiliki tanah: perempuan lajang, imigran baru, dan, setelah perang, mantan budak.
-+ Hundreds of thousands of families traveled west to claim a farm.|Ratusan ribu keluarga pergi ke barat untuk mengambil tanah pertanian.
-> What they found was not a garden: the Great Plains had few trees, so many settlers cut blocks of earth and grass and built houses of sod.|Yang mereka temukan bukanlah taman: dataran Besar hampir tidak berpohon, jadi banyak pemukim memotong balok tanah berumput dan membangun rumah dari tanah itu.
-+ Such houses were cool in summer and warm in winter, but when it rained, muddy water dripped onto the beds.|Rumah seperti itu sejuk pada musim panas dan hangat pada musim dingin, tetapi saat hujan, air berlumpur menetes ke tempat tidur.
-+ Wells had to be dug by hand, sometimes to a depth of sixty meters.|Sumur harus digali dengan tangan, kadang sampai kedalaman enam puluh meter.
-+ In some summers clouds of grasshoppers ate the crops, the curtains, and even the handles of tools.|Pada beberapa musim panas, kawanan belalang memakan tanaman, tirai, dan bahkan gagang perkakas.
-+ Worst of all, 160 acres, a comfortable farm in the wet East, was often too small to support a family in the dry West.|Yang paling buruk, 160 ekar, yang merupakan pertanian nyaman di wilayah Timur yang basah, sering terlalu sempit untuk menghidupi satu keluarga di wilayah Barat yang kering.
-> More than half of those who tried gave up before the five years had passed.|Lebih dari separuh yang mencoba menyerah sebelum lima tahun berlalu.
-+ Yet by the time the program ended in the twentieth century, about 1.6 million farms had been given away, covering a tenth of the entire country.|Namun, saat program itu berakhir pada abad kedua puluh, sekitar 1,6 juta pertanian telah dibagikan, mencakup sepersepuluh dari seluruh negeri.
-+ The land was not empty, however: much of it had been the home of Native Americans, who were forced to leave.|Namun, tanah itu tidak kosong: sebagian besarnya dulu tempat tinggal penduduk asli Amerika, yang dipaksa pergi.
+> In 1862, in the middle of the Civil War, President Lincoln signed one of the most generous pieces of legislation in American history.|Pada 1862, di tengah Perang Saudara, Presiden Lincoln menandatangani salah satu undang-undang paling murah hati dalam sejarah Amerika.
++ The Homestead Act offered 160 acres of public land to virtually any adult who would occupy it, construct a house, and cultivate the soil for five years.|Undang-Undang Homestead menawarkan 160 ekar (sekitar 65 hektare) tanah negara kepada hampir setiap orang dewasa yang mau tinggal di sana, membangun rumah, dan menggarap tanahnya selama lima tahun.
++ The only expense was a modest administrative fee.|Biayanya hanya ongkos pendaftaran yang kecil.
+> The offer was open to groups that had rarely been able to own property: single women, recent immigrants, and, after the war, former slaves.|Tawaran itu terbuka bagi golongan yang jarang bisa memiliki tanah: perempuan lajang, imigran baru, dan, setelah perang, mantan budak.
++ Hundreds of thousands of families migrated west to claim a farm.|Ratusan ribu keluarga pergi ke barat untuk mengambil tanah pertanian.
+> What they found was not a garden: the Great Plains had few trees, so many settlers cut blocks of earth and grass and constructed houses of sod.|Yang mereka temukan bukanlah taman: dataran Besar hampir tidak berpohon, jadi banyak pemukim memotong balok tanah berumput dan membangun rumah dari tanah itu.
++ Such houses were cool in summer and warm in winter, but during heavy rain, muddy water dripped onto the beds.|Rumah seperti itu sejuk pada musim panas dan hangat pada musim dingin, tetapi saat hujan, air berlumpur menetes ke tempat tidur.
++ Wells had to be excavated by hand, sometimes to a depth of sixty meters.|Sumur harus digali dengan tangan, kadang sampai kedalaman enam puluh meter.
++ In some summers enormous clouds of grasshoppers devoured the crops, the curtains, and even the handles of tools.|Pada beberapa musim panas, kawanan belalang memakan tanaman, tirai, dan bahkan gagang perkakas.
++ Worst of all, 160 acres, a comfortable farm in the humid East, was often insufficient to support a family in the arid West.|Yang paling buruk, 160 ekar, yang merupakan pertanian nyaman di wilayah Timur yang basah, sering terlalu sempit untuk menghidupi satu keluarga di wilayah Barat yang kering.
+> More than half of those who made the attempt gave up before the five years had elapsed.|Lebih dari separuh yang mencoba menyerah sebelum lima tahun berlalu.
++ Yet by the time the program ended in the twentieth century, approximately 1.6 million farms had been distributed, covering a tenth of the entire country.|Namun, saat program itu berakhir pada abad kedua puluh, sekitar 1,6 juta pertanian telah dibagikan, mencakup sepersepuluh dari seluruh negeri.
++ The land was not empty, however: much of it had been the home of Native Americans, who were compelled to leave.|Namun, tanah itu tidak kosong: sebagian besarnya dulu tempat tinggal penduduk asli Amerika, yang dipaksa pergi.
 > Nor did the system always benefit those for whom it had been designed.|Sistem itu juga tidak selalu menguntungkan orang-orang yang menjadi sasarannya.
 + Because the government rarely had enough inspectors to verify what applicants claimed, cattle companies and speculators acquired enormous areas by paying individuals to register farms on their behalf, and some of the "houses" described in official papers are said to have measured twelve by fourteen inches instead of feet.|Karena pemerintah jarang punya cukup pemeriksa untuk memastikan pernyataan para pemohon, perusahaan ternak dan spekulan mendapatkan wilayah sangat luas dengan membayar orang untuk mendaftarkan lahan atas nama mereka, dan beberapa "rumah" di surat resmi konon berukuran dua belas kali empat belas inci, bukan kaki.
 + Later laws attempted to correct the original weaknesses by offering larger farms in the driest districts and by requiring settlers to plant trees or irrigate the land.|Undang-undang sesudahnya mencoba memperbaiki kelemahan awal itu dengan menawarkan lahan lebih luas di daerah paling kering dan mewajibkan pemukim menanam pohon atau mengairi tanahnya.
@@ -118,9 +122,13 @@ r: `
 ~ settlers = pemukim
 ~ dripped = menetes
 ~ grasshoppers = belalang
-~ crops = tanaman pangan
-~ verify = memastikan kebenaran
 ~ acquired = mendapatkan
+~ legislation = undang-undang
+~ cultivate = mengolah tanah
+~ devoured = melahap
+~ insufficient = tidak cukup
+~ arid = kering
+~ compelled = dipaksa
 ? ide | What does the passage mainly discuss?
 @ 2, 6, 11
 = A law that gave away land and its results
@@ -177,13 +185,13 @@ r: `
 - the country
 - the century
 ! Sebagian besar tanah itu dulunya tempat tinggal penduduk asli.
-? kata | The word "entire" in the passage is closest in meaning to
-@ 12
-= whole
-- modern
-- western
-- fertile
-! "Entire" berarti seluruh.
+? kata | The word "arid" in the passage is closest in meaning to
+@ 10
+= dry
+- cold
+- distant
+- mountainous
+! "Arid" berarti kering, lawan dari "humid" di awal kalimat yang sama.
 ? rinci | According to the passage, how did some companies obtain large areas of land?
 @ 15
 = They paid people to claim farms for them.
@@ -192,32 +200,36 @@ r: `
 - They worked as inspectors for the government.
 ! "By paying individuals to register farms on their behalf": membayar orang untuk mendaftar atas nama perusahaan.
 # Astronomi | The Rings of Saturn
-> When Galileo turned his small telescope toward Saturn in 1610, he was puzzled: the planet seemed to have a companion on either side, like handles on a cup.|Saat Galileo mengarahkan teleskop kecilnya ke Saturnus pada tahun 1610, ia bingung: planet itu seolah punya pendamping di kedua sisinya, seperti gagang pada cangkir.
-+ Two years later the "handles" had vanished, and he wrote that he did not know what to say.|Dua tahun kemudian "gagang" itu lenyap, dan ia menulis bahwa ia tidak tahu harus berkata apa.
-> The mystery was solved in 1659 by the Dutch scientist Christiaan Huygens, who had a better instrument.|Misteri itu dipecahkan pada tahun 1659 oleh ilmuwan Belanda Christiaan Huygens, yang punya alat lebih baik.
-+ Saturn, he announced, is surrounded by a thin, flat ring that touches it nowhere.|Saturnus, kata Huygens, dikelilingi cincin tipis dan datar yang sama sekali tidak menyentuhnya.
-+ About every fifteen years the ring is turned with its edge toward the Earth, and then it is too thin to be seen.|Kira-kira setiap lima belas tahun, cincin itu menghadapkan tepinya ke Bumi, dan saat itu ia terlalu tipis untuk terlihat.
-> Two centuries passed before anyone understood what the ring was made of.|Dua abad berlalu sebelum ada yang memahami terbuat dari apa cincin itu.
-+ In 1857 the physicist James Clerk Maxwell proved mathematically that a solid ring would break into pieces.|Pada tahun 1857, fisikawan James Clerk Maxwell membuktikan secara matematis bahwa cincin padat akan pecah berkeping-keping.
-+ It had to consist, he argued, of countless small bodies, each traveling around the planet like a tiny moon.|Cincin itu, menurutnya, pasti terdiri atas benda-benda kecil yang tak terhitung, masing-masing mengelilingi planet seperti bulan mungil.
-> Spacecraft have since confirmed his conclusion.|Sejak itu, wahana antariksa membenarkan kesimpulannya.
-+ The particles are almost pure ice, and they range in size from grains of dust to pieces as large as a house.|Partikelnya hampir seluruhnya es murni, dan ukurannya beragam dari butiran debu sampai bongkahan sebesar rumah.
-+ The main rings are 280,000 kilometers across but, in most places, only about ten meters thick; a sheet of paper with the same proportions would be larger than a city.|Cincin utamanya selebar 280.000 kilometer tetapi, di kebanyakan tempat, tebalnya hanya sekitar sepuluh meter; selembar kertas dengan perbandingan yang sama akan lebih besar daripada sebuah kota.
-> Where did all this ice come from?|Dari mana semua es ini berasal?
-+ One theory is that an icy moon wandered too close to Saturn and was torn apart by its gravity.|Satu teori menyebutkan bahwa sebuah bulan es berkelana terlalu dekat dengan Saturnus dan terkoyak oleh gravitasinya.
-+ The rings are slowly falling onto the planet, and in a few hundred million years they may be gone.|Cincin itu perlahan jatuh ke planetnya, dan dalam beberapa ratus juta tahun mungkin sudah tidak ada.
+> When Galileo directed his modest telescope toward Saturn in 1610, he was mystified: the planet appeared to have a companion on either side, like handles on a cup.|Saat Galileo mengarahkan teleskop kecilnya ke Saturnus pada tahun 1610, ia bingung: planet itu seolah punya pendamping di kedua sisinya, seperti gagang pada cangkir.
++ Two years later the "handles" had vanished, and he confessed that he was unable to account for their disappearance.|Dua tahun kemudian "gagang" itu lenyap, dan ia mengaku tidak bisa menjelaskan mengapa.
+> The mystery was resolved in 1659 by the Dutch scientist Christiaan Huygens, who possessed a superior instrument.|Misteri itu dipecahkan pada tahun 1659 oleh ilmuwan Belanda Christiaan Huygens, yang punya alat lebih baik.
++ Saturn, he announced, is encircled by a thin, flat ring that touches it nowhere.|Saturnus, kata Huygens, dikelilingi cincin tipis dan datar yang sama sekali tidak menyentuhnya.
++ At intervals of about fifteen years the ring is oriented with its edge toward the Earth, and then it is too thin to be visible.|Kira-kira setiap lima belas tahun, cincin itu menghadapkan tepinya ke Bumi, dan saat itu ia terlalu tipis untuk terlihat.
+> Two centuries elapsed before anyone understood the composition of the ring.|Dua abad berlalu sebelum ada yang memahami terbuat dari apa cincin itu.
++ In 1857 the physicist James Clerk Maxwell proved mathematically that a solid ring would inevitably disintegrate.|Pada tahun 1857, fisikawan James Clerk Maxwell membuktikan secara matematis bahwa cincin padat akan pecah berkeping-keping.
++ It had to consist, he argued, of innumerable small bodies, each traveling around the planet like a miniature moon.|Cincin itu, menurutnya, pasti terdiri atas benda-benda kecil yang tak terhitung, masing-masing mengelilingi planet seperti bulan mungil.
+> Observations transmitted by spacecraft have since confirmed his conclusion.|Sejak itu, wahana antariksa membenarkan kesimpulannya.
++ The particles are composed almost entirely of pure ice, and they range in size from grains of dust to pieces as large as a house.|Partikelnya hampir seluruhnya es murni, dan ukurannya beragam dari butiran debu sampai bongkahan sebesar rumah.
++ The principal rings are 280,000 kilometers in diameter but, in most places, only about ten meters thick; a sheet of paper with the same proportions would be larger than a city.|Cincin utamanya selebar 280.000 kilometer tetapi, di kebanyakan tempat, tebalnya hanya sekitar sepuluh meter; selembar kertas dengan perbandingan yang sama akan lebih besar daripada sebuah kota.
+> What was the origin of this extraordinary quantity of ice?|Dari mana semua es ini berasal?
++ One theory is that an icy moon wandered excessively close to Saturn and was torn apart by its gravitational attraction.|Satu teori menyebutkan bahwa sebuah bulan es berkelana terlalu dekat dengan Saturnus dan terkoyak oleh gravitasinya.
++ The rings are gradually descending onto the planet, and in a few hundred million years they may have disappeared entirely.|Cincin itu perlahan jatuh ke planetnya, dan dalam beberapa ratus juta tahun mungkin sudah tidak ada.
 > Much of this knowledge was obtained by the Cassini spacecraft, which circled Saturn from 2004 to 2017.|Banyak dari pengetahuan ini didapat oleh pesawat antariksa Cassini, yang mengelilingi Saturnus dari 2004 sampai 2017.
 + In its final months it was steered repeatedly through the narrow gap between the planet and the innermost ring, a region that no spacecraft had entered before, and by recording how strongly the rings pulled on it, scientists were able to calculate their mass.|Pada bulan-bulan terakhirnya, pesawat itu berkali-kali diarahkan melewati celah sempit antara planet dan cincin terdalam, wilayah yang belum pernah dimasuki pesawat mana pun, dan dengan mencatat seberapa kuat cincin menariknya, para ilmuwan bisa menghitung massanya.
 + The result was lower than many had expected and implied that the rings might be only a few hundred million years old, far younger than the planet itself.|Hasilnya lebih rendah daripada perkiraan banyak orang dan menyiratkan bahwa cincin itu mungkin baru berumur beberapa ratus juta tahun, jauh lebih muda daripada planetnya.
 + That conclusion is still disputed, however, because some researchers argue that the ice may be continually cleaned of dust and may therefore look more youthful than it really is.|Namun, kesimpulan itu masih diperdebatkan, karena sebagian peneliti berpendapat bahwa esnya mungkin terus dibersihkan dari debu sehingga terlihat lebih muda daripada yang sebenarnya.
 ~ handles = gagang
 ~ edge = tepi
-~ countless = tak terhitung
 ~ particles = partikel, butiran
 ~ proportions = perbandingan ukuran
 ~ wandered = berkelana
 ~ steered = diarahkan, dikemudikan
-~ implied = menyiratkan
+~ mystified = bingung
+~ encircled = dikelilingi
+~ composition = susunan bahan
+~ disintegrate = hancur berkeping-keping
+~ innumerable = tak terhitung
+~ elapsed = berlalu
 ? ide | What is the passage mainly about?
 @ 3, 6, 12
 = What people have learned about Saturn's rings
@@ -239,13 +251,13 @@ r: `
 - The ring had broken into small pieces.
 - Saturn had moved behind another planet.
 ! Kalau tepinya menghadap Bumi, cincinnya terlalu tipis untuk terlihat.
-? kata | The word "countless" in the passage is closest in meaning to
+? kata | The word "innumerable" in the passage is closest in meaning to
 @ 8
 = very many
 - very cold
 - very distant
 - very bright
-! "Countless" berarti tak terhitung banyaknya.
+! "Innumerable" berarti tak terhitung banyaknya.
 ? rinci | How did Maxwell reach his conclusion about the ring?
 @ 7
 = By means of mathematics
@@ -289,19 +301,19 @@ r: `
 - respected
 ! Sebagian peneliti "argue" hal lain, jadi kesimpulannya masih dipertanyakan.
 # Seni | Weavers of the Desert
-> Among the Navajo people of the American Southwest, weaving is more than a craft.|Bagi bangsa Navajo di Barat Daya Amerika, menenun lebih dari sekadar kerajinan.
-+ According to their tradition, it was taught to them by Spider Woman, a holy being whose first loom was made of sky, earth, and sunlight.|Menurut tradisi mereka, menenun diajarkan oleh Perempuan Laba-laba, sosok suci yang alat tenun pertamanya terbuat dari langit, bumi, dan cahaya matahari.
-> Historians believe that the Navajo learned weaving from their Pueblo neighbors in the seventeenth century.|Para sejarawan percaya bahwa orang Navajo belajar menenun dari tetangganya, bangsa Pueblo, pada abad ketujuh belas.
-+ The Spanish had recently brought sheep to the region, and the Navajo soon owned large flocks.|Orang Spanyol belum lama membawa domba ke daerah itu, dan orang Navajo segera memiliki kawanan besar.
-+ Women cleaned the wool, spun it into thread, and wove it on tall wooden frames set up outdoors.|Kaum perempuan membersihkan wolnya, memintalnya menjadi benang, dan menenunnya di bingkai kayu tinggi yang dipasang di luar ruangan.
-+ Their blankets were so tightly made that they could hold water, and other tribes were willing to trade many horses for a single one.|Selimut mereka ditenun begitu rapat sehingga bisa menampung air, dan suku lain bersedia menukar banyak kuda dengan sehelai saja.
-> No pattern was drawn in advance: the weaver kept the whole design in her head and built it line by line from the bottom to the top.|Tidak ada pola yang digambar lebih dulu: penenun menyimpan seluruh rancangannya di kepala dan membangunnya baris demi baris dari bawah ke atas.
-> The arrival of the railroad in the 1880s changed the craft.|Kedatangan kereta api pada tahun 1880-an mengubah kerajinan ini.
-+ Cheap factory blankets made the old ones unnecessary, but traders noticed that tourists wanted something to put on their floors.|Selimut pabrik yang murah membuat selimut lama tidak diperlukan lagi, tetapi para pedagang memperhatikan bahwa wisatawan menginginkan sesuatu untuk alas lantai mereka.
-+ They encouraged the women to make heavier rugs with borders, a feature that Navajo blankets had never had.|Mereka mendorong para perempuan membuat permadani yang lebih tebal dengan bingkai tepi, ciri yang tidak pernah ada pada selimut Navajo.
-> Some weavers were uneasy about closing a design inside a border.|Sebagian penenun merasa tidak tenang menutup rancangannya di dalam bingkai.
-+ They added one thin line of a different color running to the edge, a path through which the weaver's spirit could leave the finished rug and go on to the next.|Mereka menambahkan satu garis tipis berwarna lain yang menuju ke tepi, sebuah jalan supaya semangat penenun bisa keluar dari permadani yang sudah jadi dan berlanjut ke yang berikutnya.
-+ Today collectors pay thousands of dollars for such pieces, and that small line is often the first thing they look for.|Sekarang para kolektor membayar ribuan dolar untuk karya seperti itu, dan garis kecil itu sering menjadi hal pertama yang mereka cari.
+> Among the Navajo people of the American Southwest, weaving is considerably more than a craft.|Bagi bangsa Navajo di Barat Daya Amerika, menenun lebih dari sekadar kerajinan.
++ According to their tradition, it was taught to them by Spider Woman, a sacred being whose first loom was constructed of sky, earth, and sunlight.|Menurut tradisi mereka, menenun diajarkan oleh Perempuan Laba-laba, sosok suci yang alat tenun pertamanya terbuat dari langit, bumi, dan cahaya matahari.
+> Historians believe that the Navajo acquired the technique from their Pueblo neighbors in the seventeenth century.|Para sejarawan percaya bahwa orang Navajo belajar menenun dari tetangganya, bangsa Pueblo, pada abad ketujuh belas.
++ The Spanish had recently introduced sheep to the region, and the Navajo soon possessed extensive flocks.|Orang Spanyol belum lama membawa domba ke daerah itu, dan orang Navajo segera memiliki kawanan besar.
++ Women cleaned the wool, spun it into thread, and wove it on tall wooden frames erected outdoors.|Kaum perempuan membersihkan wolnya, memintalnya menjadi benang, dan menenunnya di bingkai kayu tinggi yang dipasang di luar ruangan.
++ Their blankets were so tightly woven that they could hold water, and other tribes were willing to exchange many horses for a single one.|Selimut mereka ditenun begitu rapat sehingga bisa menampung air, dan suku lain bersedia menukar banyak kuda dengan sehelai saja.
+> No pattern was drawn in advance: the weaver retained the entire design in her memory and constructed it line by line from the bottom to the top.|Tidak ada pola yang digambar lebih dulu: penenun menyimpan seluruh rancangannya di kepala dan membangunnya baris demi baris dari bawah ke atas.
+> The arrival of the railroad in the 1880s transformed the craft.|Kedatangan kereta api pada tahun 1880-an mengubah kerajinan ini.
++ Inexpensive factory blankets made the traditional ones unnecessary, but traders noticed that tourists wanted something to put on their floors.|Selimut pabrik yang murah membuat selimut lama tidak diperlukan lagi, tetapi para pedagang memperhatikan bahwa wisatawan menginginkan sesuatu untuk alas lantai mereka.
++ They encouraged the women to produce heavier rugs with borders, a feature that Navajo blankets had never possessed.|Mereka mendorong para perempuan membuat permadani yang lebih tebal dengan bingkai tepi, ciri yang tidak pernah ada pada selimut Navajo.
+> Some weavers were apprehensive about enclosing a design inside a border.|Sebagian penenun merasa tidak tenang menutup rancangannya di dalam bingkai.
++ They added one narrow line of a contrasting color extending to the edge, a path through which the weaver's spirit could leave the finished rug and proceed to the next.|Mereka menambahkan satu garis tipis berwarna lain yang menuju ke tepi, sebuah jalan supaya semangat penenun bisa keluar dari permadani yang sudah jadi dan berlanjut ke yang berikutnya.
++ Today collectors pay thousands of dollars for such pieces, and that inconspicuous line is often the first thing they look for.|Sekarang para kolektor membayar ribuan dolar untuk karya seperti itu, dan garis kecil itu sering menjadi hal pertama yang mereka cari.
 > Such commercial success brought new pressures.|Keberhasilan dagang seperti itu membawa tekanan baru.
 + Traders, who knew what customers in distant cities would buy, began to recommend particular colors and layouts, and by the early twentieth century individual trading posts had become associated with distinct regional styles, among them the bold red rugs of Ganado and the natural browns and grays of Two Grey Hills.|Para pedagang, yang tahu apa yang akan dibeli pelanggan di kota-kota jauh, mulai menyarankan warna dan susunan tertentu, dan pada awal abad kedua puluh setiap pos dagang sudah dikaitkan dengan gaya daerah yang khas, di antaranya permadani merah mencolok dari Ganado serta cokelat dan abu-abu alami dari Two Grey Hills.
 + Whether this influence enriched the tradition or weakened it has been debated ever since.|Apakah pengaruh ini memperkaya atau melemahkan tradisi itu terus diperdebatkan sejak saat itu.
@@ -311,9 +323,13 @@ r: `
 ~ spun = memintal
 ~ tribes = suku
 ~ borders = bingkai tepi
-~ uneasy = tidak tenang
 ~ distinct = khas, berbeda
 ~ obedient = patuh
+~ sacred = suci
+~ extensive = luas, banyak
+~ erected = didirikan
+~ apprehensive = cemas
+~ inconspicuous = tidak mencolok
 ? ide | What is the main topic of the passage?
 @ 1, 3, 8
 = The weaving tradition of the Navajo
@@ -370,13 +386,13 @@ r: `
 - The wool had become too thick for blankets.
 - Factories had stopped producing blankets.
 ! Wisatawan mencari alas lantai, sedangkan selimut sudah murah dari pabrik.
-? kata | The word "edge" in the passage is closest in meaning to
-@ 12
-= side
-- center
-- corner
-- surface
-! "Edge" berarti tepi.
+? kata | The word "apprehensive" in the passage is closest in meaning to
+@ 11
+= worried
+- proud
+- curious
+- confident
+! "Apprehensive" berarti cemas, jadi mereka memberi jalan keluar pada polanya.
 ? simpul | What does the author imply about the weavers and the traders?
 @ 17
 = The weavers did not simply follow the traders' advice.
@@ -385,20 +401,20 @@ r: `
 - The traders brought finished designs from Europe.
 ! "The weavers were never merely obedient": mereka memilih dan mengubah saran pedagang.
 # Ilmu pengetahuan | The Man Who Talked with Plants
-> George Washington Carver was born into slavery in Missouri near the end of the Civil War.|George Washington Carver lahir dalam perbudakan di Missouri menjelang akhir Perang Saudara.
-+ As a boy he was too weak for heavy farm work, so he spent his days in the woods, where he kept a secret garden of sick plants that he had rescued.|Sewaktu kecil ia terlalu lemah untuk pekerjaan ladang yang berat, jadi ia menghabiskan hari-harinya di hutan, tempat ia merawat kebun rahasia berisi tanaman sakit yang diselamatkannya.
-+ Neighbors began to call him "the plant doctor."|Para tetangga mulai memanggilnya "dokter tanaman".
-> No local school would accept a black child, so he left home at about twelve to look for an education.|Tidak ada sekolah setempat yang mau menerima anak kulit hitam, jadi ia meninggalkan rumah pada usia sekitar dua belas tahun untuk mencari pendidikan.
-+ He cooked, washed clothes, and moved from town to town until he finally earned a degree in agriculture in Iowa.|Ia memasak, mencuci pakaian, dan berpindah dari kota ke kota sampai akhirnya meraih gelar di bidang pertanian di Iowa.
-> In 1896 he went to teach at the Tuskegee Institute in Alabama, where the farmland was worn out.|Pada tahun 1896 ia pergi mengajar di Institut Tuskegee di Alabama, yang lahan pertaniannya sudah tandus.
-+ Year after year, farmers had planted nothing but cotton, which takes nitrogen from the soil and returns none.|Tahun demi tahun, para petani hanya menanam kapas, yang mengambil nitrogen dari tanah dan tidak mengembalikannya.
-+ Carver advised them to change crops each year and to plant peanuts, sweet potatoes, and peas, which restore the soil and also feed people.|Carver menyarankan mereka berganti tanaman setiap tahun dan menanam kacang tanah, ubi jalar, dan kacang polong, yang memulihkan tanah dan juga memberi makan orang.
-+ Because many farmers could not read, he loaded a wagon with tools and samples and drove from village to village to show them what he meant.|Karena banyak petani tidak bisa membaca, ia memuati gerobak dengan perkakas dan contoh lalu berkeliling dari desa ke desa untuk menunjukkan maksudnya.
-> The advice worked almost too well, for soon there were more peanuts than anyone could sell.|Nasihatnya berhasil hampir terlalu baik, karena tidak lama kemudian kacang tanah melimpah lebih banyak daripada yang bisa dijual.
-+ Carver shut himself in his laboratory and developed some three hundred uses for them, among them ink, soap, and a kind of milk.|Carver mengurung diri di laboratoriumnya dan mengembangkan sekitar tiga ratus kegunaannya, di antaranya tinta, sabun, dan sejenis susu.
-+ Few of these products were ever sold in stores, but they made him famous.|Hanya sedikit produk ini yang pernah dijual di toko, tetapi membuatnya terkenal.
-> He cared little for money and even refused to raise his salary.|Ia tidak begitu peduli pada uang dan bahkan menolak kenaikan gajinya.
-+ When he died in 1943, he left his savings to a foundation for agricultural research.|Saat meninggal tahun 1943, ia mewariskan tabungannya untuk yayasan penelitian pertanian.
+> George Washington Carver was born into slavery in Missouri near the conclusion of the Civil War.|George Washington Carver lahir dalam perbudakan di Missouri menjelang akhir Perang Saudara.
++ As a boy he was too frail for strenuous farm work, so he spent his days in the woods, where he maintained a secret garden of diseased plants that he had rescued.|Sewaktu kecil ia terlalu lemah untuk pekerjaan ladang yang berat, jadi ia menghabiskan hari-harinya di hutan, tempat ia merawat kebun rahasia berisi tanaman sakit yang diselamatkannya.
++ Neighbors in the surrounding area began to refer to him as "the plant doctor."|Para tetangga mulai memanggilnya "dokter tanaman".
+> No local school would admit a black child, so he left home at about twelve in search of an education.|Tidak ada sekolah setempat yang mau menerima anak kulit hitam, jadi ia meninggalkan rumah pada usia sekitar dua belas tahun untuk mencari pendidikan.
++ He cooked, washed clothes, and moved from town to town until he ultimately earned a degree in agriculture in Iowa.|Ia memasak, mencuci pakaian, dan berpindah dari kota ke kota sampai akhirnya meraih gelar di bidang pertanian di Iowa.
+> In 1896 he accepted a position at the Tuskegee Institute in Alabama, where the farmland was exhausted.|Pada tahun 1896 ia pergi mengajar di Institut Tuskegee di Alabama, yang lahan pertaniannya sudah tandus.
++ Year after year, farmers had cultivated nothing but cotton, which extracts nitrogen from the soil and returns none.|Tahun demi tahun, para petani hanya menanam kapas, yang mengambil nitrogen dari tanah dan tidak mengembalikannya.
++ Carver advised them to alternate their crops each year and to plant peanuts, sweet potatoes, and peas, which restore the soil and also provide food.|Carver menyarankan mereka berganti tanaman setiap tahun dan menanam kacang tanah, ubi jalar, dan kacang polong, yang memulihkan tanah dan juga memberi makan orang.
++ Because many farmers were illiterate, he loaded a wagon with tools and samples and traveled from village to village to demonstrate his methods.|Karena banyak petani tidak bisa membaca, ia memuati gerobak dengan perkakas dan contoh lalu berkeliling dari desa ke desa untuk menunjukkan maksudnya.
+> The advice worked almost too well, for soon there were considerably more peanuts than anyone could sell.|Nasihatnya berhasil hampir terlalu baik, karena tidak lama kemudian kacang tanah melimpah lebih banyak daripada yang bisa dijual.
++ Carver isolated himself in his laboratory and developed some three hundred uses for them, among them ink, soap, and a kind of milk.|Carver mengurung diri di laboratoriumnya dan mengembangkan sekitar tiga ratus kegunaannya, di antaranya tinta, sabun, dan sejenis susu.
++ Few of these products were ever manufactured commercially, but they made him famous.|Hanya sedikit produk ini yang pernah dijual di toko, tetapi membuatnya terkenal.
+> He was completely indifferent to money and even refused to accept an increase in his salary.|Ia tidak begitu peduli pada uang dan bahkan menolak kenaikan gajinya.
++ When he died in 1943, he bequeathed his savings to a foundation for agricultural research.|Saat meninggal tahun 1943, ia mewariskan tabungannya untuk yayasan penelitian pertanian.
 > Carver's reputation has been reassessed by later historians.|Nama besar Carver dinilai ulang oleh para sejarawan sesudahnya.
 + During his lifetime newspapers credited him with having saved the agriculture of the South single-handedly, an exaggeration that he was too modest, or perhaps too shrewd, to correct in public, and popular books still repeat the false claim that he invented peanut butter.|Semasa hidupnya, surat kabar menyebutnya menyelamatkan pertanian Selatan seorang diri, pernyataan berlebihan yang tidak ia luruskan di depan umum karena terlalu rendah hati, atau mungkin terlalu cerdik, dan buku-buku populer masih mengulang pernyataan keliru bahwa ia menemukan selai kacang.
 + In reality, peanuts had been promoted by others before him, and he rarely published the formulas of his products, so that few of them could be tested.|Kenyataannya, kacang tanah sudah dianjurkan orang lain sebelum dia, dan ia jarang menerbitkan rumus produknya, sehingga sedikit yang bisa diuji.
@@ -407,10 +423,14 @@ r: `
 ~ rescued = menyelamatkan
 ~ peanuts = kacang tanah
 ~ wagon = gerobak
-~ salary = gaji
 ~ foundation = yayasan
 ~ exaggeration = pernyataan berlebihan
-~ shrewd = cerdik
+~ frail = lemah
+~ exhausted = habis kesuburannya
+~ extracts = mengambil
+~ alternate = berganti-ganti
+~ illiterate = buta huruf
+~ bequeathed = mewariskan
 ? ide | What does the passage mainly discuss?
 @ 1, 8, 11
 = The life and work of an agricultural scientist
@@ -432,7 +452,7 @@ r: `
 - He wanted to earn money for his family.
 - He had been offered a place at a school in Iowa.
 ! Sekolah setempat tidak menerima anak kulit hitam.
-? kata | The phrase "worn out" in the passage is closest in meaning to
+? kata | The phrase "exhausted" in the passage is closest in meaning to
 @ 6
 = no longer fertile
 - covered with trees

@@ -1,19 +1,19 @@
 ITP.add(3, "read", {
 r: `
 # Biologi | Living at Full Speed
-> No bird works harder for a living than the hummingbird.|Tidak ada burung yang bekerja lebih keras untuk hidup daripada kolibri.
-+ Its wings may beat eighty times a second, and its heart can beat more than a thousand times a minute.|Sayapnya bisa mengepak delapan puluh kali per detik, dan jantungnya bisa berdetak lebih dari seribu kali per menit.
-+ Unlike other birds, it can stay in one place in the air, fly straight up or down, and even move backward.|Tidak seperti burung lain, ia bisa diam di satu tempat di udara, terbang lurus ke atas atau ke bawah, dan bahkan bergerak mundur.
-> The secret lies in the shoulder: most birds get lift only when they push their wings down.|Rahasianya ada di bahunya: kebanyakan burung mendapat gaya angkat hanya saat mendorong sayapnya ke bawah.
-+ A hummingbird turns its wings over at the end of each stroke, so that the upward movement supports it as well.|Kolibri membalik sayapnya di akhir setiap kepakan, sehingga gerakan ke atas pun ikut menopangnya.
-+ In this respect it flies more like an insect than like a robin.|Dalam hal ini ia terbang lebih mirip serangga daripada burung robin.
-> Such flight is extremely expensive: to pay for it, the bird visits hundreds of flowers a day and drinks more than its own weight in nectar, the sweet liquid that flowers produce.|Terbang seperti itu sangat boros: untuk membiayainya, burung ini mendatangi ratusan bunga sehari dan minum nektar, cairan manis yang dihasilkan bunga, lebih banyak daripada berat badannya sendiri.
-+ Because sugar alone does not build muscle, it also catches small insects.|Karena gula saja tidak membangun otot, ia juga menangkap serangga kecil.
-> Night presents a serious problem, for a hummingbird that cannot feed might starve before morning.|Malam menghadirkan masalah serius, karena kolibri yang tidak bisa makan bisa mati kelaparan sebelum pagi.
-+ Its solution is to enter a state called torpor, in which its temperature falls and its heart slows to perhaps fifty beats a minute.|Pemecahannya adalah masuk ke keadaan yang disebut torpor, saat suhu tubuhnya turun dan jantungnya melambat menjadi sekitar lima puluh detak per menit.
-+ A bird in torpor hangs motionless on its branch and may appear to be dead, yet half an hour after sunrise it is feeding again.|Burung dalam keadaan torpor bergantung tanpa gerak di dahannya dan bisa tampak seperti mati, tetapi setengah jam setelah matahari terbit ia sudah makan lagi.
-> These habits do not prevent hummingbirds from traveling.|Kebiasaan ini tidak menghalangi kolibri untuk bepergian.
-+ Each autumn the ruby-throated hummingbird, which weighs about as much as a coin, doubles its weight in fat and crosses the Gulf of Mexico, eight hundred kilometers of open water, without stopping.|Setiap musim gugur, kolibri leher delima, yang beratnya kira-kira sama dengan sekeping uang logam, melipatgandakan beratnya dengan lemak dan menyeberangi Teluk Meksiko, delapan ratus kilometer perairan terbuka, tanpa berhenti.
+> No bird expends more energy on its own survival than the hummingbird.|Tidak ada burung yang menghabiskan lebih banyak energi untuk bertahan hidup daripada kolibri.
++ Its wings may beat eighty times a second, and its heart can contract more than a thousand times a minute.|Sayapnya bisa mengepak delapan puluh kali per detik, dan jantungnya bisa berdetak lebih dari seribu kali per menit.
++ Unlike other birds, it can remain suspended in one place in the air, ascend or descend vertically, and even fly backward.|Tidak seperti burung lain, ia bisa diam di satu tempat di udara, terbang lurus ke atas atau ke bawah, dan bahkan bergerak mundur.
+> The explanation lies in the structure of the shoulder: most birds generate lift only when they push their wings down.|Rahasianya ada di bahunya: kebanyakan burung mendapat gaya angkat hanya saat mendorong sayapnya ke bawah.
++ A hummingbird rotates its wings at the end of each stroke, so that the upward movement contributes additional support.|Kolibri membalik sayapnya di akhir setiap kepakan, sehingga gerakan ke atas pun ikut menopangnya.
++ In this respect its flight resembles that of an insect more closely than that of a robin.|Dalam hal ini ia terbang lebih mirip serangga daripada burung robin.
+> Such flight is extremely expensive: to sustain it, the bird visits hundreds of flowers a day and consumes more than its own weight in nectar, the sugary liquid that flowers produce.|Terbang seperti itu sangat boros: untuk membiayainya, burung ini mendatangi ratusan bunga sehari dan minum nektar, cairan manis yang dihasilkan bunga, lebih banyak daripada berat badannya sendiri.
++ Because sugar alone does not build muscle, it supplements this diet by capturing small insects.|Karena gula saja tidak membangun otot, ia juga menangkap serangga kecil.
+> Darkness presents a serious problem, for a hummingbird that cannot feed might starve before morning.|Malam menghadirkan masalah serius, karena kolibri yang tidak bisa makan bisa mati kelaparan sebelum pagi.
++ Its solution is to enter a state called torpor, in which its temperature falls and its heart rate declines to perhaps fifty beats a minute.|Pemecahannya adalah masuk ke keadaan yang disebut torpor, saat suhu tubuhnya turun dan jantungnya melambat menjadi sekitar lima puluh detak per menit.
++ A bird in torpor hangs inert on its branch and may appear to be dead, yet half an hour after sunrise it has resumed feeding.|Burung dalam keadaan torpor bergantung tanpa gerak di dahannya dan bisa tampak seperti mati, tetapi setengah jam setelah matahari terbit ia sudah makan lagi.
+> These demanding habits do not prevent hummingbirds from undertaking long journeys.|Kebiasaan ini tidak menghalangi kolibri untuk bepergian.
++ Each autumn the ruby-throated hummingbird, which weighs approximately as much as a coin, doubles its weight in fat and crosses the Gulf of Mexico, eight hundred kilometers of open water, without interruption.|Setiap musim gugur, kolibri leher delima, yang beratnya kira-kira sama dengan sekeping uang logam, melipatgandakan beratnya dengan lemak dan menyeberangi Teluk Meksiko, delapan ratus kilometer perairan terbuka, tanpa berhenti.
 > The relationship between hummingbirds and flowers has shaped both partners.|Hubungan antara burung kolibri dan bunga telah membentuk kedua pihak.
 + Blossoms that depend on the birds to carry their pollen tend to be red, a color that most bees perceive poorly, and to have long, narrow tubes that hold the nectar out of the reach of other visitors.|Bunga yang bergantung pada burung ini untuk membawa serbuk sarinya cenderung berwarna merah, warna yang sulit dilihat kebanyakan lebah, dan memiliki tabung panjang dan sempit yang menaruh nektar di luar jangkauan pengunjung lain.
 + The birds, for their part, have evolved bills whose length and curve correspond closely to the flowers they prefer; the sword-billed hummingbird of the Andes, an extreme example, possesses a bill longer than the rest of its body.|Burungnya sendiri mengembangkan paruh yang panjang dan lengkungnya sangat cocok dengan bunga kesukaannya; kolibri paruh pedang di Andes, contoh yang ekstrem, memiliki paruh yang lebih panjang daripada sisa tubuhnya.
@@ -22,9 +22,14 @@ r: `
 ~ robin = burung robin
 ~ nectar = nektar, cairan manis bunga
 ~ starve = mati kelaparan
-~ coin = uang logam
 ~ correspond = cocok, sesuai
 ~ dependence = ketergantungan
+~ expends = menghabiskan
+~ suspended = melayang, menggantung
+~ vertically = tegak lurus
+~ sustain = mempertahankan
+~ inert = diam tak bergerak
+~ resumed = memulai lagi
 ? ide | What is the passage mainly about?
 @ 1, 4, 7
 = The way hummingbirds fly and get energy
@@ -67,13 +72,13 @@ r: `
 - It loses the ability to see and hear.
 - Its heart beats a thousand times a minute.
 ! Suhunya turun dan jantungnya melambat.
-? kata | The word "motionless" in the passage is closest in meaning to
+? kata | The word "inert" in the passage is closest in meaning to
 @ 11
-= without moving
-- without eating
+= unmoving
+- hungry
+- hidden
 - upside down
-- in the dark
-! "Motionless" berarti tanpa gerak.
+! "Inert" berarti diam tanpa gerak, sampai tampak seperti mati.
 ? simpul | What can be inferred about a hummingbird that did not enter torpor on a cold night?
 @ 9, 10
 = It might die from lack of food.
@@ -96,19 +101,19 @@ r: `
 - remember
 ! Lebah sulit melihat warna merah, jadi "perceive" berarti melihat atau menangkap dengan indra.
 # Sejarah Amerika | The Mill Girls of Lowell
-> In the 1820s a group of Boston merchants built a new town beside a waterfall on the Merrimack River.|Pada tahun 1820-an, sekelompok pedagang Boston membangun kota baru di samping air terjun di Sungai Merrimack.
-+ Lowell, Massachusetts, was planned around its cotton mills, and the owners needed thousands of workers to run the machines.|Lowell, Massachusetts, dirancang di sekitar pabrik kapasnya, dan para pemiliknya membutuhkan ribuan pekerja untuk menjalankan mesin.
-+ They found them in an unexpected place: the farms of New England, where many families had daughters but little money.|Mereka menemukannya di tempat yang tak terduga: pertanian di New England, tempat banyak keluarga punya anak perempuan tetapi sedikit uang.
-> To persuade parents that their daughters would be safe, the companies built boardinghouses, each run by an older woman who made sure that the girls were indoors by ten o'clock and attended church on Sunday.|Untuk meyakinkan orang tua bahwa anak perempuannya akan aman, perusahaan membangun rumah kos, masing-masing dikelola seorang perempuan yang lebih tua yang memastikan para gadis sudah di dalam rumah jam sepuluh dan pergi ke gereja pada hari Minggu.
-+ The work was hard: thirteen hours a day, six days a week, in rooms so noisy that the girls spoke by signs.|Pekerjaannya berat: tiga belas jam sehari, enam hari seminggu, di ruangan yang begitu bising sehingga para gadis berbicara dengan isyarat.
-+ Still, for most of them it was the first chance to earn money of their own.|Meski begitu, bagi sebagian besar dari mereka inilah kesempatan pertama untuk mendapat uang sendiri.
-> They were also hungry for learning: in the evenings they borrowed books, listened to lectures, and studied languages.|Mereka juga haus akan ilmu: pada malam hari mereka meminjam buku, mendengarkan ceramah, dan belajar bahasa.
-+ From 1840 they even published their own magazine, the Lowell Offering, which was filled with poems and stories written by the workers.|Mulai tahun 1840 mereka bahkan menerbitkan majalah sendiri, Lowell Offering, yang berisi puisi dan cerita karya para pekerja.
+> In the 1820s a group of Boston merchants established a new industrial town beside a waterfall on the Merrimack River.|Pada tahun 1820-an, sekelompok pedagang Boston membangun kota baru di samping air terjun di Sungai Merrimack.
++ Lowell, Massachusetts, was designed around its cotton mills, and the owners required thousands of workers to operate the machinery.|Lowell, Massachusetts, dirancang di sekitar pabrik kapasnya, dan para pemiliknya membutuhkan ribuan pekerja untuk menjalankan mesin.
++ They found them in an unexpected place: the farms of New England, where many families had several daughters but an inadequate income.|Mereka menemukannya di tempat yang tak terduga: pertanian di New England, tempat banyak keluarga punya anak perempuan tetapi sedikit uang.
+> To persuade parents that their daughters would be safe, the companies built boardinghouses, each supervised by an older woman who ensured that the girls were indoors by ten o'clock and attended church on Sunday.|Untuk meyakinkan orang tua bahwa anak perempuannya akan aman, perusahaan membangun rumah kos, masing-masing dikelola seorang perempuan yang lebih tua yang memastikan para gadis sudah di dalam rumah jam sepuluh dan pergi ke gereja pada hari Minggu.
++ The labor was exhausting: thirteen hours a day, six days a week, in rooms so noisy that the girls communicated by signs.|Pekerjaannya berat: tiga belas jam sehari, enam hari seminggu, di ruangan yang begitu bising sehingga para gadis berbicara dengan isyarat.
++ Nevertheless, for most of them it was the first opportunity to earn an independent income.|Meski begitu, bagi kebanyakan dari mereka itulah kesempatan pertama memperoleh penghasilan sendiri.
+> They were also eager for education: in the evenings they borrowed books, listened to lectures, and studied languages.|Mereka juga haus akan ilmu: pada malam hari mereka meminjam buku, mendengarkan ceramah, dan belajar bahasa.
++ From 1840 they even published their own magazine, the Lowell Offering, which consisted of poems and stories composed by the workers themselves.|Mulai tahun 1840 mereka bahkan menerbitkan majalah sendiri, Lowell Offering, yang berisi puisi dan cerita karya para pekerja.
 + Foreign visitors, among them the novelist Charles Dickens, were astonished.|Para pengunjung asing, di antaranya novelis Charles Dickens, tercengang.
-> The good reputation of the mills did not last: as competition grew, the owners cut wages and made the machines run faster.|Nama baik pabrik-pabrik itu tidak bertahan lama: saat persaingan meningkat, para pemilik memotong upah dan mempercepat mesin.
-+ In 1834 and again in 1836, hundreds of women left their machines and marched through the streets in protest.|Pada tahun 1834 dan lagi pada tahun 1836, ratusan perempuan meninggalkan mesinnya dan berpawai di jalan sebagai protes.
-+ These strikes failed, but they were among the first organized by women in the United States.|Pemogokan ini gagal, tetapi termasuk yang pertama diorganisasi oleh perempuan di Amerika Serikat.
-+ By 1850 many of the farm girls had gone home, and newly arrived immigrants from Ireland had taken their places.|Menjelang tahun 1850 banyak gadis petani itu sudah pulang, dan para imigran yang baru datang dari Irlandia mengisi tempat mereka.
+> The favorable reputation of the mills did not endure: as competition intensified, the owners reduced wages and accelerated the machines.|Nama baik pabrik-pabrik itu tidak bertahan lama: saat persaingan meningkat, para pemilik memotong upah dan mempercepat mesin.
++ In 1834 and again in 1836, hundreds of women abandoned their machines and marched through the streets in protest.|Pada tahun 1834 dan lagi pada tahun 1836, ratusan perempuan meninggalkan mesinnya dan berpawai di jalan sebagai protes.
++ These strikes were unsuccessful, but they were among the first organized by women in the United States.|Pemogokan ini gagal, tetapi termasuk yang pertama diorganisasi oleh perempuan di Amerika Serikat.
++ By 1850 many of the farm girls had returned home, and newly arrived immigrants from Ireland had replaced them.|Menjelang tahun 1850 banyak gadis petani itu sudah pulang, dan para imigran yang baru datang dari Irlandia mengisi tempat mereka.
 > The long-term influence of Lowell is difficult to measure but easy to underestimate.|Pengaruh jangka panjang Lowell sulit diukur, tetapi mudah diremehkan.
 + Women who had managed their own wages, even for a few years, were often reluctant to return to complete dependence on a father or a husband, and a number of them went on to become teachers, writers, and supporters of the movements against slavery and for the right to vote.|Perempuan yang pernah mengelola upahnya sendiri, walaupun hanya beberapa tahun, sering enggan kembali bergantung sepenuhnya pada ayah atau suami, dan sejumlah dari mereka kemudian menjadi guru, penulis, dan pendukung gerakan menentang perbudakan dan memperjuangkan hak pilih.
 + One former worker, Lucy Larcom, published a widely read account of her years beside the machines, in which she recalled the noise and exhaustion without bitterness and praised the friendships she had formed.|Seorang mantan pekerja, Lucy Larcom, menerbitkan kisah yang banyak dibaca tentang tahun-tahunnya di samping mesin, yang di dalamnya ia mengenang kebisingan dan kelelahan tanpa kepahitan dan memuji persahabatan yang ia jalin.
@@ -118,9 +123,13 @@ r: `
 ~ boardinghouses = rumah kos
 ~ lectures = ceramah
 ~ reputation = nama baik
-~ strikes = pemogokan
 ~ reluctant = enggan
 ~ exhaustion = kelelahan
+~ inadequate = tidak cukup
+~ supervised = diawasi
+~ composed = ditulis, digubah
+~ endure = bertahan lama
+~ intensified = makin ketat
 ? ide | What does the passage mainly discuss?
 @ 2, 3, 10
 = The experience of women who worked in Lowell's factories
@@ -142,13 +151,13 @@ r: `
 - To keep the workers from talking about their wages
 - To give older women a comfortable place to retire
 ! "To persuade parents that their daughters would be safe."
-? kata | The word "attended" in the passage is closest in meaning to
+? kata | The word "supervised" in the passage is closest in meaning to
 @ 4
-= went to
-- paid for
-- cleaned
-- talked about
-! "Attended church" berarti pergi ke gereja.
+= managed
+- inhabited
+- owned
+- decorated
+! "Supervised by an older woman" berarti dikelola dan diawasi perempuan yang lebih tua.
 ? rinci | What was the Lowell Offering?
 @ 8
 = A publication written by the workers
@@ -192,20 +201,20 @@ r: `
 - It was never read by people outside Lowell.
 ! Kenangan pekerja yang paling berhasil bisa "present a rosier picture than the majority would have recognized".
 # Ilmu bumi | What Happens in a Flash
-> At any moment, about two thousand thunderstorms are taking place somewhere on Earth; together they produce more than forty flashes of lightning every second.|Setiap saat, sekitar dua ribu badai petir sedang terjadi di suatu tempat di Bumi; bersama-sama mereka menghasilkan lebih dari empat puluh kilatan petir setiap detik.
-> Lightning begins inside a tall cloud, where strong winds carry drops of water upward until they freeze.|Petir bermula di dalam awan yang tinggi, tempat angin kencang membawa tetes air ke atas sampai membeku.
-+ Heavier pieces of ice fall and strike lighter ones that are still rising.|Kepingan es yang lebih berat jatuh dan menabrak kepingan ringan yang masih naik.
-+ In each collision a small electric charge passes from one to the other.|Dalam setiap tabrakan, sedikit muatan listrik berpindah dari yang satu ke yang lain.
-+ Before long the bottom of the cloud holds a huge negative charge, while the ground below becomes positive.|Tidak lama kemudian, bagian bawah awan menyimpan muatan negatif yang besar, sedangkan tanah di bawahnya menjadi positif.
-> Air normally does not conduct electricity, but when the difference becomes great enough, a thin channel of charge moves down from the cloud in short steps.|Udara biasanya tidak menghantarkan listrik, tetapi saat perbedaannya cukup besar, saluran muatan yang tipis bergerak turun dari awan dengan langkah-langkah pendek.
-+ As it nears the ground, another channel rises to meet it from a tree, a building, or even a person.|Saat mendekati tanah, saluran lain naik menyambutnya dari pohon, bangunan, atau bahkan orang.
-+ The moment they join, a powerful current rushes through the path, and this return stroke is the flash that we see.|Begitu keduanya bersambung, arus yang kuat mengalir deras lewat jalur itu, dan sambaran balik inilah kilatan yang kita lihat.
-> The current heats the air to about thirty thousand degrees Celsius, five times as hot as the surface of the Sun.|Arus itu memanaskan udara sampai sekitar tiga puluh ribu derajat Celsius, lima kali lebih panas daripada permukaan Matahari.
-+ The air expands so violently that it sends out a wave of sound: thunder.|Udaranya mengembang begitu dahsyat sampai mengirimkan gelombang suara: guntur.
-+ Light reaches us almost at once, whereas sound needs about three seconds to travel a kilometer.|Cahaya mencapai kita hampir seketika, sedangkan suara butuh sekitar tiga detik untuk menempuh satu kilometer.
-+ By counting the seconds between the two, anyone can estimate how far away a storm is.|Dengan menghitung detik di antara keduanya, siapa pun bisa memperkirakan seberapa jauh badainya.
-> Lightning is dangerous, but it is also useful.|Petir berbahaya, tetapi juga berguna.
-+ Its heat joins nitrogen and oxygen in the air into compounds that fall with the rain and feed plants.|Panasnya menggabungkan nitrogen dan oksigen di udara menjadi senyawa yang jatuh bersama hujan dan memberi makan tumbuhan.
+> At any moment, approximately two thousand thunderstorms are in progress somewhere on Earth; together they generate more than forty flashes of lightning every second.|Setiap saat, sekitar dua ribu badai petir sedang terjadi di suatu tempat di Bumi; bersama-sama mereka menghasilkan lebih dari empat puluh kilatan petir setiap detik.
+> Lightning originates inside a towering cloud, where powerful winds carry droplets of water upward until they freeze.|Petir bermula di dalam awan yang tinggi, tempat angin kencang membawa tetes air ke atas sampai membeku.
++ Heavier particles of ice descend and collide with lighter ones that are still rising.|Kepingan es yang lebih berat jatuh dan menabrak kepingan ringan yang masih naik.
++ In each collision a minute electric charge is transferred from one to the other.|Dalam setiap tabrakan, sedikit muatan listrik berpindah dari yang satu ke yang lain.
++ Before long the lower part of the cloud accumulates an enormous negative charge, while the ground below becomes positive.|Tidak lama kemudian, bagian bawah awan menyimpan muatan negatif yang besar, sedangkan tanah di bawahnya menjadi positif.
+> Air normally does not conduct electricity, but when the difference becomes sufficiently great, a narrow channel of charge advances downward from the cloud in short steps.|Udara biasanya tidak menghantarkan listrik, tetapi saat perbedaannya cukup besar, saluran muatan yang tipis bergerak turun dari awan dengan langkah-langkah pendek.
++ As it approaches the ground, another channel rises to meet it from a tree, a building, or even a person.|Saat mendekati tanah, saluran lain naik menyambutnya dari pohon, bangunan, atau bahkan orang.
++ The instant they join, a powerful current rushes through the path, and this return stroke is the flash that we see.|Begitu keduanya bersambung, arus yang kuat mengalir deras lewat jalur itu, dan sambaran balik inilah kilatan yang kita lihat.
+> The current heats the air to approximately thirty thousand degrees Celsius, five times the temperature of the surface of the Sun.|Arus itu memanaskan udara sampai sekitar tiga puluh ribu derajat Celsius, lima kali lebih panas daripada permukaan Matahari.
++ The air expands so violently that it produces a wave of sound: thunder.|Udaranya mengembang begitu dahsyat sampai mengirimkan gelombang suara: guntur.
++ Light reaches us almost instantaneously, whereas sound requires about three seconds to travel a kilometer.|Cahaya mencapai kita hampir seketika, sedangkan suara butuh sekitar tiga detik untuk menempuh satu kilometer.
++ By counting the seconds between the two, an observer can estimate the distance of a storm.|Dengan menghitung detik di antara keduanya, siapa pun bisa memperkirakan seberapa jauh badainya.
+> Lightning is destructive, but it is also beneficial.|Petir berbahaya, tetapi juga berguna.
++ Its heat combines nitrogen and oxygen in the atmosphere into compounds that fall with the rain and nourish plants.|Panasnya menggabungkan nitrogen dan oksigen di udara menjadi senyawa yang jatuh bersama hujan dan memberi makan tumbuhan.
 > Much about the process remains uncertain.|Banyak hal dalam proses ini masih belum pasti.
 + Measurements made with balloons and aircraft show that the electric field inside a cloud is usually only about a tenth as strong as the level that should be needed to start a spark in dry air, and no one has yet explained completely how the first channel forms.|Pengukuran dengan balon dan pesawat menunjukkan bahwa medan listrik di dalam awan biasanya hanya sekitar sepersepuluh dari kekuatan yang seharusnya diperlukan untuk memulai percikan di udara kering, dan belum ada yang bisa menjelaskan sepenuhnya bagaimana saluran pertama terbentuk.
 + One proposal is that high-energy particles arriving from space release electrons that begin the process; another gives the decisive role to the pointed tips of ice crystals, where charge becomes concentrated.|Satu usulan menyatakan bahwa partikel berenergi tinggi dari antariksa melepaskan elektron yang memulai proses itu; usulan lain memberi peran penentu kepada ujung runcing kristal es, tempat muatan terkumpul.
@@ -213,11 +222,15 @@ r: `
 ~ collision = tabrakan
 ~ charge = muatan listrik
 ~ conduct = menghantarkan
-~ current = arus
-~ expands = mengembang
 ~ compounds = senyawa
 ~ decisive = menentukan
 ~ capable of = mampu
+~ originates = berasal
+~ descend = turun
+~ minute = sangat kecil
+~ accumulates = mengumpulkan
+~ instantaneously = seketika
+~ beneficial = bermanfaat
 ? ide | What does the passage mainly explain?
 @ 2, 6, 8
 = How lightning is produced
@@ -232,13 +245,13 @@ r: `
 - Sunlight heating the top of the cloud
 - Cold winds blowing across the surface of the Earth
 ! Muatan berpindah saat kepingan es bertabrakan.
-? kata | The word "strike" in the passage is closest in meaning to
+? kata | The word "descend" in the passage is closest in meaning to
 @ 3
-= hit
+= fall
 - melt
-- follow
-- surround
-! "Strike" di sini berarti menabrak.
+- grow
+- separate
+! "Descend" berarti turun, berlawanan dengan es ringan yang "still rising".
 ? rujuk | The word "it" in the phrase "to meet it" in the passage refers to
 @ 6, 7
 = the channel from the cloud
@@ -289,20 +302,20 @@ r: `
 - 12
 ! "One proposal is ...; another gives ...": dua usulan penjelasan disebut dalam satu kalimat.
 # Arsitektur | Building Toward the Sky
-> For most of history, the height of a building was limited by its own weight.|Sepanjang sebagian besar sejarah, tinggi bangunan dibatasi oleh beratnya sendiri.
-+ Stone or brick walls had to carry everything above them, so a taller building needed thicker walls on the ground floor.|Dinding batu atau bata harus menahan semua yang ada di atasnya, jadi bangunan yang lebih tinggi butuh dinding lebih tebal di lantai dasar.
-+ In Chicago's Monadnock Building, finished in 1891, the sixteen floors rest on walls nearly two meters thick, which take up much of the space that could have been rented.|Di Gedung Monadnock di Chicago, yang selesai tahun 1891, enam belas lantainya bertumpu pada dinding setebal hampir dua meter, yang memakan banyak ruang yang sebenarnya bisa disewakan.
-> Another method had already appeared in the same city.|Cara lain sudah muncul di kota yang sama.
-+ After the great fire of 1871, land in the center of Chicago became so valuable that owners wanted to build upward.|Setelah kebakaran besar tahun 1871, tanah di pusat kota Chicago menjadi begitu berharga sehingga para pemiliknya ingin membangun ke atas.
-+ In 1885 the engineer William Le Baron Jenney completed the Home Insurance Building, whose weight was carried by a frame of iron and steel hidden inside.|Pada tahun 1885, insinyur William Le Baron Jenney menyelesaikan Home Insurance Building, yang bebannya ditahan oleh rangka besi dan baja yang tersembunyi di dalamnya.
-+ The walls no longer supported anything; like curtains, they merely kept out the weather.|Dindingnya tidak lagi menahan apa pun; seperti tirai, dinding itu sekadar menahan cuaca.
-+ According to a popular story, Jenney got the idea when he saw his wife place a heavy book on top of a wire birdcage.|Menurut cerita yang populer, Jenney mendapat gagasan itu saat melihat istrinya menaruh buku berat di atas sangkar burung dari kawat.
-> A frame alone was not enough.|Rangka saja tidak cukup.
-+ No one would rent an office on the tenth floor without a safe elevator, and large windows were needed to bring daylight to the desks inside.|Tidak ada yang mau menyewa kantor di lantai sepuluh tanpa lift yang aman, dan jendela besar diperlukan untuk membawa cahaya siang ke meja-meja di dalam.
-+ Fortunately, both had become available, and thin walls made wide windows possible.|Untungnya keduanya sudah tersedia, dan dinding tipis memungkinkan jendela yang lebar.
-> At first architects tried to hide the height of these towers by decorating them like old palaces.|Awalnya para arsitek berusaha menyembunyikan ketinggian menara ini dengan menghiasnya seperti istana kuno.
-+ Louis Sullivan disagreed: a tall office building, he wrote, should be "a proud and soaring thing," and its form should follow its function.|Louis Sullivan tidak setuju: gedung kantor yang tinggi, tulisnya, seharusnya menjadi "sesuatu yang megah dan menjulang", dan bentuknya harus mengikuti fungsinya.
-+ That simple rule guided designers for the next hundred years.|Aturan sederhana itu memandu para perancang selama seratus tahun berikutnya.
+> For most of history, the height of a building was restricted by its own weight.|Sepanjang sebagian besar sejarah, tinggi bangunan dibatasi oleh beratnya sendiri.
++ Walls of stone or brick had to support everything above them, so a taller structure required thicker walls on the ground floor.|Dinding batu atau bata harus menahan semua yang ada di atasnya, jadi bangunan yang lebih tinggi butuh dinding lebih tebal di lantai dasar.
++ In Chicago's Monadnock Building, completed in 1891, the sixteen floors rest on walls nearly two meters thick, which occupy much of the space that could have been rented.|Di Gedung Monadnock di Chicago, yang selesai tahun 1891, enam belas lantainya bertumpu pada dinding setebal hampir dua meter, yang memakan banyak ruang yang sebenarnya bisa disewakan.
+> An alternative method had already appeared in the same city.|Cara lain sudah muncul di kota yang sama.
++ After the great fire of 1871, land in the center of Chicago became so valuable that owners were determined to build upward.|Setelah kebakaran besar tahun 1871, tanah di pusat kota Chicago menjadi begitu berharga sehingga para pemiliknya ingin membangun ke atas.
++ In 1885 the engineer William Le Baron Jenney completed the Home Insurance Building, whose weight was borne by an internal skeleton of iron and steel.|Pada tahun 1885, insinyur William Le Baron Jenney menyelesaikan Home Insurance Building, yang bebannya ditahan oleh rangka besi dan baja yang tersembunyi di dalamnya.
++ The walls no longer supported anything; like curtains, they merely excluded the weather.|Dindingnya tidak lagi menahan apa pun; seperti tirai, dinding itu sekadar menahan cuaca.
++ According to a popular anecdote, Jenney conceived the idea when he saw his wife place a heavy book on top of a wire birdcage.|Menurut cerita yang populer, Jenney mendapat gagasan itu saat melihat istrinya menaruh buku berat di atas sangkar burung dari kawat.
+> Such a frame, however, was not sufficient by itself.|Rangka saja tidak cukup.
++ No one would rent an office on the tenth floor without a reliable elevator, and large windows were necessary to bring daylight to the desks inside.|Tidak ada yang mau menyewa kantor di lantai sepuluh tanpa lift yang aman, dan jendela besar diperlukan untuk membawa cahaya siang ke meja-meja di dalam.
++ Fortunately, both had recently become available, and thinner walls made generous windows possible.|Untungnya keduanya sudah tersedia, dan dinding tipis memungkinkan jendela yang lebar.
+> Initially architects attempted to disguise the height of these towers by ornamenting them like Renaissance palaces.|Mula-mula para arsitek mencoba menyamarkan tinggi menara ini dengan menghiasinya seperti istana zaman Renaisans.
++ Louis Sullivan disagreed: a tall office building, he declared, should be "a proud and soaring thing," and its form should follow its function.|Louis Sullivan tidak setuju: gedung kantor yang tinggi, tulisnya, seharusnya menjadi "sesuatu yang megah dan menjulang", dan bentuknya harus mengikuti fungsinya.
++ That simple principle guided designers for the next hundred years.|Aturan sederhana itu memandu para perancang selama seratus tahun berikutnya.
 > The new method spread quickly beyond Chicago.|Cara baru itu cepat menyebar ke luar Chicago.
 + In New York, where the hard rock beneath Manhattan provided an ideal foundation, companies competed to own the tallest headquarters in the city, and within half a century of Jenney's experiment the Empire State Building had reached 102 floors.|Di New York, tempat batuan keras di bawah Manhattan menjadi fondasi yang ideal, perusahaan-perusahaan bersaing memiliki kantor pusat tertinggi di kota itu, dan dalam setengah abad sesudah percobaan Jenney, Empire State Building sudah mencapai 102 lantai.
 + Such towers altered far more than the skyline: by concentrating thousands of workers on a single block, they crowded the sidewalks, encouraged the construction of subways, and cast long shadows over neighboring streets.|Menara seperti itu mengubah jauh lebih banyak daripada pemandangan kota: dengan mengumpulkan ribuan pekerja di satu blok, menara itu memadati trotoar, mendorong pembangunan kereta bawah tanah, dan menjatuhkan bayangan panjang di jalan sekitarnya.
@@ -313,8 +326,12 @@ r: `
 ~ birdcage = sangkar burung
 ~ palaces = istana
 ~ soaring = menjulang
-~ altered = mengubah
-~ obliged = mewajibkan
+~ restricted = dibatasi
+~ skeleton = rangka
+~ excluded = menahan di luar
+~ anecdote = cerita singkat
+~ disguise = menyamarkan
+~ ornamenting = menghiasi
 ? ide | What is the main topic of the passage?
 @ 1, 6, 13
 = The development of the skyscraper in Chicago
@@ -386,19 +403,19 @@ r: `
 - Owners hoped to save money on steel.
 ! Undang-undang 1916 "obliged builders to make the upper floors of tall buildings narrower".
 # Psikologi | Before the First Word
-> Babies seem to know nothing about language until they say their first word, usually around their first birthday.|Bayi sepertinya tidak tahu apa-apa tentang bahasa sampai mengucapkan kata pertamanya, biasanya sekitar ulang tahun pertama.
-+ In fact, they have already been studying it for more than a year.|Padahal, mereka sudah mempelajarinya selama lebih dari setahun.
-> Learning starts before birth: in the last months of pregnancy, a baby can hear the rhythm of its mother's voice, though not the separate words.|Belajarnya dimulai sebelum lahir: pada bulan-bulan terakhir kehamilan, bayi bisa mendengar irama suara ibunya, walaupun bukan kata satu per satu.
-+ To discover what newborns remember, researchers gave them a special pacifier connected to a computer.|Untuk mengetahui apa yang diingat bayi baru lahir, para peneliti memberi mereka dot khusus yang terhubung ke komputer.
-+ When the babies heard something interesting, they sucked faster, and they sucked faster for their mother's language than for a foreign one.|Saat mendengar sesuatu yang menarik, bayi mengisap lebih cepat, dan mereka mengisap lebih cepat untuk bahasa ibunya daripada untuk bahasa asing.
-> At six months, babies can notice differences that adults cannot.|Pada usia enam bulan, bayi bisa menangkap perbedaan yang tidak bisa ditangkap orang dewasa.
-+ Japanese adults, for instance, have trouble separating the English sounds "r" and "l," but Japanese babies hear the difference easily.|Orang dewasa Jepang, misalnya, sulit membedakan bunyi "r" dan "l" bahasa Inggris, tetapi bayi Jepang mendengar bedanya dengan mudah.
-+ By their first birthday this ability has faded.|Menjelang ulang tahun pertama, kemampuan ini memudar.
-+ The brain has not become weaker; it has simply begun to concentrate on the sounds that matter in the language around it.|Otaknya tidak melemah; ia hanya mulai memusatkan perhatian pada bunyi yang penting dalam bahasa di sekitarnya.
-> Not every kind of exposure works equally well: in one experiment, American babies played with a speaker of Chinese for twelve short sessions and learned to recognize Chinese sounds.|Tidak setiap jenis paparan sama baiknya: dalam satu percobaan, bayi Amerika bermain dengan penutur bahasa Mandarin selama dua belas pertemuan singkat dan belajar mengenali bunyi bahasa Mandarin.
-+ A second group watched the same speaker on television and learned nothing.|Kelompok kedua menonton penutur yang sama di televisi dan tidak belajar apa pun.
-+ A baby, it appears, needs a person who looks at it, waits, and answers.|Rupanya bayi membutuhkan orang yang memandangnya, menunggu, dan menjawab.
-+ This may explain why parents all over the world speak to infants in the same slow, musical voice: it holds their attention.|Ini mungkin menjelaskan mengapa orang tua di seluruh dunia berbicara kepada bayi dengan suara lambat dan berirama yang sama: suara itu menarik perhatian mereka.
+> Babies appear to know nothing about language until they pronounce their first word, usually around their first birthday.|Bayi sepertinya tidak tahu apa-apa tentang bahasa sampai mengucapkan kata pertamanya, biasanya sekitar ulang tahun pertama.
++ In reality, they have already been studying it for more than a year.|Padahal, mereka sudah mempelajarinya selama lebih dari setahun.
+> Learning commences before birth: in the final months of pregnancy, a baby can perceive the rhythm of its mother's voice, though not the individual words.|Belajarnya dimulai sebelum lahir: pada bulan-bulan terakhir kehamilan, bayi bisa mendengar irama suara ibunya, walaupun bukan kata satu per satu.
++ To determine what newborns remember, researchers gave them a special pacifier connected to a computer.|Untuk mengetahui apa yang diingat bayi baru lahir, para peneliti memberi mereka dot khusus yang terhubung ke komputer.
++ When the babies heard something interesting, they sucked more rapidly, and they did so more for their mother's language than for a foreign one.|Saat mendengar sesuatu yang menarik, bayi mengisap lebih cepat, dan mereka mengisap lebih cepat untuk bahasa ibunya daripada untuk bahasa asing.
+> At six months, babies can detect distinctions that adults cannot.|Pada usia enam bulan, bayi bisa menangkap perbedaan yang tidak bisa ditangkap orang dewasa.
++ Japanese adults, for instance, have difficulty separating the English sounds "r" and "l," but Japanese babies distinguish them easily.|Orang dewasa Jepang, misalnya, sulit membedakan bunyi "r" dan "l" bahasa Inggris, tetapi bayi Jepang mendengar bedanya dengan mudah.
++ By their first birthday this ability has diminished.|Menjelang ulang tahun pertama, kemampuan ini memudar.
++ The brain has not deteriorated; it has simply begun to concentrate on the sounds that matter in the language around it.|Otaknya tidak melemah; ia hanya mulai memusatkan perhatian pada bunyi yang penting dalam bahasa di sekitarnya.
+> Not every kind of exposure is equally effective: in one experiment, American babies played with a speaker of Chinese during twelve short sessions and learned to recognize Chinese sounds.|Tidak setiap jenis paparan sama baiknya: dalam satu percobaan, bayi Amerika bermain dengan penutur bahasa Mandarin selama dua belas pertemuan singkat dan belajar mengenali bunyi bahasa Mandarin.
++ A second group watched the same speaker on television and acquired nothing.|Kelompok kedua menonton penutur yang sama di televisi dan tidak belajar apa pun.
++ A baby, it appears, requires a person who looks at it, waits, and responds.|Rupanya bayi membutuhkan orang yang memandangnya, menunggu, dan menjawab.
++ This may explain why parents throughout the world address infants in the same slow, musical voice: it holds their attention.|Ini mungkin menjelaskan mengapa orang tua di seluruh dunia berbicara kepada bayi dengan suara lambat dan berirama yang sama: suara itu menarik perhatian mereka.
 > The discovery that infants lose as well as gain abilities has changed the way in which researchers describe early development.|Penemuan bahwa bayi kehilangan kemampuan, bukan hanya mendapatkannya, telah mengubah cara peneliti menggambarkan perkembangan awal.
 + Rather than adding one skill after another, the infant brain appears to begin with a wide range of possibilities and then to strengthen those that are used while allowing the rest to weaken, a process that has also been observed in the recognition of faces.|Alih-alih menambah kemampuan satu demi satu, otak bayi tampaknya memulai dengan banyak kemungkinan, lalu memperkuat yang dipakai dan membiarkan sisanya melemah, proses yang juga teramati dalam pengenalan wajah.
 + Children who hear two languages from birth keep their options open somewhat longer, and there is no evidence that the additional language confuses them.|Anak yang mendengar dua bahasa sejak lahir mempertahankan kemungkinan itu sedikit lebih lama, dan tidak ada bukti bahwa bahasa tambahan membingungkan mereka.
@@ -408,9 +425,13 @@ r: `
 ~ sucked = mengisap
 ~ foreign = asing
 ~ exposure = paparan
-~ infants = bayi
 ~ strengthen = memperkuat
-~ recover = mendapatkan kembali
+~ commences = dimulai
+~ perceive = menangkap dengan indra
+~ detect = mengenali
+~ distinctions = perbedaan
+~ diminished = berkurang
+~ deteriorated = memburuk
 ? ide | What is the main idea of the passage?
 @ 2, 3, 6
 = Babies learn about language long before they speak.
@@ -425,13 +446,13 @@ r: `
 - The difference between two languages
 - The voices of people in the next room
 ! Yang terdengar iramanya, bukan kata satu per satu.
-? kata | The word "faded" in the passage is closest in meaning to
+? kata | The word "diminished" in the passage is closest in meaning to
 @ 8
 = become weaker
 - become complete
 - been tested
 - been noticed
-! "Faded" berarti memudar, berkurang.
+! "Diminished" berarti berkurang.
 ? tujuan | Why does the author mention Japanese adults?
 @ 6, 7
 = To show an ability that people lose as they grow

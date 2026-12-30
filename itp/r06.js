@@ -1,19 +1,19 @@
 ITP.add(6, "read", {
 r: `
 # Biologi | The Salmon's Way Home
-> A Pacific salmon begins its life in the gravel of a cold mountain stream.|Salmon Pasifik memulai hidupnya di kerikil sungai pegunungan yang dingin.
-+ After a year or more it swims down to the ocean, where it travels thousands of kilometers and grows from the size of a finger to the length of a man's arm.|Setelah setahun atau lebih, ia berenang turun ke samudra, tempat ia menempuh ribuan kilometer dan tumbuh dari seukuran jari menjadi sepanjang lengan orang dewasa.
-+ Then, two to five years later, it does something astonishing: it returns to the very stream in which it was born.|Lalu, dua sampai lima tahun kemudian, ia melakukan sesuatu yang mengherankan: ia kembali ke sungai tempat ia dilahirkan.
-> How does it find the way?|Bagaimana ia menemukan jalannya?
-+ In the open sea, salmon appear to sense the Earth's magnetic field, which guides them toward the correct part of the coast.|Di laut lepas, salmon tampaknya merasakan medan magnet Bumi, yang memandu mereka ke bagian pantai yang benar.
-+ Near the shore another sense takes over.|Di dekat pantai, indra lain mengambil alih.
-+ In the 1950s the American biologist Arthur Hasler suggested that every stream has its own smell, produced by its particular soil and plants, and that a young salmon memorizes this smell before leaving.|Pada tahun 1950-an, ahli biologi Amerika Arthur Hasler mengusulkan bahwa setiap sungai punya baunya sendiri, yang dihasilkan tanah dan tumbuhannya yang khas, dan salmon muda menghafal bau ini sebelum pergi.
-+ To test the idea, he blocked the noses of some returning fish; these became lost, while the others chose the right branch of the river almost every time.|Untuk menguji gagasan itu, ia menyumbat hidung sebagian ikan yang kembali; ikan-ikan ini tersesat, sedangkan yang lain hampir selalu memilih cabang sungai yang benar.
-> The journey upstream is exhausting: the salmon stops eating, lives on its stored fat, and leaps over waterfalls as high as three meters.|Perjalanan ke hulu sangat melelahkan: salmon berhenti makan, hidup dari lemak simpanannya, dan melompati air terjun setinggi tiga meter.
-+ Bears wait at the narrow places.|Beruang menunggu di tempat-tempat sempit.
-+ Once the female has laid her eggs and covered them with gravel, both parents die within days.|Setelah betina bertelur dan menutupinya dengan kerikil, kedua induknya mati dalam beberapa hari.
-> Their death is not a waste: the bodies carry nitrogen from the ocean to forests far inland, where bears drop the remains under the trees.|Kematian mereka tidak sia-sia: tubuhnya membawa nitrogen dari samudra ke hutan jauh di pedalaman, tempat beruang menjatuhkan sisanya di bawah pohon.
-+ Scientists have found that spruce trees beside salmon streams grow up to three times faster than those along streams without fish.|Para ilmuwan menemukan bahwa pohon spruce di tepi sungai salmon tumbuh sampai tiga kali lebih cepat daripada yang berada di sepanjang sungai tanpa ikan.
+> A Pacific salmon begins its existence in the gravel of a cold mountain stream.|Salmon Pasifik memulai hidupnya di kerikil sungai pegunungan yang dingin.
++ After a year or more it descends to the ocean, where it travels thousands of kilometers and grows from the size of a finger to the length of a man's arm.|Setelah setahun atau lebih, ia berenang turun ke samudra, tempat ia menempuh ribuan kilometer dan tumbuh dari seukuran jari menjadi sepanjang lengan orang dewasa.
++ Then, two to five years later, it accomplishes something astonishing: it returns to the very stream in which it was born.|Lalu, dua sampai lima tahun kemudian, ia melakukan sesuatu yang mengherankan: ia kembali ke sungai tempat ia dilahirkan.
+> How does it navigate such an immense distance?|Bagaimana ia menentukan arah sejauh itu?
++ In the open sea, salmon appear to detect the Earth's magnetic field, which guides them toward the appropriate section of the coast.|Di laut lepas, salmon tampaknya merasakan medan magnet Bumi, yang memandu mereka ke bagian pantai yang benar.
++ Near the shore another sense becomes dominant.|Di dekat pantai, indra lain mengambil alih.
++ In the 1950s the American biologist Arthur Hasler proposed that every stream has a distinctive odor, produced by its particular soil and vegetation, and that a young salmon memorizes this odor before leaving.|Pada tahun 1950-an, ahli biologi Amerika Arthur Hasler mengusulkan bahwa setiap sungai punya baunya sendiri, yang dihasilkan tanah dan tumbuhannya yang khas, dan salmon muda menghafal bau ini sebelum pergi.
++ To test the hypothesis, he blocked the noses of some returning fish; these became disoriented, while the others selected the correct branch of the river almost every time.|Untuk menguji gagasan itu, ia menyumbat hidung sebagian ikan yang kembali; ikan-ikan ini tersesat, sedangkan yang lain hampir selalu memilih cabang sungai yang benar.
+> The journey upstream is exhausting: the salmon ceases to eat, survives on its stored fat, and leaps over waterfalls as high as three meters.|Perjalanan ke hulu sangat melelahkan: salmon berhenti makan, hidup dari lemak simpanannya, dan melompati air terjun setinggi tiga meter.
++ Bears wait at the narrowest places.|Beruang menunggu di tempat-tempat sempit.
++ Once the female has deposited her eggs and covered them with gravel, both parents die within days.|Setelah betina bertelur dan menutupinya dengan kerikil, kedua induknya mati dalam beberapa hari.
+> Their death is not a waste: the bodies transport nitrogen from the ocean to forests far inland, where bears drop the remains under the trees.|Kematian mereka tidak sia-sia: tubuhnya membawa nitrogen dari samudra ke hutan jauh di pedalaman, tempat beruang menjatuhkan sisanya di bawah pohon.
++ Scientists have discovered that spruce trees beside salmon streams grow up to three times faster than those along streams without fish.|Para ilmuwan menemukan bahwa pohon spruce di tepi sungai salmon tumbuh sampai tiga kali lebih cepat daripada yang berada di sepanjang sungai tanpa ikan.
 > Human activity has made this ancient journey considerably harder.|Kegiatan manusia membuat perjalanan kuno ini jauh lebih sulit.
 + Dams built during the twentieth century for electricity and irrigation cut off thousands of kilometers of streams, and although many were provided with fish ladders, a series of small pools by which the salmon can climb past the wall, the young fish traveling in the opposite direction are often killed in the turbines or eaten in the still water behind the dam.|Bendungan yang dibangun pada abad kedua puluh untuk listrik dan pengairan memutus ribuan kilometer sungai, dan walaupun banyak yang dilengkapi tangga ikan, yaitu deretan kolam kecil tempat salmon bisa naik melewati dinding, ikan muda yang berenang ke arah sebaliknya sering mati di turbin atau dimakan di air tenang di belakang bendungan.
 + Raising salmon in hatcheries has replaced some of the losses, but fish produced in this way seem to find their way home less reliably than wild ones.|Pembiakan salmon di tempat penetasan menggantikan sebagian yang hilang, tetapi ikan hasil cara ini tampaknya kurang andal menemukan jalan pulang dibandingkan yang liar.
@@ -22,10 +22,14 @@ r: `
 ~ coast = pantai
 ~ upstream = ke hulu
 ~ leaps = melompat
-~ inland = pedalaman
-~ spruce = pohon spruce (sejenis cemara)
 ~ considerably = jauh, cukup banyak
 ~ reliably = dengan andal
+~ immense = sangat jauh, sangat besar
+~ distinctive = khas
+~ odor = bau
+~ vegetation = tumbuhan
+~ disoriented = kehilangan arah
+~ deposited = meletakkan
 ? ide | What does the passage mainly discuss?
 @ 3, 4, 9
 = The return of salmon to their place of birth
@@ -97,32 +101,36 @@ r: `
 - 9
 ! Alatnya "fish ladders, a series of small pools by which the salmon can climb past the wall".
 # Sejarah Amerika | Gold in the River
-> On January 24, 1848, a carpenter named James Marshall was building a sawmill in California when he noticed something shining in the water.|Pada 24 Januari 1848, seorang tukang kayu bernama James Marshall sedang membangun tempat penggergajian di California saat ia melihat sesuatu berkilau di air.
-+ He and his employer, John Sutter, tested the metal and tried to keep the result a secret.|Ia dan majikannya, John Sutter, menguji logam itu dan berusaha merahasiakan hasilnya.
-+ They failed: within a few months San Francisco was nearly empty, for its citizens had left for the hills with shovels.|Mereka gagal: dalam beberapa bulan San Francisco hampir kosong, karena warganya pergi ke perbukitan membawa sekop.
-> The following year about ninety thousand people arrived from all over the world, among them Americans, Mexicans, Chinese, and Europeans.|Tahun berikutnya sekitar sembilan puluh ribu orang tiba dari seluruh dunia, di antaranya orang Amerika, Meksiko, Tionghoa, dan Eropa.
-+ They were called "forty-niners" after the year 1849.|Mereka disebut "forty-niners" menurut tahun 1849.
-+ At first gold was easy to find: a man needed only a pan in which to wash the sand of a stream, because the metal, being heavy, stayed at the bottom.|Awalnya emas mudah ditemukan: orang hanya butuh wajan untuk mencuci pasir sungai, karena logamnya, yang berat, tertinggal di dasar.
-+ When the surface gold was gone, companies with expensive machines took over, and most independent miners went home poorer than they had come.|Saat emas di permukaan habis, perusahaan dengan mesin mahal mengambil alih, dan kebanyakan penambang mandiri pulang lebih miskin daripada saat datang.
-> The people who did become rich were often those who sold things to the miners.|Yang benar-benar menjadi kaya sering kali justru orang yang berjualan kepada para penambang.
-+ Food and tools cost ten or twenty times their normal price; a single egg might be sold for a dollar.|Makanan dan perkakas berharga sepuluh atau dua puluh kali harga biasa; sebutir telur bisa dijual satu dolar.
-+ Levi Strauss, an immigrant from Bavaria, opened a store in San Francisco and later produced strong trousers for working men.|Levi Strauss, imigran dari Bavaria, membuka toko di San Francisco dan kemudian membuat celana kuat untuk para pekerja.
-> The effects of the rush were enormous.|Akibat demam emas itu luar biasa besar.
-+ California had enough people to become a state in 1850, and roads, farms, and towns appeared almost overnight.|California punya cukup penduduk untuk menjadi negara bagian pada tahun 1850, dan jalan, pertanian, serta kota muncul hampir dalam semalam.
+> On January 24, 1848, a carpenter named James Marshall was constructing a sawmill in California when he noticed something glittering in the water.|Pada 24 Januari 1848, seorang tukang kayu bernama James Marshall sedang membangun tempat penggergajian di California saat ia melihat sesuatu berkilau di air.
++ He and his employer, John Sutter, analyzed the metal and attempted to conceal the result.|Ia dan majikannya, John Sutter, menguji logam itu dan berusaha merahasiakan hasilnya.
++ They failed: within a few months San Francisco was virtually deserted, for its citizens had departed for the hills with shovels.|Mereka gagal: dalam beberapa bulan San Francisco hampir kosong, karena warganya pergi ke perbukitan membawa sekop.
+> The following year approximately ninety thousand people arrived from all over the world, among them Americans, Mexicans, Chinese, and Europeans.|Tahun berikutnya sekitar sembilan puluh ribu orang tiba dari seluruh dunia, di antaranya orang Amerika, Meksiko, Tionghoa, dan Eropa.
++ They were known as "forty-niners" after the year 1849.|Mereka disebut "forty-niners" menurut tahun 1849.
++ Initially gold was easy to obtain: a man needed only a pan in which to wash the sand of a stream, because the metal, being heavy, remained at the bottom.|Awalnya emas mudah ditemukan: orang hanya butuh wajan untuk mencuci pasir sungai, karena logamnya, yang berat, tertinggal di dasar.
++ When the surface gold was exhausted, companies with expensive machinery took over, and the majority of independent miners went home poorer than they had come.|Saat emas di permukaan habis, perusahaan dengan mesin mahal mengambil alih, dan kebanyakan penambang mandiri pulang lebih miskin daripada saat datang.
+> The people who did become prosperous were often those who supplied the miners.|Yang benar-benar menjadi kaya sering kali justru orang yang berjualan kepada para penambang.
++ Provisions and tools cost ten or twenty times their normal price; a single egg might be sold for a dollar.|Makanan dan perkakas berharga sepuluh atau dua puluh kali harga biasa; sebutir telur bisa dijual satu dolar.
++ Levi Strauss, an immigrant from Bavaria, established a store in San Francisco and later manufactured durable trousers for laborers.|Levi Strauss, imigran dari Bavaria, membuka toko di San Francisco dan kemudian membuat celana kuat untuk para pekerja.
+> The consequences of the rush were enormous.|Akibat demam emas itu luar biasa besar.
++ California had a sufficient population to become a state in 1850, and roads, farms, and towns appeared almost overnight.|California punya cukup penduduk untuk menjadi negara bagian pada tahun 1850, dan jalan, pertanian, serta kota muncul hampir dalam semalam.
 + For the native peoples, however, it was a disaster, since disease and violence destroyed most of their communities.|Namun, bagi penduduk asli hal itu merupakan bencana, karena penyakit dan kekerasan menghancurkan sebagian besar masyarakatnya.
-+ As for Marshall and Sutter, the discovery brought them nothing; both died without money.|Adapun Marshall dan Sutter, penemuan itu tidak memberi mereka apa-apa; keduanya meninggal tanpa harta.
++ As for Marshall and Sutter, the discovery brought them nothing; both died in poverty.|Adapun Marshall dan Sutter, penemuan itu tidak memberi mereka apa-apa; keduanya meninggal tanpa harta.
 > Mining itself left scars that are still visible.|Penambangan itu sendiri meninggalkan bekas yang masih terlihat.
 + In the 1850s companies discovered that whole hillsides could be washed away with powerful jets of water, and the mud, gravel, and stones released by this method filled the rivers below, raised their beds, and caused repeated floods that buried farms and threatened the city of Sacramento.|Pada tahun 1850-an perusahaan menemukan bahwa seluruh lereng bukit bisa dihanyutkan dengan semburan air yang kuat, dan lumpur, kerikil, serta batu yang terlepas memenuhi sungai di bawahnya, menaikkan dasarnya, dan menyebabkan banjir berulang yang mengubur ladang dan mengancam kota Sacramento.
 + The farmers eventually took the mining companies to court, and in 1884 a federal judge ruled that the dumping of waste into the rivers must cease, a decision often described as one of the first in American history to protect the environment.|Para petani akhirnya membawa perusahaan tambang ke pengadilan, dan pada 1884 seorang hakim federal memutuskan bahwa pembuangan limbah ke sungai harus dihentikan, putusan yang sering disebut sebagai salah satu yang pertama dalam sejarah Amerika yang melindungi lingkungan.
 + By that time, however, agriculture had overtaken gold as the chief source of the state's wealth, so that the ruling merely confirmed a change that had already taken place.|Namun, saat itu pertanian sudah melampaui emas sebagai sumber utama kekayaan negara bagian itu, sehingga putusan tersebut hanya menegaskan perubahan yang sudah terjadi.
 ~ sawmill = tempat penggergajian kayu
 ~ shovels = sekop
-~ miners = penambang
 ~ trousers = celana panjang
 ~ overnight = dalam semalam
 ~ disaster = bencana
-~ cease = berhenti
 ~ overtaken = melampaui
+~ glittering = berkilauan
+~ conceal = menyembunyikan
+~ deserted = kosong ditinggalkan
+~ prosperous = makmur
+~ provisions = bahan makanan
+~ durable = tahan lama
 ? ide | What is the main topic of the passage?
 @ 1, 4, 11
 = The discovery of gold and its results
@@ -165,13 +173,13 @@ r: `
 - He built machines for washing sand.
 - He helped California to become a state.
 ! Ia membuka toko dan kemudian membuat celana kerja.
-? kata | The word "enormous" in the passage is closest in meaning to
-@ 11
-= very great
-- very sudden
-- very harmful
-- very expensive
-! "Enormous" berarti luar biasa besar.
+? kata | The word "durable" in the passage is closest in meaning to
+@ 10
+= long-lasting
+- fashionable
+- inexpensive
+- imported
+! "Durable" berarti awet, cocok untuk pakaian kerja.
 ? rujuk | The word "it" in the phrase "it was a disaster" in the passage refers to
 @ 11, 13
 = the gold rush
@@ -194,29 +202,34 @@ r: `
 - The price of food had fallen in the towns.
 ! Limbah tambang memenuhi sungai dan menyebabkan "repeated floods that buried farms".
 # Ilmu bumi | A River in the Ocean
-> Off the east coast of North America flows a river without banks.|Di lepas pantai timur Amerika Utara mengalir sebuah sungai tanpa tepi.
-+ The Gulf Stream carries warm water from the Gulf of Mexico along the coast of the United States and then across the Atlantic toward Europe.|Arus Teluk membawa air hangat dari Teluk Meksiko menyusuri pantai Amerika Serikat, lalu menyeberangi Atlantik ke arah Eropa.
-+ It is about a hundred kilometers wide, and it moves more water than all the rivers of the world combined.|Lebarnya sekitar seratus kilometer, dan air yang dipindahkannya lebih banyak daripada semua sungai di dunia digabungkan.
-> Sailors knew about it early: the Spanish explorer Ponce de Leon reported in 1513 that his ships had been pushed backward even though the wind was behind them.|Para pelaut mengetahuinya sejak dulu: penjelajah Spanyol Ponce de Leon melaporkan pada tahun 1513 bahwa kapal-kapalnya terdorong mundur walaupun anginnya bertiup dari belakang.
-+ The first good map, however, was the work of Benjamin Franklin.|Namun, peta pertama yang baik adalah karya Benjamin Franklin.
-+ As head of the colonial post office, he was asked why British mail ships took two weeks longer to reach America than American merchant ships did.|Sebagai kepala kantor pos koloni, ia ditanya mengapa kapal surat Inggris butuh dua minggu lebih lama untuk mencapai Amerika daripada kapal dagang Amerika.
-+ His cousin, the captain of a whaling ship, gave him the answer: American captains knew the current and stayed out of it, while the British sailed straight against it.|Sepupunya, kapten kapal pemburu paus, memberinya jawaban: para kapten Amerika mengenal arus itu dan menghindarinya, sedangkan orang Inggris berlayar langsung melawannya.
-+ Franklin had the current drawn on a chart, but the British captains, he complained, were too proud to use it.|Franklin menyuruh menggambarkan arus itu di peta laut, tetapi para kapten Inggris, keluhnya, terlalu angkuh untuk memakainya.
-> The Gulf Stream is driven mainly by steady winds and by the turning of the Earth.|Arus Teluk terutama digerakkan oleh angin yang tetap dan oleh perputaran Bumi.
-+ Its heat affects the climate of a whole continent.|Panasnya memengaruhi iklim satu benua penuh.
-+ Winds blowing over the warm water help to give western Europe mild winters: palm trees grow in gardens on the coast of Scotland, although it lies as far north as parts of icy Labrador in Canada.|Angin yang bertiup di atas air hangat itu ikut memberi Eropa Barat musim dingin yang lunak: pohon palem tumbuh di kebun-kebun di pantai Skotlandia, walaupun letaknya sejauh ke utara seperti sebagian Labrador yang bersalju di Kanada.
-> Scientists now watch the current with satellites, because a change in its strength could be felt on both sides of the ocean.|Para ilmuwan kini mengamati arus itu dengan satelit, karena perubahan kekuatannya bisa dirasakan di kedua sisi samudra.
+> Off the eastern coast of North America flows a river without banks.|Di lepas pantai timur Amerika Utara mengalir sebuah sungai tanpa tepi.
++ The Gulf Stream transports warm water from the Gulf of Mexico along the coast of the United States and then across the Atlantic toward Europe.|Arus Teluk membawa air hangat dari Teluk Meksiko menyusuri pantai Amerika Serikat, lalu menyeberangi Atlantik ke arah Eropa.
++ It is approximately a hundred kilometers wide, and it moves a greater volume of water than all the rivers of the world combined.|Lebarnya sekitar seratus kilometer, dan air yang dipindahkannya lebih banyak daripada semua sungai di dunia digabungkan.
+> Navigators recognized its existence early: the Spanish explorer Ponce de Leon reported in 1513 that his ships had been propelled backward even though the wind was behind them.|Para pelaut mengetahuinya sejak dulu: penjelajah Spanyol Ponce de Leon melaporkan pada tahun 1513 bahwa kapal-kapalnya terdorong mundur walaupun anginnya bertiup dari belakang.
++ The first reliable map, however, was the work of Benjamin Franklin.|Namun, peta pertama yang baik adalah karya Benjamin Franklin.
++ As head of the colonial post office, he was asked why British mail ships required two weeks longer to reach America than American merchant ships did.|Sebagai kepala kantor pos koloni, ia ditanya mengapa kapal surat Inggris butuh dua minggu lebih lama untuk mencapai Amerika daripada kapal dagang Amerika.
++ His cousin, the captain of a whaling ship, supplied the explanation: American captains were familiar with the current and stayed out of it, while the British sailed directly against it.|Sepupunya, kapten kapal pemburu paus, memberinya jawaban: para kapten Amerika mengenal arus itu dan menghindarinya, sedangkan orang Inggris berlayar langsung melawannya.
++ Franklin had the current drawn on a chart, but the British captains, he complained, were too arrogant to consult it.|Franklin menyuruh menggambarkan arus itu di peta laut, tetapi para kapten Inggris, keluhnya, terlalu angkuh untuk memakainya.
+> The Gulf Stream is driven primarily by steady winds and by the rotation of the Earth.|Arus Teluk terutama digerakkan oleh angin yang tetap dan oleh perputaran Bumi.
++ Its heat influences the climate of an entire continent.|Panasnya memengaruhi iklim satu benua penuh.
++ Winds blowing over the warm water help to give western Europe mild winters: palm trees flourish in gardens on the coast of Scotland, although it lies as far north as parts of icy Labrador in Canada.|Angin yang bertiup di atas air hangat itu ikut memberi Eropa Barat musim dingin yang lunak: pohon palem tumbuh di kebun-kebun di pantai Skotlandia, walaupun letaknya sejauh ke utara seperti sebagian Labrador yang bersalju di Kanada.
+> Scientists now monitor the current with satellites, because a change in its intensity could be felt on both sides of the ocean.|Para ilmuwan kini mengamati arus itu dengan satelit, karena perubahan kekuatannya bisa dirasakan di kedua sisi samudra.
 > The question is far from academic.|Pertanyaan ini jauh dari sekadar teori.
 + In the northern Atlantic the water carried by the current cools, becomes denser, and sinks, and this sinking helps to draw more warm water northward behind it.|Di Atlantik utara, air yang dibawa arus ini mendingin, menjadi lebih padat, dan tenggelam, dan tenggelamnya air ini membantu menarik lebih banyak air hangat ke utara di belakangnya.
 + If melting ice from Greenland were to pour large quantities of fresh water, which is lighter than salt water, onto the surface, the sinking might weaken, and with it the entire system of which the Gulf Stream is a part.|Kalau es Greenland yang mencair menuangkan banyak air tawar, yang lebih ringan daripada air asin, ke permukaan, proses tenggelam itu bisa melemah, dan bersamanya seluruh sistem yang mencakup Gulf Stream.
 + Evidence from the sea floor indicates that such interruptions occurred more than once toward the end of the last ice age, when temperatures around the North Atlantic dropped sharply within a few decades, but whether and when another could take place remains one of the most debated questions in climate research.|Bukti dari dasar laut menunjukkan bahwa gangguan seperti itu terjadi lebih dari sekali menjelang akhir zaman es terakhir, ketika suhu di sekitar Atlantik Utara turun tajam dalam beberapa puluh tahun, tetapi apakah dan kapan hal itu bisa terjadi lagi tetap menjadi salah satu pertanyaan yang paling diperdebatkan dalam penelitian iklim.
 ~ banks = tepi sungai
 ~ whaling = perburuan paus
-~ proud = angkuh
 ~ mild = lunak, tidak ekstrem
 ~ palm = palem
-~ denser = lebih padat
 ~ interruptions = gangguan, jeda
+~ propelled = didorong
+~ reliable = bisa diandalkan
+~ arrogant = sombong
+~ rotation = perputaran
+~ flourish = tumbuh subur
+~ monitor = memantau
+~ intensity = kekuatan
 ? ide | What is the passage mainly about?
 @ 2, 5, 10
 = An ocean current and its importance
@@ -273,13 +286,13 @@ r: `
 - To describe plants brought from the Gulf of Mexico
 - To explain how gardens are protected from the wind
 ! Palem bisa tumbuh di Skotlandia karena musim dinginnya lunak.
-? kata | The word "strength" in the passage is closest in meaning to
+? kata | The word "intensity" in the passage is closest in meaning to
 @ 12
-= power
+= strength
 - color
 - length
 - origin
-! "Strength" berarti kekuatan.
+! "Intensity" berarti kekuatan.
 ? rinci | According to the passage, how might melting ice from Greenland affect the current?
 @ 15
 = By making the surface water lighter
@@ -288,30 +301,34 @@ r: `
 - By making the water more salty
 ! Air tawar "is lighter than salt water", jadi air di permukaan lebih sulit tenggelam.
 # Seni | A Painter of the Sea
-> Winslow Homer learned his trade by drawing the news.|Winslow Homer belajar keahliannya dengan menggambar berita.
-+ Born in Boston in 1836, he worked for a magazine at a time when newspapers could not yet print photographs, and during the Civil War he was sent to the front with a pencil.|Lahir di Boston tahun 1836, ia bekerja untuk sebuah majalah pada masa koran belum bisa mencetak foto, dan selama Perang Saudara ia dikirim ke medan perang dengan membawa pensil.
-+ Most artists there drew battles; Homer preferred to show soldiers waiting, playing cards, and writing home.|Kebanyakan seniman di sana menggambar pertempuran; Homer lebih suka menampilkan tentara yang menunggu, bermain kartu, dan menulis surat ke rumah.
-> After the war he painted sunny scenes of country life, such as children in front of a one-room school.|Setelah perang ia melukis pemandangan cerah kehidupan desa, seperti anak-anak di depan sekolah satu ruang.
-+ These pictures were popular, but Homer was not satisfied.|Gambar-gambar ini disukai orang, tetapi Homer tidak puas.
-+ In 1881 he went to live for nearly two years in Cullercoats, an English fishing village, where he watched women wait on the beach for boats that sometimes did not return.|Pada tahun 1881 ia tinggal hampir dua tahun di Cullercoats, desa nelayan di Inggris, tempat ia melihat para perempuan menunggu di pantai perahu yang kadang tidak kembali.
-+ From then on the sea was his great subject.|Sejak saat itu laut menjadi pokok lukisannya yang utama.
-> He settled at Prouts Neck, a rocky point on the coast of Maine, in a studio so close to the water that waves sometimes struck the building.|Ia menetap di Prouts Neck, tanjung berbatu di pantai Maine, di studio yang begitu dekat dengan air sehingga ombak kadang menghantam bangunannya.
-+ Visitors were not encouraged; a sign on the path warned them of snakes, although there were none.|Tamu tidak diharapkan; sebuah tanda di jalan setapak memperingatkan adanya ular, padahal tidak ada.
-+ He might wait for weeks until the light on the water was exactly right, paint for a few minutes, and stop.|Ia bisa menunggu berminggu-minggu sampai cahaya di air benar-benar pas, melukis beberapa menit, lalu berhenti.
-> In his late works human beings become small or disappear completely; what remains is the struggle between wave and rock.|Dalam karya-karya akhirnya, manusia menjadi kecil atau hilang sama sekali; yang tersisa adalah pergulatan antara ombak dan batu.
-+ When a dealer asked him what would happen to the sailor in one stormy picture, Homer replied that the story had to be guessed, for he had painted only what he saw.|Saat seorang pedagang seni menanyakan nasib pelaut di sebuah lukisan badai, Homer menjawab bahwa ceritanya harus ditebak, karena ia hanya melukis apa yang dilihatnya.
+> Winslow Homer learned his profession by illustrating the news.|Winslow Homer belajar keahliannya dengan menggambar berita.
++ Born in Boston in 1836, he was employed by a magazine at a time when publications could not yet reproduce photographs, and during the Civil War he was sent to the front with a pencil.|Lahir di Boston tahun 1836, ia bekerja untuk sebuah majalah pada masa koran belum bisa mencetak foto, dan selama Perang Saudara ia dikirim ke medan perang dengan membawa pensil.
++ Most artists there depicted battles; Homer preferred to portray soldiers waiting, playing cards, and writing home.|Kebanyakan seniman di sana menggambar pertempuran; Homer lebih suka menampilkan tentara yang menunggu, bermain kartu, dan menulis surat ke rumah.
+> After the war he painted sunny scenes of rural life, such as children in front of a one-room school.|Setelah perang ia melukis pemandangan cerah kehidupan desa, seperti anak-anak di depan sekolah satu ruang.
++ These pictures were popular, but Homer was dissatisfied.|Gambar-gambar ini disukai orang, tetapi Homer tidak puas.
++ In 1881 he moved for nearly two years to Cullercoats, an English fishing village, where he observed women waiting on the beach for boats that sometimes did not return.|Pada tahun 1881 ia tinggal hampir dua tahun di Cullercoats, desa nelayan di Inggris, tempat ia melihat para perempuan menunggu di pantai perahu yang kadang tidak kembali.
++ From that period onward the sea was his principal subject.|Sejak saat itu laut menjadi pokok lukisannya yang utama.
+> He settled permanently at Prouts Neck, a rocky peninsula on the coast of Maine, in a studio so close to the water that waves occasionally struck the building.|Ia menetap di Prouts Neck, tanjung berbatu di pantai Maine, di studio yang begitu dekat dengan air sehingga ombak kadang menghantam bangunannya.
++ Visitors were discouraged; a sign on the path warned them of snakes, although there were none.|Tamu tidak diharapkan; sebuah tanda di jalan setapak memperingatkan adanya ular, padahal tidak ada.
++ He might wait for weeks until the illumination on the water was precisely right, paint energetically for a few minutes, and stop.|Ia bisa menunggu berminggu-minggu sampai cahaya di air benar-benar pas, melukis beberapa menit, lalu berhenti.
+> In his late works human beings become insignificant or disappear completely; what remains is the struggle between wave and rock.|Dalam karya-karya akhirnya, manusia menjadi kecil atau hilang sama sekali; yang tersisa adalah pergulatan antara ombak dan batu.
++ When a dealer inquired what would happen to the sailor in one stormy picture, Homer replied that the story had to be guessed, for he had painted only what he saw.|Saat seorang pedagang seni menanyakan nasib pelaut di sebuah lukisan badai, Homer menjawab bahwa ceritanya harus ditebak, karena ia hanya melukis apa yang dilihatnya.
 > Less widely known, but equally admired by specialists, are his watercolors.|Yang kurang dikenal luas, tetapi sama dikagumi para ahli, adalah lukisan cat airnya.
 + At a time when the medium was considered suitable chiefly for amateurs and for preliminary sketches, Homer carried his paints to the Adirondack Mountains, Florida, and the Bahamas and produced brilliant finished works in it, some of them completed in a single sitting.|Pada masa ketika cat air dianggap cocok terutama untuk pelukis amatir dan sketsa awal, Homer membawa catnya ke Pegunungan Adirondack, Florida, dan Bahama dan menghasilkan karya jadi yang cemerlang dengannya, sebagian selesai dalam sekali duduk.
 + He scraped, rubbed, and even sanded the surface of the paper to suggest sunlight on water, and he left areas untouched so that the white of the sheet itself would serve as the brightest tone.|Ia mengerok, menggosok, bahkan mengamplas permukaan kertas untuk memberi kesan cahaya matahari di atas air, dan ia membiarkan beberapa bagian kosong supaya putihnya kertas menjadi warna yang paling terang.
 + Homer predicted that he would be remembered above all for these pictures, and many critics now consider that his judgment was sound.|Homer meramalkan bahwa ia akan dikenang terutama karena gambar-gambar ini, dan banyak kritikus sekarang menganggap penilaiannya tepat.
-~ trade = keahlian, pekerjaan
 ~ front = garis depan perang
 ~ settled = menetap
 ~ struggle = pergulatan
 ~ dealer = pedagang karya seni
-~ stormy = berbadai
 ~ preliminary = awal, pendahuluan
 ~ predicted = meramalkan
+~ depicted = menggambarkan
+~ portray = melukiskan
+~ rural = pedesaan
+~ peninsula = semenanjung
+~ illumination = pencahayaan
+~ inquired = bertanya
 ? ide | What is the main topic of the passage?
 @ 1, 7, 11
 = The development of Homer's work as an artist
@@ -333,13 +350,13 @@ r: `
 - They were made after the war was over.
 - They showed the leaders of both armies.
 ! Ia menggambar tentara yang menunggu, bermain kartu, dan menulis surat.
-? kata | The word "satisfied" in the passage is closest in meaning to
+? kata | The word "dissatisfied" in the passage is closest in meaning to
 @ 5
-= content
-- finished
-- famous
-- wealthy
-! "Satisfied" berarti puas.
+= not content
+- not finished
+- not famous
+- not wealthy
+! "Dissatisfied" berarti tidak puas.
 ? simpul | Why did Homer probably put up a sign about snakes?
 @ 9
 = He did not want to be disturbed.
@@ -368,13 +385,13 @@ r: `
 - They show the sea on calm and sunny days.
 - They were painted far away from the coast.
 ! Manusianya kecil atau hilang sama sekali.
-? kata | The word "replied" in the passage is closest in meaning to
+? kata | The word "inquired" in the passage is closest in meaning to
 @ 12
-= answered
+= asked
 - doubted
 - promised
 - remembered
-! "Replied" berarti menjawab.
+! "Inquired" berarti bertanya.
 ? kata | The word "sound" in the passage is closest in meaning to
 @ 16
 = correct
@@ -383,33 +400,37 @@ r: `
 - harsh
 ! "His judgment was sound": penilaiannya benar. Di sini "sound" bukan suara.
 # Teknologi | The Burrs on a Dog
-> One day in 1941 the Swiss engineer George de Mestral returned from a walk in the mountains with his dog.|Suatu hari pada tahun 1941, insinyur Swiss George de Mestral pulang dari jalan-jalan di gunung bersama anjingnya.
+> One day in 1941 the Swiss engineer George de Mestral returned from an excursion in the mountains with his dog.|Suatu hari pada tahun 1941, insinyur Swiss George de Mestral pulang dari jalan-jalan di gunung bersama anjingnya.
 + His trousers and the dog's fur were covered with burrs, the prickly seed cases of a common plant.|Celananya dan bulu anjingnya penuh dengan buah berduri, yaitu selubung biji berduri dari tumbuhan yang umum.
-+ Anyone else would have pulled them off and forgotten them; De Mestral put one under a microscope.|Orang lain akan mencabutnya dan melupakannya; De Mestral menaruh satu di bawah mikroskop.
-> He saw that each spine ended in a tiny hook, which caught in the loops of the cloth and held on until it was torn away.|Ia melihat bahwa setiap durinya berujung kait kecil, yang tersangkut di simpul kain dan bertahan sampai dicabut paksa.
-+ For the plant this is a clever way to travel, since animals carry its seeds to new places.|Bagi tumbuhan itu, ini cara bepergian yang cerdik, karena hewan membawa bijinya ke tempat baru.
-+ For the engineer it suggested a new kind of fastener.|Bagi sang insinyur, itu memberi gagasan tentang jenis pengait baru.
-> Turning the idea into a product took more than ten years.|Mengubah gagasan itu menjadi produk memakan waktu lebih dari sepuluh tahun.
-+ Weavers whom he visited in Lyon, France, did not take him seriously, except for one who made a sample in cotton.|Para penenun yang didatanginya di Lyon, Prancis, tidak menganggapnya serius, kecuali seorang yang membuatkan contoh dari katun.
-+ It worked, but the cotton hooks soon wore out.|Contoh itu berfungsi, tetapi kait katunnya cepat aus.
-+ Nylon, then a new material, proved much stronger, and de Mestral discovered that hooks formed easily when loops of nylon were cut under hot light.|Nilon, yang saat itu bahan baru, terbukti jauh lebih kuat, dan de Mestral menemukan bahwa kait mudah terbentuk saat simpul nilon dipotong di bawah cahaya panas.
++ Anyone else would have removed them and forgotten them; De Mestral examined one under a microscope.|Orang lain akan mencabutnya dan melupakannya; De Mestral menaruh satu di bawah mikroskop.
+> He observed that each spine ended in a tiny hook, which caught in the loops of the cloth and held on until it was forcibly torn away.|Ia melihat bahwa setiap durinya berujung kait kecil, yang tersangkut di simpul kain dan bertahan sampai dicabut paksa.
++ For the plant this is an ingenious method of dispersal, since animals transport its seeds to new locations.|Bagi tumbuhan itu, ini cara bepergian yang cerdik, karena hewan membawa bijinya ke tempat baru.
++ For the engineer it suggested an entirely new variety of fastener.|Bagi sang insinyur, itu memberi gagasan tentang jenis pengait baru.
+> Transforming the idea into a commercial product required more than ten years.|Mengubah gagasan itu menjadi produk memakan waktu lebih dari sepuluh tahun.
++ Weavers whom he consulted in Lyon, France, did not take him seriously, with the exception of one who produced a sample in cotton.|Para penenun yang didatanginya di Lyon, Prancis, tidak menganggapnya serius, kecuali seorang yang membuatkan contoh dari katun.
++ It functioned satisfactorily, but the cotton hooks deteriorated rapidly.|Contoh itu berfungsi, tetapi kait katunnya cepat aus.
++ Nylon, then a revolutionary material, proved considerably stronger, and de Mestral discovered that hooks formed easily when loops of nylon were cut under infrared light.|Nilon, yang saat itu bahan baru, terbukti jauh lebih kuat, dan de Mestral menemukan bahwa kait mudah terbentuk saat simpul nilon dipotong di bawah cahaya panas.
 + He named his invention Velcro, from the French words for "velvet" and "hook."|Ia menamai penemuannya Velcro, dari kata Prancis untuk "beludru" dan "kait".
-> Buyers were not enthusiastic at first, for the strips looked cheap and made a loud noise.|Awalnya pembeli tidak antusias, karena pitanya terlihat murahan dan berbunyi keras.
+> Consumers were not enthusiastic initially, for the strips looked cheap and made a disagreeable noise.|Awalnya pembeli tidak antusias, karena pitanya terlihat murahan dan berbunyi keras.
 + Then, in the 1960s, the American space program used them to keep pens, food packages, and tools from floating around the cabin.|Lalu, pada tahun 1960-an, program antariksa Amerika memakainya supaya pena, kemasan makanan, dan perkakas tidak melayang di dalam kabin.
-+ After that, makers of children's shoes and sports equipment wanted them too.|Setelah itu, pembuat sepatu anak dan peralatan olahraga pun menginginkannya.
-> The story is often told as an example of inventors who learn from nature.|Kisah ini sering diceritakan sebagai contoh penemu yang belajar dari alam.
++ Subsequently, manufacturers of children's shoes and athletic equipment adopted the strips as well.|Setelah itu, pembuat sepatu anak dan peralatan olahraga pun menginginkannya.
+> The story is frequently cited as an illustration of the way in which inventors can learn from nature.|Kisah ini sering diceritakan sebagai contoh penemu yang belajar dari alam.
 > The approach has since acquired a name, biomimicry, and a growing number of practitioners.|Pendekatan ini sekarang punya nama, biomimikri, dan makin banyak orang yang menerapkannya.
 + Engineers have redesigned the nose of a Japanese express train after the beak of the kingfisher, a bird that dives from air into water with scarcely a splash, and have thereby reduced the loud noise that the train used to make when leaving tunnels.|Para insinyur merancang ulang hidung kereta cepat Jepang meniru paruh burung raja udang, burung yang menyelam dari udara ke air hampir tanpa cipratan, dan dengan begitu mengurangi suara keras yang dulu dikeluarkan kereta saat keluar dari terowongan.
 + Others have copied the tiny ridges on the skin of sharks, which reduce friction, or the surface of lotus leaves, from which dirt is carried away by every drop of rain.|Yang lain meniru tonjolan halus pada kulit hiu, yang mengurangi gesekan, atau permukaan daun teratai, yang kotorannya terbawa oleh setiap tetes hujan.
 + Not every such attempt succeeds, because living things are rarely designed for a single purpose, and a feature that works admirably at the scale of a seed or an insect may fail when it is enlarged.|Tidak semua percobaan seperti itu berhasil, karena makhluk hidup jarang dirancang untuk satu tujuan saja, dan ciri yang bekerja sangat baik pada ukuran biji atau serangga bisa gagal ketika diperbesar.
 ~ prickly = berduri
 ~ spine = duri
-~ loops = simpul, lingkaran benang
 ~ fastener = pengait
-~ velvet = beludru
-~ strips = pita, lembar panjang
 ~ scarcely = hampir tidak
 ~ friction = gesekan
+~ excursion = jalan-jalan
+~ ingenious = cerdik
+~ dispersal = penyebaran
+~ deteriorated = rusak
+~ enthusiastic = antusias
+~ disagreeable = tidak enak
+~ subsequently = sesudah itu
 ? ide | What does the passage mainly discuss?
 @ 6, 7, 13
 = How a plant led to a useful invention
@@ -431,13 +452,13 @@ r: `
 - Tiny insects living inside the plant
 - A sticky liquid on the surface of the seed
 ! "Each spine ended in a tiny hook."
-? kata | The word "sample" in the passage is closest in meaning to
-@ 8
-= example
-- drawing
-- machine
-- profit
-! "Sample" berarti contoh.
+? kata | The word "ingenious" in the passage is closest in meaning to
+@ 5
+= clever
+- dangerous
+- common
+- slow
+! "Ingenious" berarti cerdik.
 ? rinci | What was the problem with cotton?
 @ 9
 = It did not last long.

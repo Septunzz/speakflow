@@ -1,21 +1,21 @@
 ITP.add(2, "read", {
 r: `
 # Biologi | Sleeping Through the Winter
-> When winter comes, some animals escape the cold by moving to warmer places.|Saat musim dingin tiba, beberapa hewan menghindari dingin dengan pindah ke tempat yang lebih hangat.
-+ Others stay and survive in a state called hibernation.|Yang lain tetap tinggal dan bertahan dalam keadaan yang disebut hibernasi.
-+ Although it looks like deep sleep, hibernation is something quite different.|Walaupun terlihat seperti tidur nyenyak, hibernasi adalah hal yang cukup berbeda.
-> During ordinary sleep, an animal's body temperature drops only slightly.|Selama tidur biasa, suhu tubuh hewan hanya turun sedikit.
-+ During hibernation, almost every process in the body slows down dramatically.|Selama hibernasi, hampir semua proses di dalam tubuh melambat secara drastis.
-+ The heart of a ground squirrel, for example, may beat two hundred times a minute in summer but only five times a minute in winter, and its body becomes nearly as cold as the soil around it.|Jantung tupai tanah, misalnya, bisa berdetak dua ratus kali per menit pada musim panas tetapi hanya lima kali per menit pada musim dingin, dan tubuhnya menjadi hampir sedingin tanah di sekitarnya.
-+ In this condition the animal uses very little energy and can live for months on the fat it stored in autumn.|Dalam keadaan ini hewan itu memakai sangat sedikit energi dan bisa hidup berbulan-bulan dari lemak yang disimpannya pada musim gugur.
-> Hibernation is not continuous, however, as scientists once believed.|Namun, hibernasi tidak berlangsung terus-menerus seperti yang dulu dipercaya para ilmuwan.
-+ Every week or two, the squirrel warms itself for several hours before cooling down again.|Setiap satu atau dua minggu, tupai itu menghangatkan diri selama beberapa jam sebelum mendingin lagi.
-+ These brief periods consume most of its winter fuel, and biologists are still debating their purpose.|Masa singkat ini menghabiskan sebagian besar bahan bakar musim dinginnya, dan ahli biologi masih memperdebatkan tujuannya.
-+ One proposal is that the brain needs real sleep, which it cannot get while the body is so cold.|Salah satu dugaan adalah bahwa otak membutuhkan tidur yang sebenarnya, yang tidak bisa didapatnya selagi tubuh sedingin itu.
-> Bears are a special case: they spend the entire winter in dens without eating or drinking, but their temperature falls only a few degrees, so they can wake quickly if disturbed.|Beruang adalah kasus khusus: mereka menghabiskan musim dingin di sarang tanpa makan atau minum, tetapi suhu tubuhnya hanya turun beberapa derajat, sehingga mereka bisa cepat bangun kalau terganggu.
-+ Remarkably, a bear loses hardly any muscle strength after months of lying still.|Hebatnya, beruang hampir tidak kehilangan kekuatan otot setelah berbulan-bulan berbaring diam.
-+ Medical researchers hope that understanding this ability will help patients who must stay in bed for a long time.|Para peneliti kedokteran berharap pemahaman tentang kemampuan ini akan membantu pasien yang harus berbaring lama di tempat tidur.
-> The signal that sends an animal into its winter sleep differs from one species to another.|Tanda yang membuat hewan memulai tidur musim dinginnya berbeda dari satu spesies ke spesies lain.
+> When winter approaches, some animals escape the cold by migrating to warmer regions.|Saat musim dingin tiba, beberapa hewan menghindari dingin dengan pindah ke tempat yang lebih hangat.
++ Others remain and survive in a condition known as hibernation.|Yang lain tetap tinggal dan bertahan dalam keadaan yang disebut hibernasi.
++ Although it superficially resembles deep sleep, hibernation is fundamentally different.|Walaupun terlihat seperti tidur nyenyak, hibernasi adalah hal yang cukup berbeda.
+> During ordinary sleep, an animal's body temperature declines only slightly.|Selama tidur biasa, suhu tubuh hewan hanya turun sedikit.
++ During hibernation, virtually every process in the body slows down dramatically.|Selama hibernasi, hampir semua proses di dalam tubuh melambat secara drastis.
++ The heart of a ground squirrel, for example, may beat two hundred times a minute in summer but only five times a minute in winter, and its body becomes nearly as cold as the surrounding soil.|Jantung tupai tanah, misalnya, bisa berdetak dua ratus kali per menit pada musim panas tetapi hanya lima kali per menit pada musim dingin, dan tubuhnya menjadi hampir sedingin tanah di sekitarnya.
++ In this condition the animal expends very little energy and can subsist for months on the fat it stored in autumn.|Dalam keadaan ini hewan itu memakai sangat sedikit energi dan bisa hidup berbulan-bulan dari lemak yang disimpannya pada musim gugur.
+> Hibernation is not continuous, however, as scientists formerly believed.|Namun, hibernasi tidak berlangsung terus-menerus seperti yang dulu dipercaya para ilmuwan.
++ At intervals of a week or two, the squirrel warms itself for several hours before cooling down again.|Setiap satu atau dua minggu, tupai itu menghangatkan diri selama beberapa jam sebelum mendingin lagi.
++ These intermittent periods consume most of its winter fuel, and biologists are still debating their purpose.|Masa-masa yang datang berselang-seling ini menghabiskan sebagian besar bahan bakar musim dinginnya, dan para ahli biologi masih memperdebatkan tujuannya.
++ One hypothesis is that the brain requires genuine sleep, which it cannot obtain while the body is so cold.|Salah satu dugaan adalah bahwa otak membutuhkan tidur yang sebenarnya, yang tidak bisa didapatnya selagi tubuh sedingin itu.
+> Bears are a special case: they spend the entire winter in dens without eating or drinking, but their temperature falls only a few degrees, so they can awaken quickly if disturbed.|Beruang adalah kasus khusus: mereka menghabiskan musim dingin di sarang tanpa makan atau minum, tetapi suhu tubuhnya hanya turun beberapa derajat, sehingga mereka bisa cepat bangun kalau terganggu.
++ Remarkably, a bear loses hardly any muscular strength after months of inactivity.|Hebatnya, beruang hampir tidak kehilangan kekuatan otot setelah berbulan-bulan berbaring diam.
++ Medical researchers hope that an understanding of this ability will benefit patients who must remain in bed for extended periods.|Para peneliti kedokteran berharap pemahaman tentang kemampuan ini akan membantu pasien yang harus berbaring lama di tempat tidur.
+> The signal that initiates winter dormancy differs from one species to another.|Tanda yang membuat hewan memulai tidur musim dinginnya berbeda dari satu spesies ke spesies lain.
 + Some respond directly to falling temperatures or to a shortage of food, whereas others, such as certain ground squirrels, follow an internal calendar so reliable that they prepare to hibernate on schedule even when they are kept in a laboratory with constant warmth, light, and nourishment.|Sebagian langsung menanggapi suhu yang turun atau kekurangan makanan, sedangkan yang lain, seperti tupai tanah tertentu, mengikuti kalender dalam tubuh yang begitu andal sehingga mereka bersiap hibernasi tepat waktu walaupun dipelihara di laboratorium dengan kehangatan, cahaya, dan makanan yang tetap.
 + Such a rhythm was advantageous as long as the seasons arrived at predictable times.|Irama seperti itu menguntungkan selama musim datang pada waktu yang bisa diperkirakan.
 + As winters grow shorter, however, some animals now emerge from their burrows several weeks earlier than they did half a century ago, occasionally to find the ground still covered with snow and nothing to eat.|Namun, karena musim dingin makin pendek, beberapa hewan sekarang keluar dari liangnya beberapa minggu lebih awal daripada setengah abad lalu, dan kadang mendapati tanah masih tertutup salju tanpa ada makanan.
@@ -23,9 +23,14 @@ r: `
 ~ squirrel = tupai
 ~ fuel = bahan bakar
 ~ dens = sarang hewan
-~ muscle = otot
 ~ shortage = kekurangan
 ~ emerge = keluar, muncul
+~ superficially = sekilas, di permukaan
+~ expends = mengeluarkan, menghabiskan
+~ subsist = bertahan hidup
+~ intermittent = berselang-seling
+~ hypothesis = dugaan ilmiah
+~ dormancy = masa tidur panjang
 ? ide | What is the main purpose of the passage?
 @ 2, 5, 8
 = To explain what happens to animals during hibernation
@@ -54,13 +59,13 @@ r: `
 - the energy
 - the condition
 ! Yang menyimpan lemak pada musim gugur adalah hewan itu sendiri.
-? kata | The word "brief" in the passage is closest in meaning to
+? kata | The word "intermittent" in the passage is closest in meaning to
 @ 10
-= short
+= occasional
 - warm
-- regular
+- regrettable
 - mysterious
-! "Brief" berarti singkat. Kalimat sebelumnya menyebut hanya beberapa jam.
+! "Intermittent" berarti datang sesekali. Kalimat sebelumnya menyebut "at intervals of a week or two".
 ? simpul | What does the passage suggest about the warm periods?
 @ 10
 = Scientists do not fully understand them.
@@ -97,20 +102,20 @@ r: `
 - They wake up several weeks earlier than wild ones do.
 ! Mereka tetap bersiap hibernasi "even when they are kept in a laboratory with constant warmth, light, and nourishment".
 # Sejarah Amerika | Ten Days to California
-> In 1860 a letter sent from New York to California usually traveled by ship or by stagecoach and took at least three weeks to arrive.|Pada tahun 1860, surat yang dikirim dari New York ke California biasanya menempuh perjalanan dengan kapal atau kereta kuda dan butuh paling sedikit tiga minggu untuk tiba.
-+ That spring, three businessmen from Missouri promised to deliver mail across the western half of the continent in only ten days.|Musim semi itu, tiga pengusaha dari Missouri berjanji mengantarkan surat melintasi separuh barat benua itu hanya dalam sepuluh hari.
-+ Their service was called the Pony Express.|Layanan mereka disebut Pony Express.
-> The plan depended on speed and careful organization.|Rencana itu bergantung pada kecepatan dan pengaturan yang cermat.
-+ Along a route of nearly three thousand kilometers, the company built more than 150 stations.|Di sepanjang rute hampir tiga ribu kilometer, perusahaan itu membangun lebih dari 150 pos.
-+ A rider galloped from one station to the next, where a fresh horse stood ready, and he was allowed only two minutes to change animals.|Seorang penunggang memacu kudanya dari satu pos ke pos berikutnya, tempat kuda segar sudah siap, dan ia hanya diberi waktu dua menit untuk berganti kuda.
-+ After about 120 kilometers he handed the mail to another rider and rested.|Setelah sekitar 120 kilometer, ia menyerahkan surat-suratnya kepada penunggang lain dan beristirahat.
-+ To keep the load light, the company hired young men who weighed little, and customers wrote on very thin paper.|Supaya muatannya tetap ringan, perusahaan mempekerjakan pemuda yang berat badannya ringan, dan para pelanggan menulis di kertas yang sangat tipis.
-> The riders faced deserts, snowstorms, and sometimes attacks, yet only one bag of mail is said to have been lost.|Para penunggang menghadapi gurun, badai salju, dan kadang serangan, tetapi konon hanya satu tas surat yang hilang.
-+ In March 1861 they carried the text of President Lincoln's first speech to California in less than eight days, a record for the service.|Pada Maret 1861, mereka membawa naskah pidato pertama Presiden Lincoln ke California dalam waktu kurang dari delapan hari, sebuah rekor bagi layanan itu.
-> Despite its fame, the Pony Express was a financial failure.|Walaupun terkenal, Pony Express gagal secara keuangan.
-+ A letter cost five dollars at first, far more than ordinary people could afford, and even that price did not cover the expenses.|Awalnya sepucuk surat berbiaya lima dolar, jauh di atas kemampuan orang biasa, dan harga setinggi itu pun tidak menutup biayanya.
-+ The final blow came from technology: on October 24, 1861, workers joined the telegraph lines from east and west, and a message could suddenly cross the country in minutes.|Pukulan terakhir datang dari teknologi: pada 24 Oktober 1861, para pekerja menyambungkan kabel telegraf dari timur dan barat, dan sebuah pesan tiba-tiba bisa melintasi negeri itu dalam hitungan menit.
-+ Two days later the Pony Express announced its end, after only eighteen months.|Dua hari kemudian Pony Express mengumumkan penutupannya, setelah baru delapan belas bulan.
+> In 1860 a letter sent from New York to California ordinarily traveled by ship or by stagecoach and required at least three weeks to reach its destination.|Pada tahun 1860, surat yang dikirim dari New York ke California biasanya menempuh perjalanan dengan kapal atau kereta kuda dan butuh paling sedikit tiga minggu untuk tiba.
++ That spring, three businessmen from Missouri undertook to deliver mail across the western half of the continent in only ten days.|Musim semi itu, tiga pengusaha dari Missouri berjanji mengantarkan surat melintasi separuh barat benua itu hanya dalam sepuluh hari.
++ Their company was known as the Pony Express.|Layanan mereka disebut Pony Express.
+> The plan depended on speed and meticulous organization.|Rencana itu bergantung pada kecepatan dan pengaturan yang cermat.
++ Along a route of nearly three thousand kilometers, the company established more than 150 stations.|Di sepanjang rute hampir tiga ribu kilometer, perusahaan itu membangun lebih dari 150 pos.
++ A rider galloped from one station to the next, where a fresh horse stood ready, and he was permitted only two minutes to change animals.|Seorang penunggang memacu kudanya dari satu pos ke pos berikutnya, tempat kuda segar sudah siap, dan ia hanya diberi waktu dua menit untuk berganti kuda.
++ After approximately 120 kilometers he surrendered the mail to another rider and rested.|Setelah sekitar 120 kilometer, ia menyerahkan surat-suratnya kepada penunggang lain dan beristirahat.
++ To minimize the load, the company hired young men of slight build, and customers wrote on exceptionally thin paper.|Supaya muatannya tetap ringan, perusahaan mempekerjakan pemuda yang berat badannya ringan, dan para pelanggan menulis di kertas yang sangat tipis.
+> The riders confronted deserts, snowstorms, and occasional attacks, yet only one bag of mail is said to have been lost.|Para penunggang menghadapi gurun, badai salju, dan kadang serangan, tetapi konon hanya satu tas surat yang hilang.
++ In March 1861 they carried the text of President Lincoln's inaugural address to California in less than eight days, a record for the service.|Pada Maret 1861 mereka membawa teks pidato pelantikan Presiden Lincoln ke California dalam waktu kurang dari delapan hari, rekor bagi layanan itu.
+> Despite its fame, the Pony Express was a financial disaster.|Walaupun terkenal, Pony Express gagal secara keuangan.
++ A letter initially cost five dollars, far more than ordinary people could afford, and even that price did not cover the expenses.|Awalnya sepucuk surat berbiaya lima dolar, jauh di atas kemampuan orang biasa, dan harga setinggi itu pun tidak menutup biayanya.
++ The decisive blow came from technology: on October 24, 1861, workers joined the telegraph lines from east and west, and a message could suddenly cross the country in minutes.|Pukulan terakhir datang dari teknologi: pada 24 Oktober 1861, para pekerja menyambungkan kabel telegraf dari timur dan barat, dan sebuah pesan tiba-tiba bisa melintasi negeri itu dalam hitungan menit.
++ Two days later the Pony Express announced its termination, after only eighteen months of operation.|Dua hari kemudian Pony Express mengumumkan penutupannya, setelah baru delapan belas bulan.
 > Why, then, is so brief and unprofitable an enterprise remembered at all?|Lalu, mengapa usaha yang begitu singkat dan tidak menguntungkan ini masih diingat?
 + Part of the answer lies with William Cody, better known as Buffalo Bill, whose traveling show presented the Pony Express to audiences in America and Europe for more than three decades after 1883 and turned its riders into national heroes.|Sebagian jawabannya ada pada William Cody, yang lebih dikenal sebagai Buffalo Bill, yang pertunjukan kelilingnya menampilkan Pony Express kepada penonton di Amerika dan Eropa selama lebih dari tiga dasawarsa sesudah 1883 dan menjadikan para penunggangnya pahlawan nasional.
 + Since the company itself left few records, later writers relied heavily on the recollections of elderly men, some of whom had probably never carried the mail.|Karena perusahaan itu sendiri meninggalkan sedikit catatan, penulis sesudahnya sangat mengandalkan kenangan orang-orang tua, yang sebagian mungkin tidak pernah mengantar surat.
@@ -120,9 +125,14 @@ r: `
 ~ galloped = memacu kuda
 ~ snowstorms = badai salju
 ~ expenses = biaya
-~ blow = pukulan
 ~ relied heavily on = sangat mengandalkan
 ~ overlook = mengabaikan
+~ undertook = menyanggupi
+~ meticulous = sangat teliti
+~ confronted = menghadapi
+~ inaugural address = pidato pelantikan
+~ initially = pada mulanya
+~ termination = penghentian
 ? ide | What does the passage mainly discuss?
 @ 3, 4, 11
 = A famous mail service that did not last long
@@ -137,13 +147,13 @@ r: `
 - By telegraph or by private messenger
 - By riders on horseback
 ! Kalimat pertama menyebut kapal dan kereta kuda.
-? kata | The word "deliver" in the passage is closest in meaning to
+? kata | The word "undertook" in the passage is closest in meaning to
 @ 2
-= bring
-- write
-- collect
-- examine
-! "Deliver mail" berarti mengantarkan surat.
+= promised
+- refused
+- learned
+- happened
+! "Undertook to deliver mail" berarti menyanggupi atau berjanji mengantarkan surat.
 ? hubung | Why did the company build so many stations?
 @ 5, 6
 = So that riders could change horses often
@@ -158,13 +168,13 @@ r: `
 - To show that Californians were interested in politics
 - To describe the only bag of mail that was lost on the way
 ! Naskah pidato itu tiba dalam waktu kurang dari delapan hari, dan itu rekornya.
-? kata | The word "afford" in the passage is closest in meaning to
+? kata | The word "initially" in the passage is closest in meaning to
 @ 12
-= pay for
-- believe in
-- complain about
-- look forward to
-! "Afford" berarti mampu membayar.
+= at first
+- on average
+- in theory
+- without exception
+! "Initially" berarti pada mulanya.
 ? simpul | What can be inferred about the money the company received from letters?
 @ 11, 12
 = It was less than the cost of running the service.
@@ -195,18 +205,18 @@ r: `
 ! Penulis mengandalkan kenangan orang tua yang "had probably never carried the mail", jadi ceritanya belum tentu benar.
 # Ilmu bumi | A Chain of Islands
 > The islands of Hawaii lie in the middle of the Pacific Ocean, thousands of kilometers from the nearest continent.|Kepulauan Hawaii terletak di tengah Samudra Pasifik, ribuan kilometer dari benua terdekat.
-+ Most of the world's volcanoes stand along the edges of the great plates that make up the Earth's crust, but Hawaii is nowhere near an edge.|Sebagian besar gunung berapi dunia berdiri di sepanjang tepi lempeng-lempeng besar yang membentuk kerak Bumi, tetapi Hawaii sama sekali tidak dekat dengan tepi.
-+ For a long time geologists could not explain why volcanoes had appeared there at all.|Untuk waktu yang lama, para ahli geologi tidak bisa menjelaskan mengapa gunung berapi bisa muncul di sana.
-> In 1963 the Canadian scientist J. Tuzo Wilson offered an answer.|Pada tahun 1963, ilmuwan Kanada J. Tuzo Wilson menawarkan sebuah jawaban.
-+ He suggested that a source of unusual heat, a "hot spot," lies deep below the ocean floor and stays in one place.|Ia mengusulkan bahwa sumber panas yang tidak biasa, sebuah "titik panas", terletak jauh di bawah dasar laut dan tetap di satu tempat.
++ Most of the world's volcanoes are situated along the boundaries of the great plates that constitute the Earth's crust, but Hawaii is nowhere near a boundary.|Sebagian besar gunung berapi dunia berdiri di sepanjang tepi lempeng-lempeng besar yang membentuk kerak Bumi, tetapi Hawaii sama sekali tidak dekat dengan tepi.
++ For decades geologists were unable to explain why volcanoes had appeared there at all.|Untuk waktu yang lama, para ahli geologi tidak bisa menjelaskan mengapa gunung berapi bisa muncul di sana.
+> In 1963 the Canadian scientist J. Tuzo Wilson proposed an ingenious explanation.|Pada 1963 ilmuwan Kanada J. Tuzo Wilson mengajukan penjelasan yang cerdik.
++ He suggested that a source of exceptional heat, a "hot spot," lies deep below the ocean floor and remains stationary.|Ia mengusulkan bahwa sumber panas yang tidak biasa, sebuah "titik panas", terletak jauh di bawah dasar laut dan tetap di satu tempat.
 + The Pacific Plate, meanwhile, slides slowly over it toward the northwest, about as fast as a fingernail grows.|Sementara itu, Lempeng Pasifik bergeser perlahan di atasnya ke arah barat laut, kira-kira secepat kuku tumbuh.
-+ Melted rock rises through the plate and builds a volcano, which may finally reach the surface as an island.|Batuan cair naik menembus lempeng dan membentuk gunung berapi, yang akhirnya bisa mencapai permukaan sebagai pulau.
-+ After a few million years the island has been carried away from the heat, its volcano dies, and a new one begins to form behind it.|Setelah beberapa juta tahun, pulau itu sudah terbawa menjauh dari panasnya, gunung berapinya mati, dan yang baru mulai terbentuk di belakangnya.
-> The ages of the islands support this idea.|Usia pulau-pulaunya mendukung gagasan ini.
-+ Kauai, in the northwest, is about five million years old, while the island of Hawaii, in the southeast, is less than one million years old and still has active volcanoes.|Kauai, di barat laut, berumur sekitar lima juta tahun, sedangkan pulau Hawaii, di tenggara, berumur kurang dari satu juta tahun dan masih memiliki gunung berapi aktif.
-+ Beyond Kauai the chain continues under water, for old islands are worn down by waves and gradually sink.|Di luar Kauai rantai itu berlanjut di bawah air, karena pulau-pulau tua terkikis ombak dan perlahan tenggelam.
-> The process has not stopped: about thirty kilometers southeast of Hawaii, a young volcano is growing on the sea floor.|Prosesnya belum berhenti: sekitar tiga puluh kilometer di tenggara Hawaii, sebuah gunung berapi muda sedang tumbuh di dasar laut.
-+ Its top is still nearly a thousand meters below the waves, and it will probably not become an island for tens of thousands of years.|Puncaknya masih hampir seribu meter di bawah ombak, dan mungkin baru menjadi pulau puluhan ribu tahun lagi.
++ Molten rock rises through the plate and constructs a volcano, which may eventually emerge above the surface as an island.|Batuan cair naik menembus lempeng dan membentuk gunung berapi, yang akhirnya bisa mencapai permukaan sebagai pulau.
++ After a few million years the island has been transported away from the heat, its volcano becomes extinct, and a new one begins to form behind it.|Setelah beberapa juta tahun, pulau itu sudah terbawa menjauh dari panasnya, gunung berapinya mati, dan yang baru mulai terbentuk di belakangnya.
+> The ages of the islands corroborate this hypothesis.|Usia pulau-pulaunya mendukung gagasan ini.
++ Kauai, in the northwest, is approximately five million years old, while the island of Hawaii, in the southeast, is less than one million years old and still has active volcanoes.|Kauai, di barat laut, berumur sekitar lima juta tahun, sedangkan pulau Hawaii, di tenggara, berumur kurang dari satu juta tahun dan masih memiliki gunung berapi aktif.
++ Beyond Kauai the chain continues under water, for old islands are eroded by waves and gradually subside beneath the surface.|Di luar Kauai rantai itu berlanjut di bawah air, karena pulau-pulau tua terkikis ombak dan perlahan tenggelam.
+> The process has not ceased: about thirty kilometers southeast of Hawaii, a young volcano is developing on the sea floor.|Prosesnya belum berhenti: sekitar tiga puluh kilometer di tenggara Hawaii, sebuah gunung berapi muda sedang tumbuh di dasar laut.
++ Its summit is still nearly a thousand meters below the waves, and it will probably not become an island for tens of thousands of years.|Puncaknya masih hampir seribu meter di bawah ombak, dan mungkin baru menjadi pulau puluhan ribu tahun lagi.
 > Not all geologists are satisfied with the simplest version of the theory.|Tidak semua ahli geologi puas dengan versi paling sederhana dari teori ini.
 + If a hot spot never moved, every chain of islands in the Pacific should point in exactly the same direction at the same period, yet careful measurements of magnetism in the rocks of the older, sunken volcanoes indicate that the Hawaiian source itself drifted southward before settling near its present position.|Kalau titik panas tidak pernah bergerak, semua rantai pulau di Pasifik seharusnya menunjuk arah yang persis sama pada masa yang sama, tetapi pengukuran teliti atas kemagnetan batuan gunung api tua yang sudah tenggelam menunjukkan bahwa sumber panas Hawaii sendiri bergeser ke selatan sebelum menetap di dekat letaknya sekarang.
 + The sharp bend in the chain, some 3,500 kilometers northwest of the active volcanoes, was long explained as the result of a sudden change in the movement of the plate, but it may partly reflect this earlier drift.|Belokan tajam pada rantai itu, sekitar 3.500 kilometer di barat laut gunung api yang aktif, lama dijelaskan sebagai akibat perubahan mendadak gerakan lempeng, tetapi mungkin sebagian mencerminkan pergeseran ini.
@@ -214,10 +224,15 @@ r: `
 ~ crust = kerak bumi
 ~ geologists = ahli geologi
 ~ fingernail = kuku jari
-~ melted = cair karena panas
-~ sink = tenggelam
 ~ drifted = bergeser
 ~ convincing = meyakinkan
+~ boundaries = batas, tepi
+~ ingenious = cerdik
+~ stationary = diam di tempat
+~ molten = cair karena panas
+~ extinct = mati, tidak aktif lagi
+~ corroborate = menguatkan
+~ subside = turun, tenggelam
 ? ide | What is the main topic of the passage?
 @ 4, 5, 9
 = How the Hawaiian Islands were formed
@@ -253,13 +268,13 @@ r: `
 - It joins the volcano that is nearest to it.
 - It breaks the plate into several pieces.
 ! Pulaunya terbawa lempeng menjauh dari sumber panas sehingga gunungnya mati.
-? kata | The word "support" in the passage is closest in meaning to
+? kata | The word "corroborate" in the passage is closest in meaning to
 @ 9
-= agree with
+= support
 - depend on
-- hold up
+- contradict
 - replace
-! Usia pulau mendukung, artinya cocok dengan gagasan itu.
+! "Corroborate" berarti menguatkan: usia pulau-pulau itu cocok dengan gagasan Wilson.
 ? simpul | What can be inferred about islands located between Kauai and Hawaii?
 @ 8, 10
 = They are younger than Kauai.
@@ -289,19 +304,19 @@ r: `
 - All chains of islands point in the same direction.
 ! "The Hawaiian source itself drifted southward": sumber panasnya pernah bergeser.
 # Seni | Flowers and Bones
-> Georgia O'Keeffe grew up on a farm in Wisconsin and decided at the age of twelve that she would be an artist.|Georgia O'Keeffe tumbuh di sebuah pertanian di Wisconsin dan pada umur dua belas tahun memutuskan bahwa ia akan menjadi seniman.
-+ She studied in Chicago and New York, but the careful copying of nature that her teachers demanded soon bored her, and for a few years she stopped painting altogether.|Ia belajar di Chicago dan New York, tetapi peniruan alam yang teliti yang diminta gurunya segera membuatnya bosan, dan selama beberapa tahun ia berhenti melukis sama sekali.
-> A class taught by Arthur Wesley Dow changed her mind.|Kelas yang diajar Arthur Wesley Dow mengubah pikirannya.
-+ Dow believed that a picture should express feeling through the arrangement of line, shape, and color rather than reproduce what the eye sees.|Dow percaya bahwa gambar seharusnya mengungkapkan perasaan lewat susunan garis, bentuk, dan warna, bukan meniru apa yang dilihat mata.
-+ In 1915 O'Keeffe made a set of drawings in this spirit and mailed them to a friend, who showed them to Alfred Stieglitz, a photographer who owned a gallery in New York.|Pada tahun 1915, O'Keeffe membuat serangkaian gambar dengan semangat ini dan mengirimkannya kepada seorang teman, yang memperlihatkannya kepada Alfred Stieglitz, fotografer yang memiliki galeri di New York.
-+ He was so impressed that he hung them without asking her permission.|Ia begitu terkesan sampai memajangnya tanpa meminta izin kepadanya.
-+ O'Keeffe came to complain; nine years later she married him.|O'Keeffe datang untuk protes; sembilan tahun kemudian ia menikah dengannya.
-> During the 1920s she became famous for enormous paintings of single flowers.|Selama tahun 1920-an ia menjadi terkenal karena lukisan raksasa berisi satu bunga saja.
-+ People in the city, she explained, were too busy to look at a flower, so she would paint it big and they would be surprised into taking time to see it.|Orang kota, jelasnya, terlalu sibuk untuk memandang bunga, jadi ia akan melukisnya besar-besar dan mereka akan terkejut sampai mau meluangkan waktu melihatnya.
-> In 1929 she visited New Mexico, whose empty hills and clear light suited her perfectly.|Pada tahun 1929 ia mengunjungi New Mexico, yang bukit-bukit kosong dan cahaya jernihnya sangat cocok baginya.
-+ There she collected the white bones of animals from the desert and painted them floating against a blue sky.|Di sana ia mengumpulkan tulang-tulang putih hewan dari gurun dan melukisnya melayang di depan langit biru.
-+ Critics thought the bones were about death, but she disagreed; to her they were simply beautiful shapes, "strangely more living than the animals walking around."|Para kritikus mengira tulang itu tentang kematian, tetapi ia tidak setuju; baginya itu hanyalah bentuk-bentuk indah, "anehnya lebih hidup daripada hewan yang berjalan di sekitar."
-+ She settled there permanently in 1949 and worked until she was in her nineties, even after her sight had begun to fail.|Ia menetap di sana pada tahun 1949 dan bekerja sampai umur sembilan puluhan, bahkan setelah penglihatannya mulai melemah.
+> Georgia O'Keeffe grew up on a farm in Wisconsin and announced at the age of twelve that she would become an artist.|Georgia O'Keeffe tumbuh di sebuah pertanian di Wisconsin dan pada umur dua belas tahun memutuskan bahwa ia akan menjadi seniman.
++ She studied in Chicago and New York, but the meticulous imitation of nature that her instructors demanded soon bored her, and for several years she abandoned painting altogether.|Ia belajar di Chicago dan New York, tetapi peniruan alam yang teliti yang diminta gurunya segera membuatnya bosan, dan selama beberapa tahun ia berhenti melukis sama sekali.
+> A course taught by Arthur Wesley Dow altered her attitude.|Kelas yang diajar Arthur Wesley Dow mengubah pikirannya.
++ Dow maintained that a picture should express emotion through the arrangement of line, shape, and color rather than reproduce what the eye sees.|Dow percaya bahwa gambar seharusnya mengungkapkan perasaan lewat susunan garis, bentuk, dan warna, bukan meniru apa yang dilihat mata.
++ In 1915 O'Keeffe produced a series of drawings in this spirit and mailed them to a friend, who showed them to Alfred Stieglitz, an influential photographer who operated a gallery in New York.|Pada tahun 1915, O'Keeffe membuat serangkaian gambar dengan semangat ini dan mengirimkannya kepada seorang teman, yang memperlihatkannya kepada Alfred Stieglitz, fotografer yang memiliki galeri di New York.
++ He was so impressed that he hung them without requesting her permission.|Ia begitu terkesan sampai memajangnya tanpa meminta izin kepadanya.
++ O'Keeffe arrived to protest; nine years later she married him.|O'Keeffe datang untuk protes; sembilan tahun kemudian ia menikah dengannya.
+> During the 1920s she became celebrated for enormous paintings of individual flowers.|Selama tahun 1920-an ia menjadi terkenal karena lukisan raksasa berisi satu bunga saja.
++ People in the city, she explained, were too preoccupied to look at a flower, so she would paint it on a monumental scale and they would be surprised into taking time to see it.|Orang kota, jelasnya, terlalu sibuk untuk memandang bunga, jadi ia akan melukisnya besar-besar dan mereka akan terkejut sampai mau meluangkan waktu melihatnya.
+> In 1929 she visited New Mexico, whose barren hills and brilliant light suited her perfectly.|Pada tahun 1929 ia mengunjungi New Mexico, yang bukit-bukit kosong dan cahaya jernihnya sangat cocok baginya.
++ There she collected the bleached bones of animals from the desert and depicted them floating against a blue sky.|Di sana ia mengumpulkan tulang-tulang putih hewan dari gurun dan melukisnya melayang di depan langit biru.
++ Critics interpreted the bones as symbols of death, but she disagreed; to her they were simply beautiful shapes, "strangely more living than the animals walking around."|Para kritikus mengira tulang itu tentang kematian, tetapi ia tidak setuju; baginya itu hanyalah bentuk-bentuk indah, "anehnya lebih hidup daripada hewan yang berjalan di sekitar."
++ She settled there permanently in 1949 and continued to work until she was in her nineties, even after her eyesight had begun to deteriorate.|Ia menetap di sana pada tahun 1949 dan bekerja sampai umur sembilan puluhan, bahkan setelah penglihatannya mulai melemah.
 > O'Keeffe resisted almost every label that critics attached to her.|O'Keeffe menolak hampir semua sebutan yang diberikan para kritikus kepadanya.
 + When male reviewers insisted on finding hidden messages about womanhood in her flowers, she replied that they were describing their own thoughts rather than hers, and she declined to take part in exhibitions limited to women, on the grounds that she was not the best woman painter but simply one of the best painters.|Ketika para pengulas laki-laki bersikeras menemukan pesan tersembunyi tentang keperempuanan dalam lukisan bunganya, ia menjawab bahwa mereka sedang menggambarkan pikiran mereka sendiri, bukan pikirannya, dan ia menolak ikut pameran khusus perempuan dengan alasan bahwa ia bukan pelukis perempuan terbaik, melainkan salah satu pelukis terbaik.
 + Her independence extended to her working habits as well.|Kemandiriannya juga terlihat dalam kebiasaan kerjanya.
@@ -311,9 +326,13 @@ r: `
 ~ permission = izin
 ~ floating = melayang
 ~ critics = kritikus
-~ sight = penglihatan
 ~ declined = menolak
-~ fierce = terik, ganas
+~ altered = mengubah
+~ maintained = berpendapat
+~ preoccupied = sibuk dengan pikirannya
+~ barren = tandus
+~ depicted = menggambarkan
+~ deteriorate = memburuk
 ? ide | What is the passage mainly about?
 @ 1, 8, 10
 = The career of an American painter
@@ -385,19 +404,19 @@ r: `
 - 11
 ! "She removed the back seat of her car" supaya mobilnya bisa dipakai sebagai studio.
 # Sejarah | Writing on Clay
-> The oldest known writing was not used for poems or prayers; it was used to count sheep.|Tulisan tertua yang diketahui tidak dipakai untuk puisi atau doa; tulisan itu dipakai untuk menghitung domba.
-> More than five thousand years ago, the cities of Sumer, in what is now southern Iraq, had grown so large that officials could no longer remember who had paid grain to the temple or how many animals each family owned.|Lebih dari lima ribu tahun lalu, kota-kota di Sumeria, di wilayah yang sekarang Irak selatan, sudah tumbuh begitu besar sehingga para pejabat tidak bisa lagi mengingat siapa yang sudah menyerahkan gandum ke kuil atau berapa hewan milik tiap keluarga.
-+ They began to draw small pictures on pieces of wet clay: a head of barley, a fish, a jar.|Mereka mulai menggambar gambar kecil di kepingan tanah liat basah: bulir jelai, ikan, kendi.
-+ When the clay dried, the record could be stored for years.|Saat tanah liatnya kering, catatan itu bisa disimpan bertahun-tahun.
-> Curved lines are hard to draw in clay, however, so the scribes changed their method.|Namun, garis lengkung sulit digambar di tanah liat, jadi para juru tulis mengubah caranya.
-+ Instead of drawing, they pressed the end of a cut reed into the surface, leaving marks shaped like small wedges.|Alih-alih menggambar, mereka menekankan ujung buluh yang dipotong ke permukaannya, sehingga meninggalkan tanda berbentuk baji kecil.
+> The oldest known writing was not employed for poetry or religious ceremonies; it was used to count sheep.|Tulisan tertua yang diketahui tidak dipakai untuk puisi atau doa; tulisan itu dipakai untuk menghitung domba.
+> More than five thousand years ago, the cities of Sumer, in what is now southern Iraq, had expanded so greatly that officials could no longer remember who had contributed grain to the temple or how many animals each family possessed.|Lebih dari lima ribu tahun lalu, kota-kota di Sumeria, di wilayah yang sekarang Irak selatan, sudah tumbuh begitu besar sehingga para pejabat tidak bisa lagi mengingat siapa yang sudah menyerahkan gandum ke kuil atau berapa hewan milik tiap keluarga.
++ They began to represent these commodities by drawing miniature pictures on pieces of wet clay: a head of barley, a fish, a jar.|Mereka mulai menggambar gambar kecil di kepingan tanah liat basah: bulir jelai, ikan, kendi.
++ Once the clay had hardened, the record could be preserved for years.|Saat tanah liatnya kering, catatan itu bisa disimpan bertahun-tahun.
+> Curved lines are hard to draw in clay, however, so the scribes modified their technique.|Namun, garis lengkung sulit digambar di tanah liat, jadi para juru tulis mengubah caranya.
++ Instead of drawing, they pressed the end of a cut reed into the surface, leaving impressions shaped like small wedges.|Alih-alih menggambar, mereka menekankan ujung buluh yang dipotong ke permukaannya, sehingga meninggalkan tanda berbentuk baji kecil.
 + For this reason modern scholars named the script cuneiform, from the Latin word for "wedge."|Karena itu para sarjana modern menamai aksara itu cuneiform, dari kata Latin untuk "baji".
-+ As the signs became simpler, they no longer looked like the objects they had once represented.|Makin sederhana tandanya, makin tidak mirip lagi dengan benda yang dulu diwakilinya.
-> A more important change followed: scribes discovered that a sign could stand for a sound as well as for a thing, which allowed them to write names, verbs, and finally whole sentences.|Perubahan yang lebih penting menyusul: para juru tulis menemukan bahwa satu tanda bisa mewakili bunyi, bukan hanya benda, sehingga mereka bisa menulis nama, kata kerja, dan akhirnya kalimat utuh.
-+ Laws, letters, school exercises, and the story of the hero Gilgamesh were all recorded in this way.|Hukum, surat, latihan sekolah, dan kisah pahlawan Gilgamesh semuanya dicatat dengan cara ini.
-> Cuneiform was adopted by many neighboring peoples and remained in use for about three thousand years.|Cuneiform diambil oleh banyak bangsa tetangga dan tetap dipakai selama sekitar tiga ribu tahun.
-+ Then it was forgotten until the nineteenth century, when scholars learned to read it again.|Lalu ia terlupakan sampai abad kesembilan belas, saat para sarjana belajar membacanya lagi.
-+ Because clay does not rot, and because fire only makes it harder, hundreds of thousands of tablets have survived.|Karena tanah liat tidak membusuk, dan karena api justru membuatnya makin keras, ratusan ribu lempeng masih bertahan.
++ As the signs were simplified, they no longer resembled the objects they had once represented.|Makin sederhana tandanya, makin tidak mirip lagi dengan benda yang dulu diwakilinya.
+> A more significant development followed: scribes discovered that a sign could stand for a sound as well as for a thing, which enabled them to write names, verbs, and ultimately entire sentences.|Perubahan yang lebih penting menyusul: para juru tulis menemukan bahwa satu tanda bisa mewakili bunyi, bukan hanya benda, sehingga mereka bisa menulis nama, kata kerja, dan akhirnya kalimat utuh.
++ Laws, correspondence, school exercises, and the epic of the hero Gilgamesh were all recorded in this manner.|Hukum, surat, latihan sekolah, dan kisah pahlawan Gilgamesh semuanya dicatat dengan cara ini.
+> Cuneiform was adopted by many neighboring peoples and remained in use for approximately three thousand years.|Cuneiform diambil oleh banyak bangsa tetangga dan tetap dipakai selama sekitar tiga ribu tahun.
++ It was then forgotten until the nineteenth century, when scholars learned to read it again.|Lalu ia terlupakan sampai abad kesembilan belas, saat para sarjana belajar membacanya lagi.
++ Because clay does not decay, and because fire merely makes it harder, hundreds of thousands of tablets have survived.|Karena tanah liat tidak membusuk, dan karena api justru membuatnya makin keras, ratusan ribu lempeng masih bertahan.
 > The recovery of the script was itself a remarkable achievement.|Terbacanya kembali tulisan itu merupakan pencapaian yang luar biasa.
 + On a cliff at Behistun, in western Iran, King Darius of Persia had ordered an account of his victories to be carved in three languages, all of them written in cuneiform signs, high above the road.|Di sebuah tebing di Behistun, Iran barat, Raja Darius dari Persia memerintahkan kisah kemenangannya dipahat dalam tiga bahasa, semuanya ditulis dengan tanda paku, tinggi di atas jalan.
 + In the 1830s and 1840s a British officer, Henry Rawlinson, risked his life on ladders and narrow ledges to copy the inscription, and once the Persian version had been deciphered, the names of kings and places that it contained served as a key to the other two.|Pada tahun 1830-an dan 1840-an seorang perwira Inggris, Henry Rawlinson, mempertaruhkan nyawanya di atas tangga dan tepian sempit untuk menyalin prasasti itu, dan begitu versi Persianya terpecahkan, nama raja dan tempat di dalamnya menjadi kunci untuk dua versi lainnya.
@@ -406,10 +425,14 @@ r: `
 ~ barley = jelai
 ~ scribes = juru tulis
 ~ reed = buluh
-~ rot = membusuk
-~ tablets = lempeng tanah liat bertulisan
 ~ inscription = prasasti
 ~ deciphered = dipecahkan, dibaca
+~ miniature = berukuran kecil
+~ modified = mengubah sedikit
+~ impressions = bekas tekanan
+~ resembled = menyerupai
+~ correspondence = surat-menyurat
+~ epic = kisah kepahlawanan
 ? ide | What does the passage mainly discuss?
 @ 1, 5, 9
 = The development of an early writing system
