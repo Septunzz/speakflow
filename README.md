@@ -1,6 +1,6 @@
 # SpeakFlow
 
-Latihan bahasa Inggris untuk penutur Indonesia: setiap hari 15 soal listening, 20 soal structure, dan 15 soal reading dengan susunan seperti TOEFL, satu bacaan tanpa soal, 30 verb baru, dan satu kelas speaking. Ada 30 paket simulasi TOEFL ITP (listening 50 soal, structure 50 soal dengan error analysis, dan reading 50 soal, dengan waktu), lengkap dengan stabilo dan pena untuk menandai bacaan. Bacaan yang sudah dikerjakan bisa disimpan jadi PDF bersama coretannya untuk belajar ulang. Ada 30 kelas speaking, dari pengucapan, ungkapan, cerita, dan roleplay sampai debat, pidato, wawancara, dan simulasi TOEFL Speaking.
+Latihan bahasa Inggris untuk penutur Indonesia: setiap hari 20 soal listening, 20 soal structure, dan 15 soal reading dengan susunan seperti TOEFL, satu bacaan tanpa soal, 30 verb baru, dan satu kelas speaking. Ada 30 paket simulasi TOEFL ITP (listening 50 soal, structure 50 soal dengan error analysis, dan reading 50 soal, dengan waktu), lengkap dengan stabilo dan pena untuk menandai bacaan. Bacaan yang sudah dikerjakan bisa disimpan jadi PDF bersama coretannya untuk belajar ulang. Ada 30 kelas speaking, dari pengucapan, ungkapan, cerita, dan roleplay sampai debat, pidato, wawancara, dan simulasi TOEFL Speaking.
 
 Coba di https://septunzz.github.io/speakflow/
 

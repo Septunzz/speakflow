@@ -522,7 +522,7 @@ const LearnCore = (() => {
     if (itp) {
       const n = Object.keys(answers).length;
       right = Object.values(answers).filter(Boolean).length;
-      count(learn, `${itp.skill}q`, n, today); count(learn, itp.skill, right, today); learn.totals[itp.skill] += right;
+      count(learn, `${itp.skill}q`, n, today); count(learn, `${itp.skill}p`, n, today); count(learn, itp.skill, right, today); learn.totals[itp.skill] += right;
     } else right = saveAnswers(learn, answers, today);
     const old = learn.toefl[id];
     const of = Object.keys(answers).length;
@@ -569,18 +569,19 @@ const LearnCore = (() => {
   const packWrong = (learn, test) => { const bad = new Set(packReview(learn, test).filter((x) => !x.ok).map((x) => x.q.id)); return test.groups.map((g) => ({ ...g, qs: g.qs.filter((q) => bad.has(q.id)) })).filter((g) => g.qs.length); };
 
   // ---------- Soal per hari ----------
-  const DAILY = { listen: 15, struct: 20, read: 15 };
-  // Listening: 5 sinonim, 5 idiom, 5 bunyi yang mirip, semuanya Part A TOEFL ITP. Reading: satu bacaan sepanjang ITP (10 soal) dan satu bacaan akademik sekitar 200 kata (5 soal).
+  const DAILY = { listen: 20, struct: 20, read: 15 };
+  // Listening: 5 sinonim, 5 idiom, 5 bunyi yang mirip, dan satu dari tiap model lain, semuanya Part A TOEFL ITP. Stoknya cukup untuk 30 hari. Part B dan C ada di paket 50 soal. Reading: satu bacaan sepanjang ITP (10 soal) dan satu bacaan akademik sekitar 200 kata (5 soal).
   // Structure: 20 pilihan ganda dari 12 materi. Materi yang lebih sering keluar di ujian mendapat lebih banyak soal, dan bank 600 soalnya cukup untuk 30 hari.
   // Isinya: bagian, dan berapa rekaman, soal, atau bacaan.
-  const RECIPE = { listen: [[["sinonim"], 5], [["idiom"], 5], [["bunyi"], 5]],
+  const RECIPE = { listen: [[["sinonim"], 5], [["idiom"], 5], [["bunyi"], 5], ...["frasa", "negatif", "setuju", "andai", "simpul"].map((k) => [[k], 1])],
     struct: Object.entries({ subjek: 3, benda: 2, sifat: 2, sambung: 2, partisip: 2, aposisi: 1, inversi: 2, banding: 1, paralel: 1, verb: 2, toing: 1, susun: 1 }).map(([k, n]) => [[k], n]),
     read: [[["utuh"], 1], [["akademik"], 1]] };
   /** Urutan soal dicampur supaya jenisnya tidak bisa ditebak, tetapi tetap sama kalau halamannya dibuka lagi. */
   const mixUp = (ids) => { const h = (s) => { let n = 7; for (const c of s) { n = Math.imul(n ^ c.charCodeAt(0), 0x5bd1e995); n ^= n >>> 13; } return Math.imul(n ^ (n >>> 15), 0x85ebca6b) >>> 0; }; return [...ids].sort((a, b) => h(a) - h(b)); };
-  /** Yang belum pernah dikerjakan dulu. Kalau sudah habis: yang banyak salahnya, lalu yang paling lama tidak disentuh. */
-  function pickDrill(learn, skill, skip = []) {
-    const ids = RECIPE[skill].flatMap(([kinds, n]) => {
+  /** Yang belum pernah dikerjakan dulu. Kalau sudah habis: yang banyak salahnya, lalu yang paling lama tidak disentuh. have: soal yang sudah ada di paket hari ini, jadi hanya kekurangannya yang diambil. */
+  function pickDrill(learn, skill, skip = [], have = []) {
+    const ids = RECIPE[skill].flatMap(([kinds, all1]) => {
+      const n = Math.max(0, all1 - have.filter((id) => kinds.includes(GROUP[id].kind)).length);
       const lists = kinds.map((k) => BANK[skill].parts.find((p) => p.id === k).sets.flatMap((s) => s.groups));
       const all = Array.from({ length: Math.max(...lists.map((x) => x.length)) }, (_, i) => lists.map((x) => x[i])).flat().filter((g) => g && !skip.includes(g.id));
       const fresh = all.filter((g) => !g.qs.every((q) => q.id in learn.ans));
@@ -595,7 +596,7 @@ const LearnCore = (() => {
     if (!learn.drill || learn.drill.date !== today) learn.drill = { date: today, did: [] };
     const d = learn.drill;
     // Soal yang sudah tidak ada di bank diganti, tanpa mengubah paket yang satunya.
-    SKILLS.forEach((k) => { if (!d[k] || !d[k].every((id) => GROUP[id])) d[k] = pickDrill(learn, k, d.did); });
+    SKILLS.forEach((k) => { if (!d[k] || !d[k].every((id) => GROUP[id])) d[k] = pickDrill(learn, k, d.did); else if (d[k].reduce((n, id) => n + GROUP[id].qs.length, 0) < DAILY[k]) d[k].push(...pickDrill(learn, k, [...d[k], ...d.did], d[k])); }); // paket dari versi lama yang soalnya kurang ditambah
     const plan = learn.drill[skill];
     const left = plan.filter((id) => !learn.drill.did.includes(id));
     return { all: plan.map((id) => GROUP[id]), left: left.map((id) => GROUP[id]), done: !left.length };
@@ -805,13 +806,13 @@ const LearnCore = (() => {
   // ---------- Tugas harian ----------
   const REWARD = 20;
   const VOICE = 5;
-  /** Lima tugas tetap setiap hari: verb, listening, structure, reading, speaking. */
+  /** Lima tugas tetap setiap hari: verb, listening, structure, reading, speaking. Paket TOEFL 50 soal dihitung terpisah (listenp, structp, readp), jadi tidak menggantikan soal hariannya. */
   function quests(learn, k = dayKey()) {
     const d = learn.days[k] || {};
     const verbLeft = Object.keys(learn.vocab).length < VERB_LIST.length || d.vocab;
     const list = [verbLeft ? ["verb", "vocab", learn.vocabGoal, `${learn.vocabGoal} verb baru`] : null, ["listening", "listenq", DAILY.listen, `${DAILY.listen} soal listening`], ["structure", "structq", DAILY.struct, `${DAILY.struct} soal structure`], ["reading", "readq", DAILY.read, `${DAILY.read} soal reading`], ["speaking", "voice", VOICE, `${VOICE} kalimat diucapkan`]].filter(Boolean);
     return list.map(([g, field, need, text]) => {
-      const have = Math.min(need, d[field] || 0);
+      const have = Math.min(need, Math.max(0, (d[field] || 0) - (d[field.replace(/q$/, "p")] || 0) * /q$/.test(field)));
       return { id: `${k}-${g}`, kind: g, text, need, have, done: have >= need, claimed: !!learn.claimed[`${k}-${g}`] };
     });
   }

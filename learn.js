@@ -213,21 +213,22 @@ const createLearn = (ctx) => {
   const page = (id, html) => { const p = $(`tab-${id}`); p.innerHTML = html; return p; };
   const wire = (root, map) => on(root, "[data-act]", (b) => { const [k, v] = b.dataset.act.split(":"); map[k](v); });
   const two = (f) => (v) => { const i = v.indexOf("-"); return f(v.slice(0, i), v.slice(i + 1)); };
-  const go = { verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), pdf, itp: () => pickPack(), hard: () => speak.hard(), deposit: () => speak.deposit(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
+  const go = { verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
 
   const entry = (w) => { const [b, c] = L.v23(w); return `<p class="entry-w" lang="en">${esc(w.en)}</p><p class="entry-f" lang="en">${esc(w.en)}, ${esc(b)}, ${esc(c)}</p><p class="entry-id">${esc(w.id)}</p><p class="entry-x"><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><button class="btn btn-ghost" data-say="${esc(`${w.en}. ${w.ex}`)}">${SPEAKER}Dengar</button>`; };
   const nextDay = () => Math.min(30, [...Array(30)].findIndex((_, i) => !state.campDone.includes(i + 1)) + 1 || 30);
 
   // ---------- Potongan listening, structure, dan reading ----------
   const WHAT = { sinonim: "sinonim", idiom: "idiom", bunyi: "bunyi yang mirip", pendek: "percakapan pendek", panjang: "percakapan panjang", umum: "pengumuman", kuliah: "kuliah singkat" };
-  /** Isi paket hari ini, misalnya: 5 sinonim, 5 idiom, ... */
+  /** Isi soal harian, misalnya: 5 sinonim, 5 idiom, ... */
   function inside(skill, d) {
     const groups = d.done ? d.all : d.left;
     if (skill === "struct") return `Pilihan ganda dari ${L.BANK.struct.parts.length} materi, dicampur seperti di ujian.`;
     if (skill === "read") return groups.map((g) => `${en(g.title)} (${g.qs.length} soal)`).join(", ");
     const n = {};
     groups.forEach((g) => { n[g.kind] = (n[g.kind] || 0) + 1; });
-    return Object.keys(WHAT).filter((k) => n[k]).map((k) => `${n[k]} ${WHAT[k]}`).join(", ");
+    const rest = groups.filter((g) => !WHAT[g.kind]).length, all = Object.keys(WHAT).filter((k) => n[k]).map((k) => `${n[k]} ${WHAT[k]}`);
+    return [...all, ...(rest ? [`${rest} model lain`] : [])].join(", ").replace(/, ([^,]*)$/, all.length + !!rest > 2 ? ", dan $1" : " dan $1");
   }
   const drillRow = (skill, q, main, title) => { const d = L.drillToday(learn(), skill); return row({ title, text: d.done ? `Paket hari ini selesai. Masih kuat? Ambil ${L.DAILY[skill]} soal lagi.` : inside(skill, d), state: `${q.have} dari ${q.need}`, done: q.done, act: `drill:${skill}`, label: d.done ? `Tambah ${L.DAILY[skill]} soal` : q.have && !q.done ? "Lanjut" : `Kerjakan ${L.qCount(d.left)} soal`, main }); };
   const missRow = (skill, title) => { const n = L.missCount(learn(), skill); return n ? row({ title, text: "Ulangi sampai benar, lalu soalnya hilang dari daftar ini.", state: `${n} soal`, act: `missed:${skill}`, label: "Ulangi" }) : ""; };
@@ -237,20 +238,18 @@ const createLearn = (ctx) => {
   const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
   const halfPack = (skill) => { const a = learn()[L.HALF[skill]], w = a && a.left > 0 && ITP.where(a.id); return w && w.skill === skill ? { n: w.n, left: a.left } : null; };
   const PACK_ABOUT = { listen: "50 soal, sekitar 25 menit: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.", struct: "50 soal, 31 menit: 20 pilihan ganda dan 30 error analysis.", read: "50 soal, 55 menit, dari lima bacaan. Ada nomor baris, stabilo, dan pena." };
-  function packRows(skill, main = false) {
+  /** Paket 50 soal untuk hari ini: yang belum selesai, atau yang berikutnya. */
+  function packRow(skill, { title = "TOEFL lengkap, 50 soal", main = false } = {}) {
+    const l = learn(), half = halfPack(skill), n = half ? half.n : L.nextPack(l, skill), id = (k) => ITP.idOf(skill, k);
+    const did = half ? null : L.PACKS.filter((k) => (l.toefl[id(k)] || {}).at === today()).pop(), r = did && l.toefl[id(did)];
+    return row({ title, text: half ? `Paket ${n} belum selesai. Sisa waktunya ${clock(half.left)}.` : did ? `Paket ${did} selesai hari ini. Besok lanjut ke paket ${n}, atau kerjakan sekarang kalau masih kuat.` : `Paket ${n}. ${PACK_ABOUT[skill]}`,
+      state: r ? `${r.last} dari ${r.of}` : "", done: !!r, act: `pack:${skill}-${n}`, label: half ? "Lanjutkan" : did ? `Mulai paket ${n}` : l.toefl[id(n)] ? "Buka" : "Kerjakan 50 soal", main: main && !did });
+  }
+  function packGrid(skill) {
     const l = learn(), half = halfPack(skill), n = half ? half.n : L.nextPack(l, skill), done = L.packsDone(l, skill);
     const cells = L.PACKS.map((k) => { const r = l.toefl[ITP.idOf(skill, k)]; return `<button class="set${k === n ? " next" : ""}" data-act="pack:${skill}-${k}" aria-label="Paket ${k}, ${half && half.n === k ? "belum selesai" : r ? `terakhir benar ${r.last} dari ${r.of}` : "belum dikerjakan"}"><b>${k}</b><span>${half && half.n === k ? clock(half.left) : r ? `${r.last}/${r.of}` : "baru"}</span></button>`; }).join("");
-    return `<ul class="rows">${row({ title: `Paket ${n}`, text: half ? `Belum selesai. Sisa waktunya ${clock(half.left)}.` : PACK_ABOUT[skill], state: done ? `${done} dari ${L.PACKS.length} selesai` : "", act: `pack:${skill}-${n}`, label: half ? "Lanjutkan" : l.toefl[ITP.idOf(skill, n)] ? "Buka" : "Mulai", main })}
-      <li class="row tall"><div class="row-t"><h3>Semua paket</h3><p>Boleh pilih yang mana saja. Paket yang sudah dikerjakan bisa dibuka lagi untuk melihat pembahasannya.</p></div><div class="sets">${cells}</div></li></ul>`;
+    return `<ul class="rows"><li class="row tall"><div class="row-t"><h3>${done ? `${done} dari ${L.PACKS.length} paket selesai` : `Paket 1 sampai ${L.PACKS.length}`}</h3><p>Boleh pilih yang mana saja. Paket yang sudah dikerjakan bisa dibuka lagi untuk melihat pembahasannya.</p></div><div class="sets">${cells}</div></li></ul>`;
   }
-  /** Dari halaman Hari ini: pilih listening, structure, atau reading. */
-  function pickPack() {
-    sheet("<h2>Simulasi TOEFL ITP</h2><p>Mau mulai dari mana? Di ujian aslinya urutannya listening, structure, lalu reading.</p>", L.SKILLS.map((k, i) => {
-      const half = halfPack(k), n = half ? half.n : L.nextPack(learn(), k);
-      return [half ? `Lanjutkan ${SKILL[k].name.toLowerCase()} paket ${n}` : `${SKILL[k].name} paket ${n}`, i ? "btn-ghost" : "btn-primary", () => pack(k, n)];
-    }));
-  }
-  const itpRow = () => { const l = learn(), [a, b, c] = L.SKILLS.map((k) => L.nextPack(l, k)), d = L.SKILLS.reduce((n, k) => n + L.packsDone(l, k), 0); return row({ title: "Simulasi TOEFL ITP", text: `Berikutnya: listening paket ${a} (sekitar 25 menit), structure paket ${b} (31 menit), dan reading paket ${c} (55 menit).`, state: d ? `${d} dari ${L.SKILLS.length * L.PACKS.length} selesai` : "", act: "itp", label: "Pilih" }); };
   const simRows = (skill) => L.BANK[skill].tests.map((t) => { const r = learn().toefl[t.id]; return row({ title: esc(t.title), text: esc(t.about), state: r ? `${r.last} dari ${r.of}` : "", act: `sim:${skill}-${t.id}`, label: r ? "Ulangi" : "Mulai" }); }).join("");
   const ETS = '<p class="fine">Semua soal di sini ditulis sendiri mengikuti susunan yang dijelaskan ETS, jadi bukan soal resmi. TOEFL, TOEFL ITP, dan TOEFL iBT adalah merek dagang ETS. Tanpa kerja sama atau persetujuan ETS.</p>';
 
@@ -282,7 +281,7 @@ const createLearn = (ctx) => {
     const fresh = !Object.keys(l.words).length && !Object.keys(l.ans).length;
     const show = v.next[0] || v.list[0];
     const root = page("today", `<div class="two"><div>
-      ${state.greeted ? "" : `<form id="hello" class="hello"><h2>Baru pertama ke sini?</h2><p>Setiap hari ada verb baru, 15 soal listening, 20 soal structure, dan 15 soal reading seperti TOEFL, dan ngobrol dengan Alex. Gratis dan tanpa daftar. Kemajuanmu disimpan di browser ini saja.</p>
+      ${state.greeted ? "" : `<form id="hello" class="hello"><h2>Baru pertama ke sini?</h2><p>Setiap hari ada verb baru, 20 soal listening, 20 soal structure, dan 15 soal reading seperti TOEFL, paket TOEFL lengkap 50 soal, dan ngobrol dengan Alex. Gratis dan tanpa daftar. Kemajuanmu disimpan di browser ini saja.</p>
         <label for="helloName">Alex memanggilmu siapa?</label><div class="hello-row"><input id="helloName" class="text-input" maxlength="20" autocomplete="given-name" placeholder="Nama panggilan" /><button class="btn btn-ghost">Simpan</button><button type="button" id="helloSkip" class="link-btn">Lewati</button></div></form>`}
       <h1>${new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })}</h1>
       <p class="lead">${!first ? "Semua tugas hari ini sudah beres. Sisanya bebas, atau istirahat." : fresh ? "Setiap hari ada lima tugas. Kerjakan dari atas, dan boleh dicicil." : `${["Satu", "Dua", "Tiga", "Empat", "Lima"][Object.values(q).filter((x) => !x.done).length - 1]} tugas lagi untuk hari ini.`}</p>
@@ -293,9 +292,12 @@ const createLearn = (ctx) => {
         ${drillRow("read", q.reading, first === q.reading, "Reading")}
         ${row({ title: "Speaking", text: talkNow ? `Kelas ${talkNow.day}. ${partTitle(talkNow)}` : `Ngobrol dengan Alex: ${esc(CAMP_DAYS[day - 1].t)}`, state: `${q.speaking.have} dari ${q.speaking.need} kalimat`, done: q.speaking.done, act: talkNow ? partAct(talkNow) : `talk:${day}`, label: talkNow && talkNow.part !== "alex" ? "Mulai" : "Ngobrol", main: first === q.speaking })}
       </ul>
+      <h2>TOEFL lengkap hari ini</h2>
+      <p class="note">Satu paket berisi 50 soal dengan waktu, seperti di ujian aslinya. Satu bagian sehari sudah bagus. Ketiganya sekaligus sekitar dua jam.</p>
+      <ul class="rows">${L.SKILLS.map((k) => packRow(k, { title: SKILL[k].name, main: !first })).join("")}</ul>
       <h2>Bacaan hari ini</h2>
       <p class="note">${readToday()}</p>
-      <ul class="rows">${readRow(L.nextRead(l), { next: true })}${itpRow()}</ul>
+      <ul class="rows">${readRow(L.nextRead(l), { next: true })}</ul>
       <h2>Supaya tidak lupa</h2>
       <ul class="rows">
         ${row({ title: "Ulangan", text: due || fixes ? "Kata yang waktunya diulang dan kalimat yang pernah salah." : Object.keys(l.words).length ? "Belum ada yang perlu diulang. Kata baru muncul di sini setelah beberapa jam." : "Kata yang sudah kamu pelajari akan diulang di sini.", state: due ? `${due} kata` : "", act: due || fixes ? "review" : "", label: "Ulangi" })}
@@ -435,15 +437,16 @@ const createLearn = (ctx) => {
   function renderListen() {
     const l = learn();
     const q = L.quests(l).find((x) => x.kind === "listening");
-    const root = page("listening", `<h1>Listening</h1><p class="lead">Soalnya berbentuk Part A TOEFL ITP: dua orang berbicara, lalu narator bertanya. Setiap hari 15 soal dari tiga jebakan yang paling sering: sinonim, idiom, dan bunyi yang mirip.</p>
-      <ul class="rows">${drillRow("listen", q, !q.done, "15 soal hari ini")}${missRow("listen", "Soal yang pernah salah")}</ul>
-      <p class="note under">Rekaman diputar sekali dan pertanyaannya hanya dibacakan, seperti di ujian. Setelah menjawab, rekamannya boleh diputar lagi.</p>
+    const root = page("listening", `<h1>Listening</h1><p class="lead">Setiap hari ada dua latihan: ${L.DAILY.listen} soal pendek dengan pembahasan langsung, lalu satu paket TOEFL lengkap berisi 50 soal.</p>
+      <h2>Latihan hari ini</h2>
+      <ul class="rows">${drillRow("listen", q, !q.done, `${L.DAILY.listen} soal harian`)}${packRow("listen", { main: q.done })}${missRow("listen", "Soal yang pernah salah")}</ul>
+      <p class="note under">Soal harian berbentuk Part A: dua orang berbicara, lalu narator bertanya. Rekamannya diputar sekali, seperti di ujian, dan boleh diputar lagi setelah dijawab. Paket lengkap berisi Part A, B, dan C, dan pembahasannya muncul di akhir.</p>
+      <h2>TOEFL lengkap, ${L.PACKS.length} paket</h2>
+      <p class="note">Kalau dikerjakan satu paket sehari, cukup untuk sebulan.</p>
+      ${packGrid("listen")}
       <h2>Latihan per model soal</h2>
       <p class="note">Pilih yang masih lemah. Di sini rekaman boleh diputar berkali-kali, dan pertanyaannya tertulis.</p>
       <ul class="rows">${partRows("listen", (p) => p.model)}</ul>
-      <h2>Simulasi TOEFL ITP, ${L.PACKS.length} paket</h2>
-      <p class="note">Rekaman hanya diputar sekali dan waktunya berjalan, seperti di ruang ujian. Kalau dikerjakan satu paket sehari, cukup untuk sebulan.</p>
-      ${packRows("listen", q.done)}
       <h2>Latihan per bagian</h2>
       <p class="note">Untuk mengulang satu bagian ujian. Rekaman boleh diputar lagi. Setelah menjawab, ada pembahasan, teks, dan artinya.</p>
       <ul class="rows">${partRows("listen", (p) => !p.model)}</ul>
@@ -482,15 +485,15 @@ const createLearn = (ctx) => {
   const tips = (list) => `<dl>${list.map(([n, ex, tip]) => `<div><dt>${esc(n)}</dt><dd><span lang="en">${esc(ex).replace("___", '<span class="gap" role="img" aria-label="titik-titik"></span>').replace(/\[(.+?)\]/, "<u>$1</u>")}</span><br>${tip.replace(/<i>/g, '<i lang="en">')}</dd></div>`).join("")}</dl>`;
   function renderStructure() {
     const q = L.quests(learn()).find((x) => x.kind === "structure"), real = ITP.REAL;
-    const root = page("structure", `<h1>Structure</h1><p class="lead">Setiap hari ${L.DAILY.struct} soal pilihan ganda setara TOEFL. Kalau siap diuji, ada ${L.PACKS.length} paket berisi 50 soal, lengkap dengan error analysis.</p>
-      <h2>Soal hari ini</h2>
-      <p class="note">Satu kalimat dengan empat pilihan. Materinya dicampur, jadi kamu harus mengenali sendiri apa yang ditanyakan. Sesudah menjawab, langsung muncul pembahasan, kalimat yang benar, dan artinya.</p>
-      <ul class="rows">${drillRow("struct", q, !q.done, `${L.DAILY.struct} soal hari ini`)}${missRow("struct", "Soal yang pernah salah")}</ul>
+    const root = page("structure", `<h1>Structure</h1><p class="lead">Setiap hari ada dua latihan: ${L.DAILY.struct} soal pilihan ganda dengan pembahasan langsung, lalu satu paket TOEFL lengkap berisi 50 soal, dengan error analysis.</p>
+      <h2>Latihan hari ini</h2>
+      <ul class="rows">${drillRow("struct", q, !q.done, `${L.DAILY.struct} soal harian`)}${packRow("struct", { main: q.done })}${missRow("struct", "Soal yang pernah salah")}</ul>
+      <p class="note under">Di soal harian, materinya dicampur, jadi kamu harus mengenali sendiri apa yang ditanyakan. Sesudah menjawab, langsung muncul pembahasan, kalimat yang benar, dan artinya.</p>
       <details class="fold how"><summary>Cara mengerjakan pilihan ganda <span>${STRUCT.TOPICS.length} materi</span></summary>${tips(STRUCT.TOPICS.map(([, n, , ex, tip]) => [n, ex, tip]))}</details>
       <details class="fold how"><summary>Cara mencari yang salah di error analysis <span>${STRUCT.ERRORS.length} jenis</span></summary>${tips(STRUCT.ERRORS.map(([, n, ex, tip]) => [n, ex, tip]))}</details>
-      <h2>Simulasi TOEFL ITP, ${L.PACKS.length} paket</h2>
+      <h2>TOEFL lengkap, ${L.PACKS.length} paket</h2>
       <p class="note">Setiap paket berisi 20 soal pilihan ganda dan 30 soal error analysis, waktunya 31 menit. Ujian ITP yang asli berisi ${real.of} soal dalam ${real.minutes} menit, jadi pilihan itu juga ada di halaman mulainya. Boleh berhenti di tengah dan dilanjutkan nanti.</p>
-      ${packRows("struct", q.done)}
+      ${packGrid("struct")}
       <h2>Latihan per materi</h2>
       <p class="note">Sepuluh soal per latihan. Mulai dari materi yang paling sering salah.</p>
       <ul class="rows">${partRows("struct")}</ul>
@@ -513,18 +516,18 @@ const createLearn = (ctx) => {
   function renderReading() {
     const q = L.quests(learn()).find((x) => x.kind === "reading");
     const read = ((learn().days[today()] || {}).baca || 0) > 0;
-    const root = page("reading", `<h1>Reading</h1><p class="lead">Setiap hari satu bacaan tanpa soal dan 15 soal setara TOEFL. Kalau siap diuji, ada ${L.PACKS.length} paket simulasi ITP.</p>
+    const root = page("reading", `<h1>Reading</h1><p class="lead">Setiap hari ada satu bacaan tanpa soal, ${L.DAILY.read} soal dengan pembahasan langsung, dan satu paket TOEFL lengkap berisi 50 soal.</p>
       <h2>Bacaan hari ini</h2>
       <p class="note">${readToday()}</p>
       <ul class="rows">${readRow(L.nextRead(learn()), { next: true, main: !read })}</ul>
       ${readFolds()}
       <h2>Latihan soal TOEFL</h2>
       <p class="note">Satu bacaan sepanjang TOEFL ITP dengan 10 soal, lalu satu bacaan akademik dengan 5 soal. Kalau salah, jawaban benarnya langsung ditunjukkan, lengkap dengan kalimat buktinya. Pakai stabilo atau pena untuk menandai kalimat pokoknya.</p>
-      <ul class="rows">${drillRow("read", q, read && !q.done, "15 soal hari ini")}${missRow("read", "Soal yang pernah salah")}</ul>
+      <ul class="rows">${drillRow("read", q, read && !q.done, `${L.DAILY.read} soal harian`)}${packRow("read", { main: read && q.done })}${missRow("read", "Soal yang pernah salah")}</ul>
       <details class="fold how"><summary>Cara mengerjakan tiap jenis soal <span>${HOW.length} jenis</span></summary><dl>${HOW.map(([n, ex, tip]) => `<div><dt>${n}</dt><dd><span lang="en">${esc(ex)}</span><br>${tip.replace(/<i>/g, '<i lang="en">')}</dd></div>`).join("")}</dl></details>
-      <h2>Simulasi TOEFL ITP, ${L.PACKS.length} paket</h2>
+      <h2>TOEFL lengkap, ${L.PACKS.length} paket</h2>
       <p class="note">Waktunya berjalan dan pembahasannya muncul di akhir. Kalau dikerjakan satu paket sehari, cukup untuk sebulan.</p>
-      ${packRows("read", read && q.done)}
+      ${packGrid("read")}
       <h2>PDF untuk belajar ulang</h2>
       <p class="note">Bacaan yang sudah dikerjakan bisa disimpan jadi PDF. Coretanmu tetap ada, soalnya kosong lagi supaya bisa dikerjakan ulang, dan kunci jawabannya di halaman belakang.</p>
       ${pdfRows()}
