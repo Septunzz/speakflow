@@ -4,27 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'" />
-  <title>SpeakFlow: latihan listening dan reading TOEFL, speaking, dan verb</title>
-  <meta name="description" content="Latihan bahasa Inggris untuk penutur Indonesia. Setiap hari 15 soal listening dan 15 soal reading seperti TOEFL, satu bacaan santai, 30 verb baru, dan satu kelas speaking. Ada 30 paket simulasi TOEFL ITP dengan stabilo dan pena. Gratis, tanpa daftar." />
+  <title>SpeakFlow: latihan listening, structure, dan reading TOEFL, plus speaking</title>
+  <meta name="description" content="Latihan bahasa Inggris untuk penutur Indonesia. Setiap hari 15 soal listening, 20 soal structure, dan 15 soal reading seperti TOEFL, satu bacaan santai, 30 verb baru, dan satu kelas speaking. Ada 30 paket simulasi TOEFL ITP. Gratis, tanpa daftar." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://septunzz.github.io/speakflow/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SpeakFlow" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:url" content="https://septunzz.github.io/speakflow/" />
-  <meta property="og:title" content="SpeakFlow: latihan listening dan reading TOEFL, speaking, dan verb" />
-  <meta property="og:description" content="Latihan bahasa Inggris untuk penutur Indonesia. Setiap hari 15 soal listening dan 15 soal reading seperti TOEFL, satu bacaan santai, 30 verb baru, dan satu kelas speaking. Ada 30 paket simulasi TOEFL ITP dengan stabilo dan pena. Gratis, tanpa daftar." />
+  <meta property="og:title" content="SpeakFlow: latihan listening, structure, dan reading TOEFL, plus speaking" />
+  <meta property="og:description" content="Latihan bahasa Inggris untuk penutur Indonesia. Setiap hari 15 soal listening, 20 soal structure, dan 15 soal reading seperti TOEFL, satu bacaan santai, 30 verb baru, dan satu kelas speaking. Ada 30 paket simulasi TOEFL ITP. Gratis, tanpa daftar." />
   <meta property="og:image" content="https://septunzz.github.io/speakflow/pratinjau.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="SpeakFlow, latihan verb, listening, reading, dan speaking setiap hari" />
+  <meta property="og:image:alt" content="SpeakFlow, latihan verb, listening, structure, reading, dan speaking setiap hari" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="ikon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="ikon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="ikon-180.png" />
   <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=898bf615" />
-  <link rel="stylesheet" href="learn.css?v=6acf8faf" />
+  <link rel="stylesheet" href="styles.css?v=3caeb234" />
+  <link rel="stylesheet" href="learn.css?v=56819cc2" />
 </head>
 <body>
   <noscript><p style="max-width:34rem;margin:18vh auto;padding:0 20px">SpeakFlow butuh JavaScript. Nyalakan JavaScript di pengaturan browser, lalu muat ulang halaman ini.</p></noscript>
@@ -35,6 +35,7 @@
         <button class="nav-tab active" data-tab="today" aria-current="page">Hari ini</button>
         <button class="nav-tab" data-tab="speaking">Speaking</button>
         <button class="nav-tab" data-tab="listening">Listening</button>
+        <button class="nav-tab" data-tab="structure">Structure</button>
         <button class="nav-tab" data-tab="reading">Reading</button>
         <button class="nav-tab" data-tab="verb">Verb</button>
         <button class="nav-tab" data-tab="basic">Dasar</button>
@@ -52,10 +53,11 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <!-- Isi tujuh halaman ini dibuat di learn.js -->
+      <!-- Isi delapan halaman ini dibuat di learn.js -->
       <section id="tab-today" class="tab-panel active"></section>
       <section id="tab-speaking" class="tab-panel"></section>
       <section id="tab-listening" class="tab-panel"></section>
+      <section id="tab-structure" class="tab-panel"></section>
       <section id="tab-reading" class="tab-panel"></section>
       <section id="tab-verb" class="tab-panel"></section>
       <section id="tab-basic" class="tab-panel"></section>
@@ -506,30 +508,34 @@
   <script src="camp.js?v=d1fe4cb8"></script>
   <script src="coach-core.js?v=ee788308"></script>
   <script src="suara.js?v=f709e2a9"></script>
-  <script src="suara-ada.js?v=3df4c239"></script>
-  <script src="ears.js?v=a33db898"></script>
-  <script src="talk.js?v=f452b1a1"></script>
+  <script src="suara-ada.js?v=d2f720d1"></script>
+  <script src="dengar.js?v=4db80afb"></script>
+  <script src="ears.js?v=99d2d1a4"></script>
+  <script src="talk.js?v=b2fa3b91"></script>
   <script src="course.js?v=b7b64a25"></script>
   <script src="stories.js?v=ae61b492"></script>
   <script src="vocab.js?v=f1943ec9"></script>
   <script src="verbs.js?v=b73d9c4a"></script>
-  <script src="toefl.js?v=27cb448c"></script>
+  <script src="toefl.js?v=280ef791"></script>
+  <script src="model.js?v=bf4b06be"></script>
+  <script src="struktur.js?v=92a53626"></script>
   <script src="reading.js?v=c411b35b"></script>
   <script src="reading-itp.js?v=5bd6d362"></script>
-  <script src="itp.js?v=5b7587d9"></script>
+  <script src="itp.js?v=c3720965"></script>
   <script src="bacaan.js?v=6af1bb22"></script>
-  <script src="learn-core.js?v=841f0fa2"></script>
+  <script src="learn-core.js?v=e995aa42"></script>
   <script src="play.js?v=25cb43c0"></script>
-  <script src="coret.js?v=5a5f9e7b"></script>
-  <script src="exam.js?v=118e7981"></script>
-  <script src="baca.js?v=c6d71a69"></script>
+  <script src="coret.js?v=9cebc77f"></script>
+  <script src="pdf.js?v=187aedc4"></script>
+  <script src="exam.js?v=f0c90805"></script>
+  <script src="baca.js?v=37c41025"></script>
   <script src="speaking-b.js?v=6dc08cdd"></script>
   <script src="speaking.js?v=2506d94b"></script>
-  <script src="speak-core.js?v=6d114679"></script>
+  <script src="speak-core.js?v=94ee1d69"></script>
   <script src="speaking-art.js?v=1349c4bd"></script>
-  <script src="speak.js?v=9de3b5a6"></script>
-  <script src="learn.js?v=2fd96b29"></script>
-  <script src="cek.js?v=edcf31c6"></script>
-  <script src="app.js?v=01caf834"></script>
+  <script src="speak.js?v=b0e83ff7"></script>
+  <script src="learn.js?v=86711291"></script>
+  <script src="cek.js?v=e1ece2e3"></script>
+  <script src="app.js?v=bbd9e924"></script>
 </body>
 </html>

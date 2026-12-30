@@ -43,10 +43,11 @@ button:disabled { cursor: not-allowed; }
 .brand { border: 0; background: none; font-size: 1.32rem; font-weight: 600; letter-spacing: -0.01em; padding: 12px 0; }
 .nav-tabs, .topbar-side { display: flex; align-items: stretch; gap: 2px; }
 .topbar-side { margin-left: auto; }
-.nav-tab, .nav-tab-like { border: 0; background: none; padding: 0 12px; min-height: 56px; color: var(--text-muted); border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
+.nav-tab, .nav-tab-like { border: 0; background: none; padding: 0 9px; white-space: nowrap; min-height: 56px; color: var(--text-muted); border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
 .nav-tab:hover, .nav-tab-like:hover { color: var(--text); }
 .nav-tab.active { color: var(--text); font-weight: 600; border-bottom-color: var(--primary); }
-.streak { align-self: center; color: var(--text-muted); padding-right: 12px; font-size: 0.94rem; }
+.streak { align-self: center; color: var(--text-muted); padding-right: 9px; font-size: 0.94rem; white-space: nowrap; }
+@media (min-width: 861px) and (max-width: 1090px) { .topbar-in { gap: 16px; } .nav-tab, .nav-tab-like { padding: 0 6px; } .streak { display: none; } }
 .app-shell { max-width: 1060px; margin: 0 auto; padding: 36px 24px 48px; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
@@ -86,6 +87,8 @@ h3 { font-size: 1.12rem; line-height: 1.3; font-weight: 600; }
 
 .compat-banner { border: 1px solid var(--warning); background: var(--warning-soft); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 24px; }
 .ears-sheet { z-index: 350; }
+.ears-sheet .link-btn { justify-self: start; text-align: left; }
+#spEar { margin-bottom: 30px; }
 a.brand { color: inherit; text-decoration: none; }
 a.btn { text-decoration: none; }
 .prose a:not(.btn) { color: var(--primary); text-underline-offset: 3px; }
@@ -298,5 +301,7 @@ a.btn { text-decoration: none; }
   .is-talking .hint-chip, .is-talking .talk-help .btn { flex-shrink: 0; }
   .is-talking .talk-tasks { display: grid; }
 }
-@media (max-width: 345px) { .nav-tabs .nav-tab { padding: 0 1px; font-size: 0.86rem; } } /* enam menu tetap muat di HP kecil */
+@media (max-width: 480px) { .nav-tabs .nav-tab { padding: 0 1px; font-size: 0.88rem; letter-spacing: -0.01em; } } /* tujuh menu tetap muat di HP */
+@media (max-width: 370px) { .nav-tabs .nav-tab { padding: 0; font-size: 0.8rem; letter-spacing: -0.02em; } }
+@media (max-width: 345px) { .nav-tabs .nav-tab { font-size: 0.74rem; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

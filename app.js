@@ -377,9 +377,9 @@
       onResult({ finalChunk: finalChunk.trim(), interim: interim.trim() });
     };
 
-    recognition.onwork = () => {
+    recognition.onwork = (t) => {
       const label = { roleplay: "rpMicLabel", shadowing: "shadowMicLabel" }[mode];
-      if (label) $(label).textContent = "Menuliskan ucapanmu...";
+      if (label) $(label).textContent = t || "Menuliskan ucapanmu...";
     };
 
     recognition.onerror = (event) => {
@@ -1022,6 +1022,7 @@
     });
     document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
     study.show(target);
+    if (WEB && INSIDE_SPEAKING.includes(target)) Ears.warm();
     window.scrollTo(0, 0);
   }
 
@@ -1352,6 +1353,7 @@
         populateVoices();
         $("compatBanner").classList.toggle("hidden", !s.stt);
         $("compatText").textContent = s.stt;
+        study.onStatus();
         return;
       }
       renderHeader();

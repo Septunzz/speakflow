@@ -273,7 +273,9 @@ const SpeakCore = (() => {
   function grade(x, r) {
     const seen = diff(x.en, r.text || "");
     const given = r.words && r.words.length === seen.length ? r.words : null;
-    const marks = seen.map((w, i) => ({ word: w.word, c: given ? Math.max(clear(given[i][1]), w.ok ? 1 : 0) : w.ok ? 2 : 0 }));
+    // "six" yang tertulis "6" sudah terdengar jelas, walau pengenal suaranya memilih cara tulis lain.
+    const plain = ` ${(r.text || "").toLowerCase().replace(/[^a-z0-9']+/g, " ")} `, spelt = (w) => plain.includes(` ${w.toLowerCase().replace(/[^a-z0-9']+/g, " ").trim()} `);
+    const marks = seen.map((w, i) => ({ word: w.word, c: given ? Math.max(clear(given[i][1]), w.ok ? (spelt(w.word) ? 1 : 2) : 0) : w.ok ? 2 : 0 }));
     const bare = (w) => tokens(w).join(" ");
     const heavy = marks.filter((m) => !SMALL.has(bare(m.word)));
     const far = heavy.length > 0 && heavy.filter((m) => m.c === 0).length > heavy.length * 0.6 && seen.filter((w) => w.ok).length < seen.length * 0.4;

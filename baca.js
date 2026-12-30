@@ -2,7 +2,7 @@
    Teksnya dari bacaan.js, aturannya di learn-core.js, kerangkanya dari play.js. */
 const createBaca = (ctx) => {
   "use strict";
-  const { state, save, kit, award, coret } = ctx;
+  const { state, save, kit, award, coret, pdf } = ctx;
   const L = LearnCore;
   const { el, esc } = kit;
   const RATE = 0.94, SLOW = 0.72;
@@ -304,7 +304,7 @@ const createBaca = (ctx) => {
     const fold = el("details", "fold", `<summary>Semua kata bergaris bawah di bacaan ini <span>${all.length} kata</span></summary>`);
     fold.append(table(all));
     fold.open = !opened.length;
-    page.append(fold);
+    page.append(fold, pdf.button(() => ({ title: `Bacaan ${t.title}`, text: t }), "Isinya bacaan ini dengan coretanmu, lalu arti dan kosakatanya di halaman berikutnya."));
     kit.state("end");
     kit.stage(page);
     kit.progress(1, 1, "");

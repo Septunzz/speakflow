@@ -78,7 +78,7 @@ const createSpeak = (ctx) => {
     return {
       node, label,
       on: () => { node.classList.add("on"); label("Selesai bicara"); },
-      busy: () => { node.disabled = true; label("Menilai..."); },
+      busy: (t) => { node.disabled = true; label(t || "Menilai..."); },
       level: (v) => node.style.setProperty("--level", Math.min(1, v * 2).toFixed(2)),
       off: (t = text) => { node.classList.remove("on"); node.disabled = false; node.style.removeProperty("--level"); label(t); },
       /** Setelah berhasil, tombol birunya pindah ke Lanjut. */
@@ -186,16 +186,32 @@ const createSpeak = (ctx) => {
   // ---------- Layar: menirukan kalimat ----------
   const bare = (w) => w.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, "");
   const SHADE = ["miss", "almost", "good"];
-  const paint = (marks) => marks.map((m) => `<span class="${SHADE[m.c]}">${esc(m.word)}</span>`).join(" ");
-  /** Lama ucapan contoh dalam detik, tanpa hening di awal dan akhirnya. Hanya di laptop, yang suaranya WAV 22.050 Hz. */
+  /** Kalimat yang diucapkan user. Tiap katanya menyala begitu terdengar, lalu diwarnai sesuai kejelasannya. Kata yang diketuk dibacakan. */
+  function lit(node, text, { focus = new Set(), voice = "m" } = {}) {
+    const all = text.split(/\s+/).filter(Boolean), draw = (cls) => { node.innerHTML = all.map((w, i) => `<span class="sp-w ${cls(i)}">${focus.has(bare(w)) ? `<b>${esc(w)}</b>` : esc(w)}</span>`).join(" "); };
+    draw(() => "");
+    node.addEventListener("click", (e) => { const w = e.target.closest(".sp-w"); if (w && !live) say(w.textContent.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, ""), { voice, slow: true }); });
+    return {
+      clear: () => draw(() => ""),
+      heard: (list) => { // beberapa kata bisa datang sekaligus, jadi dinyalakan berurutan
+        if (list.length !== all.length || !live) return;
+        let k = 0;
+        list.forEach(([, p], i) => { const w = node.children[i]; if (p >= 0.5 && !w.classList.contains("heard")) { w.style.transitionDelay = `${70 * k++}ms`; w.classList.add("heard"); } });
+      },
+      grade: (marks) => { if (marks.length === all.length) draw((i) => SHADE[marks[i].c]); else node.innerHTML = marks.map((m) => `<span class="sp-w ${SHADE[m.c]}">${esc(m.word)}</span>`).join(" "); }
+    };
+  }
+  /** Kata yang belum jelas, bisa langsung diketuk untuk mendengar contohnya. */
+  const again = (list) => list.map((w) => `<button class="link-btn" lang="en" data-say="${esc(w)}">${esc(w)}</button>`).join(", ");
+  /** Lama ucapan contoh dalam detik, tanpa hening di awal dan akhirnya. Di laptop suaranya WAV 22.050 Hz, di web MP3. */
   async function length(text, rate, voice) {
-    if (Ears.web) return 0;
     try {
-      const d = new Int16Array((await (await Ears.clip(text, rate, voice)).arrayBuffer()).slice(44));
+      const file = await (await Ears.clip(text, rate, voice)).arrayBuffer();
+      const d = Ears.web ? (await new OfflineAudioContext(1, 1, 22050).decodeAudioData(file)).getChannelData(0) : Float32Array.from(new Int16Array(file.slice(44)), (v) => v / 32768);
       let a = 0, b = d.length - 1;
-      while (a < b && Math.abs(d[a]) < 500) a++;
-      while (b > a && Math.abs(d[b]) < 500) b--;
-      return (b - a) / 22050;
+      while (a < b && Math.abs(d[a]) < 0.015) a++;
+      while (b > a && Math.abs(d[b]) < 0.015) b--;
+      return (b - a) / 22050 / (Ears.web ? rate / Ears.TEMPO : 1); // rekaman di web direkam satu tempo, lalu dipercepat atau dipelankan saat diputar
     } catch { return 0; }
   }
 
@@ -204,8 +220,9 @@ const createSpeak = (ctx) => {
     const x = { title: "Ucapkan kalimat ini", tries: 3, voice: "m", focus: [], ...x0, en: fill(x0.en) };
     return warm(() => new Promise((go) => {
       const focus = new Set(x.focus.map(bare));
-      const sent = el("p", "pl-sent big", x.en.split(" ").map((w) => (focus.has(bare(w)) ? `<b>${esc(w)}</b>` : esc(w))).join(" "));
+      const sent = el("p", "pl-sent big");
       sent.lang = "en";
+      const row = lit(sent, x.en, { focus, voice: x.voice });
       const mic = micButton("Tekan, lalu ucapkan");
       let n = 0, last = null;
       run.asked += 1;
@@ -221,15 +238,16 @@ const createSpeak = (ctx) => {
       mic.node.addEventListener("click", async () => {
         if (live) return endTake();
         idle();
-        const r = await record(mic, { text: x.en, other: x.slip || "", quiet: 1.3, max: 14 }, idle);
+        row.clear();
+        const r = await record(mic, { text: x.en, other: x.slip || "", quiet: 1.3, max: 14, onheard: row.heard }, idle);
         if (!r) return;
         n += 1;
         const g = last = K.grade(x, r);
-        sent.innerHTML = paint(g.marks);
+        row.grade(g.marks);
         const more = [];
         if (g.far) more.push(`Yang terdengar: ${esc(quote(r.text))}. Ucapkan kalimat yang di layar, pelan saja.`);
         else {
-          if (g.unclear.length) more.push(`Belum jelas: <strong lang="en">${g.unclear.map(esc).join(", ")}</strong>`);
+          if (g.unclear.length) more.push(`Belum jelas: ${again(g.unclear)}. Ketuk katanya untuk mendengar contohnya.`);
           if (g.side === "lain") more.push(`${esc(x.slipNote.charAt(0).toUpperCase() + x.slipNote.slice(1))}. Ingat posisi mulutnya, lalu ulangi pelan.`);
           else if (g.side === "tengah") more.push(`Sebagian sudah pas. Di sebagian lagi, ${esc(x.slipNote)}.`);
           const almost = g.marks.filter((m) => m.c === 1).map((m) => m.word.replace(/[.,!?]+$/, ""));
@@ -266,7 +284,9 @@ const createSpeak = (ctx) => {
     };
     return warm(() => new Promise((go) => {
       const track = el("div", "sp-track", `<span lang="en">${esc(b)}</span><i><b hidden></b></i><span lang="en">${esc(a)}</span>`);
-      const mic = micButton("Tekan, lalu ucapkan");
+      const mic = micButton("Tekan, lalu ucapkan"), sent = el("p", "pl-sent big");
+      sent.lang = "en";
+      const row = lit(sent, right, { focus: new Set(single ? [bare(a)] : []), voice: "f" });
       let n = 0, last = null;
       run.asked += 1;
       const leave = () => {
@@ -282,7 +302,8 @@ const createSpeak = (ctx) => {
       mic.node.addEventListener("click", async () => {
         if (live) return endTake();
         idle();
-        const r = await record(mic, { text: right, other, quiet: 1.1, max: 10 }, idle);
+        row.clear();
+        const r = await record(mic, { text: right, other, quiet: 1.1, max: 10, onheard: row.heard }, idle);
         if (!r) return;
         const g = K.gradePair(p, r);
         n += 1;
@@ -290,6 +311,9 @@ const createSpeak = (ctx) => {
         if (!g.side) Object.assign(g, { side: "lain", pos: -1 }); // tiga kali tidak terbaca: lanjut dulu, katanya dilatih lagi nanti
         last = g;
         const dot = track.querySelector("b"), ok = g.side === "pas", over = ok || n >= 3;
+        const marks = K.grade({ en: right }, r).marks;
+        if (single) marks[marks.length - 1].c = { pas: 2, tengah: 1, lain: 0 }[g.side]; // kata yang dilatih mengikuti letak titiknya
+        row.grade(marks);
         dot.hidden = false;
         dot.style.left = `${50 + 41 * Math.max(-1.1, Math.min(1.1, g.pos))}%`;
         dot.className = g.side;
@@ -302,7 +326,7 @@ const createSpeak = (ctx) => {
       });
       const card = (word, id, text, cls) => button(`<span class="hd"><strong lang="en">${esc(word)}</strong>${SPEAKER}</span><em>${esc(id)}</em>`, `pl-card small ${cls}`, () => say(text, { voice: "f" }));
       kit.state("ask", { mic: () => mic.node.click() });
-      stage(h2("Bedakan dua bunyi"), group("sp-two", card(b, idB, other, ""), card(a, idA, right, "aim")), group("pl-ask", el("small", "", "Ucapkan:"), el("p", "pl-sent big", single ? `<span lang="en">The word is <b>${esc(a)}</b>.</span>` : eng(right))), track, mic.node, sound.mouth && button(glass ? "Tutup cermin" : "Buka cermin", "link-btn sp-left", mirror));
+      stage(h2("Bedakan dua bunyi"), group("sp-two", card(b, idB, other, ""), card(a, idA, right, "aim")), group("pl-ask", el("small", "", "Ucapkan:"), sent), track, mic.node, sound.mouth && button(glass ? "Tutup cermin" : "Buka cermin", "link-btn sp-left", mirror));
       idle();
       later(() => say(right, { voice: "f" }));
     }), right, { voice: "f" });
@@ -469,7 +493,7 @@ const createSpeak = (ctx) => {
         return move();
       }
       run.asked += 1;
-      turn = { en, row, move };
+      turn = { en, row, move, line: lit(row.querySelector(".en"), en) };
       kit.state("ask", { mic: () => mic.node.click() });
       idle();
       mic.node.focus({ preventScroll: true });
@@ -477,16 +501,17 @@ const createSpeak = (ctx) => {
     const idle = (msg = "") => foot({ tone: msg ? "warn" : "", msg: msg && head(msg), label: "Lanjut", enabled: false, side: { label: "Lewati", act: () => turn.move() } });
     mic.node.addEventListener("click", async () => {
       if (live) return endTake();
-      const { en, row, move } = turn;
-      const r = await record(mic, { text: en, quiet: 1.3, max: 12 }, idle);
+      const { en, line, move } = turn;
+      line.clear();
+      const r = await record(mic, { text: en, quiet: 1.3, max: 12, onheard: line.heard }, idle);
       if (!r) return;
       n += 1;
       const g = K.grade({ en, pass: 60 }, r);
-      row.querySelector(".en").innerHTML = paint(g.marks);
+      line.grade(g.marks);
       const done = () => { run.spoken += 1; run.said.push({ en, ok: g.ok, unclear: g.unclear }); move(); };
       if (g.ok || n > 1) { if (g.ok) sfx.ok(); mic.node.disabled = true; await wait(500); mic.node.disabled = false; return done(); }
       sfx.no();
-      foot({ tone: "warn", msg: `${head("Sekali lagi.")}${g.unclear.length ? `<span>Perhatikan: <strong lang="en">${g.unclear.map(esc).join(", ")}</strong></span>` : ""}`, label: "Lanjut dulu", weak: true, act: done });
+      foot({ tone: "warn", msg: `${head("Sekali lagi.")}${g.unclear.length ? `<span>Perhatikan: ${again(g.unclear)}</span>` : ""}`, label: "Lanjut dulu", weak: true, act: done });
     });
     stage(h2("Dialog"), note("Alex membacakan bagiannya. Giliranmu, ucapkan kalimatmu."), page, mic.node);
     next();

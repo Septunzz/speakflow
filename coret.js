@@ -1,19 +1,22 @@
 /* Stabilo, pena, dan penghapus di atas bacaan, seperti menandai buku.
-   Stabilo menempel ke kata. Pena bebas, tetapi setiap titiknya diikat ke kata terdekat, jadi coretannya ikut pindah kalau ukuran huruf atau lebar layar berubah.
+   Stabilo menempel ke kata. Pena punya tiga gaya: garis bawah dan lingkaran yang juga menempel ke kata, dan coretan bebas.
+   Setiap titik coretan bebas diikat ke kata terdekat, jadi coretannya ikut pindah kalau ukuran huruf atau lebar layar berubah.
    stamp: tanda isi bacaan. Kalau bacaannya diperbarui, coretan lama dibuang karena letak katanya sudah berubah.
-   Tersimpan per bacaan di learn.coret: ["s", warna, kata awal, kata akhir] atau ["p", warna, [kata, x, y, kata, x, y, ...]] dengan x dan y dalam perseratus tinggi huruf. */
+   Tersimpan per bacaan di learn.coret: ["s", warna, kata awal, kata akhir], "u" (garis bawah) dan "o" (lingkaran) dengan isi yang sama, atau ["p", warna, [kata, x, y, kata, x, y, ...]] dengan x dan y dalam perseratus tinggi huruf.
+   Kalau ada coretan bebas, letak barisnya di layar ikut disimpan (r: [kata pertama, atas, kata pertama, atas, ...]), supaya pdf.js bisa memotong baris di tempat yang sama. */
 const createCoret = (ctx) => {
   "use strict";
   const { learn, save, el } = ctx;
   const NS = "http://www.w3.org/2000/svg";
   const COLORS = { s: ["Kuning", "Hijau", "Merah muda"], p: ["Merah", "Biru", "Hitam"] };
   const NAMES = { s: "Stabilo", p: "Pena", x: "Penghapus" };
-  const KEEP = 160000; // paling banyak sekitar 160 KB coretan, yang paling lama dibuang dulu
+  const KEEP = 400000; // paling banyak sekitar 400 KB coretan, yang paling lama dibuang dulu
   const ICON = {
     x: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19h11M5.200 14.200l8.600-8.600a1.800 1.800 0 0 1 2.500 0l3.300 3.300a1.800 1.800 0 0 1 0 2.500L12 19H8.500l-3.300-3.300a1.100 1.100 0 0 1 0-1.500zM10 9.500l5.500 5.500"/></svg>',
     undo: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4 9.500 8.500 14M4 9.500h10a5.500 5.500 0 0 1 0 11H9"/></svg>'
   };
-  const pick = { s: 0, p: 0 }; // warna terakhir dipakai lagi di bacaan berikutnya
+  const KINDS = [["u", "Garis", "Garis bawah"], ["o", "Lingkari", "Lingkari kata"], ["p", "Bebas", "Coretan bebas"]];
+  const pick = { s: 0, p: 0, kind: "u" }; // warna dan gaya terakhir dipakai lagi di bacaan berikutnya
 
   /** Menyederhanakan garis: titik yang hampir lurus dibuang. */
   function thin(pts, tol) {
@@ -29,6 +32,50 @@ const createCoret = (ctx) => {
     return far <= tol ? [pts[0], pts[pts.length - 1]] : [...thin(pts.slice(0, at + 1), tol).slice(0, -1), ...thin(pts.slice(at), tol)];
   }
 
+  /** Getaran tangan dihaluskan: tiap titik digeser ke rata-rata tetangganya, ujungnya tetap. Coretan yang hampir lurus diluruskan sekalian. */
+  function steady(pts, em) {
+    const a = pts[0], b = pts[pts.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const off = Math.max(...pts.map(([x, y]) => (len ? Math.abs((b[1] - a[1]) * x - (b[0] - a[0]) * y + b[0] * a[1] - b[1] * a[0]) / len : Infinity)));
+    const level = Math.abs(b[1] - a[1]) < len * 0.08; // garis yang dimaksud mendatar dibuat benar-benar mendatar
+    if (len > em * 1.5 && off < Math.max(em * 0.14, len * 0.025)) { const y = (a[1] + b[1]) / 2; return level ? [[a[0], y], [b[0], y]] : [a, b]; }
+    let out = pts;
+    for (let n = 0; n < 3; n++) out = out.map((p, i) => (i && i < out.length - 1 ? [(out[i - 1][0] + 2 * p[0] + out[i + 1][0]) / 4, (out[i - 1][1] + 2 * p[1] + out[i + 1][1]) / 4] : p));
+    return out;
+  }
+
+  const f = (n) => n.toFixed(1);
+  const curve = (pts) => (pts.length < 2 ? `M${f(pts[0][0])} ${f(pts[0][1])}h.1` : pts.reduce((d, [x, y], i) => { if (!i) return `M${f(x)} ${f(y)}`; const n = pts[i + 1]; return n ? `${d}Q${f(x)} ${f(y)} ${f((x + n[0]) / 2)} ${f((y + n[1]) / 2)}` : `${d}L${f(x)} ${f(y)}`; }, ""));
+  /** Bentuk tanda dari letak kata, dipakai layar dan PDF. place: letak satu titik coretan bebas terhadap katanya, dalam tinggi huruf. */
+  function shapes(words, em, place = (w, x, y) => [w.boxes[0].l + x * em, w.boxes[0].t + y * em]) {
+    function bands(a, b) {
+      const out = new Map();
+      for (let i = a; i <= b; i++) if (words[i]) words[i].boxes.forEach((x) => { const o = out.get(x.row); if (o) { o.l = Math.min(o.l, x.l); o.r = Math.max(o.r, x.r); } else out.set(x.row, { l: x.l, r: x.r, t: x.row.t, b: x.row.b }); });
+      return [...out.values()];
+    }
+    const point = (flat, i) => { const w = words[flat[i]]; return w ? place(w, flat[i + 1] / 100, flat[i + 2] / 100) : null; };
+    function trail(flat) {
+      const parts = [];
+      let part = [];
+      for (let i = 0; i < flat.length; i += 3) {
+        const p = point(flat, i);
+        if (!p) continue;
+        const last = part[part.length - 1];
+        // Sesudah lebar layar berubah, kata yang bersebelahan bisa pindah baris. Garisnya diputus di situ.
+        if (last && flat[i] !== flat[i - 3] && words[flat[i]].boxes[0].row !== words[flat[i - 3]].boxes[0].row) { parts.push(part); part = []; }
+        part.push(p);
+      }
+      parts.push(part);
+      return parts.filter((p) => p.length);
+    }
+    /** Garis bawah atau lingkaran untuk kata a sampai b, satu bentuk per baris. */
+    const shape = (kind, a, b) => bands(a, b).map((r) => {
+      if (kind === "u") { const y = r.b - em * 0.03; return `M${f(r.l)} ${f(y)}H${f(r.r)}`; }
+      const l = r.l - em * 0.17, w = r.r - r.l + em * 0.34, h = r.b - r.t, q = Math.min(h, w) / 2;
+      return `M${f(l + q)} ${f(r.t)}h${f(w - 2 * q)}a${f(q)} ${f(h / 2)} 0 0 1 0 ${f(h)}h${f(2 * q - w)}a${f(q)} ${f(h / 2)} 0 0 1 0 ${f(-h)}z`;
+    }).join("");
+    return { bands, trail, shape };
+  }
+
   /** root: kotak ber-position relative yang memuat kalimat bertanda data-s. key: id bacaan. fresh: mulai tanpa coretan lama. */
   function attach({ root, key, stamp = 0, fresh = false, onTool = () => {}, onLines = null }) {
     const svg = document.createElementNS(NS, "svg");
@@ -37,7 +84,7 @@ const createCoret = (ctx) => {
     root.append(svg);
     if (fresh || (learn().coret[key] && (learn().coret[key].n || 0) !== stamp)) delete learn().coret[key];
     let items = ((learn().coret[key] || {}).l || []).slice();
-    let words = [], rows = [], em = 18;
+    let words = [], rows = [], em = 18, geo = shapes(words, em);
     let tool = null, live = null;
     const past = [];
 
@@ -70,6 +117,7 @@ const createCoret = (ctx) => {
         if (row) { row.t = Math.min(row.t, b.t); row.b = Math.max(row.b, b.b); b.row = row; } else { rows.push(b.row = { mid, t: b.t, b: b.b }); }
       }));
       rows.sort((a, b) => a.mid - b.mid);
+      geo = shapes(words, em);
     }
     /** Nomor baris (mulai dari 1) tempat huruf ke-at di kalimat ke-s berada. */
     const lineOf = (s, at, end = false) => { const w = words.find((x) => x.s === s && at < x.to); return w ? rows.indexOf(w.boxes[end ? w.boxes.length - 1 : 0].row) + 1 : 0; }; // end: baris akhir kata yang terpotong tanda hubung
@@ -83,37 +131,26 @@ const createCoret = (ctx) => {
 
     // ---------- Menggambar ----------
     const make = (tag, cls, attrs) => { const e = document.createElementNS(NS, tag); e.setAttribute("class", cls); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
-    function bands(a, b) {
-      const out = new Map();
-      for (let i = a; i <= b; i++) if (words[i]) words[i].boxes.forEach((x) => { const o = out.get(x.row); if (o) { o.l = Math.min(o.l, x.l); o.r = Math.max(o.r, x.r); } else out.set(x.row, { l: x.l, r: x.r, t: x.row.t, b: x.row.b }); });
-      return [...out.values()];
+    const thick = () => f(em * 0.12);
+    /** Yang sedang ditarik digambar sendiri. Coretan lain tidak disentuh, jadi tangannya tidak terasa tersendat. */
+    let ink = null, frame = 0;
+    function follow() {
+      frame = 0;
+      if (!live || (live.kind !== "p" && live.kind !== "u" && live.kind !== "o")) return;
+      if (!ink || !ink.isConnected) { ink = make("path", `ct-p ct-p${pick.p}`, { "stroke-width": thick() }); svg.append(ink); }
+      ink.setAttribute("d", live.kind === "p" ? curve(live.pts) : geo.shape(live.kind, Math.min(live.a, live.b), Math.max(live.a, live.b)));
     }
-    const point = (flat, i) => { const w = words[flat[i]]; return w ? [w.boxes[0].l + (flat[i + 1] / 100) * em, w.boxes[0].t + (flat[i + 2] / 100) * em] : null; };
-    function trail(flat) {
-      const parts = [];
-      let part = [];
-      for (let i = 0; i < flat.length; i += 3) {
-        const p = point(flat, i);
-        if (!p) continue;
-        const last = part[part.length - 1];
-        // Sesudah lebar layar berubah, kata yang bersebelahan bisa pindah baris. Garisnya diputus di situ.
-        if (last && flat[i] !== flat[i - 3] && words[flat[i]].boxes[0].row !== words[flat[i - 3]].boxes[0].row) { parts.push(part); part = []; }
-        part.push(p);
-      }
-      parts.push(part);
-      return parts.filter((p) => p.length);
-    }
-    const f = (n) => n.toFixed(1);
-    const curve = (pts) => (pts.length < 2 ? `M${f(pts[0][0])} ${f(pts[0][1])}h.1` : pts.reduce((d, [x, y], i) => { if (!i) return `M${f(x)} ${f(y)}`; const n = pts[i + 1]; return n ? `${d}Q${f(x)} ${f(y)} ${f((x + n[0]) / 2)} ${f((y + n[1]) / 2)}` : `${d}L${f(x)} ${f(y)}`; }, ""));
+    const soon = () => { if (!frame) frame = requestAnimationFrame(follow); };
     function draw() {
       const nodes = [];
-      const mark = (c, a, b) => bands(a, b).forEach((r) => nodes.push(make("rect", `ct-s ct-s${c}`, { x: f(r.l - 2), y: f(r.t), width: f(r.r - r.l + 4), height: f(r.b - r.t), rx: 2 })));
+      ink = null;
+      const mark = (c, a, b) => geo.bands(a, b).forEach((r) => nodes.push(make("rect", `ct-s ct-s${c}`, { x: f(r.l - 2), y: f(r.t), width: f(r.r - r.l + 4), height: f(r.b - r.t), rx: 2 })));
       items.filter((x) => x[0] === "s").forEach((x) => mark(x[1], x[2], x[3]));
       if (live && live.kind === "s" && live.b !== undefined) mark(pick.s, Math.min(live.a, live.b), Math.max(live.a, live.b));
-      items.filter((x) => x[0] === "p").forEach((x) => nodes.push(make("path", `ct-p ct-p${x[1]}`, { d: trail(x[2]).map(curve).join(""), "stroke-width": f(em * 0.12) })));
-      if (live && live.kind === "p") nodes.push(make("path", `ct-p ct-p${pick.p}`, { d: curve(live.pts), "stroke-width": f(em * 0.12) }));
+      items.filter((x) => x[0] !== "s").forEach((x) => nodes.push(make("path", `ct-p ct-p${x[1]}`, { d: x[0] === "p" ? geo.trail(x[2]).map(curve).join("") : geo.shape(x[0], x[2], x[3]), "stroke-width": thick() })));
       if (onLines) rows.forEach((r, i) => { if ((i + 1) % 5 === 0) { const t = make("text", "ct-no", { x: 0, y: f(r.mid + em * 0.28) }); t.textContent = i + 1; nodes.push(t); } });
       svg.replaceChildren(...nodes);
+      follow();
     }
     let size = "";
     function refresh() {
@@ -123,13 +160,22 @@ const createCoret = (ctx) => {
       svg.style.height = `${h}px`;
       size = `${root.clientWidth} ${h}`;
       measure(); draw();
+      const mine = learn().coret[key]; // coretan dari versi lama belum mencatat letak barisnya
+      if (mine && !mine.r && lines().r) { Object.assign(mine, lines()); save(); }
       if (onLines) onLines(lineOf);
     }
 
     // ---------- Menyimpan ----------
+    /** Letak baris di layar, hanya kalau ada coretan bebas. Tanda lain menempel ke kata, jadi tidak membutuhkannya. */
+    function lines() {
+      if (!rows.length || !items.some((x) => x[0] === "p")) return {};
+      const r = [];
+      rows.forEach((row) => { const w = words.findIndex((x) => x.boxes[0].row === row); if (w >= 0) r.push(w, Math.round(((row.t - rows[0].t) / em) * 100)); });
+      return { r };
+    }
     function store() {
       const all = learn().coret;
-      if (items.length) all[key] = { at: Date.now(), n: stamp, l: items }; else delete all[key];
+      if (items.length) all[key] = { at: Date.now(), n: stamp, l: items, ...lines() }; else delete all[key];
       const order = Object.keys(all).sort((a, b) => all[b].at - all[a].at);
       let sum = 0;
       order.forEach((k) => { sum += JSON.stringify(all[k]).length; if (sum > KEEP && k !== key) delete all[k]; });
@@ -137,13 +183,13 @@ const createCoret = (ctx) => {
     }
     function change(next) { past.push(items); if (past.length > 50) past.shift(); items = next; store(); draw(); paint(); }
     function undo() { if (!past.length) return; items = past.pop(); store(); draw(); paint(); }
-    /** Stabilo baru menggantikan warna lama di kata yang sama. */
-    function highlight(a, b, c) {
+    /** Tanda baru menggantikan warna lama di kata yang sama. Lingkaran tidak dipotong, tetapi diganti seluruhnya. */
+    function highlight(a, b, c, kind = "s") {
       const rest = items.flatMap((x) => {
-        if (x[0] !== "s" || x[3] < a || x[2] > b) return [x];
-        return [...(x[2] < a ? [["s", x[1], x[2], a - 1]] : []), ...(x[3] > b ? [["s", x[1], b + 1, x[3]]] : [])];
+        if (x[0] !== kind || x[3] < a || x[2] > b) return [x];
+        return kind === "o" ? [] : [...(x[2] < a ? [[kind, x[1], x[2], a - 1]] : []), ...(x[3] > b ? [[kind, x[1], b + 1, x[3]]] : [])];
       });
-      change([...rest, ["s", c, a, b]]);
+      change([...rest, [kind, c, a, b]]);
     }
     /** Mengikat titik pena ke kata: garis yang mendatar ke kata di barisnya, bentuk yang tinggi (lingkaran, kurung) ke satu kata di tengahnya. */
     function anchor(raw) {
@@ -158,8 +204,8 @@ const createCoret = (ctx) => {
     function touching(x, y) {
       const reach = Math.max(9, em * 0.5);
       return items.filter((it) => {
-        if (it[0] === "s") return bands(it[2], it[3]).some((r) => x >= r.l - 3 && x <= r.r + 3 && y >= r.t && y <= r.b);
-        return trail(it[2]).some((pts) => pts.some(([px, py], i) => {
+        if (it[0] !== "p") return geo.bands(it[2], it[3]).some((r) => x >= r.l - 3 && x <= r.r + 3 && y >= r.t && y <= r.b + (it[0] === "u" ? reach : 0));
+        return geo.trail(it[2]).some((pts) => pts.some(([px, py], i) => {
           if (!i) return Math.hypot(px - x, py - y) < reach;
           const [ax, ay] = pts[i - 1], dx = px - ax, dy = py - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
           return Math.hypot(ax + t * dx - x, ay + t * dy - y) < reach;
@@ -170,31 +216,37 @@ const createCoret = (ctx) => {
     // ---------- Tangan ----------
     const at = (e) => { const r = root.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     svg.addEventListener("pointerdown", (e) => {
+      if (live && live.loose) { e.preventDefault(); live.b = near(...at(e)); live.loose = false; live.id = e.pointerId; return; } // klik kedua: selesai saat dilepas
       if (!tool || live || (e.pointerType === "mouse" && e.button)) return;
       if (!words.length) return;
       e.preventDefault();
       const [x, y] = at(e);
       try { svg.setPointerCapture(e.pointerId); } catch { /* jari sudah diangkat */ }
-      if (tool === "s") { const w = near(x, y); live = { id: e.pointerId, kind: "s", a: w, b: w }; } else if (tool === "p") live = { id: e.pointerId, kind: "p", pts: [[x, y]] }; else { live = { id: e.pointerId, kind: "x", was: items }; rub(x, y); }
+      if (tool === "s") { const w = near(x, y); live = { id: e.pointerId, kind: "s", a: w, b: w }; } else if (tool === "p") live = pick.kind === "p" ? { id: e.pointerId, kind: "p", pts: [[x, y]] } : (({ w }) => ({ id: e.pointerId, kind: pick.kind, a: w, b: w, first: e.pointerType === "mouse" && [x, y] }))({ w: near(x, y) }); else { live = { id: e.pointerId, kind: "x", was: items }; rub(x, y); }
       draw();
     });
     const rub = (x, y) => { const hit = touching(x, y); if (hit.length) { items = items.filter((i) => !hit.includes(i)); draw(); } };
     svg.addEventListener("pointermove", (e) => {
       if (!live || e.pointerId !== live.id) return;
+      if (live.first && Math.hypot(at(e)[0] - live.first[0], at(e)[1] - live.first[1]) > 4) live.first = null; // ditarik, bukan diklik
+      if (live.kind === "u" || live.kind === "o") { const w = near(...at(e)); if (w !== live.b) { live.b = w; soon(); } return; }
       const list = e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e];
       if (live.kind === "s") { const w = near(...at(e)); if (w === live.b) return; live.b = w; } else list.forEach((c) => { const p = at(c); if (live.kind === "x") return rub(...p); const q = live.pts[live.pts.length - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 1.2) live.pts.push(p); });
+      if (live.kind === "p") return soon();
       draw();
     });
     const drop = (e, keep) => {
-      if (!live || e.pointerId !== live.id) return;
+      if (!live || e.pointerId !== live.id || live.loose) return;
+      // Di touchpad sulit menekan sambil menggeser. Sekali klik memulai, digerakkan tanpa ditekan, klik lagi selesai.
+      if (keep && live.first) { live.first = null; live.loose = true; try { svg.releasePointerCapture(e.pointerId); } catch { /* sudah lepas */ } paint(); return; }
       const was = live;
       live = null;
       if (was.kind === "x") { const now = items; items = was.was; if (now.length !== items.length) change(now); else draw(); return; }
       if (!keep) return draw();
-      if (was.kind === "s") return highlight(Math.min(was.a, was.b), Math.max(was.a, was.b), pick.s);
+      if (was.kind !== "p") return highlight(Math.min(was.a, was.b), Math.max(was.a, was.b), was.kind === "s" ? pick.s : pick.p, was.kind);
       const long = was.pts.reduce((n, p, i) => n + (i ? Math.hypot(p[0] - was.pts[i - 1][0], p[1] - was.pts[i - 1][1]) : 0), 0);
       if (long < 4) return draw(); // sentuhan tidak sengaja
-      change([...items, ["p", pick.p, anchor(was.pts)]]);
+      change([...items, ["p", pick.p, anchor(steady(was.pts, em))]]);
     };
     svg.addEventListener("pointerup", (e) => drop(e, true));
     svg.addEventListener("pointercancel", (e) => drop(e, false)); // jarinya menggulir, bukan menandai
@@ -212,23 +264,30 @@ const createCoret = (ctx) => {
     const hint = el("p", "ct-hint", "");
     hint.setAttribute("role", "status");
     function paint() {
-      root.dataset.tool = tool || "";
+      root.dataset.tool = tool === "p" && pick.kind !== "p" ? "k" : tool || ""; // k: pena yang menempel ke kata
       tools.forEach(([k, b]) => { b.classList.toggle("on", tool === k); b.setAttribute("aria-pressed", String(tool === k)); if (k !== "x") b.dataset.c = pick[k]; });
       back.disabled = !past.length;
       tools[2][1].disabled = !items.length && tool !== "x";
       const list = COLORS[tool];
-      dots.replaceChildren(...(list || []).map((n, i) => { const b = el("button", `ct-dot ct-d${tool}${i}${pick[tool] === i ? " on" : ""}`); b.type = "button"; b.title = n; b.setAttribute("aria-label", `Warna ${n.toLowerCase()}`); b.setAttribute("aria-pressed", String(pick[tool] === i)); b.addEventListener("click", (e) => { e.stopPropagation(); pick[tool] = i; paint(); dots.children[i].focus({ preventScroll: true }); }); return b; }));
+      const kinds = tool === "p" ? KINDS.map(([k, name, title]) => { const b = el("button", `ct-kind${pick.kind === k ? " on" : ""}`, name); b.type = "button"; b.title = title; b.setAttribute("aria-pressed", String(pick.kind === k)); b.addEventListener("click", (e) => { e.stopPropagation(); pick.kind = k; live = null; paint(); draw(); dots.querySelector(".ct-kind.on").focus({ preventScroll: true }); }); return b; }) : [];
+      dots.replaceChildren(...kinds, ...(list || []).map((n, i) => { const b = el("button", `ct-dot ct-d${tool}${i}${pick[tool] === i ? " on" : ""}`); b.type = "button"; b.title = n; b.setAttribute("aria-label", `Warna ${n.toLowerCase()}`); b.setAttribute("aria-pressed", String(pick[tool] === i)); b.addEventListener("click", (e) => { e.stopPropagation(); pick[tool] = i; paint(); dots.querySelectorAll(".ct-dot")[i].focus({ preventScroll: true }); }); return b; }));
       if (tool === "x" && items.length) { const b = el("button", "link-btn ct-all", "Hapus semua"); b.type = "button"; b.addEventListener("click", (e) => { e.stopPropagation(); change([]); }); dots.append(b); }
-      hint.textContent = tool === "s" ? "Geser di atas kalimat untuk menandainya." : tool === "p" ? "Coret bebas. Tekan Pena lagi untuk berhenti dan menggulir." : tool === "x" && items.length ? "Sentuh tanda yang mau dihapus." : "";
+      hint.textContent = tool === "s" ? "Geser di atas kalimat untuk menandainya." : tool === "p" && live && live.loose ? "Sekarang klik kata terakhir." : tool === "p" ? (pick.kind === "p" ? "Coret bebas. Tekan Pena lagi untuk berhenti dan menggulir." : `Geser di atas kata${matchMedia("(pointer: fine)").matches ? ", atau klik kata pertama lalu kata terakhir" : ""}.`) : tool === "x" && items.length ? "Sentuh tanda yang mau dihapus." : "";
     }
     function use(k) { tool = k; live = null; paint(); draw(); onTool(k); }
     paint();
 
     const watch = new ResizeObserver(() => { if (!root.isConnected) return; svg.style.height = "0"; const now = `${root.clientWidth} ${root.scrollHeight}`; svg.style.height = `${root.scrollHeight}px`; if (now !== size) refresh(); });
     watch.observe(root);
+    const keys = (e) => { if (!root.isConnected) return document.removeEventListener("keydown", keys); if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && past.length && root.offsetParent && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); undo(); } };
+    document.addEventListener("keydown", keys);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
-    return { bar, hint, refresh, use, stop: () => watch.disconnect(), get tool() { return tool; }, count: () => items.length, lineOf };
+    return { bar, hint, refresh, use, stop: () => { watch.disconnect(); document.removeEventListener("keydown", keys); }, get tool() { return tool; }, count: () => items.length, lineOf };
   }
 
-  return { attach };
+  /** Coretan yang tersimpan untuk satu bacaan: { l: tanda, r: letak baris }. Kosong kalau bacaannya sudah diperbarui. */
+  const saved = (key, stamp = 0) => { const x = learn().coret[key]; return x && (x.n || 0) === stamp ? { l: x.l, r: x.r || null } : { l: [], r: null }; };
+  return { attach, saved, shapes, curve };
 };
+
+if (typeof module !== "undefined") module.exports = createCoret;

@@ -342,7 +342,7 @@ const createTalk = (ctx) => {
       r.pauseMs = wait;
       r.pauseOnly = true;
       r.extraPause = unfinished;
-      r.onwork = () => { if (my === epoch) $("aiStatusText").textContent = "Menuliskan ucapanmu..."; };
+      r.onwork = (t) => { if (my === epoch) $("aiStatusText").textContent = t || "Menuliskan ucapanmu..."; };
       r.onlevel = (v) => { if (my === epoch) $("aiOrb").style.setProperty("--level", Math.min(1, v * 2.5).toFixed(2)); };
     }
     speechOn = !!kept;
