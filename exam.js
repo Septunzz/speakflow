@@ -50,6 +50,9 @@ const createExam = (kit, ctx) => {
   /** Jawaban yang benar dalam kata-kata. Untuk error analysis: bagian yang salah dan perbaikannya. */
   const answer = (q) => (q.cut ? `<span lang="en">${esc(q.right)}</span> ${q.fix ? `diganti <b lang="en">${esc(q.fix)}</b>` : "harus dihapus"}` : `<b lang="en">${esc(q.right)}</b>`);
 
+  /** Kenapa bukan pilihan yang lain (kenapa.js). said: yang dipilih, supaya mudah ditemukan. */
+  const others = (q, said) => { const rows = KENAPA.rest(q); return rows.length ? `<ul class="tq-not" aria-label="Kenapa bukan yang lain">${rows.map(([k, t, why]) => `<li${t === said ? ' class="mine"' : ""}>${k ? `<b>${k}</b>` : ""}<span><b lang="en">${esc(t)}</b> ${esc(why)}</span></li>`).join("")}</ul>` : ""; };
+
   /** Satu soal: pertanyaan dan empat pilihan. */
   function question(q, { no, show = true, onPick, pen = false }) {
     const box = el("div", "tq"), home = pen ? el("div", "tq-in") : box; // tq-in: bagian yang boleh dicoret
@@ -79,6 +82,7 @@ const createExam = (kit, ctx) => {
       reveal: () => {
         btns.forEach((b, i) => { b.disabled = true; b.classList.toggle("right", i === q.answer); b.classList.toggle("bad", i === pick && pick !== q.answer); });
         box.append(el("p", `tq-why ${pick === q.answer ? "ok" : "no"}`, `<b>${pick === q.answer ? "Benar." : pick < 0 ? `${q.cut ? "Yang salah" : "Jawabannya"} ${ABCD[q.answer]}.` : `Belum tepat. ${q.cut ? "Yang salah" : "Jawabannya"} ${ABCD[q.answer]}.`}</b> ${esc(q.why)}`));
+        box.insertAdjacentHTML("beforeend", others(q, q.options[pick]));
       }
     };
   }
@@ -454,7 +458,9 @@ const createExam = (kit, ctx) => {
   };
   const PART = { itp: { pendek: "Part A, percakapan pendek", panjang: "Part B, percakapan panjang", kuliah: "Part C, kuliah singkat" }, ibt: { respons: "Respons", panjang: "Percakapan", umum: "Pengumuman", kuliah: "Kuliah singkat" } };
 
-  function simulate({ test, onFinish, seconds }) {
+  /** Keterangan di awal tiap bagian simulasi penuh. full: bagian ke berapa, mulai dari 1. */
+  const partOf = (full) => (full ? `<p class="pl-note">Simulasi penuh, bagian ${full} dari 3.</p>` : "");
+  function simulate({ test, onFinish, seconds, full = 0 }) {
     const type = test.id.slice(0, 3);
     const rule = RULES[type];
     const limit = seconds || rule.wait;
@@ -463,7 +469,7 @@ const createExam = (kit, ctx) => {
     const picks = {}, old = unfinished(test, L.HALF.listen);
     let from = 0; // rekaman pertama yang diputar. Kalau dilanjutkan: yang belum dijawab
     const run = kit.begin({ mode: "toefl", total, live: false, note: "Soal yang sudah lewat tersimpan, jadi bisa dilanjutkan nanti." });
-    const page = el("div", "tx", `<h2 class="pl-title">${esc(test.title)}</h2><p>${esc(test.about || "50 soal, sekitar 25 menit. Susunannya sama dengan TOEFL ITP Level 1: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.")}</p><ul class="tx-rules">${rule.text.map((x) => `<li>${x}</li>`).join("")}</ul>${old ? `<p>Simulasi ini belum selesai. Sudah sampai <b>soal ${total - old.left} dari ${total}</b>.</p>` : ""}<p class="pl-note">Pakai headset kalau ada, dan pastikan tidak diganggu. Kalau keluar di tengah jalan, simulasinya bisa dilanjutkan dari soal terakhir.</p>`);
+    const page = el("div", "tx", `${partOf(full)}<h2 class="pl-title">${esc(test.title)}</h2><p>${esc(test.about || "50 soal, sekitar 35 menit. Susunannya sama dengan TOEFL ITP Level 1: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.")}</p><ul class="tx-rules">${rule.text.map((x) => `<li>${x}</li>`).join("")}</ul>${old ? `<p>Simulasi ini belum selesai. Sudah sampai <b>soal ${total - old.left} dari ${total}</b>.</p>` : ""}<p class="pl-note">Pakai headset kalau ada, dan pastikan tidak diganggu. Kalau keluar di tengah jalan, simulasinya bisa dilanjutkan dari soal terakhir.</p>`);
     kit.stage(page);
     kit.progress(0, total, `${total} soal`);
     kit.state("info");
@@ -564,6 +570,12 @@ const createExam = (kit, ctx) => {
     const kinds = {};
     all.forEach((x) => { const k = read || struct ? x.q.type : x.g.kind; const n = kinds[k] = kinds[k] || [0, 0]; n[0] += x.ok ? 1 : 0; n[1] += 1; });
     const out = again ? {} : onFinish(Object.fromEntries(all.map((x) => [x.q.id, x.ok])), { said: all.map((x) => code(x.q, x.said)).join(""), kinds, ...(test.skill && { v: L.packSign(test) }) });
+    if (out.later) { // di tengah simulasi penuh: nilainya belum dibuka
+      kit.stage(el("div", "pl-end tx", `<h2>${esc(out.later.title)}</h2><p>${esc(out.later.text)}</p>`));
+      kit.progress(total, total, "");
+      kit.sfx.end();
+      return kit.foot({ ...out.next, side: out.later.stop ? { label: "Istirahat dulu", act: kit.close } : null });
+    }
     const s = test.skill ? L.itpScore(right, test.skill, total) : null;
     const groups = [...new Set(all.map((x) => x.g))];
     const parts = struct ? groups.map((g) => [SECTION[g.kind], all.filter((x) => x.g === g)]) : read ? groups.map((g) => [`<span lang="en">${esc(g.title)}</span>`, all.filter((x) => x.g === g)]) : Object.entries(PART[itp ? "itp" : "ibt"]).map(([k, name]) => [name, all.filter((x) => x.g.kind === k)]);
@@ -576,7 +588,7 @@ const createExam = (kit, ctx) => {
         ${(out.notes || []).map((n) => `<p class="pl-win">${esc(n)}</p>`).join("")}`);
     if (read || struct) view.append(pdf.button(() => packPaper(test, all), struct ? PDF_STRUCT : PDF_NOTE));
     const item = (x) => {
-      const d = el("details", "rv", `<summary><b>${all.indexOf(x) + 1}</b> <span lang="en">${struct ? asks(x.q).replace(/<button class="mk" aria-pressed="false">/g, '<span class="mk">').replace(/<\/button>/g, "</span>") : esc(x.q.q || x.g.lines[0].en)}</span></summary><p>Jawabanmu: ${x.said ? `<span lang="en">${esc(x.said)}</span>` : x.said === null ? "tidak tercatat" : "tidak dijawab"}</p><p>${x.q.cut ? "Yang salah" : "Jawaban benar"}: ${answer(x.q)}</p><p>${esc(x.q.why)}</p>${struct ? `<p>Kalimat yang benar: <span lang="en">${whole(x.q)}</span></p>` : ""}`);
+      const d = el("details", "rv", `<summary><b>${all.indexOf(x) + 1}</b> <span lang="en">${struct ? asks(x.q).replace(/<button class="mk" aria-pressed="false">/g, '<span class="mk">').replace(/<\/button>/g, "</span>") : esc(x.q.q || x.g.lines[0].en)}</span></summary><p>Jawabanmu: ${x.said ? `<span lang="en">${esc(x.said)}</span>` : x.said === null ? "tidak tercatat" : "tidak dijawab"}</p><p>${x.q.cut ? "Yang salah" : "Jawaban benar"}: ${answer(x.q)}</p><p>${esc(x.q.why)}</p>${struct ? `<p>Kalimat yang benar: <span lang="en">${whole(x.q)}</span></p>${others(x.q, x.said)}` : ""}`);
       if (!struct) d.addEventListener("toggle", () => { if (d.open && !d.dataset.full) { d.dataset.full = "1"; d.append(read ? proofBox(x.g, x.q) : transcript(x.g)); } });
       return d;
     };
@@ -617,13 +629,14 @@ const createExam = (kit, ctx) => {
   const unfinished = (test, slot) => { const a = learn()[slot]; return a && a.id === test.id && a.v === L.packSign(test) && a.left > 0 ? a : null; };
   /** Simulasi dengan satu waktu untuk semua halaman: jawabannya bisa diubah sampai dikumpulkan. Kalau keluar di tengah jalan, jawaban dan sisa waktunya disimpan.
       build(tick, store) membuat halamannya: { page, qs, g, ready, key }. starts: tombol mulai, masing-masing { label, of, seconds }. */
-  function timed({ test, slot, wide, rules, starts, build, onFinish }) {
+  function timed({ test, slot, wide, rules, starts, build, onFinish, full = 0 }) {
+    test = L.asSaved(test, (learn()[slot] || {}).id === test.id ? learn()[slot].v : null); // yang belum selesai dilanjutkan dengan urutan soal yang sama
     const old = unfinished(test, slot);
     const run = kit.begin({ mode: "toefl", total: L.QCOUNT(test), live: false, wide, note: "Jawaban dan sisa waktunya disimpan, jadi bisa dilanjutkan nanti.", onClose: () => { if (keep) keep(); } });
     let keep = null;
     const begin = (start, from) => { run.live = true; session(start, from); };
     const startOf = (a) => starts.find((x) => x.of === a.of) || starts[0];
-    const page = el("div", "tx one", `<h2 class="pl-title">${esc(test.title)}</h2><ul class="tx-rules">${rules.map((x) => `<li>${x}</li>`).join("")}</ul>${old ? `<p>Simulasi ini belum selesai. Sudah terjawab <b>${old.said.replace(/-/g, "").length} dari ${old.said.length}</b>, sisa waktu <b>${clock(old.left)}</b>.</p>` : ""}`);
+    const page = el("div", "tx one", `${partOf(full)}<h2 class="pl-title">${esc(test.title)}</h2><ul class="tx-rules">${rules.map((x) => `<li>${x}</li>`).join("")}</ul>${old ? `<p>Simulasi ini belum selesai. Sudah terjawab <b>${old.said.replace(/-/g, "").length} dari ${old.said.length}</b>, sisa waktu <b>${clock(old.left)}</b>.</p>` : ""}`);
     if (starts.length > 1 && old) page.append(el("p", "pl-note", "Kalau mulai dari awal, jawaban yang tadi dihapus."));
     kit.stage(page);
     kit.progress(0, L.QCOUNT(test), old ? "Belum selesai" : `${starts[0].of} soal`);
@@ -701,9 +714,9 @@ const createExam = (kit, ctx) => {
   }
 
   /** Simulasi reading: satu bacaan per halaman. */
-  function readSimulate({ test, onFinish, seconds }) {
+  function readSimulate({ test, onFinish, seconds, full }) {
     timed({
-      test, onFinish, slot: L.halfOf(test), wide: true, starts: [{ of: L.QCOUNT(test), seconds: seconds || test.minutes * 60 }],
+      test, onFinish, full, slot: L.halfOf(test), wide: true, starts: [{ of: L.QCOUNT(test), seconds: seconds || test.minutes * 60 }],
       rules: [`${test.groups.length} bacaan dengan waktu ${test.minutes} menit untuk semuanya. Waktunya terus berjalan.`, "Kamu boleh kembali ke bacaan sebelumnya dan mengubah jawaban sebelum dikumpulkan.", "Tidak ada nilai minus. Kalau ragu, tetap pilih satu jawaban.", "Angka di kiri bacaan adalah nomor baris, seperti di kertas ujian. Stabilo dan pena boleh dipakai.", "Arti kata dan pembahasan baru muncul setelah selesai."],
       build: ({ groups, fresh, onPick }) => {
         let first = 1;
@@ -726,12 +739,12 @@ const createExam = (kit, ctx) => {
     pilih: ["Structure", "Pilih satu jawaban yang melengkapi kalimatnya."],
     salah: ["Written Expression", "Setiap kalimat punya empat bagian bergaris bawah. Tekan satu bagian yang salah."]
   };
-  function structSimulate({ test, onFinish, seconds }) {
+  function structSimulate({ test, onFinish, seconds, full }) {
     const real = ITP.REAL, all = L.QCOUNT(test);
     timed({
-      test, onFinish, slot: L.halfOf(test),
-      starts: [{ label: `${all} soal, ${test.minutes} menit`, of: all, seconds: seconds || test.minutes * 60 }, ...(all === real.of ? [] : [{ label: `${real.of} soal, ${real.minutes} menit`, of: real.of, seconds: seconds || real.minutes * 60 }])],
-      rules: [...(all === real.of ? [] : [`Paket lengkap: ${all} soal dalam ${test.minutes} menit, terdiri dari 20 pilihan ganda dan 30 error analysis.`]), `Sama persis dengan ujian ITP: ${real.of} soal dalam ${real.minutes} menit, terdiri dari ${real.take.pilih} pilihan ganda dan ${real.take.salah} error analysis.`, "Kamu boleh kembali dan mengubah jawaban sebelum dikumpulkan. Tidak ada nilai minus.", "Stabilo dan pena boleh dipakai. Pembahasan baru muncul setelah selesai."],
+      test, onFinish, full, slot: L.halfOf(test),
+      starts: full ? [{ label: "Mulai simulasi", of: real.of, seconds: seconds || real.minutes * 60 }] : [{ label: `${all} soal, ${test.minutes} menit`, of: all, seconds: seconds || test.minutes * 60 }, ...(all === real.of ? [] : [{ label: `${real.of} soal, ${real.minutes} menit`, of: real.of, seconds: seconds || real.minutes * 60 }])],
+      rules: [...(full || all === real.of ? [] : [`Paket lengkap: ${all} soal dalam ${test.minutes} menit, terdiri dari 20 pilihan ganda dan 30 error analysis.`]), `Sama persis dengan ujian ITP: ${real.of} soal dalam ${real.minutes} menit, terdiri dari ${real.take.pilih} pilihan ganda dan ${real.take.salah} error analysis.`, "Kamu boleh kembali dan mengubah jawaban sebelum dikumpulkan. Tidak ada nilai minus.", "Stabilo dan pena boleh dipakai. Pembahasan baru muncul setelah selesai."],
       build: ({ groups, fresh, onPick }) => {
         const desk = coret.desk({ tip: PEN_TIP });
         let no = 1;

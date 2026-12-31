@@ -27,13 +27,6 @@ r: `
 ~ deposits = meninggalkan
 ~ exhausted = habis
 ~ assembles = berkumpul
-? ide | What is the main topic of the passage?
-@ 1, 2, 4
-= A simple living thing that can solve problems
-- A disease that damages trees in rainy weather
-- A new plan for the railroads around Tokyo
-- A method of growing food on a wet plate
-! Bacaan membahas jamur lendir yang bisa memecahkan masalah.
 ? rinci | How is the slime mold described in the first paragraph?
 @ 3
 = It consists of only one cell.
@@ -55,6 +48,13 @@ r: `
 - It ate the walls between the paths.
 - It stayed near one of the exits.
 ! Tersisa satu benang di jalan terpendek.
+? kata | The word "withdrew" in the passage is closest in meaning to
+@ 5
+= pulled back
+- broke off
+- grew out
+- dried up
+! "Withdrew" berarti menarik diri.
 ? tujuan | Why does the author mention the railroad around Tokyo?
 @ 6, 7
 = To show how good the network of the slime mold was
@@ -139,13 +139,6 @@ r: `
 - The idea of hanging a road from cables
 - The height of the ships below it
 ! Baja belum pernah dipercaya untuk jembatan sepanjang itu.
-? rinci | How did John Roebling die?
-@ 3
-= From an injury to his foot
-- From working too deep in the river
-- From a fall from one of the towers
-- From the cold of a hard winter
-! Kakinya remuk oleh feri lalu infeksi.
 ? rinci | What kept the water out of the wooden boxes?
 @ 5
 = Air under pressure
@@ -188,6 +181,13 @@ r: `
 - changed
 - refused
 ! "Conveyed his orders" berarti menyampaikan perintahnya.
+? kata | The word "foundation" in the passage is closest in meaning to
+@ 12
+= basis
+- result
+- sympathy
+- purpose
+! "Foundation" berarti dasar.
 ? rinci | How did Roebling respond to the dishonest contractor?
 @ 14
 = He required him to supply additional wire.
@@ -334,13 +334,6 @@ r: `
 - It took his workers too much time.
 - It was not allowed in the churches.
 ! Cat meredupkan cahaya.
-? rinci | When were the colors mixed?
-@ 4
-= Before the glass became hard
-- After the pieces had been cut
-- While the window was being built
-- When the paper pattern was ready
-! Saat kacanya masih cair.
 ? simpul | What does the passage say about the piece of glass for a sunset?
 @ 5
 = Its natural colors looked like the evening sky.
@@ -390,6 +383,13 @@ r: `
 - He claimed to have made them himself.
 - He asked museums to exhibit them.
 ! "Neither did he mention in public" bahwa beberapa rancangannya karya seorang perempuan.
+? kata | The word "overlooked" in the passage is closest in meaning to
+@ 15
+= ignored
+- copied
+- rewarded
+- criticized
+! "Overlooked" berarti terabaikan.
 # Teknologi | The Tears of the Tree
 > When certain trees in the Amazon forest are cut, they weep a white juice.|Saat pohon tertentu di hutan Amazon disayat, pohon itu menangis mengeluarkan getah putih.
 + The peoples of Central and South America manufactured balls, shoes, and bottles from it long before Columbus, but its English name is due to a chemist who discovered in 1770 that it would rub out pencil marks.|Bangsa-bangsa di Amerika Tengah dan Selatan membuat bola, sepatu, dan botol darinya jauh sebelum Columbus, tetapi nama Inggrisnya berasal dari seorang ahli kimia yang pada 1770 menemukan bahwa getah itu bisa menghapus bekas pensil.
@@ -417,13 +417,6 @@ r: `
 ~ binds = mengikat
 ~ devoted = mencurahkan
 ~ remainder = sisa
-? ide | What is the main topic of the passage?
-@ 2, 4, 6
-= How rubber became a useful material
-- How trees are protected in the Amazon
-- How a merchant became very wealthy
-- How raincoats came into fashion again
-! Bacaan membahas karet sampai ditemukan cara mengeraskannya.
 ? simpul | What does the title "The Tears of the Tree" refer to?
 @ 1
 = The juice that comes out of it
@@ -480,6 +473,13 @@ r: `
 - enjoyed
 - bought
 ! "Estimated" berarti dinilai.
+? kata | The word "surrender" in the passage is closest in meaning to
+@ 13
+= give up
+- sell off
+- build up
+- divide up
+! "Surrender" berarti menyerahkan.
 ? hubung | What caused the trade in wild rubber to collapse?
 @ 14
 = Rubber from plantations was cheaper.

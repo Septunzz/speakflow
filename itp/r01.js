@@ -42,13 +42,6 @@ r: `
 - helped
 - frightened
 ! "Perplex" berarti membingungkan.
-? rinci | According to the passage, what made scientists connect Pakicetus with whales?
-@ 6
-= The shape of the bones in its ear
-- The size of its body
-- The number of its legs
-- The place where its skull was found
-! "The bones of its inner ear had an unusual shape that is found today only in whales." Bentuk tulang telinganya aneh dan sekarang hanya ada pada paus.
 ? rinci | What does the name Ambulocetus tell us about the animal?
 @ 7
 = It was able to walk.
@@ -91,6 +84,13 @@ r: `
 - It is the oldest living mammal.
 - It has the same ear bones as Ambulocetus.
 ! "Closest living relative" berarti keduanya berasal dari nenek moyang yang sama.
+? kata | The word "offspring" in the passage is closest in meaning to
+@ 14
+= young
+- remains
+- footprints
+- enemies
+! "Offspring" berarti keturunan.
 ? letak | Where in the passage does the author describe the environment in which the earliest ancestors of whales lived?
 @ 13
 = 13
@@ -132,13 +132,6 @@ r: `
 - The competition between two American ports
 - How farmers grew grain near the Great Lakes
 ! Paragraf 2 pembangunannya, paragraf 3 dan 4 dampaknya.
-? rinci | What problem does the passage describe in the first paragraph?
-@ 1, 2
-= Transporting goods was too expensive.
-- Farms did not produce enough grain.
-- New York City had too few wagons.
-- The hills were not suitable for farming.
-! "Slow and costly", bahkan ongkosnya bisa melebihi harga gandumnya.
 ? kata | The word "audacious" in the passage is closest in meaning to
 @ 3
 = daring
@@ -188,6 +181,13 @@ r: `
 - It should have been built by trained engineers.
 - It cost more than it was worth.
 ! Kata "however" menandainya: walau digantikan kereta, kanal sudah mengubah wilayahnya.
+? kata | The word "fertile" in the passage is closest in meaning to
+@ 13
+= productive
+- level
+- accessible
+- attractive
+! "Fertile" berarti subur.
 ? rinci | According to the passage, how did some eastern farmers respond to cheap western grain?
 @ 15
 = They began to produce goods that do not keep well.
@@ -324,13 +324,6 @@ r: `
 ~ anticipate = menduga
 ~ presume = mengira
 ~ conveys = menyampaikan
-? ide | What is the main idea of the passage?
-@ 3, 8
-= A star's color tells us about its heat and its life.
-- Betelgeuse and Rigel belong to the same constellation.
-- Most stars in the sky are actually white.
-- Blue stars are more beautiful than red stars.
-! Paragraf 2: warna menunjukkan suhu. Paragraf 3: suhu berkaitan dengan umur.
 ? kata | The word "disclose" in the passage is closest in meaning to
 @ 3
 = show
@@ -387,6 +380,13 @@ r: `
 - Some red stars are small and cool.
 - Rigel is a blue-white star.
 ! Masa depan Matahari tidak dibahas sama sekali.
+? kata | The word "conveys" in the passage is closest in meaning to
+@ 13
+= communicates
+- conceals
+- requires
+- alters
+! "Conveys" berarti menyampaikan.
 ? letak | Where in the passage does the author explain what produces dark lines in the light of a star?
 @ 14
 = 14
@@ -456,13 +456,6 @@ r: `
 - Each family owned only one pattern.
 - The men needed a place to dance.
 ! "The final stitching, however, was heavy work." Jahitan terakhir itu pekerjaan berat, jadi sulit dikerjakan sendirian.
-? simpul | What can be inferred about quilting bees?
-@ 7
-= They were social events as well as work.
-- They were held in museums.
-- Men did most of the sewing.
-- They took place early in the morning.
-! Ada tukar kabar, makan malam, dan menari, jadi sekaligus acara berkumpul.
 ? kata | The word "disregarded" in the passage is closest in meaning to
 @ 8
 = paid no attention to
@@ -491,5 +484,12 @@ r: `
 - They were first told at quilting bees in winter.
 - They explain why quilts were taken to the West.
 ! Banyak cerita itu "modern inventions", jadi tidak bisa dipercaya sebagai sejarah.
+? kata | The word "caution" in the passage is closest in meaning to
+@ 15
+= care
+- respect
+- pride
+- patience
+! "Caution" berarti kehati-hatian.
 `
 });

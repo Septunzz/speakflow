@@ -26,13 +26,6 @@ r: `
 ~ encountered = menemui
 ~ acquire = memperoleh, menguasai
 ~ densely = rapat
-? ide | What is the main topic of the passage?
-@ 1, 3, 6
-= A bird that is able to make tools
-- A bird that can live without its parents
-- An island where many insects are found
-- An experiment that ended in failure
-! Bacaan membahas gagak Kaledonia Baru pembuat kait.
 ? kata | The word "trims" in the passage is closest in meaning to
 @ 2
 = cuts to shape
@@ -54,6 +47,13 @@ r: `
 - Female crows do not use tools.
 - She did it only a single time.
 ! Sebelumnya ia belum pernah melihat kawat.
+? kata | The word "accomplished" in the passage is closest in meaning to
+@ 4
+= achieved
+- avoided
+- enjoyed
+- forgot
+! "Accomplished" berarti berhasil melakukan.
 ? simpul | How did a later discovery change the opinion of scientists?
 @ 5
 = Betty's action seemed less of a sudden invention.
@@ -227,13 +227,6 @@ r: `
 - How music is connected with color
 - How airplanes fly through the rain
 ! Bacaan menjelaskan terbentuknya pelangi.
-? hubung | Why are rainbows rare at noon in summer?
-@ 2
-= The sun is too high.
-- The rain is too light.
-- The air is too warm.
-- The sky is too bright.
-! Matahari lebih tinggi dari 42 derajat.
 ? hubung | Why does white light separate into colors?
 @ 4
 = The colors do not all bend to the same degree.
@@ -241,6 +234,13 @@ r: `
 - The sun sends out only one color at a time.
 - The eye cannot see white light through water.
 ! Merah membelok lebih kecil daripada biru.
+? kata | The word "component" in the passage is closest in meaning to
+@ 4
+= constituent
+- brilliant
+- principal
+- neighboring
+! "Component" berarti penyusun.
 ? rujuk | The word "those" in the phrase "those lower down" in the passage refers to
 @ 5
 = the drops
@@ -331,13 +331,6 @@ r: `
 - The poem was much longer than others.
 - The poem was sold to several people.
 ! Terkenal, tetapi penghasilannya kecil.
-? hubung | Why was Poe called "the man with the tomahawk"?
-@ 5
-= His reviews were severe.
-- His stories were full of murders.
-- He had fought against the Indians.
-- He had been trained as a soldier.
-! Ulasannya sangat tajam.
 ? kecuali | According to the passage, all of the following are true of Poe's idea of a story EXCEPT
 @ 6
 = It should have a happy ending.
@@ -380,6 +373,13 @@ r: `
 - saved
 - frightened
 ! "Dismissed" berarti dikeluarkan.
+? kata | The word "obstacle" in the passage is closest in meaning to
+@ 11
+= barrier
+- enemy
+- accident
+- reward
+! "Obstacle" berarti rintangan.
 ? hubung | How did Rufus Griswold harm Poe's reputation?
 @ 12
 = By publishing false information about him
@@ -413,13 +413,6 @@ r: `
 ~ innovation = pembaruan
 ~ asserted = menegaskan
 ~ liberated = dibebaskan
-? ide | What is the main topic of the passage?
-@ 4, 6, 9
-= The invention of a machine and its effects
-- The best way to make a shirt by hand
-- The life of a poor family in England
-- The training of actors as tailors
-! Bacaan membahas mesin jahit.
 ? hubung | Why was the French machine destroyed?
 @ 3
 = Other tailors feared for their jobs.
@@ -476,6 +469,13 @@ r: `
 - factories
 - machines
 ! Orang membeli lebih banyak pakaian.
+? kata | The word "ambiguous" in the passage is closest in meaning to
+@ 10
+= unclear
+- harmful
+- rapid
+- limited
+! "Ambiguous" berarti mendua, tidak jelas.
 ? rinci | What could happen to a seamstress who was late with her payments?
 @ 12
 = She could lose the machine and her money.

@@ -42,13 +42,6 @@ r: `
 - It is easily seen by other animals.
 - It has to be changed every spring.
 ! "Admits harmful ones as well": kulit yang memasukkan hal baik juga memasukkan hal buruk.
-? hubung | Why does the intestine become shorter?
-@ 5
-= The animal changes its food.
-- The animal leaves the water.
-- The animal needs more air.
-- The animal grows a new skin.
-! Dari pemakan tumbuhan menjadi pemakan lalat.
 ? hubung | What is the purpose of the sugar in the wood frog?
 @ 7
 = It keeps the cells from being damaged.
@@ -91,6 +84,13 @@ r: `
 - invisible
 - ordinary
 ! "Beneficial substances" berarti zat yang berguna, lawannya "harmful ones".
+? kata | The word "extinct" in the passage is closest in meaning to
+@ 11
+= no longer living
+- not yet discovered
+- seriously ill
+- hardly ever seen
+! "Extinct" berarti punah.
 ? rinci | How do shelters of painted bricks help frogs in Australia?
 @ 14
 = They provide heat, which harms the fungus.
@@ -126,13 +126,13 @@ r: `
 ~ inconvenience = kesulitan
 ~ testify to = menjadi bukti
 ~ migrated = pindah
-? ide | What is the main topic of the passage?
-@ 1, 4
-= Ancient dwellings and the people who built them
-- A dangerous journey made by two cowboys in the winter
-- The way in which national parks are managed
-- The farming of corn on dry land in Colorado
-! Bacaan membahas rumah tebing Mesa Verde.
+? kata | The word "perceived" in the passage is closest in meaning to
+@ 1
+= caught sight of
+- paid no attention to
+- heard about
+- searched for
+! "Perceived" berarti melihat.
 ? tujuan | Why does the author mention jars and sandals?
 @ 2
 = To show how well the place had been preserved
@@ -245,13 +245,6 @@ r: `
 - the unseen thing
 - the distance
 ! Sesuatu menarik Uranus.
-? simpul | What does the passage suggest about the royal astronomer?
-@ 4
-= He did not see how important the result was.
-- He discovered a mistake made by Adams.
-- He sent the result directly to Berlin.
-- He wanted to find the planet by himself before Adams.
-! Ia cuma bertanya satu hal lalu hampir tidak berbuat apa-apa.
 ? rinci | Why did Le Verrier write to Berlin?
 @ 5
 = Nobody in his own country would help him.
@@ -294,6 +287,13 @@ r: `
 - Le Verrier was wrong about Neptune as well.
 - Einstein discovered a planet near the Sun.
 ! Penalaran yang sama berhasil untuk Neptunus, tetapi menyesatkan untuk Merkurius.
+? kata | The word "concealed" in the passage is closest in meaning to
+@ 15
+= hidden
+- proved
+- changed
+- announced
+! "Concealed" berarti menutupi.
 # Seni | The Bulls Under the Hill
 > On September 12, 1940, four boys and, it is said, a dog named Robot came upon a hole in the ground near the French village of Montignac, enlarged it, and slid down.|Pada 12 September 1940 empat anak laki-laki dan, konon, seekor anjing bernama Robot tanpa sengaja menemukan lubang di tanah dekat desa Montignac di Prancis, memperlebarnya, lalu meluncur turun.
 + In the light of an oil lamp they beheld horses, deer, and great bulls running across a white ceiling.|Dalam cahaya lampu minyak mereka melihat kuda, rusa, dan banteng besar berlari di langit-langit putih.
@@ -342,13 +342,6 @@ r: `
 - It was thrown from below.
 - It was cut into the stone.
 ! Bubuk ditiup lewat tulang berongga.
-? hubung | Why do the animals seem to breathe?
-@ 6
-= The painters made use of the shape of the rock.
-- The painters used a special kind of white paint.
-- The wind enters through a hole in the ceiling.
-- The water on the walls is moving all the time.
-! Lekuk batu dijadikan bahu dan perut.
 ? rujuk | The word "one" in the phrase "there is only one" in the passage refers to
 @ 7
 = a reindeer
@@ -370,6 +363,13 @@ r: `
 - The guards were no longer paid.
 - The copy next door was cheaper.
 ! Napas dan hangat tubuh pengunjung merusak dindingnya.
+? kata | The word "moisture" in the passage is closest in meaning to
+@ 8
+= dampness
+- darkness
+- dust
+- poison
+! "Moisture" berarti kelembapan.
 ? simpul | What can be inferred about Jacques Marsal?
 @ 10
 = The cave remained important to him.

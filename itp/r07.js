@@ -29,13 +29,6 @@ r: `
 ~ rudimentary = sangat sederhana
 ~ peculiar = aneh
 ~ imitate = meniru
-? ide | What is the main topic of the passage?
-@ 1, 2, 5
-= How a kind of bird learns its song
-- Why some birds sing better than others
-- How recordings are used to attract birds
-- Why sparrows live in the hills of California
-! Bacaan menjelaskan proses belajar bernyanyi pada burung gereja.
 ? tujuan | Why does the author mention the babbling of a baby?
 @ 4
 = To compare the practice of birds with that of children
@@ -85,6 +78,13 @@ r: `
 - powerful
 - repetitive
 ! "Rudimentary" berarti sangat sederhana, belum berkembang.
+? kata | The word "imitate" in the passage is closest in meaning to
+@ 11
+= copy
+- avoid
+- protect
+- attract
+! "Imitate" berarti meniru.
 ? simpul | What does the passage imply about an expert who hears a sparrow near San Francisco?
 @ 12
 = The expert can guess the bird's place of birth.
@@ -164,13 +164,6 @@ r: `
 - They contain corrections of printing errors.
 - They explain the opinions of political leaders.
 ! Isinya kapan sapi dibeli, ladang ditanami, atau anak lahir.
-? rinci | Who was Richard Saunders?
-@ 8, 9
-= A character created by Franklin
-- A farmer who bought Franklin's book
-- An older writer whom Franklin copied
-- The printer who worked for Franklin
-! Nama karangan yang dipakai Franklin.
 ? kata | The word "merely" in the passage is closest in meaning to
 @ 12
 = simply
@@ -192,6 +185,13 @@ r: `
 - It was sold mainly in Europe.
 - It continued for a hundred years.
 ! Franklin cukup kaya untuk pensiun pada umur empat puluh dua.
+? kata | The word "circulate" in the passage is closest in meaning to
+@ 15
+= spread
+- collect
+- oppose
+- discuss
+! "Circulate" berarti menyebarkan.
 ? letak | Where in the passage does the author mention a political use of almanacs?
 @ 16
 = 16
@@ -235,13 +235,6 @@ r: `
 - Why the Sun will slowly become cooler
 - How electricity is produced in Canada
 ! Bacaan menjelaskan bintik matahari, penyebabnya, dan dampaknya ke Bumi.
-? simpul | What can be inferred about the discovery of sunspots?
-@ 2, 3
-= It was not made first in Europe.
-- It was accepted by scholars at once.
-- It was impossible without a telescope.
-- It was made while searching for the moon.
-! Pengamat Tiongkok sudah mencatatnya seribu tahun lebih awal.
 ? tujuan | Why does the author mention the full moon?
 @ 5
 = To show that sunspots are actually bright
@@ -270,6 +263,13 @@ r: `
 - active
 - distant
 ! "Numerous" berarti banyak.
+? kata | The word "turbulent" in the passage is closest in meaning to
+@ 9
+= violently active
+- slightly larger
+- unusually bright
+- easily visible
+! "Turbulent" berarti bergejolak.
 ? rujuk | The word "these" in the phrase "If these reach" in the passage refers to
 @ 10, 11
 = particles
@@ -329,13 +329,6 @@ r: `
 ~ accumulate = menumpuk
 ~ innovations = penemuan baru
 ~ diminishing = menyusut
-? ide | What is the main topic of the passage?
-@ 3, 5, 13
-= The simple designs of a religious community
-- The reasons why the Shakers left England
-- The history of furniture making in Denmark
-- The rules of marriage in early America
-! Bacaan membahas perabot kaum Shaker dan gagasan di baliknya.
 ? kecuali | All of the following are mentioned as customs of the Shakers EXCEPT
 @ 2
 = They avoided the use of machines.
@@ -357,6 +350,13 @@ r: `
 - It was allowed only on chairs.
 - It should be done by women.
 ! Yang ditambahkan hanya demi keindahan dianggap buang waktu.
+? kata | The word "elaborate" in the passage is closest in meaning to
+@ 6
+= complicated
+- expensive
+- old-fashioned
+- careless
+! "Elaborate" berarti rumit.
 ? kata | The word "accumulate" in the passage is closest in meaning to
 @ 8
 = collect

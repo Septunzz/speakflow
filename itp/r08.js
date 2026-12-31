@@ -78,13 +78,6 @@ r: `
 - hides
 - chooses
 ! "Exhibit" berarti menampilkan.
-? hubung | Why does a male sometimes show female colors on one side?
-@ 12
-= To make another male go away
-- To attract several females at once
-- To hide from a dangerous fish
-- To warn the female about an enemy
-! Saingannya mengira tidak ada jantan lain, lalu pergi.
 ? kecuali | All of the following are mentioned as uses of the cuttlefish's skin EXCEPT
 @ 2, 11, 12
 = breathing under water
@@ -92,6 +85,13 @@ r: `
 - attracting a partner
 - deceiving other males
 ! Bernapas lewat kulit tidak disebut.
+? kata | The word "resembles" in the passage is closest in meaning to
+@ 6
+= looks like
+- hides under
+- feels like
+- lives on
+! "Resembles" berarti menyerupai.
 ? hubung | Why were scientists surprised by the patience of cuttlefish?
 @ 16
 = The animals have short and mostly solitary lives.
@@ -149,13 +149,13 @@ r: `
 - wealthy
 - official
 ! "Clandestine" berarti rahasia, sembunyi-sembunyi.
-? hubung | Why did many people travel in winter?
+? kata | The word "hazardous" in the passage is closest in meaning to
 @ 6
-= The nights were longer.
-- The rivers had less water.
-- The farms needed fewer workers.
-- The North Star was brighter then.
-! Malam yang panjang memberi lebih banyak waktu berjalan dalam gelap.
+= dangerous
+- exhausting
+- expensive
+- illegal
+! "Hazardous" berarti berbahaya.
 ? rinci | How did travelers find the way on cloudy nights?
 @ 7
 = By touching the trees
@@ -328,13 +328,6 @@ r: `
 ~ duplicates = salinan
 ~ previously = sebelumnya
 ~ superseded = menggantikan
-? ide | What is the main topic of the passage?
-@ 1, 3, 10
-= An early kind of photography
-- The life of a French theater painter
-- The best way to take pictures of streets
-- The use of silver and copper in modern art
-! Bacaan membahas daguerreotype, foto jenis awal.
 ? rinci | What did Daguerre want to do?
 @ 2
 = Keep an image made by light
@@ -391,6 +384,13 @@ r: `
 - Rich families no longer wanted portraits.
 - Famous people looked just like everyone else.
 ! Sebelumnya hanya orang kaya yang bisa punya potret.
+? kata | The word "likeness" in the passage is closest in meaning to
+@ 13
+= portrait
+- fortune
+- letter
+- promise
+! "Likeness" berarti gambar yang mirip.
 ? rinci | What happened to many painters of miniature portraits?
 @ 16
 = They changed their profession.
@@ -455,13 +455,6 @@ r: `
 - upright
 - small
 ! "Intact" berarti utuh, tidak pecah.
-? hubung | Why do plants with whole ears fail in nature?
-@ 4, 5
-= Their seeds do not get into the soil.
-- Their seeds are eaten by birds.
-- They need more water than other plants.
-- They are cut down before they are ripe.
-! Bijinya tidak pernah mencapai tanah.
 ? rujuk | The word "they" in the phrase "But they were exactly" in the passage refers to
 @ 4, 5, 6
 = plants whose ears did not break
@@ -497,5 +490,12 @@ r: `
 - To compare the food value of several different plants
 - To prove that wheat was the oldest crop
 ! Tanaman itu dibudidayakan "independently ... by peoples who had no contact with one another".
+? kata | The word "laborious" in the passage is closest in meaning to
+@ 16
+= exhausting
+- profitable
+- primitive
+- unreliable
+! "Laborious" berarti melelahkan.
 `
 });

@@ -1,8 +1,8 @@
 ITP.add(26, "listen", {
 a: `
 #
-f|I've got to give this speech without my notes.|Aku harus berpidato tanpa catatanku.
-m|You practiced it in the shower every day for a month.|Kamu melatihnya di kamar mandi tiap hari selama sebulan.
+f|I've got to give this speech without my notes. They're in the bag that went on to Chicago without me.|Aku harus berpidato tanpa catatanku. Catatannya di tas yang terbawa ke Chicago tanpa aku.
+m|You practiced it in the shower every day for a month. Even I could tell them about the history of the lighthouse.|Kamu melatihnya di kamar mandi tiap hari selama sebulan. Aku saja bisa menceritakan sejarah mercusuar itu.
 ? What does the man imply?
 = The woman knows the speech well.
 - The woman should look for her notes.
@@ -10,8 +10,8 @@ m|You practiced it in the shower every day for a month.|Kamu melatihnya di kamar
 - The woman should practice more.
 ! Sudah dilatih sebulan, pasti hafal.
 #
-m|The weatherman promised us sunshine.|Peramal cuaca menjanjikan matahari.
-f|He also said the snow would miss us last week.|Dia juga bilang minggu lalu saljunya tidak lewat sini.
+m|The weatherman promised us sunshine. I left my boots at home, and I've got on my good shoes.|Peramal cuaca menjanjikan matahari. Sepatu botku di rumah, dan aku pakai sepatu bagus.
+f|He also said the snow would miss us last week. I spent the next morning digging out my car.|Dia juga bilang minggu lalu saljunya tidak lewat sini. Besok paginya aku menggali mobilku.
 ? What does the woman imply about the weatherman?
 = He is often wrong.
 - He is new at the station.
@@ -19,8 +19,8 @@ f|He also said the snow would miss us last week.|Dia juga bilang minggu lalu sal
 - He was away last week.
 ! Minggu lalu ramalannya juga meleset.
 #
-f|I'd like to speak to the person who wrote this sign.|Saya mau bicara dengan orang yang menulis papan ini.
-m|If it's about the spelling, he already knows.|Kalau soal ejaannya, dia sudah tahu.
+f|I'd like to speak to the person who wrote this sign. The one by the elevator, about keeping the hallway clean.|Saya mau bicara dengan orang yang menulis papan ini. Yang di dekat lift, soal menjaga kebersihan lorong.
+m|If it's about the spelling, he already knows. You're the ninth person today, and he's gone to get a new one.|Kalau soal ejaannya, dia sudah tahu. Hari ini Anda orang kesembilan, dan dia sedang mengambil yang baru.
 ? What does the man imply?
 = There is a mistake on the sign.
 - The sign is in the wrong place.
@@ -28,8 +28,8 @@ m|If it's about the spelling, he already knows.|Kalau soal ejaannya, dia sudah t
 - The person has left the building.
 ! Sudah banyak yang mengeluhkan salah ejanya.
 #
-m|How was your first day of teaching?|Bagaimana hari pertamamu mengajar?
-f|I learned more than they did.|Aku belajar lebih banyak daripada mereka.
+m|How was your first day of teaching? I saw you in the parking lot, and you looked worn out.|Bagaimana hari pertamamu mengajar? Kulihat kamu di parkiran, kelihatannya lelah sekali.
+f|I learned more than they did. I found out what happens when you turn your back on thirty ten-year-olds.|Aku belajar lebih banyak daripada mereka. Aku jadi tahu akibatnya kalau membelakangi tiga puluh anak umur sepuluh tahun.
 ? What does the woman mean?
 = The day taught her a lot.
 - Her students knew everything.
@@ -37,8 +37,8 @@ f|I learned more than they did.|Aku belajar lebih banyak daripada mereka.
 - She forgot what to teach.
 ! Hari pertama memberinya banyak pelajaran.
 #
-f|You left the headlights on last night.|Lampu mobilmu menyala semalaman.
-m|So that's why it wouldn't start!|Oh, pantas tidak mau hidup!
+f|You left the headlights on last night. I saw them from the kitchen when I got up for a glass of water.|Lampu mobilmu menyala semalaman. Kulihat dari dapur waktu aku bangun mengambil minum.
+m|So that's why it wouldn't start! I took everything apart this morning, and I missed two meetings.|Oh, pantas tidak mau hidup! Tadi pagi semuanya kubongkar, dan dua rapat terlewat.
 ? What had the man not known?
 = Why his car would not start
 - Where he had parked his car
@@ -46,8 +46,8 @@ m|So that's why it wouldn't start!|Oh, pantas tidak mau hidup!
 - When the woman came home
 ! Akinya habis karena lampunya menyala.
 #
-m|I'll never finish reading all of these by tomorrow.|Semua ini tidak akan selesai kubaca sampai besok.
-f|The first and last page of each will do.|Halaman pertama dan terakhir masing-masing sudah cukup.
+m|I'll never finish reading all of these by tomorrow. There are eleven articles here, and each one is thirty pages long.|Semua ini tidak akan selesai kubaca sampai besok. Ada sebelas artikel, masing-masing tiga puluh halaman.
+f|The first and last page of each will do. That's where they say what they did and what they found out.|Halaman pertama dan terakhir masing-masing sudah cukup. Di situ mereka menulis apa yang dikerjakan dan hasilnya.
 ? What does the woman suggest?
 = Reading only parts of the articles
 - Asking for more time
@@ -55,8 +55,8 @@ f|The first and last page of each will do.|Halaman pertama dan terakhir masing-m
 - Dividing the work between them
 ! Cukup halaman pertama dan terakhir.
 #
-f|Your plants look wonderful. What's your secret?|Tanamanmu bagus sekali. Apa rahasianya?
-m|Plastic.|Plastik.
+f|Your plants look wonderful. What's your secret? Mine turn brown in a week, and I talk to them every morning.|Tanamanmu bagus sekali. Apa rahasianya? Punyaku seminggu sudah cokelat, padahal tiap pagi kuajak bicara.
+m|Plastic. I wipe off the dust once a month, and that's all they ask for.|Plastik. Sebulan sekali debunya kulap, itu saja.
 ? What does the man mean?
 = The plants are not real.
 - He covers the plants at night.
@@ -64,8 +64,8 @@ m|Plastic.|Plastik.
 - The plants need little water.
 ! Tanamannya dari plastik.
 #
-m|Do we need a reservation for the campground?|Perlu pesan tempat untuk berkemah?
-f|In July? You'd need one in January.|Bulan Juli? Pesannya harus dari Januari.
+m|Do we need a reservation for the campground? There'll be five of us, and we're bringing two tents.|Perlu pesan tempat untuk berkemah? Kami berlima, dan membawa dua tenda.
+f|In July? You'd need one in January. Last year we ended up sleeping in a motel by the highway.|Bulan Juli? Pesannya harus dari Januari. Tahun lalu kami akhirnya tidur di motel pinggir jalan raya.
 ? What does the woman imply?
 = The campground is very popular in summer.
 - The campground is open only in January.
@@ -73,8 +73,8 @@ f|In July? You'd need one in January.|Bulan Juli? Pesannya harus dari Januari.
 - The campground does not take reservations.
 ! Tempatnya sudah penuh jauh-jauh hari.
 #
-f|I can't believe he sold his guitar.|Aku tidak percaya dia menjual gitarnya.
-m|Love makes people do strange things. Have you seen the ring?|Cinta membuat orang berbuat aneh. Sudah lihat cincinnya?
+f|I can't believe he sold his guitar. He wouldn't even let me hold it, and he's had it since high school.|Aku tidak percaya dia menjual gitarnya. Memegangnya saja aku tidak boleh, dan itu miliknya sejak SMA.
+m|Love makes people do strange things. Have you seen the ring? She's been showing it to everyone in the office.|Cinta membuat orang berbuat aneh. Sudah lihat cincinnya? Dia memamerkannya ke semua orang kantor.
 ? What can be inferred from the conversation?
 = He sold the guitar to buy a ring.
 - He found a ring inside the guitar.
@@ -82,8 +82,8 @@ m|Love makes people do strange things. Have you seen the ring?|Cinta membuat ora
 - He gave his guitar to a friend.
 ! Uang gitarnya untuk membeli cincin.
 #
-m|Shall we take the scenic route?|Kita lewat jalan yang pemandangannya bagus?
-f|If you don't mind missing the first half of the show.|Kalau kamu tidak keberatan melewatkan separuh pertama acaranya.
+m|Shall we take the scenic route? It goes along the lake, and the leaves are at their best this week.|Kita lewat jalan yang pemandangannya bagus? Lewat tepi danau, dan minggu ini daunnya paling indah.
+f|If you don't mind missing the first half of the show. My sister comes on right at the beginning, in a yellow hat.|Kalau kamu tidak keberatan melewatkan separuh pertama acaranya. Adikku tampil persis di awal, memakai topi kuning.
 ? What does the woman imply?
 = They do not have enough time.
 - She has already seen the show.
@@ -91,8 +91,8 @@ f|If you don't mind missing the first half of the show.|Kalau kamu tidak keberat
 - She would enjoy a longer drive.
 ! Lewat jalan itu mereka akan terlambat.
 #
-f|My son says he's old enough to stay home alone.|Anakku bilang dia cukup besar untuk tinggal di rumah sendiri.
-m|Mine said that, too, the day he painted the dog.|Anakku juga bilang begitu, di hari dia mengecat anjingnya.
+f|My son says he's old enough to stay home alone. He's eleven, and we'd only be gone for the afternoon.|Anakku bilang dia cukup besar untuk tinggal di rumah sendiri. Umurnya sebelas, dan kami cuma pergi sesore.
+m|Mine said that, too, the day he painted the dog. We were back in two hours, and the poor thing was green up to his ears.|Anakku juga bilang begitu, di hari dia mengecat anjingnya. Dua jam kami sudah pulang, dan anjingnya hijau sampai telinga.
 ? What does the man imply?
 = The boy may not be ready yet.
 - The boy should get a dog.
@@ -100,8 +100,8 @@ m|Mine said that, too, the day he painted the dog.|Anakku juga bilang begitu, di
 - His son likes to paint pictures.
 ! Pengalamannya menunjukkan anak belum tentu siap.
 #
-m|This letter's addressed to "Dr. Anna Bell."|Surat ini ditujukan kepada "Dr. Anna Bell".
-f|As of last Friday, that's me!|Sejak Jumat lalu, itu aku!
+m|This letter's addressed to "Dr. Anna Bell." It was in our box again, and I almost sent it back.|Surat ini ditujukan kepada "Dr. Anna Bell". Ada di kotak kita lagi, dan hampir kukembalikan.
+f|As of last Friday, that's me! Six years of work, and my mother cried through the whole ceremony.|Sejak Jumat lalu, itu aku! Enam tahun kerja keras, dan ibuku menangis sepanjang upacara.
 ? What can be inferred about the woman?
 = She has just received her degree.
 - She has just changed her address.
@@ -109,8 +109,8 @@ f|As of last Friday, that's me!|Sejak Jumat lalu, itu aku!
 - She is reading someone else's letter.
 ! Baru sejak Jumat ia bergelar doktor.
 #
-f|Do I turn left or right at the church?|Di gereja aku belok kiri atau kanan?
-m|If you see the church, you've gone too far.|Kalau kelihatan gerejanya, berarti sudah kelewatan.
+f|Do I turn left or right at the church? I'm looking for the Hill Street Market, and I've been past it twice, I think.|Di gereja aku belok kiri atau kanan? Saya mencari Hill Street Market, dan sepertinya sudah dua kali terlewat.
+m|If you see the church, you've gone too far. Look for a small red sign just after the bridge.|Kalau kelihatan gerejanya, berarti sudah kelewatan. Cari papan merah kecil persis setelah jembatan.
 ? What does the man mean?
 = The turn is before the church.
 - The church is on the left.
@@ -118,8 +118,8 @@ m|If you see the church, you've gone too far.|Kalau kelihatan gerejanya, berarti
 - The church cannot be seen from the road.
 ! Belokannya sebelum gereja.
 #
-m|I'm having trouble with the last verb on this page.|Aku bingung dengan kata kerja terakhir di halaman ini.
-f|Even my professor had to look that one up.|Dosenku saja harus mencarinya di kamus.
+m|I'm having trouble with the last verb on this page. I've tried it three ways, and they all sound wrong to me.|Aku bingung dengan kata kerja terakhir di halaman ini. Sudah kucoba tiga cara, dan semuanya terdengar salah.
+f|Even my professor had to look that one up. It only turns up in very old poems, she said.|Dosenku saja harus mencarinya di kamus. Kata beliau, itu cuma muncul di puisi yang sangat tua.
 ? What does the woman imply?
 = The verb is a difficult one.
 - The verb is spelled wrong.
@@ -127,8 +127,8 @@ f|Even my professor had to look that one up.|Dosenku saja harus mencarinya di ka
 - The man should turn the page.
 ! Dosen pun harus membuka kamus.
 #
-f|We've been driving for hours without seeing a gas station.|Berjam-jam kita menyetir tanpa melihat pom bensin.
-m|I'm trying not to look at the gauge.|Aku berusaha tidak melihat jarum bensinnya.
+f|We've been driving for hours without seeing a gas station. There was one in that last town, but the lights were off.|Berjam-jam kita menyetir tanpa melihat pom bensin. Di kota terakhir tadi ada, tapi lampunya mati.
+m|I'm trying not to look at the gauge. Just keep it slow and steady, and turn off the air conditioner.|Aku berusaha tidak melihat jarum bensinnya. Jalankan pelan dan stabil saja, dan matikan AC-nya.
 ? What are the speakers worried about?
 = Running out of gas
 - Driving too fast
@@ -136,8 +136,8 @@ m|I'm trying not to look at the gauge.|Aku berusaha tidak melihat jarum bensinny
 - Arriving too late
 ! Jarum bensinnya hampir habis.
 #
-m|Do you want your change in bills or coins?|Kembaliannya mau uang kertas atau koin?
-f|Coins, please. I'm doing laundry tonight.|Koin saja. Malam ini aku mau mencuci.
+m|Do you want your change in bills or coins? It comes to seven dollars and fifty cents.|Kembaliannya mau uang kertas atau koin? Semuanya tujuh dolar lima puluh sen.
+f|Coins, please. I'm doing laundry tonight. There are three big bags at home, and I'm wearing my last clean shirt.|Koin saja. Malam ini aku mau mencuci. Di rumah ada tiga kantong besar, dan ini kaus bersihku yang terakhir.
 ? Why does the woman want coins?
 = She has to use a washing machine.
 - She collects old coins.
@@ -145,8 +145,8 @@ f|Coins, please. I'm doing laundry tonight.|Koin saja. Malam ini aku mau mencuci
 - She has too many bills already.
 ! Mesin cuci umum memakai koin.
 #
-f|I told the kids that they could stay up until ten.|Aku bilang ke anak-anak boleh begadang sampai jam sepuluh.
-m|Then who's going to wake them up in the morning?|Lalu siapa yang mau membangunkan mereka besok pagi?
+f|I told the kids that they could stay up until ten. There's a movie about whales, and their cousins are watching it, too.|Aku bilang ke anak-anak boleh begadang sampai jam sepuluh. Ada film tentang paus, dan sepupu mereka juga nonton.
+m|Then who's going to wake them up in the morning? The bus comes at seven, and I leave the house at six.|Lalu siapa yang mau membangunkan mereka besok pagi? Bus datang jam tujuh, dan aku berangkat jam enam.
 ? What does the man imply?
 = The children will be tired in the morning.
 - The children are already asleep.
@@ -154,8 +154,8 @@ m|Then who's going to wake them up in the morning?|Lalu siapa yang mau membangun
 - The children should go to bed at ten.
 ! Tidur larut membuat sulit bangun.
 #
-m|How come you never drive to work?|Kenapa kamu tidak pernah naik mobil ke kantor?
-f|I like to arrive in a good mood.|Aku suka sampai dengan hati senang.
+m|How come you never drive to work? You've got that nice new car, and it takes you an hour by train.|Kenapa kamu tidak pernah naik mobil ke kantor? Kamu punya mobil baru yang bagus, dan naik kereta sejam.
+f|I like to arrive in a good mood. And I get through a whole book every week.|Aku suka sampai dengan hati senang. Dan tiap minggu aku menamatkan satu buku.
 ? What does the woman imply?
 = Driving in traffic makes her angry.
 - Her car is always in the shop.
@@ -163,8 +163,8 @@ f|I like to arrive in a good mood.|Aku suka sampai dengan hati senang.
 - She does not enjoy her work.
 ! Macet membuat suasana hatinya buruk.
 #
-f|Did you hear that the Millers had twins?|Kamu dengar keluarga Miller punya bayi kembar?
-m|That's two more reasons for them to buy a bigger house.|Dua alasan lagi bagi mereka untuk membeli rumah lebih besar.
+f|Did you hear that the Millers had twins? Two little girls, and everybody's doing fine.|Kamu dengar keluarga Miller punya bayi kembar? Dua anak perempuan, dan semuanya sehat.
+m|That's two more reasons for them to buy a bigger house. The boys are already sleeping in what used to be the dining room.|Dua alasan lagi bagi mereka untuk membeli rumah lebih besar. Anak laki-lakinya sudah tidur di bekas ruang makan.
 ? What does the man imply about the Millers?
 = Their house is too small.
 - They have bought a new house.
@@ -172,8 +172,8 @@ m|That's two more reasons for them to buy a bigger house.|Dua alasan lagi bagi m
 - They are looking for a nurse.
 ! Rumahnya makin sempit dengan dua bayi.
 #
-m|I'm calling to cancel my subscription.|Saya menelepon untuk berhenti berlangganan.
-f|I'm sorry to hear that. May I ask why?|Sayang sekali. Boleh tahu sebabnya?
+m|I'm calling to cancel my subscription. The last issue still had my name on it, but I never open them.|Saya menelepon untuk berhenti berlangganan. Edisi terakhir masih datang atas nama saya, tapi tidak pernah saya buka.
+f|I'm sorry to hear that. May I ask why? We could offer you the next six months at half the price.|Sayang sekali. Boleh tahu sebabnya? Kami bisa menawarkan enam bulan berikutnya separuh harga.
 ? What does the man want to do?
 = Stop receiving a magazine
 - Subscribe to a newspaper
@@ -181,8 +181,8 @@ f|I'm sorry to hear that. May I ask why?|Sayang sekali. Boleh tahu sebabnya?
 - Change his telephone number
 ! "Cancel a subscription" berarti berhenti berlangganan.
 #
-f|Did the vet say what's wrong with your parrot?|Dokter hewan bilang apa soal burung nurimu?
-m|She said he's bored. He wants more company.|Katanya dia bosan. Dia mau lebih banyak teman.
+f|Did the vet say what's wrong with your parrot? He's been pulling out his feathers, and he won't say hello to me.|Dokter hewan bilang apa soal burung nurimu? Bulunya dicabuti sendiri, dan dia tidak mau menyapaku.
+m|She said he's bored. He wants more company. So now I leave the radio on when I go to work.|Katanya dia bosan. Dia mau lebih banyak teman. Jadi sekarang kalau aku kerja, radionya kunyalakan.
 ? What does the man's parrot need?
 = Someone to spend time with
 - A larger cage
@@ -190,8 +190,8 @@ m|She said he's bored. He wants more company.|Katanya dia bosan. Dia mau lebih b
 - Some medicine from the vet
 ! Ia bosan dan butuh ditemani.
 #
-m|There's a dent in my car door!|Pintu mobilku penyok!
-f|Before you say anything, look at the note on the windshield.|Sebelum kamu marah, lihat catatan di kaca depan.
+m|There's a dent in my car door! It wasn't there when I went into the bank ten minutes ago.|Pintu mobilku penyok! Sepuluh menit lalu waktu aku masuk bank belum ada.
+f|Before you say anything, look at the note on the windshield. There's a name on it, and a telephone number.|Sebelum kamu marah, lihat catatan di kaca depan. Ada nama dan nomor teleponnya.
 ? What probably happened?
 = Someone hit the car and left a message.
 - The woman bought a new car door.
@@ -199,8 +199,8 @@ f|Before you say anything, look at the note on the windshield.|Sebelum kamu mara
 - The police gave the man a ticket.
 ! Penabraknya meninggalkan catatan.
 #
-f|Why are you whispering?|Kenapa kamu berbisik?
-m|It took me an hour to get the baby to sleep.|Butuh sejam untuk menidurkan bayinya.
+f|Why are you whispering? I can hardly hear you, and there's nobody in here but us.|Kenapa kamu berbisik? Suaramu hampir tidak terdengar, padahal cuma ada kita.
+m|It took me an hour to get the baby to sleep. If he wakes up now, you're going to have to sing to him.|Butuh sejam untuk menidurkan bayinya. Kalau dia bangun sekarang, kamu yang harus menyanyi.
 ? What does the man imply?
 = He does not want to wake the baby.
 - He has lost his voice.
@@ -208,8 +208,8 @@ m|It took me an hour to get the baby to sleep.|Butuh sejam untuk menidurkan bayi
 - He is telling the woman a secret.
 ! Ia takut bayinya terbangun.
 #
-m|I've put the tent up. How does it look?|Tendanya sudah kupasang. Bagaimana?
-f|Is it supposed to lean like that?|Memang harus miring begitu?
+m|I've put the tent up. How does it look? It only took me twenty minutes, and I had two of these poles left over.|Tendanya sudah kupasang. Bagaimana? Cuma dua puluh menit, dan tiangnya sisa dua.
+f|Is it supposed to lean like that? I think I'll keep my things in the car tonight.|Memang harus miring begitu? Malam ini barangku kutaruh di mobil saja.
 ? What does the woman imply?
 = The tent has not been set up correctly.
 - The tent is smaller than she expected.
@@ -217,8 +217,8 @@ f|Is it supposed to lean like that?|Memang harus miring begitu?
 - The tent looks better than the old one.
 ! Tendanya miring.
 #
-f|I'd rather have the money than another scarf.|Aku lebih suka uangnya daripada syal lagi.
-m|Your aunt knits them herself, you know.|Itu bibimu yang merajut sendiri, lho.
+f|I'd rather have the money than another scarf. I've got six of them now, and they're all the same brown.|Aku lebih suka uangnya daripada syal lagi. Sekarang sudah enam, dan semuanya cokelat yang sama.
+m|Your aunt knits them herself, you know. It takes her all fall, and her eyes aren't what they were.|Itu bibimu yang merajut sendiri, lho. Beliau mengerjakannya sepanjang musim gugur, dan matanya sudah tidak seperti dulu.
 ? What does the man imply?
 = The woman should be grateful.
 - The woman should learn to knit.
@@ -226,8 +226,8 @@ m|Your aunt knits them herself, you know.|Itu bibimu yang merajut sendiri, lho.
 - The scarves are sold in a store.
 ! Syal itu buatan tangan bibinya, jadi hargailah.
 #
-m|You're home early. Was the meeting canceled?|Kamu pulang cepat. Rapatnya batal?
-f|For once everybody agreed on everything.|Baru kali ini semua orang sepakat soal semuanya.
+m|You're home early. Was the meeting canceled? I haven't even started dinner, and the baby's still asleep.|Kamu pulang cepat. Rapatnya batal? Makan malam belum kumulai, dan bayinya masih tidur.
+f|For once everybody agreed on everything. We were all out of the building before the coffee got cold.|Baru kali ini semua orang sepakat soal semuanya. Kopinya belum dingin, kami semua sudah keluar gedung.
 ? What does the woman imply?
 = The meeting was short.
 - The meeting did not take place.
@@ -235,8 +235,8 @@ f|For once everybody agreed on everything.|Baru kali ini semua orang sepakat soa
 - She did not agree with the others.
 ! Karena semua sepakat, rapatnya cepat selesai.
 #
-f|Do you play any instruments?|Kamu bisa main alat musik?
-m|My neighbors would say no.|Kata tetanggaku sih tidak.
+f|Do you play any instruments? We need somebody for the band at the summer picnic.|Kamu bisa main alat musik? Kami butuh orang untuk band di piknik musim panas.
+m|My neighbors would say no. I've got a violin, but the dog leaves the room when I take it out.|Kata tetanggaku sih tidak. Aku punya biola, tapi anjingku keluar kamar kalau kuambil.
 ? What does the man imply?
 = He plays rather badly.
 - He has never tried to play.
@@ -244,8 +244,8 @@ m|My neighbors would say no.|Kata tetanggaku sih tidak.
 - His neighbors taught him to play.
 ! Gurauan bahwa permainannya jelek.
 #
-m|Is your computer still under warranty?|Komputermu masih garansi?
-f|It ran out the day before it broke.|Habis sehari sebelum rusak.
+m|Is your computer still under warranty? Mine died last year, and they fixed it for nothing.|Komputermu masih garansi? Punyaku rusak tahun lalu, dan diperbaiki gratis.
+f|It ran out the day before it broke. I've been looking at that little piece of paper all morning.|Habis sehari sebelum rusak. Dari pagi aku menatap kertas kecil itu.
 ? What does the woman mean?
 = She will have to pay for the repair.
 - She has already bought a new computer.
@@ -253,8 +253,8 @@ f|It ran out the day before it broke.|Habis sehari sebelum rusak.
 - The computer broke on the first day.
 ! Garansinya sudah habis.
 #
-f|I've added your name to the volunteer list.|Namamu sudah kumasukkan ke daftar relawan.
-m|I don't remember raising my hand.|Rasanya aku tidak pernah mengangkat tangan.
+f|I've added your name to the volunteer list. We're cleaning up the riverbank on Saturday, and it starts at six.|Namamu sudah kumasukkan ke daftar relawan. Sabtu kita membersihkan tepi sungai, mulainya jam enam.
+m|I don't remember raising my hand. I only came to the meeting for the cookies.|Rasanya aku tidak pernah mengangkat tangan. Aku ke rapat itu cuma demi kuenya.
 ? What does the man imply?
 = He did not offer to help.
 - He would be glad to help.
@@ -262,8 +262,8 @@ m|I don't remember raising my hand.|Rasanya aku tidak pernah mengangkat tangan.
 - He was not able to raise his hand.
 ! Ia tidak pernah menawarkan diri.
 #
-m|I'd like to have this prescription filled.|Saya mau menebus resep ini.
-f|It'll be about fifteen minutes. You can sit over there.|Kira-kira lima belas menit. Silakan duduk di sana.
+m|I'd like to have this prescription filled. My doctor called it in this morning, and the name is Harris.|Saya mau menebus resep ini. Tadi pagi dokter saya sudah menelepon, atas nama Harris.
+f|It'll be about fifteen minutes. You can sit over there. There are some magazines on the table, and I'll call you.|Kira-kira lima belas menit. Silakan duduk di sana. Di meja ada majalah, nanti saya panggil.
 ? What will the man probably do next?
 = Wait for his medicine
 - See another doctor
@@ -355,10 +355,10 @@ f|It's easy. He's the one who never comes to see you.|Gampang. Dia yang tidak pe
 `,
 c: `
 # Questions 39 through 42. Listen to a talk about the history of pizza.
-m|Pizza is so common today that we forget how poor its beginnings were. In Naples, in the eighteenth century, thousands of workers had no kitchen and no time. Boys walked through the streets with metal boxes on their heads and sold flat bread with a little oil and garlic, cut to size. If you had two cents, you got a two-cent piece.|Piza begitu umum sekarang sampai kita lupa betapa miskin asal-usulnya. Di Naples, pada abad kedelapan belas, ribuan pekerja tidak punya dapur dan tidak punya waktu. Anak-anak berjalan di jalanan dengan kotak logam di kepala dan menjual roti pipih dengan sedikit minyak dan bawang putih, dipotong sesuai pesanan. Kalau punya dua sen, dapat potongan dua sen.
-m|Rich people wouldn't touch it. Travelers called it disgusting. And tomatoes? For two hundred years after they came from America, many Europeans believed that they were poisonous. The poor of Naples ate them because they were cheap.|Orang kaya tidak mau menyentuhnya. Para pelancong menyebutnya menjijikkan. Dan tomat? Selama dua ratus tahun sesudah datang dari Amerika, banyak orang Eropa percaya tomat itu beracun. Orang miskin Naples memakannya karena murah.
+m|Pizza is so common today that we forget how poor its beginnings were. In Naples, in the eighteenth century, thousands of workers had no kitchen and no time. Boys walked through the streets with metal boxes on their heads and sold flat bread with a little oil and garlic, cut to size. If you had two cents, you got a two-cent piece. People folded it and ate it in the street, without a table, a plate, or a fork.|Piza begitu umum sekarang sampai kita lupa betapa miskin asal-usulnya. Di Naples, pada abad kedelapan belas, ribuan pekerja tidak punya dapur dan tidak punya waktu. Anak-anak berjalan di jalanan dengan kotak logam di kepala dan menjual roti pipih dengan sedikit minyak dan bawang putih, dipotong sesuai pesanan. Kalau punya dua sen, dapat potongan dua sen. Orang melipatnya dan memakannya di jalan, tanpa meja, piring, atau garpu.
+m|Rich people wouldn't touch it. Travelers called it disgusting. And tomatoes? For two hundred years after they came from America, many Europeans believed that they were poisonous. The poor of Naples ate them because they were cheap. The inventor Samuel Morse wrote that it looked as if it had come out of a sewer.|Orang kaya tidak mau menyentuhnya. Para pelancong menyebutnya menjijikkan. Dan tomat? Selama dua ratus tahun sesudah datang dari Amerika, banyak orang Eropa percaya tomat itu beracun. Orang miskin Naples memakannya karena murah. Penemu Samuel Morse menulis bahwa rupanya seperti baru keluar dari selokan.
 m|You may have heard that Queen Margherita saved pizza in 1889, when a cook made her one in the colors of the Italian flag. It's a lovely story, but the letter that's supposed to prove it is probably a fake.|Kalian mungkin pernah dengar Ratu Margherita menyelamatkan piza pada tahun 1889, saat seorang juru masak membuatkan satu dengan warna bendera Italia. Ceritanya manis, tetapi surat yang katanya membuktikannya mungkin palsu.
-m|What really spread pizza was the Second World War. American soldiers ate it in Italy and came home hungry for more. Before that, it was hard to find outside of Italian neighborhoods.|Yang benar-benar menyebarkan piza adalah Perang Dunia Kedua. Tentara Amerika memakannya di Italia dan pulang ingin lagi. Sebelum itu, piza sulit ditemukan di luar lingkungan orang Italia.
+m|What really spread pizza was the Second World War. American soldiers ate it in Italy and came home hungry for more. Before that, it was hard to find outside of Italian neighborhoods. By the 1960s you could buy it frozen in any supermarket.|Yang benar-benar menyebarkan piza adalah Perang Dunia Kedua. Tentara Amerika memakannya di Italia dan pulang ingin lagi. Sebelum itu, piza sulit ditemukan di luar lingkungan orang Italia. Pada 1960-an orang sudah bisa membelinya dalam keadaan beku di supermarket mana pun.
 ? Who first ate pizza in Naples?
 = People with little money
 - Travelers from other countries
@@ -384,9 +384,9 @@ m|What really spread pizza was the Second World War. American soldiers ate it in
 - A queen served it to her American guests.
 ! Tentara memakannya di Italia saat perang.
 # Questions 43 through 46. Listen to a lecture about the names of stars.
-f|Look at this list of bright stars: Aldebaran, Rigel, Betelgeuse, Altair, Deneb, Vega. What language is that? It isn't Greek, and it isn't Latin. It's Arabic. "Aldebaran" means "the follower," because it follows a small group of stars across the sky. "Deneb" is "the tail," the tail of the swan.|Lihat daftar bintang terang ini: Aldebaran, Rigel, Betelgeuse, Altair, Deneb, Vega. Bahasa apa itu? Bukan Yunani, dan bukan Latin. Itu bahasa Arab. "Aldebaran" berarti "pengikut", karena mengikuti sekelompok kecil bintang melintasi langit. "Deneb" berarti "ekor", ekor si angsa.
+f|Look at this list of bright stars: Aldebaran, Rigel, Betelgeuse, Altair, Deneb, Vega. What language is that? It isn't Greek, and it isn't Latin. It's Arabic. "Aldebaran" means "the follower," because it follows a small group of stars across the sky. "Deneb" is "the tail," the tail of the swan. We use the language of those people every day, by the way. "Algebra" and "zero" reached us along the same road.|Lihat daftar bintang terang ini: Aldebaran, Rigel, Betelgeuse, Altair, Deneb, Vega. Bahasa apa itu? Bukan Yunani, dan bukan Latin. Itu bahasa Arab. "Aldebaran" berarti "pengikut", karena mengikuti sekelompok kecil bintang melintasi langit. "Deneb" berarti "ekor", ekor si angsa. Omong-omong, tiap hari kita memakai bahasa mereka. "Algebra" dan "zero" sampai ke kita lewat jalan yang sama.
 f|How did that happen? In the second century Ptolemy, who lived in Egypt, wrote a great book on astronomy in Greek. After the fall of Rome it was forgotten in Europe. But in Baghdad, in the ninth century, scholars translated it, corrected it, and added their own observations. They needed good astronomy to find the times of prayer and the direction of Mecca. When Europeans finally turned the book into Latin, they left the star names as they were.|Bagaimana bisa begitu? Pada abad kedua Ptolemy, yang tinggal di Mesir, menulis buku besar tentang astronomi dalam bahasa Yunani. Sesudah Roma runtuh buku itu dilupakan di Eropa. Tetapi di Baghdad, pada abad kesembilan, para sarjana menerjemahkannya, membetulkannya, dan menambahkan pengamatan sendiri. Mereka perlu astronomi yang baik untuk menentukan waktu salat dan arah Mekah. Saat orang Eropa akhirnya menerjemahkannya ke bahasa Latin, nama bintangnya dibiarkan apa adanya.
-f|Not always correctly, though. "Betelgeuse" began as "the hand of Orion." Somebody read one letter wrong.|Tetapi tidak selalu benar. "Betelgeuse" asalnya "tangan Orion". Ada yang salah membaca satu huruf.
+f|Not always correctly, though. "Betelgeuse" began as "the hand of Orion." Somebody read one letter wrong. The mistake is about eight hundred years old now, and it's too late to do anything about it.|Tetapi tidak selalu benar. "Betelgeuse" asalnya "tangan Orion". Ada yang salah membaca satu huruf. Kesalahannya sekarang sudah sekitar delapan ratus tahun, dan sudah terlambat untuk diperbaiki.
 f|And if a company offers to name a star after you for fifty dollars, keep your money. No astronomer will ever use that name. The new ones just get numbers.|Dan kalau ada perusahaan menawari menamai bintang dengan nama kalian seharga lima puluh dolar, simpan uangnya. Tidak ada astronom yang akan memakainya. Bintang yang baru cuma diberi nomor.
 ? What does the speaker say about many star names?
 = They come from Arabic.
@@ -413,8 +413,8 @@ f|And if a company offers to name a star after you for fifty dollars, keep your 
 - Read old books on astronomy
 ! Nama yang dibeli tidak akan dipakai astronom.
 # Questions 47 through 50. Listen to an instructor speaking at an excavation.
-m|Good morning, diggers. Before anybody picks up a tool, one rule. An object without its place is just an old thing. If you pull a coin out of the ground and run to show it to me, you've destroyed half of what it could tell us.|Selamat pagi, para penggali. Sebelum ada yang memegang alat, satu aturan. Benda tanpa tempatnya cuma barang tua. Kalau kalian mencabut koin dari tanah dan berlari menunjukkannya kepada saya, kalian menghancurkan separuh dari yang bisa diceritakannya.
-m|The whole field is divided into squares with string. You'll work in pairs, one square to a pair. We take off the soil in layers of ten centimeters, and the deeper you go, the older it gets. Usually. A rabbit can put a bottle cap next to a Roman nail.|Seluruh lapangan dibagi menjadi kotak-kotak dengan tali. Kalian bekerja berdua, satu kotak untuk satu pasang. Tanahnya kita kupas selapis demi selapis setebal sepuluh sentimeter, dan makin dalam, makin tua. Biasanya. Kelinci bisa menaruh tutup botol di sebelah paku Romawi.
+m|Good morning, diggers. Before anybody picks up a tool, one rule. An object without its place is just an old thing. If you pull a coin out of the ground and run to show it to me, you've destroyed half of what it could tell us. Somebody does it every summer, and every summer I have to count to ten.|Selamat pagi, para penggali. Sebelum ada yang memegang alat, satu aturan. Benda tanpa tempatnya cuma barang tua. Kalau kalian mencabut koin dari tanah dan berlari menunjukkannya kepada saya, kalian menghancurkan separuh dari yang bisa diceritakannya. Tiap musim panas ada saja yang begitu, dan tiap musim panas saya harus menahan sabar.
+m|The whole field is divided into squares with string. You'll work in pairs, one square to a pair. We take off the soil in layers of ten centimeters, and the deeper you go, the older it gets. Usually. A rabbit can put a bottle cap next to a Roman nail. Keep the sides of your square straight, so that we can read them like the layers of a cake.|Seluruh lapangan dibagi menjadi kotak-kotak dengan tali. Kalian bekerja berdua, satu kotak untuk satu pasang. Tanahnya kita kupas selapis demi selapis setebal sepuluh sentimeter, dan makin dalam, makin tua. Biasanya. Kelinci bisa menaruh tutup botol di sebelah paku Romawi. Jaga sisi kotak kalian tetap tegak, supaya bisa kita baca seperti lapisan kue.
 m|When you find something, stop. Don't pull it. Brush it, measure where it lies, and draw it. Then call me. All the soil goes through the sieve, every bucket. Last summer the best find of the season was a bead as small as a grain of rice.|Kalau menemukan sesuatu, berhenti. Jangan ditarik. Sikat, ukur letaknya, dan gambar. Lalu panggil saya. Semua tanah harus lewat ayakan, setiap ember. Musim panas lalu temuan terbaiknya manik-manik sekecil butir beras.
 m|What did these people throw away? That's the question. We're not looking for gold. A garbage pit is worth more to me than a crown. Drink a lot of water, wear your hats, and please, no sandals.|Apa yang dibuang orang-orang ini? Itu pertanyaannya. Kita tidak mencari emas. Lubang sampah lebih berharga bagi saya daripada mahkota. Banyak minum, pakai topi, dan tolong, jangan pakai sandal.
 ? According to the instructor, what is most important about an object?

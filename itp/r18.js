@@ -29,13 +29,6 @@ r: `
 ~ insensitive = tidak peka
 ~ longevity = panjang umur
 ~ probability = kemungkinan
-? ide | What does the passage mainly discuss?
-@ 3, 4, 10
-= The remarkable qualities of a small animal
-- The best way to keep mice in a zoo
-- The search for a cure for blindness
-- The dangers of digging deep tunnels
-! Bacaan membahas keistimewaan tikus mol telanjang.
 ? hubung | Why are the animal's teeth placed in front of its lips?
 @ 2
 = It can dig without getting earth in its mouth.
@@ -92,6 +85,13 @@ r: `
 - change
 - stop
 ! "Rise" berarti naik, bertambah.
+? kata | The word "probability" in the passage is closest in meaning to
+@ 10
+= likelihood
+- fear
+- manner
+- speed
+! "Probability" berarti kemungkinan.
 ? rinci | What happened to the mice that received a gene from the mole rat?
 @ 14
 = They had cancer less often.
@@ -149,13 +149,6 @@ r: `
 - To name another invention by Sholes
 - To compare the prices of two instruments
 ! Tombolnya berurutan seperti tuts piano.
-? simpul | What does the author say about the order of letters that Sholes finally chose?
-@ 5
-= The reason for it is not certain.
-- It was copied from another machine.
-- It was invented by the Remington company.
-- It made the machine slower than a pen.
-! Para sejarawan masih berbeda pendapat.
 ? rujuk | The word "it" in the phrase "put it on the market" in the passage refers to
 @ 6
 = the writing machine
@@ -198,6 +191,13 @@ r: `
 - They proved that the old order was harmful.
 - They were never repeated by anyone.
 ! Ujinya mungkin diawasi penemunya sendiri, jadi hasilnya bisa berat sebelah.
+? kata | The word "superior" in the passage is closest in meaning to
+@ 15
+= better
+- cheaper
+- earlier
+- simpler
+! "Superior" berarti lebih unggul.
 # Antariksa | A Clock in the Sky
 > In 1967 Jocelyn Bell was a graduate student at Cambridge, and it was her responsibility to examine the paper that emerged from a radio telescope, thirty meters of it every day.|Pada tahun 1967 Jocelyn Bell adalah mahasiswa pascasarjana di Cambridge, dan tugasnya memeriksa kertas yang keluar dari teleskop radio, tiga puluh meter setiap hari.
 + The telescope was a field of posts and wires that she had helped to construct with a hammer.|Teleskopnya berupa lapangan tiang dan kawat yang ikut dibangunnya dengan palu.
@@ -241,13 +241,13 @@ r: `
 - Writing about famous astronomers
 - Repairing the clocks of the observatory
 ! Ia memeriksa tiga puluh meter kertas setiap hari.
-? simpul | What was unusual about the signal?
-@ 4, 5
-= It was extremely regular.
-- It was louder than all others.
-- It came from a passing car.
-- It could be heard only in August.
-! Datang setiap 1,3 detik, seteratur jam terbaik.
+? kata | The word "interference" in the passage is closest in meaning to
+@ 3
+= disturbance
+- light
+- heat
+- traffic
+! "Interference" berarti gangguan sinyal.
 ? simpul | Why did the astronomers use the name "Little Green Men"?
 @ 6
 = They were joking about life in space.
@@ -325,13 +325,6 @@ r: `
 ~ originated = berawal
 ~ ventured = berani
 ~ mystified = bingung
-? ide | What does the passage mainly discuss?
-@ 3, 4, 11
-= A dancer who created a new style
-- A school for poor children in Russia
-- The training of ballet dancers
-- The history of costumes on the stage
-! Bacaan membahas Isadora Duncan, perintis tari modern.
 ? hubung | Why did Duncan stop taking ballet lessons?
 @ 2
 = She thought that ballet was unnatural.
@@ -367,6 +360,13 @@ r: `
 - It was played on Greek instruments.
 - It had been forgotten for many years.
 ! Musik gedung konser belum pernah disentuh penari.
+? kata | The word "originated" in the passage is closest in meaning to
+@ 5
+= began
+- remained
+- ended
+- rested
+! "Originated" berarti berawal.
 ? kata | The word "adored" in the passage is closest in meaning to
 @ 6
 = loved
@@ -430,13 +430,6 @@ r: `
 - The production of fuel from plants
 - The life of farmers in deserts
 ! Bacaan membahas asal jagung dan penyebarannya.
-? hubung | Why can't corn grow without human help?
-@ 1
-= Its seeds do not separate by themselves.
-- It is always eaten by wild animals.
-- It needs more water than other plants.
-- Its leaves keep out the light of the sun.
-! Bijinya terbungkus rapat dan saling mencekik kalau jatuh.
 ? hubung | Why did some botanists doubt that teosinte was related to corn?
 @ 5
 = The two plants look very different.
@@ -493,5 +486,12 @@ r: `
 - They ate corn only on special occasions.
 - They had received medicine from Europe.
 ! Memasak dengan kapur "makes a necessary vitamin available to the body".
+? kata | The word "peculiarity" in the passage is closest in meaning to
+@ 15
+= oddity
+- failure
+- improvement
+- question
+! "Peculiarity" berarti keanehan.
 `
 });

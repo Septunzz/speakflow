@@ -239,13 +239,6 @@ r: `
 - It lies between two different countries.
 - It is protected by both farmers and fishermen.
 ! Muara dipengaruhi sungai dan laut sekaligus.
-? hubung | Why does salt water move along the bottom?
-@ 2
-= It weighs more than fresh water.
-- It is colder than fresh water.
-- It is pushed down by the wind.
-- It contains more food for plants.
-! Air asin lebih berat.
 ? kata | The word "tolerate" in the passage is closest in meaning to
 @ 3
 = endure
@@ -288,6 +281,13 @@ r: `
 - noise
 - salt
 ! "Force" berarti tenaga.
+? kata | The word "diminish" in the passage is closest in meaning to
+@ 10
+= reduce
+- predict
+- delay
+- increase
+! "Diminish" berarti mengurangi.
 ? hubung | How do dams make it harder for marshes to survive?
 @ 13
 = They reduce the supply of mud.
@@ -322,13 +322,6 @@ r: `
 ~ commission = pesanan karya
 ~ audacious = berani
 ~ solemn = khidmat
-? ide | What does the passage mainly discuss?
-@ 1, 2, 7
-= A way of painting on walls
-- The life of a famous sculptor
-- The cleaning of old buildings
-- The meaning of Italian words
-! Bacaan membahas teknik fresko dan contohnya.
 ? hubung | Why do frescoes last so long?
 @ 2
 = The color becomes part of the wall.
@@ -385,6 +378,13 @@ r: `
 - unable
 - proud
 ! "Reluctant" berarti enggan: ia merasa dirinya pematung, bukan pelukis.
+? kata | The word "solemn" in the passage is closest in meaning to
+@ 10
+= serious
+- faded
+- expensive
+- delicate
+! "Solemn" berarti khidmat.
 ? rinci | What did some experts believe about the cleaning of the ceiling?
 @ 12
 = It had removed part of the artist's own work.
@@ -454,13 +454,6 @@ r: `
 - The right time of year to fly
 - A method of landing on sand
 ! Burung memuntir ujung sayap saat berbelok.
-? hubung | Why did the brothers build a wooden box with a fan?
-@ 7, 8
-= They no longer trusted the old figures.
-- They wanted to cool their workshop.
-- They needed a stronger engine.
-- They hoped to sell it to a museum.
-! Tabel ilmiahnya ternyata tidak cocok dengan kenyataan.
 ? rujuk | The word "it" in the phrase "small wings in it" in the passage refers to
 @ 8
 = the box
@@ -489,5 +482,12 @@ r: `
 - They had both been injured in an accident.
 - They were busy with a long case in court.
 ! "Fearing that their ideas would be stolen": takut gagasannya ditiru orang.
+? kata | The word "overwhelmed" in the passage is closest in meaning to
+@ 13
+= amazed
+- defeated
+- offended
+- confused
+! "Overwhelmed" berarti terpukau.
 `
 });

@@ -36,13 +36,6 @@ r: `
 - The best way of protecting cattle from wolves
 - The habits of the beavers of Yellowstone
 ! Bacaan membahas akibat dikembalikannya serigala ke Yellowstone.
-? hubung | What happened when there were no wolves in the park?
-@ 2
-= Young trees were eaten by elk.
-- Beavers built more dams than before.
-- Elk moved to the valleys of Canada.
-- Ranchers brought their cattle into the park.
-! Elk berkembang biak dan memakan habis pohon muda.
 ? kata | The phrase "opposed to" in the passage is closest in meaning to
 @ 4
 = against
@@ -78,6 +71,13 @@ r: `
 - captured
 - protected
 ! "Exterminated" berarti dibasmi sampai habis.
+? kata | The word "cautious" in the passage is closest in meaning to
+@ 10
+= careful
+- critical
+- detailed
+- hopeful
+! "Cautious" berarti berhati-hati.
 ? rinci | According to later studies, what else reduced the number of elk?
 @ 11
 = Dry weather
@@ -128,13 +128,6 @@ r: `
 ~ desperately = sangat (butuh)
 ~ deficient = kurang baik
 ~ traversed = menempuh
-? ide | What is the passage mainly about?
-@ 2, 4, 12
-= A journey to explore new land
-- The purchase of horses from the Shoshone
-- The childhood of Sacagawea
-- A war between France and the United States
-! Bacaan membahas ekspedisi Lewis dan Clark.
 ? kata | The word "immense" in the passage is closest in meaning to
 @ 1
 = very large
@@ -191,6 +184,13 @@ r: `
 - measured
 - protected
 ! "Traversed thirteen thousand kilometers" berarti menempuh.
+? kata | The word "misfortune" in the passage is closest in meaning to
+@ 16
+= tragedy
+- rivalry
+- migration
+- conspiracy
+! "Misfortune" berarti kemalangan.
 ? letak | Where in the passage does the author explain what President Jefferson had most hoped the expedition would find?
 @ 14
 = 14
@@ -365,13 +365,6 @@ r: `
 - picture of Whitman
 - poem by another writer
 ! Yang dilempar ke api adalah eksemplar miliknya.
-? hubung | How did Whitman use Emerson's letter?
-@ 9, 10
-= He printed part of it on his book.
-- He sent it to a famous newspaper.
-- He answered it with a new poem.
-- He kept it secret until he died.
-! Ia mencetak kata-kata itu di sampul belakang.
 ? kata | The word "timid" in the passage is closest in meaning to
 @ 10
 = shy
@@ -393,6 +386,13 @@ r: `
 - cheerful
 - military
 ! "Substantial" berarti besar dan penting.
+? kata | The word "witnessed" in the passage is closest in meaning to
+@ 12
+= saw
+- wrote
+- learned
+- suffered
+! "Witnessed" berarti menyaksikan.
 ? simpul | What does the author suggest about the last edition of the book?
 @ 18
 = It was less daring than the early editions.
@@ -457,13 +457,6 @@ r: `
 - describe
 - remember
 ! "Distinguish which face" berarti bisa membedakan dan mengenali.
-? rinci | What is given as an example of a signal that differs between countries?
-@ 8
-= A movement of the head
-- A sad expression
-- The sound of a voice
-- A smile of pleasure
-! Anggukan bisa berarti ya atau tidak.
 ? rinci | What did Edward Hall study?
 @ 9
 = The space between people
@@ -492,6 +485,13 @@ r: `
 - surprisingly
 - never
 ! "Marginally more often" berarti sedikit saja lebih sering.
+? kata | The word "contradict" in the passage is closest in meaning to
+@ 12
+= go against
+- account for
+- depend on
+- give rise to
+! "Contradict" berarti membantah.
 ? rinci | What do recent critics say about Ekman's method?
 @ 14
 = It limited the answers that people could give.

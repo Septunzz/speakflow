@@ -44,13 +44,6 @@ r: `
 - foolish
 - necessary
 ! "Astonishing" berarti mengherankan.
-? rinci | What helps salmon find their way in the open sea?
-@ 5
-= The magnetic field of the Earth
-- The smell of the ocean floor
-- The direction of the strongest wind
-- The position of the sun at noon
-! Di laut lepas mereka merasakan medan magnet Bumi.
 ? rinci | According to Hasler, what gives a stream its special smell?
 @ 7
 = The soil and plants around it
@@ -58,6 +51,13 @@ r: `
 - The temperature of its water
 - The salt that comes from the sea
 ! Bau itu dihasilkan tanah dan tumbuhan yang khas di sungai itu.
+? kata | The word "distinctive" in the passage is closest in meaning to
+@ 7
+= characteristic
+- pleasant
+- powerful
+- temporary
+! "Distinctive" berarti khas.
 ? rujuk | The word "these" in the passage refers to
 @ 8
 = fish with blocked noses
@@ -131,13 +131,6 @@ r: `
 ~ prosperous = makmur
 ~ provisions = bahan makanan
 ~ durable = tahan lama
-? ide | What is the main topic of the passage?
-@ 1, 4, 11
-= The discovery of gold and its results
-- The methods used for washing sand in a stream
-- The early history of the city of San Francisco
-- The success of immigrants from Europe
-! Bacaan membahas penemuan emas di California dan akibatnya.
 ? rinci | What did Marshall and Sutter do after the discovery?
 @ 2
 = They tried to hide the news.
@@ -166,6 +159,13 @@ r: `
 - To explain why there were so few farms
 - To compare California with other states
 ! Harga yang sangat tinggi menunjukkan mengapa pedagang menjadi kaya.
+? kata | The word "prosperous" in the passage is closest in meaning to
+@ 8
+= wealthy
+- famous
+- generous
+- respected
+! "Prosperous" berarti makmur.
 ? rinci | What did Levi Strauss do in San Francisco?
 @ 10
 = He sold goods to other people.
@@ -244,13 +244,6 @@ r: `
 - It has destroyed the land along the coast.
 - It contains fresh water instead of salt water.
 ! Arus itu mengalir seperti sungai, tetapi di tengah laut.
-? rinci | What did Ponce de Leon observe in 1513?
-@ 4
-= His ships moved in the wrong direction.
-- The water was colder than he had expected.
-- The wind had stopped blowing completely.
-- American ships were faster than his own.
-! Kapalnya terdorong mundur walaupun anginnya dari belakang.
 ? rinci | What question was Franklin asked?
 @ 6
 = Why some ships were slower than others
@@ -293,6 +286,13 @@ r: `
 - length
 - origin
 ! "Intensity" berarti kekuatan.
+? kata | The word "monitor" in the passage is closest in meaning to
+@ 12
+= observe
+- control
+- explain
+- imitate
+! "Monitor" berarti memantau.
 ? rinci | According to the passage, how might melting ice from Greenland affect the current?
 @ 15
 = By making the surface water lighter
@@ -445,13 +445,6 @@ r: `
 - He knew more about plants than most engineers.
 - He was angry because his clothes were damaged.
 ! Orang lain akan membuangnya, sedangkan ia memeriksanya dengan mikroskop.
-? rinci | What did de Mestral see under the microscope?
-@ 4
-= Small hooks at the ends of the spines
-- Loops of cloth in the center of the seed
-- Tiny insects living inside the plant
-- A sticky liquid on the surface of the seed
-! "Each spine ended in a tiny hook."
 ? kata | The word "ingenious" in the passage is closest in meaning to
 @ 5
 = clever
@@ -501,5 +494,12 @@ r: `
 - To explain how the seeds of a plant are carried
 - To describe a problem caused by long tunnels in Japan
 ! Hidung kereta dirancang meniru paruh burung itu: contoh rancangan yang meniru hewan.
+? kata | The word "scarcely" in the passage is closest in meaning to
+@ 17
+= hardly
+- sometimes
+- suddenly
+- nearly
+! "Scarcely" berarti hampir tidak.
 `
 });

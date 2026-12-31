@@ -29,13 +29,6 @@ r: `
 ~ exceptional = jarang, luar biasa
 ~ penetrates = menembus
 ~ illuminate = menerangi
-? ide | What does the passage mainly discuss?
-@ 2, 4, 7
-= Light that is produced by animals
-- The way in which deep-sea fish are caught
-- The invention of a better light bulb
-- Games that children play in the summer
-! Bacaan membahas cahaya yang dihasilkan makhluk hidup.
 ? tujuan | Why does the author mention an old-fashioned light bulb?
 @ 3
 = To show how little energy a firefly loses
@@ -92,6 +85,13 @@ r: `
 - It is seen only on warm summer evenings.
 - Animals there are harmed by it.
 ! Umpan bercahaya untuk berburu, awan cahaya dan perut menyala untuk bersembunyi.
+? kata | The word "penetrates" in the passage is closest in meaning to
+@ 7
+= gets through
+- goes down
+- warms up
+- moves away
+! "Penetrates" berarti menembus.
 ? hubung | How does artificial light harm fireflies?
 @ 15
 = It hides the signals they use to find mates.
@@ -136,13 +136,6 @@ r: `
 - The history of an influential newspaper
 - The problems of growing cotton in the South
 ! Bacaan membahas perpindahan jutaan orang dari Selatan.
-? simpul | What does the author mean by "without a leader and without a plan"?
-@ 3
-= People decided to move on their own.
-- People did not know where they were going.
-- The movement was not successful.
-- The government did not allow the move.
-! Tidak ada yang mengatur; setiap keluarga memutuskan sendiri.
 ? kecuali | All of the following are mentioned as reasons for leaving the South EXCEPT
 @ 5, 6
 = long, cold winters
@@ -192,6 +185,13 @@ r: `
 - To explain why pictures were small in 1941
 - To show that painters earned more than farmers
 ! Ia mencontohkan budaya yang dibawa para pendatang.
+? kata | The word "abolished" in the passage is closest in meaning to
+@ 16
+= ended
+- tested
+- extended
+- questioned
+! "Abolished" berarti dihapuskan.
 ? letak | Where in the passage does the author describe a change in the direction of the movement?
 @ 16
 = 16
@@ -256,13 +256,13 @@ r: `
 - very slowly
 - at the end
 ! Tumpukan itu juga ikut menjadi penghalang.
-? hubung | Why does a dune move?
-@ 7
-= Sand is carried from one side to the other.
-- The ground beneath it is not flat.
-- Heavy rain washes the sand away.
-- Animals and people walk across it.
-! Pasir diambil dari belakang dan ditambahkan ke depan.
+? kata | The word "sheltered" in the passage is closest in meaning to
+@ 6
+= protected
+- exposed
+- narrow
+- smooth
+! "Sheltered" berarti terlindung.
 ? kata | The word "audible" in the passage is closest in meaning to
 @ 11
 = able to be heard
@@ -327,13 +327,6 @@ r: `
 ~ sufficient = cukup
 ~ retained = tetap memiliki
 ~ genuine = asli
-? ide | What is the main topic of the passage?
-@ 1, 3, 11
-= The age of films without spoken words
-- The life of the actor Charlie Chaplin
-- The music that was written for theaters
-- The first films made in other languages
-! Bacaan membahas zaman film bisu.
 ? simpul | What does the author mean by saying that the cinema "was never really silent"?
 @ 1, 2
 = There were many sounds in the theater.
@@ -397,6 +390,13 @@ r: `
 - Studios wanted the silver in the film.
 - Old films no longer earned any money.
 ! Mudah terbakar, peraknya diambil, dan tidak punya nilai jual disebut. Pencurian oleh penonton tidak disebut.
+? kata | The word "inflammable" in the passage is closest in meaning to
+@ 14
+= easily burned
+- quickly faded
+- poorly made
+- highly expensive
+! "Inflammable" berarti mudah terbakar.
 # Sejarah | The First Cities
 > Between two rivers, the Tigris and the Euphrates, in what is now southern Iraq, people did something unprecedented more than five thousand years ago: they began to live among strangers.|Di antara dua sungai, Tigris dan Efrat, di tempat yang sekarang Irak selatan, orang melakukan hal baru lebih dari lima ribu tahun lalu: mereka mulai hidup di antara orang yang tidak dikenal.
 + In a village everyone is acquainted with everyone else.|Di desa semua orang saling mengenal.
@@ -441,13 +441,6 @@ r: `
 - To describe the life of early potters
 - To suggest that villages were cleaner
 ! Di desa semua orang saling kenal, di kota tidak.
-? rinci | What was an advantage of the region?
-@ 5
-= The rivers made the soil fertile.
-- It rained often during the summer.
-- There was plenty of stone for walls.
-- Metal could be found near the rivers.
-! Sungai meninggalkan lumpur subur.
 ? kata | The word "surplus" in the passage is closest in meaning to
 @ 5, 6
 = extra amount
@@ -497,5 +490,12 @@ r: `
 - Trade was unknown before cities were built.
 - The valley was less fertile than was believed.
 ! Masyarakat kecil menggali kanalnya sendiri "before any king is recorded": tidak perlu penguasa kuat.
+? kata | The word "authority" in the passage is closest in meaning to
+@ 15
+= government
+- building
+- economy
+- defense
+! "Authority" berarti kekuasaan.
 `
 });

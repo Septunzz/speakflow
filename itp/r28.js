@@ -40,13 +40,6 @@ r: `
 - It takes the color of the rocks.
 - It is eaten by animals before it dies.
 ! Tahun buruk dilewati sebagai biji.
-? hubung | Why is a light rain dangerous for a seed?
-@ 4
-= The plant could not live long enough.
-- The seed would be washed away.
-- The soil would become too hard.
-- The insects would arrive too soon.
-! Tumbuh, lalu mati sebelum berbiji.
 ? rinci | What does the chemical in the coat do?
 @ 5
 = It keeps the seed from growing.
@@ -89,6 +82,13 @@ r: `
 - soft
 - bright
 ! "Bare" berarti gundul, kosong.
+? kata | The word "accordingly" in the passage is closest in meaning to
+@ 13
+= therefore
+- however
+- recently
+- secretly
+! "Accordingly" berarti karena itu.
 ? letak | Where in the passage does the author mention a danger posed by plants from another part of the world?
 @ 12
 = 12
@@ -131,13 +131,6 @@ r: `
 - The growth of the city of St. Louis
 - The trade between London and America
 ! Bacaan membahas kota kuno Cahokia.
-? simpul | What does the author mean by "a hill that is not a hill"?
-@ 1, 2
-= It was made by human beings.
-- It is lower than it appears.
-- It is covered with buildings.
-- It was destroyed long ago.
-! Bukit itu buatan manusia.
 ? tujuan | Why does the author mention London and Philadelphia?
 @ 3
 = To give an idea of the size of Cahokia
@@ -180,6 +173,13 @@ r: `
 - unlikely
 - well known
 ! "It is conceivable that" berarti mungkin saja.
+? kata | The word "prolonged" in the passage is closest in meaning to
+@ 9
+= lengthy
+- severe
+- sudden
+- local
+! "Prolonged" berarti berkepanjangan.
 ? rujuk | The word "them" in the phrase "had built them" in the passage refers to
 @ 10
 = the mounds
@@ -223,13 +223,6 @@ r: `
 ~ absorbs = menyerap
 ~ disintegrates = hancur
 ~ progressively = makin lama makin
-? ide | What does the passage mainly discuss?
-@ 2, 3, 8
-= The different parts of the atmosphere
-- The dangers of flying in an airplane
-- The invention of the weather balloon
-- The distance between the Earth and the Sun
-! Bacaan membahas lapisan-lapisan atmosfer.
 ? tujuan | Why does the author mention an apple?
 @ 1
 = To show how thin the air is
@@ -286,6 +279,13 @@ r: `
 - varied
 - returned
 ! "The cooling ceased" berarti pendinginannya berhenti.
+? kata | The word "boundary" in the passage is closest in meaning to
+@ 13
+= dividing line
+- main difference
+- open space
+- cold current
+! "Boundary" berarti batas.
 ? tujuan | Why does the author mention the eruption of Tambora?
 @ 14, 15
 = To illustrate the effect of dust in the second layer
@@ -448,13 +448,6 @@ r: `
 - uncertain
 - important
 ! "Constant" berarti tetap, tidak berubah.
-? hubung | Why did teachers tie the hands of some children?
-@ 4
-= To force them to use the right hand
-- To keep them from leaving their chairs
-- To stop them from talking in the class
-- To teach them how to make strong knots
-! Anak dipaksa memakai tangan kanan.
 ? rinci | What do the figures about parents show?
 @ 6
 = Being left-handed depends only in part on the family.
@@ -483,6 +476,13 @@ r: `
 - like to buy
 - pay for
 ! "Struggle with" berarti kesulitan memakai.
+? kata | The word "abolish" in the passage is closest in meaning to
+@ 12
+= eliminate
+- explain
+- believe
+- repeat
+! "Abolish" berarti menghapuskan.
 ? hubung | Why was the conclusion published in 1991 mistaken?
 @ 14
 = Few old people called themselves left-handed.

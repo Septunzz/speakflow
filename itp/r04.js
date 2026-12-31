@@ -29,13 +29,6 @@ r: `
 ~ eliminate = menyingkirkan
 ~ intermediate = menengah
 ~ departs = berangkat
-? ide | What is the main topic of the passage?
-@ 1, 5, 6
-= Ants that grow their own food
-- The discovery of a new kind of ant in Nicaragua
-- The damage that ants do to trees
-- The ways in which insects protect their nests from rain
-! Semut pemotong daun menanam jamur sebagai makanannya.
 ? tujuan | Why does the author mention a green umbrella?
 @ 2
 = To help readers imagine how the ants look
@@ -92,6 +85,13 @@ r: `
 - It also grows on fallen leaves in the forest.
 - It was brought to America by early farmers.
 ! "Neither side can live alone": jamurnya pun bergantung pada semut.
+? kata | The word "departs" in the passage is closest in meaning to
+@ 12
+= leaves
+- grows
+- mates
+- awakens
+! "Departs" berarti berangkat.
 ? letak | Where in the passage does the author mention a benefit that the ants bring to the forest?
 @ 16
 = 16
@@ -143,13 +143,6 @@ r: `
 - farming the land
 - staying there for five years
 ! Dinas militer tidak disebut sebagai syarat.
-? rinci | What was unusual about the people who could receive land?
-@ 4
-= Many of them had seldom owned land before.
-- Most of them were already successful farmers.
-- All of them had been born in the United States.
-- None of them had to pay any money at all.
-! Perempuan lajang, imigran, dan mantan budak jarang bisa memiliki tanah.
 ? simpul | What does the author mean by saying "What they found was not a garden"?
 @ 6
 = Life there was harder than the settlers had hoped.
@@ -199,6 +192,13 @@ r: `
 - They planted trees in the driest districts.
 - They worked as inspectors for the government.
 ! "By paying individuals to register farms on their behalf": membayar orang untuk mendaftar atas nama perusahaan.
+? kata | The word "acquired" in the passage is closest in meaning to
+@ 15
+= obtained
+- destroyed
+- divided
+- rented
+! "Acquired" berarti mendapatkan.
 # Astronomi | The Rings of Saturn
 > When Galileo directed his modest telescope toward Saturn in 1610, he was mystified: the planet appeared to have a companion on either side, like handles on a cup.|Saat Galileo mengarahkan teleskop kecilnya ke Saturnus pada tahun 1610, ia bingung: planet itu seolah punya pendamping di kedua sisinya, seperti gagang pada cangkir.
 + Two years later the "handles" had vanished, and he confessed that he was unable to account for their disappearance.|Dua tahun kemudian "gagang" itu lenyap, dan ia mengaku tidak bisa menjelaskan mengapa.
@@ -344,13 +344,6 @@ r: `
 - To explain why the Navajo wove outdoors
 - To prove that weaving began before 1600
 ! Kisah suci itu menjelaskan mengapa menenun lebih dari sekadar kerajinan.
-? simpul | On what point do historians and Navajo tradition differ?
-@ 2, 3
-= Who taught the Navajo to weave
-- What the first blankets were used for
-- Which animals gave wool to the weavers
-- When the railroad arrived in the region
-! Menurut tradisi, gurunya Perempuan Laba-laba. Menurut sejarawan, bangsa Pueblo.
 ? rinci | What was remarkable about the early blankets?
 @ 6
 = Water could not pass through them.
@@ -393,6 +386,13 @@ r: `
 - curious
 - confident
 ! "Apprehensive" berarti cemas, jadi mereka memberi jalan keluar pada polanya.
+? kata | The word "distinct" in the passage is closest in meaning to
+@ 15
+= clearly different
+- extremely old
+- highly priced
+- partly foreign
+! "Distinct" berarti khas, berbeda.
 ? simpul | What does the author imply about the weavers and the traders?
 @ 17
 = The weavers did not simply follow the traders' advice.
@@ -431,13 +431,6 @@ r: `
 ~ alternate = berganti-ganti
 ~ illiterate = buta huruf
 ~ bequeathed = mewariskan
-? ide | What does the passage mainly discuss?
-@ 1, 8, 11
-= The life and work of an agricultural scientist
-- The history of cotton farming in Alabama
-- The many ways in which peanuts can be prepared
-- The education of black children after the Civil War
-! Bacaan menceritakan kehidupan dan jasa George Washington Carver.
 ? hubung | Why was Carver called "the plant doctor"?
 @ 2, 3
 = He took care of plants that were unhealthy.
@@ -494,6 +487,13 @@ r: `
 - It made cotton more popular than before.
 - It caused farmers to stop asking for help.
 ! Kacang tanahnya jadi terlalu banyak dan sulit dijual.
+? kata | The word "exaggeration" in the passage is closest in meaning to
+@ 16
+= overstatement
+- achievement
+- explanation
+- disappointment
+! "Exaggeration" berarti pernyataan berlebihan.
 ? simpul | What does the author probably consider to be Carver's most important achievement?
 @ 18
 = His practical advice to poor farmers

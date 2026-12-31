@@ -42,13 +42,6 @@ r: `
 - They made oil from them.
 - They fed them to birds.
 ! Dibawa ke kota untuk membeli sepatu.
-? rinci | Where did the disease come from?
-@ 5
-= Asia
-- Pennsylvania
-- Maine
-- Georgia
-! Terbawa pohon muda dari Asia.
 ? rujuk | The word "it" in the phrase "live with it" in the passage refers to
 @ 5
 = the fungus
@@ -91,6 +84,13 @@ r: `
 - hide
 - study
 ! "Contain it" berarti membendung penyebarannya.
+? kata | The word "initiated" in the passage is closest in meaning to
+@ 11
+= started
+- financed
+- inspected
+- completed
+! "Initiated" berarti memulai.
 ? rinci | What was discovered in 2023?
 @ 15
 = Tests had been made on the wrong trees.
@@ -236,13 +236,6 @@ r: `
 - The roots of old mountains
 - The grains of a melted rock
 ! Cangkang hewan kecil yang mengeras.
-? hubung | What changes limestone into marble?
-@ 3, 4
-= Heat and pressure deep in the earth
-- Water that flows through the cracks
-- Iron and carbon from the sea
-- The light and warmth of the sun
-! Suhu ratusan derajat dan tekanan besar.
 ? tujuan | Why does the author mention a puzzle?
 @ 4
 = To explain how the grains fit together
@@ -285,6 +278,13 @@ r: `
 - not heavy
 - not old
 ! "Dull" berarti kusam.
+? kata | The word "countless" in the passage is closest in meaning to
+@ 2
+= innumerable
+- colorful
+- broken
+- fragile
+! "Countless" berarti tak terhitung.
 ? hubung | Why does cleaning with a laser stop when the dirt is gone?
 @ 13
 = The stone reflects the light.
@@ -320,13 +320,6 @@ r: `
 ~ converge = bertemu di satu titik
 ~ diminish = mengecil
 ~ exploited = memanfaatkan
-? ide | What is the main topic of the passage?
-@ 3, 6, 8
-= The discovery of a way to show space
-- The building of a cathedral in Florence
-- The clothes worn by kings and servants
-- The use of mirrors in Italian houses
-! Bacaan membahas penemuan perspektif.
 ? hubung | Why were kings painted larger in medieval pictures?
 @ 1
 = To show their importance
@@ -383,6 +376,13 @@ r: `
 - strange
 - secret
 ! "Steady rate" berarti secara teratur.
+? kata | The word "exploited" in the passage is closest in meaning to
+@ 10
+= made use of
+- took notice of
+- made fun of
+- lost sight of
+! "Exploited" berarti memanfaatkan.
 ? simpul | What does the author conclude about linear perspective?
 @ 14, 15
 = It is a convention rather than a copy of sight.
@@ -438,13 +438,6 @@ r: `
 - disappointed
 - brought home
 ! "Taken aback" berarti kaget.
-? hubung | How did the machine store the voice?
-@ 5
-= As small marks in the metal
-- As words written on paper
-- As waves in a glass plate
-- As numbers on a cylinder
-! Bukit dan lembah mungil pada kertas timah.
 ? rujuk | The word "them" in the phrase "traveled over them" in the passage refers to
 @ 5
 = the hills and valleys
@@ -480,6 +473,13 @@ r: `
 - turned
 - shone
 ! "The plate vibrated" berarti pelatnya bergetar.
+? kata | The word "profound" in the passage is closest in meaning to
+@ 11
+= far-reaching
+- short-lived
+- well-known
+- long-delayed
+! "Profound" berarti sangat dalam.
 ? hubung | Why did popular songs become short?
 @ 12
 = Early records could hold only a few minutes.

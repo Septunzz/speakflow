@@ -42,13 +42,6 @@ r: `
 - To explain what the villagers eat
 - To give an example of a tall plant
 ! Bambu adalah rumput, sekerabat dengan gandum.
-? hubung | Why can bamboo grow so fast?
-@ 3, 4, 5
-= Its cells need only to become longer.
-- It receives more sunlight than trees.
-- It makes many new cells every hour.
-- Its roots reach deep into the ground.
-! Selnya sudah terbentuk, tinggal diisi air dan memanjang.
 ? kata | The word "shoot" in the passage is closest in meaning to
 @ 4
 = new growth
@@ -77,6 +70,13 @@ r: `
 - The dead plants often cause large fires.
 - Workers can no longer find any bamboo.
 ! Tikus berkembang biak lalu menyerbu desa.
+? kata | The word "famine" in the passage is closest in meaning to
+@ 8
+= starvation
+- war
+- disease
+- flooding
+! "Famine" berarti kelaparan.
 ? kecuali | All of the following are mentioned as being made from bamboo EXCEPT
 @ 11
 = clothes
@@ -139,13 +139,6 @@ r: `
 - candles
 - the care of machines
 ! Makanan tidak disebut.
-? rinci | How did the men catch a whale?
-@ 5, 6
-= They came very close to it in small boats.
-- They waited until it swam to the beach.
-- They shot it from the deck of the ship.
-- They drove it into a narrow river.
-! Mereka mendayung sampai bisa menyentuhnya lalu melempar tombak.
 ? tujuan | What does the author describe by the words "Nantucket sleigh ride"?
 @ 6
 = A boat pulled by a whale
@@ -174,6 +167,13 @@ r: `
 - petroleum
 - the lamp
 ! Yang dibakar adalah minyak paus.
+? kata | The word "compensated" in the passage is closest in meaning to
+@ 9
+= paid
+- trained
+- attracted
+- punished
+! "Compensated" berarti dibayar.
 ? kata | The word "struck" in the passage is closest in meaning to
 @ 10
 = found
@@ -223,13 +223,6 @@ r: `
 ~ ascended = naik
 ~ glittering = berkilauan
 ~ excavated = menggali
-? ide | What is the main topic of the passage?
-@ 1, 5, 7
-= The formation and discovery of diamonds
-- The best way of cutting a precious stone
-- The history of a volcano in South Africa
-- The making of pencils from soft carbon
-! Bacaan membahas asal berlian dan penemuannya.
 ? simpul | What can be inferred from the first paragraph?
 @ 1, 2
 = Diamonds existed before there was life on land.
@@ -286,6 +279,13 @@ r: `
 - Wedding rings
 - Writing instruments
 ! Dipasang di tepi gergaji dan bor.
+? kata | The word "distinguished" in the passage is closest in meaning to
+@ 13
+= told apart
+- made up
+- set free
+- cut out
+! "Distinguished" berarti dibedakan.
 ? hubung | Why are geologists interested in imperfect diamonds?
 @ 15
 = They contain material from deep inside the Earth.
@@ -336,13 +336,6 @@ r: `
 - The people there worked during the night.
 - The town was visited by many writers.
 ! Kota yang sepi jadi ramai saat kapal datang.
-? hubung | Why was the work of a river pilot difficult?
-@ 4
-= The river was always changing.
-- The boats were old and slow.
-- The captains refused to help.
-- The water was several miles deep.
-! Alur sungainya berubah setiap musim, dan harus dihafal.
 ? rinci | What did the cry "Mark twain!" mean to a pilot?
 @ 5
 = The boat could go on safely.
@@ -385,6 +378,13 @@ r: `
 - ordered
 - watched
 ! "Persuaded" berarti membujuk sampai mau.
+? kata | The word "provoke" in the passage is closest in meaning to
+@ 13
+= cause
+- avoid
+- settle
+- survive
+! "Provoke" berarti memancing.
 ? hubung | Why did Twain say that he was grateful to the library in Concord?
 @ 14
 = He expected the ban to increase sales.
@@ -456,13 +456,6 @@ r: `
 - the company
 - the medical name
 ! Tidak ada yang mau menikahi karena bau mulut.
-? simpul | What does the author suggest about the company that sold the liquid?
-@ 7, 9
-= It created a worry in order to sell more.
-- It discovered a dangerous disease.
-- It improved its product every year.
-- It helped young women to get married.
-! "Only the fear was new."
 ? hubung | According to the experiments, why do we like certain things?
 @ 11
 = We have seen or heard them before.
@@ -484,6 +477,13 @@ r: `
 - They should buy only one kind of soap.
 - They do not have enough time to shop.
 ! Iklan bekerja lewat rasa akrab, bukan lewat keyakinan.
+? kata | The word "demonstrate" in the passage is closest in meaning to
+@ 11
+= show
+- deny
+- insist
+- regret
+! "Demonstrate" berarti menunjukkan.
 ? simpul | What do opponents dislike about modern advertising?
 @ 16
 = Its messages cannot be judged by the public.

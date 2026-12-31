@@ -27,13 +27,6 @@ r: `
 ~ recovered = ditemukan, diambil
 ~ subsequently = kemudian
 ~ retains = menyimpan
-? ide | What is the main idea of the passage?
-@ 1, 3, 10
-= Birds are living relatives of the dinosaurs.
-- Dinosaurs were much smaller than people believe.
-- Feathers have always been used for flying.
-- Fossils are found mostly in volcanic ash.
-! Burung adalah keturunan dinosaurus.
 ? kecuali | All of the following are mentioned as features of the creature found in 1861 EXCEPT
 @ 2
 = hollow bones
@@ -90,6 +83,13 @@ r: `
 - published
 - proved
 ! "The hypothesis was neglected" berarti gagasannya diabaikan.
+? kata | The word "retains" in the passage is closest in meaning to
+@ 9
+= keeps
+- loses
+- shares
+- awakens
+! "Retains" berarti menyimpan.
 ? hubung | What probably helped some birds to survive the great extinction?
 @ 14
 = They could feed on seeds in the ground.
@@ -138,13 +138,13 @@ r: `
 - To describe the first use of tear gas in history
 - To suggest that the soldiers did not want to work
 ! Kongres tidak mau kejadian itu terulang.
-? rinci | What did Harry Colmery do?
-@ 4
-= He made the first draft of the law.
-- He lent money to returning soldiers.
-- He worked as the manager of a hotel.
-- He taught soldiers at a university.
-! Rancangan pertamanya ditulis di kertas hotel.
+? kata | The word "determined" in the passage is closest in meaning to
+@ 3
+= resolved
+- surprised
+- forbidden
+- unable
+! "Determined" berarti bertekad.
 ? kecuali | All of the following were offered by the GI Bill EXCEPT
 @ 5
 = free train tickets
@@ -235,13 +235,6 @@ r: `
 - The place where dinosaurs were buried
 - The bottom of an ancient ocean
 ! Di atasnya tiga dari empat jenis hilang.
-? hubung | Why did Alvarez speak to his father?
-@ 2
-= He wondered how fast the clay had formed.
-- He needed money to continue his work in Italy.
-- He had lost a piece of clay on the hillside.
-- He wished to become a physicist himself.
-! Ia bertanya berapa lama lapisan itu terbentuk.
 ? hubung | Why was the amount of iridium important?
 @ 3
 = It pointed to an object from space.
@@ -249,6 +242,13 @@ r: `
 - It proved that a volcano was near.
 - It made the clay easier to date.
 ! Iridium langka di Bumi dan datang dari antariksa.
+? kata | The word "scarce" in the passage is closest in meaning to
+@ 3
+= rare
+- valuable
+- heavy
+- useless
+! "Scarce" berarti langka.
 ? rujuk | The word "it" in the phrase "had in fact known of it" in the passage refers to
 @ 5, 6
 = the hole
@@ -320,13 +320,6 @@ r: `
 ~ assumed = mengira
 ~ preliminary = pendahuluan
 ~ altered = berubah
-? ide | What is the main topic of the passage?
-@ 3, 9, 12
-= How the Broadway musical became a serious form
-- How singers in New York were chosen in the 1920s
-- How two writers met and began to work together
-- How tickets for popular shows were sold
-! Bacaan membahas perubahan musikal Broadway.
 ? simpul | What does the author say about the musicals of the 1920s?
 @ 1, 2
 = Their stories were not important.
@@ -390,6 +383,13 @@ r: `
 - It is easier to sing than other styles.
 - It does not need any actors or dancers.
 ! Rap memungkinkan banyak kata dan gagasan "to be packed into a minute".
+? kata | The word "acknowledged" in the passage is closest in meaning to
+@ 15
+= recognized
+- repaid
+- denied
+- forgot
+! "Acknowledged" berarti mengakui.
 # Teknologi | The Admiral Who Taught Computers English
 > As a child Grace Hopper dismantled seven alarm clocks to discover how they functioned, until her mother permitted her only one.|Waktu kecil Grace Hopper membongkar tujuh jam beker untuk melihat cara kerjanya, sampai ibunya hanya mengizinkan satu.
 > She was a professor of mathematics when the war came, and although the navy informed her that she was too old, at thirty-six, and too thin, she joined all the same, and in 1944 she was led into a room at Harvard with a machine fifteen meters long, one of the first computers.|Ia profesor matematika ketika perang datang, dan walaupun angkatan laut memberitahunya bahwa ia terlalu tua, pada usia tiga puluh enam, dan terlalu kurus, ia tetap masuk, dan pada 1944 ia dibawa ke sebuah ruangan di Harvard berisi mesin sepanjang lima belas meter, salah satu komputer pertama.

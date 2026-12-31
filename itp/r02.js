@@ -38,13 +38,6 @@ r: `
 - To describe the ways in which animals find food during the winter
 - To argue that hibernation is dangerous
 ! Bacaan menjelaskan apa yang terjadi di dalam tubuh saat hibernasi, lalu memberi contoh tupai dan beruang.
-? rinci | According to the passage, how does hibernation differ from ordinary sleep?
-@ 4, 5
-= The body slows down much more.
-- The animal does not need any stored fat.
-- It takes place only during the coldest nights of the year.
-- The animal's temperature rises a little.
-! Saat tidur biasa suhunya hanya turun sedikit, sedangkan saat hibernasi hampir semua proses melambat drastis.
 ? rinci | How many times a minute may a ground squirrel's heart beat in winter?
 @ 6
 = Five
@@ -101,6 +94,13 @@ r: `
 - They hibernate only when the light has been turned off.
 - They wake up several weeks earlier than wild ones do.
 ! Mereka tetap bersiap hibernasi "even when they are kept in a laboratory with constant warmth, light, and nourishment".
+? kata | The word "emerge" in the passage is closest in meaning to
+@ 18
+= come out
+- look out
+- drop off
+- move away
+! "Emerge" berarti keluar, muncul.
 # Sejarah Amerika | Ten Days to California
 > In 1860 a letter sent from New York to California ordinarily traveled by ship or by stagecoach and required at least three weeks to reach its destination.|Pada tahun 1860, surat yang dikirim dari New York ke California biasanya menempuh perjalanan dengan kapal atau kereta kuda dan butuh paling sedikit tiga minggu untuk tiba.
 + That spring, three businessmen from Missouri undertook to deliver mail across the western half of the continent in only ten days.|Musim semi itu, tiga pengusaha dari Missouri berjanji mengantarkan surat melintasi separuh barat benua itu hanya dalam sepuluh hari.
@@ -133,13 +133,6 @@ r: `
 ~ inaugural address = pidato pelantikan
 ~ initially = pada mulanya
 ~ termination = penghentian
-? ide | What does the passage mainly discuss?
-@ 3, 4, 11
-= A famous mail service that did not last long
-- The history of the telegraph in California
-- The life of young men in the American West
-- Different ways of sending letters around the world
-! Semua paragraf membahas satu layanan surat yang hanya bertahan delapan belas bulan.
 ? rinci | How did most letters reach California before the Pony Express?
 @ 1
 = By ship or stagecoach
@@ -196,6 +189,13 @@ r: `
 - dry regions
 - attacks on the way
 ! Yang disebut hanya gurun, badai salju, dan serangan.
+? kata | The word "overlook" in the passage is closest in meaning to
+@ 18
+= fail to notice
+- try to repeat
+- wish to discuss
+- agree to accept
+! "Overlook" berarti mengabaikan.
 ? letak | Where in the passage does the author explain why some accounts of the Pony Express may be unreliable?
 @ 17
 = 17
@@ -261,13 +261,6 @@ r: `
 - To explain how thin the plate is in the Pacific
 - To compare rocks with parts of the human body
 ! Kecepatan tumbuh kuku dipakai supaya gerakan lempeng yang sangat lambat mudah dibayangkan.
-? rinci | According to the hot spot theory, what happens to a volcano after a few million years?
-@ 8
-= It moves away from the heat and dies.
-- It becomes hotter and grows into a larger island.
-- It joins the volcano that is nearest to it.
-- It breaks the plate into several pieces.
-! Pulaunya terbawa lempeng menjauh dari sumber panas sehingga gunungnya mati.
 ? kata | The word "corroborate" in the passage is closest in meaning to
 @ 9
 = support
@@ -303,6 +296,13 @@ r: `
 - The older volcanoes are still active under the water.
 - All chains of islands point in the same direction.
 ! "The Hawaiian source itself drifted southward": sumber panasnya pernah bergeser.
+? kata | The word "convincing" in the passage is closest in meaning to
+@ 17
+= persuasive
+- popular
+- detailed
+- recent
+! "Convincing" berarti meyakinkan.
 # Seni | Flowers and Bones
 > Georgia O'Keeffe grew up on a farm in Wisconsin and announced at the age of twelve that she would become an artist.|Georgia O'Keeffe tumbuh di sebuah pertanian di Wisconsin dan pada umur dua belas tahun memutuskan bahwa ia akan menjadi seniman.
 + She studied in Chicago and New York, but the meticulous imitation of nature that her instructors demanded soon bored her, and for several years she abandoned painting altogether.|Ia belajar di Chicago dan New York, tetapi peniruan alam yang teliti yang diminta gurunya segera membuatnya bosan, dan selama beberapa tahun ia berhenti melukis sama sekali.
@@ -340,13 +340,6 @@ r: `
 - The history of an art gallery in New York
 - The difference between drawing and photography
 ! Bacaan mengikuti perjalanan karier Georgia O'Keeffe dari kecil sampai tua.
-? hubung | Why did O'Keeffe stop painting for a few years?
-@ 2
-= She was tired of copying nature exactly as it was.
-- She had to work on her parents' farm in Wisconsin.
-- Her drawings were refused by a gallery.
-- Her sight had become too weak for painting.
-! Peniruan alam yang teliti membuatnya bosan.
 ? kata | The word "reproduce" in the passage is closest in meaning to
 @ 4
 = copy
@@ -396,6 +389,13 @@ r: `
 - Chicago
 - Wisconsin
 ! California tidak disebut sama sekali.
+? kata | The word "deteriorate" in the passage is closest in meaning to
+@ 13
+= worsen
+- improve
+- recover
+- wander
+! "Deteriorate" berarti memburuk.
 ? letak | Where in the passage does the author describe how O'Keeffe adapted a vehicle for her work?
 @ 17
 = 17
@@ -433,13 +433,6 @@ r: `
 ~ resembled = menyerupai
 ~ correspondence = surat-menyurat
 ~ epic = kisah kepahlawanan
-? ide | What does the passage mainly discuss?
-@ 1, 5, 9
-= The development of an early writing system
-- The religious life of the people of Sumer
-- The methods used by modern scholars to read old laws
-- The use of clay in ancient buildings
-! Bacaan mengikuti perkembangan tulisan dari gambar kecil sampai cuneiform yang lengkap.
 ? tujuan | Why does the author mention sheep?
 @ 1
 = To show that writing began for practical reasons
@@ -503,5 +496,12 @@ r: `
 - It was carved lower on the cliff than the others.
 - It had already been translated by Greek historians.
 ! Nama raja dan tempat di versi Persia "served as a key to the other two".
+? kata | The word "deciphered" in the passage is closest in meaning to
+@ 16
+= decoded
+- discovered
+- copied
+- published
+! "Deciphered" berarti dipecahkan, dibaca.
 `
 });

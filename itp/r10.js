@@ -30,13 +30,13 @@ r: `
 ~ circulation = peredaran
 ~ minute = sangat kecil
 ~ conventional = biasa, lazim
-? ide | What does the passage mainly discuss?
-@ 1, 7, 8
-= The structure and use of termite towers
-- The damage that termites do to wooden houses
-- The way in which termites choose a queen
-- The most modern office buildings in Africa
-! Bacaan menjelaskan cara menara rayap dibangun dan apa gunanya.
+? kata | The word "dimensions" in the passage is closest in meaning to
+@ 2
+= size
+- number
+- strength
+- skill
+! "Dimensions" berarti ukuran.
 ? rinci | What do termites build with?
 @ 3
 = A mixture of earth and saliva
@@ -173,13 +173,13 @@ r: `
 - the chapel in Seneca Falls
 - the list of names
 ! Yang dibela Douglass adalah tuntutan hak pilih.
-? simpul | Why did some people probably want their names removed?
+? kata | The word "derided" in the passage is closest in meaning to
 @ 12
-= They were embarrassed by the newspapers.
-- They had not read the paper before signing it.
-- They had been promised money for their names.
-- They planned to hold a different meeting.
-! Koran menertawakan pertemuan itu, jadi mereka malu.
+= made fun of
+- took notice of
+- kept quiet about
+- gave support to
+! "Derided" berarti mengejek.
 ? kata | The word "ridicule" in the passage is closest in meaning to
 @ 13
 = unkind laughter
@@ -245,13 +245,6 @@ r: `
 - Copies of it are kept in many countries.
 - It is stored on long shelves in a building.
 ! Setiap tahun punya "halaman" sendiri.
-? rinci | What is an ice core?
-@ 3
-= A long piece of ice taken from deep below
-- A tube used for drilling through snow
-- The hard center of a falling snowflake
-- The coldest place at a research station
-! Silinder es panjang hasil pengeboran.
 ? hubung | What may a dark line in the ice show?
 @ 7
 = A volcano had erupted.
@@ -280,6 +273,13 @@ r: `
 - researchers
 - layers of dust
 ! Gelembung itulah contoh udara purbanya.
+? kata | The word "crushed" in the passage is closest in meaning to
+@ 10
+= broken up
+- heated up
+- sealed off
+- cooled down
+! "Crushed" berarti dihancurkan.
 ? rinci | What do the results show about carbon dioxide?
 @ 11
 = It has changed along with the temperature.
@@ -332,13 +332,6 @@ r: `
 ~ methodically = pelan dan teratur
 ~ concealing = menyembunyikan
 ~ unconventional = tidak lazim
-? ide | What is the main topic of the passage?
-@ 6, 7, 11
-= The beginnings of a new style of painting
-- The rules of the official Salon in Paris
-- The life of the critic Louis Leroy
-- The use of photography by French artists
-! Bacaan membahas lahirnya Impresionisme.
 ? hubung | Why did the artists hold their own exhibition?
 @ 1
 = The official Salon had not accepted their work.
@@ -388,6 +381,13 @@ r: `
 - people at a dance
 - travelers at a station
 ! Raja justru pokok lukisan gaya lama.
+? kata | The word "unconventional" in the passage is closest in meaning to
+@ 11
+= unusual
+- unpopular
+- unfinished
+- uncomfortable
+! "Unconventional" berarti tidak lazim.
 ? kata | The word "fortune" in the passage is closest in meaning to
 @ 13
 = luck
@@ -446,13 +446,6 @@ r: `
 - easily angered
 - well paid
 ! "Solitary" berarti seorang diri. Bandingkan dengan kalimat berikutnya: Edison memakai satu tim.
-? rinci | How was Edison's method different from the usual idea of an inventor?
-@ 4, 5
-= He worked together with a group of people.
-- He worked only during the daytime.
-- He sold his inventions in his own store.
-- He refused to use ideas from mathematics.
-! Bukan jenius yang menyendiri, melainkan sebuah tim.
 ? tujuan | Why does the author mention the food and the organ?
 @ 6
 = To describe the atmosphere of the laboratory
@@ -502,5 +495,12 @@ r: `
 - He copied the inventions of other people.
 - He tested too few materials before choosing.
 ! Menurut Tesla, "a little theory and calculation" sudah bisa menghemat sebagian besar tenaga.
+? kata | The word "demonstrated" in the passage is closest in meaning to
+@ 17
+= showed
+- denied
+- assumed
+- predicted
+! "Demonstrated" berarti membuktikan, menunjukkan.
 `
 });

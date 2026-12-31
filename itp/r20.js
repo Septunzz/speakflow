@@ -133,13 +133,13 @@ r: `
 - The life of a newspaper reporter
 - The training of firemen in Chicago
 ! Bacaan membahas kebakaran besar Chicago dan kebangkitannya.
-? simpul | What does the passage say about the story of the cow?
+? kata | The word "fabricated" in the passage is closest in meaning to
 @ 2
-= It was invented by a journalist.
-- It was told by the O'Leary family.
-- It was proved to be true years later.
-- It was forgotten soon after the fire.
-! Wartawannya mengaku mengarang.
+= made up
+- written down
+- left out
+- heard about
+! "Fabricated" berarti mengarang.
 ? simpul | What does the author mean by "It hardly needed a cow"?
 @ 4, 5
 = A fire could have started very easily.
@@ -223,13 +223,6 @@ r: `
 ~ altitude = ketinggian
 ~ transmit = mengirim
 ~ magnitude = besarnya, ukurannya
-? ide | What does the passage mainly explain?
-@ 3, 5, 7
-= The cause of lights in the northern sky
-- The invention of the neon sign
-- The customs of people in cold countries
-- The best place to observe the Sun
-! Bacaan menjelaskan penyebab aurora.
 ? tujuan | Why does the author mention a fox?
 @ 2
 = To give an old explanation of the lights
@@ -286,6 +279,13 @@ r: `
 - speed
 - color
 ! "A storm of that magnitude" berarti badai sebesar itu.
+? kata | The word "interval" in the passage is closest in meaning to
+@ 13
+= period of time
+- warning signal
+- source of power
+- weather report
+! "Interval" berarti jeda.
 ? rinci | According to the passage, what is still difficult to predict?
 @ 14
 = The strength of a solar storm
@@ -465,13 +465,6 @@ r: `
 - a crime
 - an office
 ! Empat puluh lima orang ditangkap di sebuah potlatch.
-? hubung | Why did the officials forbid the ceremony?
-@ 8
-= They did not see the reason for giving wealth away.
-- They wanted the masks for their own houses.
-- They were never invited by the chiefs.
-- They thought that the guests ate too much.
-! Mereka tidak memahami orang yang sengaja jadi miskin.
 ? kata | The word "dropped" in the passage is closest in meaning to
 @ 9
 = ended
@@ -479,6 +472,13 @@ r: `
 - lost
 - broken
 ! "The law was dropped" berarti dicabut.
+? kata | The word "unprecedented" in the passage is closest in meaning to
+@ 12
+= never known before
+- quickly lost again
+- unfairly divided
+- widely admired
+! "Unprecedented" berarti belum pernah ada sebelumnya.
 ? letak | Where in the passage does the author suggest that the ceremonies seen by one scholar were unusual?
 @ 12
 = 12

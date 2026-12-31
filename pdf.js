@@ -3,7 +3,7 @@
    Bentuk tandanya dari coret.js. Semua ukuran dalam titik (1/72 inci), dan y dihitung dari atas halaman. */
 const createPdf = (coret) => {
   "use strict";
-  const L = typeof LearnCore === "undefined" ? require("./learn-core.js") : LearnCore;
+  const L = typeof LearnCore === "undefined" ? require("./learn-core.js") : LearnCore, whyNot = typeof KENAPA === "undefined" ? require("./kenapa.js") : KENAPA;
   const W = 595.28, H = 841.89, SIDE = 56, TOP = 50, LOW = H - 54, FULL = W - 2 * SIDE;
   const GUT = 26;                  // tempat nomor baris
   const PITCH = 1.45, GAP = 0.45;  // jarak antarbaris dan tambahan antarparagraf, dalam tinggi huruf
@@ -246,7 +246,8 @@ const createPdf = (coret) => {
       para(p, q.cut ? [bold(`${ABCD[q.answer]}. ${q.right} `), { ...small, text: q.fix ? "diganti " : "harus dihapus" }, ...(q.fix ? [bold(q.fix)] : [])] : [bold(`${ABCD[q.answer]}. ${q.right}`)], { width: FULL, lead: 14, indent: 24, hang: { font: "TB", pt: 11, text: String(no), color: GREY } }),
       para(p, [{ ...small, text: q.why }, ...(mine ? [{ ...small, text: mine, color: RED }] : [])], { width: FULL, lead: 12.8, indent: 24, after: 1.5 }),
       para(p, [{ font: "T", pt: 10.5, text: before, color: BLACK }, ...(right ? [{ font: "TB", pt: 10.5, text: right, color: BLACK }] : []), { font: "T", pt: 10.5, text: rest, color: BLACK }].filter((r) => r.text), { width: FULL, lead: 13, indent: 24 }),
-      ...(q.arti ? [para(p, [{ ...small, text: q.arti, color: GREY }], { width: FULL, lead: 12.8, indent: 24 })] : [])
+      ...(q.arti ? [para(p, [{ ...small, text: q.arti, color: GREY }], { width: FULL, lead: 12.8, indent: 24 })] : []),
+      ...whyNot.rest(q).map(([k, t, why]) => para(p, [{ font: "TB", pt: 10.5, text: `${k}. ${t} `, color: BLACK }, { ...small, text: why }], { width: FULL, lead: 12.8, indent: 24 }))
     ], 9);
   }
 

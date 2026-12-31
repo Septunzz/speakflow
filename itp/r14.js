@@ -41,13 +41,6 @@ r: `
 - To show how an owl catches mice
 - To compare owls with other birds of prey
 ! Tepi bulunya terbelah seperti gigi sisir.
-? hubung | How does silent flight help an owl's hearing?
-@ 4
-= Its own noise does not cover other sounds.
-- It allows the owl to fly closer to the ground.
-- It makes mice run about more loudly.
-- It keeps the wind out of the owl's ears.
-! Burung hantu tetap bisa mendengar tikusnya.
 ? rujuk | The word "them" in the phrase "one of them" in the passage refers to
 @ 5
 = the ears
@@ -90,6 +83,13 @@ r: `
 - distance
 - silence
 ! "This discrepancy" adalah selisih waktu dan kerasnya bunyi di kedua telinga.
+? kata | The word "circulation" in the passage is closest in meaning to
+@ 9
+= flow
+- pressure
+- weight
+- color
+! "Circulation" berarti peredaran.
 ? tujuan | Why does the author mention the fish owls of Asia and Africa?
 @ 14
 = To support a theory about why most owls are silent
@@ -232,13 +232,6 @@ r: `
 - Studying the spots on the Sun
 - Building with wood in dry regions
 ! Bacaan membahas penanggalan dengan lingkaran pohon.
-? hubung | Why did Douglass first become interested in trees?
-@ 1
-= He hoped to learn about the Sun's influence.
-- He wanted to know the age of some ruins.
-- He was asked to study the forests of Arizona.
-- He needed wood to build an observatory.
-! Ia mencari catatan pengaruh bintik Matahari pada cuaca.
 ? rinci | What does a narrow ring show?
 @ 4
 = There was little rain that year.
@@ -288,6 +281,13 @@ r: `
 - dreaming
 - complaining
 ! "Speculating" berarti menduga-duga tanpa kepastian.
+? kata | The word "abruptly" in the passage is closest in meaning to
+@ 14
+= suddenly
+- slightly
+- repeatedly
+- strangely
+! "Abruptly" berarti mendadak.
 ? hubung | Why is the signal reported by Miyake useful for dating wood?
 @ 15
 = It is found in trees all over the world.
@@ -324,13 +324,6 @@ r: `
 ~ demolished = dirobohkan
 ~ prevalent = lazim, tersebar luas
 ~ originated = mencetuskan
-? ide | What does the passage mainly discuss?
-@ 2, 4, 6
-= A new style of house and its architect
-- The furniture of American families
-- The growth of the city of Chicago
-- The danger of living in old buildings
-! Bacaan membahas rumah gaya Prairie karya Wright.
 ? hubung | Why did Wright dislike tall, narrow houses?
 @ 2
 = They did not suit the landscape.
@@ -380,6 +373,13 @@ r: `
 - They were his best work.
 - They cost more than the house.
 ! Badannya memar karena mendudukinya.
+? kata | The word "demolished" in the passage is closest in meaning to
+@ 11
+= torn down
+- sold off
+- burned out
+- given away
+! "Demolished" berarti dirobohkan.
 ? kata | The word "prevalent" in the passage is closest in meaning to
 @ 12
 = widespread
@@ -465,13 +465,6 @@ r: `
 - their gases
 - their families
 ! Yang ditaruh di teras adalah kulkas mereka.
-? hubung | Why did some families keep the machine on the porch?
-@ 9, 10
-= They were afraid of the gas.
-- It was too large for the kitchen.
-- It was cooler outside the house.
-- They wanted their neighbors to see it.
-! Gas yang dipakai beracun.
 ? hubung | Why was the gas found in 1928 given up later?
 @ 12
 = It harms the atmosphere.
@@ -486,6 +479,13 @@ r: `
 - was tested
 - refused
 ! "Proved to have" berarti ternyata punya.
+? kata | The word "abandon" in the passage is closest in meaning to
+@ 12
+= give up
+- clean up
+- cut down on
+- pay for
+! "Abandon" berarti meninggalkan.
 ? letak | Where in the passage does the author mention a medical benefit of refrigeration?
 @ 14
 = 14

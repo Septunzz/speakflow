@@ -229,6 +229,12 @@ h2 + .fold { border-top: 1px solid var(--border); margin-top: 14px; }
 .tq-pic img { display: block; width: 100%; max-width: 400px; height: auto; background: #fff; }
 .tq-why { margin: 10px 0 6px 10px; padding-left: 12px; border-left: 3px solid var(--success); }
 .tq-why.no { border-left-color: var(--danger); }
+.tq-not { list-style: none; margin: 4px 0 10px 10px; padding: 0; }
+.tq-not li { display: flex; gap: 10px; padding: 5px 0 5px 12px; border-left: 3px solid var(--border); line-height: 1.45; }
+.tq-not li.mine { border-left-color: var(--danger); }
+.tq-not li > b { min-width: 14px; font-weight: 600; }
+.tq-not span b { font-weight: 600; margin-right: 4px; }
+.rv .tq-not { margin-left: 0; }
 .km h3 { margin-bottom: 6px; }
 .km ul { list-style: none; padding: 0; display: grid; gap: 6px; margin-bottom: 6px; }
 .km li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 1.12rem; }

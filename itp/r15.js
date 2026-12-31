@@ -43,13 +43,6 @@ r: `
 - She repairs the nest with grass.
 - She calls to the young birds.
 ! Ia mengambil satu telur lalu menaruh telurnya sendiri.
-? hubung | Why do the owners of the nest often fail to notice the cuckoo's egg?
-@ 5
-= It looks like their own.
-- It is hidden under the others.
-- It is laid during the night.
-- It is smaller than the others.
-! Warnanya sangat mirip.
 ? kata | The word "naked" in the passage is closest in meaning to
 @ 7
 = without feathers
@@ -92,6 +85,13 @@ r: `
 - The cuckoos will soon disappear.
 - One of the birds has become much stronger.
 ! Tidak ada yang menang dan tidak ada yang bisa berhenti.
+? kata | The word "intruder" in the passage is closest in meaning to
+@ 14
+= invader
+- parent
+- hunter
+- observer
+! "Intruder" berarti penyusup.
 ? hubung | How can a young cuckoo benefit a crow's nest in Spain?
 @ 15
 = Its smell keeps enemies away.
@@ -127,13 +127,6 @@ r: `
 ~ perished = tewas
 ~ encountered = bertemu
 ~ provisions = bahan makanan
-? ide | What does the passage mainly describe?
-@ 1, 5, 8, 11
-= The difficult first years of a colony
-- The search for gold in Virginia
-- The life of a powerful Indian chief
-- The growing of tobacco in England
-! Bacaan membahas tahun-tahun awal Jamestown yang berat.
 ? rinci | What was one advantage of the island?
 @ 2
 = Ships could come close to it.
@@ -190,6 +183,13 @@ r: `
 - warned in advance
 - led by the hand
 ! "Surrounded" berarti dikepung.
+? kata | The word "provisions" in the passage is closest in meaning to
+@ 10
+= supplies
+- soldiers
+- instructions
+- prisoners
+! "Provisions" berarti bahan makanan.
 ? simpul | What does the evidence from tree rings suggest about the settlers?
 @ 14
 = Their troubles were caused partly by the weather.
@@ -247,13 +247,6 @@ r: `
 - the deserts
 - the spacecraft
 ! Yang dipotret adalah bentuk mirip lembah sungai.
-? hubung | Why were the "blueberries" important?
-@ 5
-= Their mineral usually forms in water.
-- They were the first signs of plants.
-- They came from the center of the planet.
-- They could be used as food by travelers.
-! Mineralnya biasanya terbentuk di air.
 ? simpul | What can be inferred from the round pebbles?
 @ 6
 = They were moved along by water.
@@ -296,6 +289,13 @@ r: `
 - They are needed to produce oxygen.
 - They would be damaged by running water.
 ! "In the hope that a later mission will bring them home for examination": supaya bisa diteliti di Bumi.
+? kata | The word "possessed" in the passage is closest in meaning to
+@ 16
+= had
+- lost
+- needed
+- produced
+! "Possessed" berarti memiliki.
 # Musik | The Ragged Rhythm
 > In the 1890s a novel kind of piano music was heard in the saloons of the American Middle West.|Pada tahun 1890-an, sejenis musik piano baru terdengar di kedai minum di Amerika bagian Midwest.
 + The left hand marched along steadily, one-two, one-two, while the right hand performed a melody whose accents fell between the beats, as if it were perpetually a little too early or too late.|Tangan kiri berbaris teratur, satu-dua, satu-dua, sementara tangan kanan memainkan melodi yang tekanannya jatuh di antara ketukan, seolah-olah selalu sedikit terlalu cepat atau terlalu lambat.
@@ -431,13 +431,6 @@ r: `
 - To describe the island of Nantucket
 - To argue that students need no grades
 ! Bacaan menceritakan kehidupan Maria Mitchell.
-? hubung | Why did people on Nantucket know about the stars?
-@ 1
-= Sailors used them to find their way.
-- The island had a famous observatory.
-- A teacher had written a book about them.
-- The library was open during the night.
-! Kapal dipandu oleh bintang.
 ? rinci | How did Maria help her father during the eclipse?
 @ 2
 = She kept count of the time.
@@ -487,6 +480,13 @@ r: `
 - the clouds
 - her books
 ! Pertanyaan itu ditujukan kepada mahasiswinya.
+? kata | The word "distinguished" in the passage is closest in meaning to
+@ 14
+= notable
+- wealthy
+- educated
+- independent
+! "Distinguished" berarti terkemuka.
 ? hubung | What was one reason for the journeys on which Mitchell took her students?
 @ 15
 = To show that study did not harm women's health

@@ -1,8 +1,8 @@
 ITP.add(13, "listen", {
 a: `
 #
-m|Has the mail come yet?|Suratnya sudah datang?
-f|It's too early. Try after lunch.|Masih terlalu pagi. Coba sesudah makan siang.
+m|Has the mail come yet? I'm expecting a letter from the graduate school, and I can't sit still.|Suratnya sudah datang? Aku menunggu surat dari sekolah pascasarjana, dan tidak bisa tenang.
+f|It's too early. Try after lunch. And it's no use looking out the window every five minutes.|Masih terlalu pagi. Coba sesudah makan siang. Dan percuma melihat ke jendela tiap lima menit.
 ? What does the woman mean?
 = The mail comes in the afternoon.
 - She has not had her lunch yet.
@@ -10,8 +10,8 @@ f|It's too early. Try after lunch.|Masih terlalu pagi. Coba sesudah makan siang.
 - She will bring the mail after lunch.
 ! "Try after lunch" berarti suratnya biasa datang siang.
 #
-f|That's a beautiful scarf. Is it silk?|Syalnya bagus. Sutra, ya?
-m|It feels like it, doesn't it? But it's only cotton.|Rasanya begitu, kan? Padahal cuma katun.
+f|That's a beautiful scarf. Is it silk? I've been looking for something like that for my mother.|Syalnya bagus. Sutra, ya? Aku sudah lama mencari yang seperti itu untuk ibuku.
+m|It feels like it, doesn't it? But it's only cotton. There's a little shop near the station that has them in every color.|Rasanya begitu, kan? Padahal cuma katun. Ada toko kecil dekat stasiun yang menjual semua warnanya.
 ? What does the man say about the scarf?
 = It is softer than ordinary cotton.
 - It is made of the best silk.
@@ -19,8 +19,8 @@ m|It feels like it, doesn't it? But it's only cotton.|Rasanya begitu, kan? Padah
 - It does not belong to him.
 ! Rasanya seperti sutra, padahal katun.
 #
-m|I'm going to ask Dr. Reed for more time.|Aku mau minta waktu tambahan ke Dr. Reed.
-f|You'd have better luck asking a stone.|Lebih gampang minta ke batu.
+m|I'm going to ask Dr. Reed for more time. I have three papers due on the same day, and I've only started one.|Aku mau minta waktu tambahan ke Dr. Reed. Tiga makalahku jatuh di hari yang sama, dan baru satu yang kumulai.
+f|You'd have better luck asking a stone. I was in the hospital last year, and I still had to hand mine in.|Lebih gampang minta ke batu. Tahun lalu aku dirawat, dan tugasku tetap harus dikumpulkan.
 ? What does the woman imply?
 = Dr. Reed will probably refuse.
 - Dr. Reed is away at the moment.
@@ -28,8 +28,8 @@ f|You'd have better luck asking a stone.|Lebih gampang minta ke batu.
 - The man has been lucky so far.
 ! Minta ke batu lebih mungkin berhasil, artinya pasti ditolak.
 #
-f|Did the plumber say what was wrong?|Tukang ledengnya bilang apa yang rusak?
-m|One of the pipes had frozen.|Salah satu pipanya membeku.
+f|Did the plumber say what was wrong? There was water all over the kitchen floor when I left this morning.|Tukang ledengnya bilang apa yang rusak? Lantai dapur penuh air waktu aku berangkat tadi pagi.
+m|One of the pipes had frozen. He says he's had eleven calls just like ours since last night.|Salah satu pipanya membeku. Katanya sejak semalam sudah ada sebelas panggilan seperti kita.
 ? What can be inferred from the conversation?
 = The weather has been very cold.
 - The man repaired the pipe himself.
@@ -37,8 +37,8 @@ m|One of the pipes had frozen.|Salah satu pipanya membeku.
 - The house has no running water in summer.
 ! Pipa membeku berarti cuacanya sangat dingin.
 #
-m|I'd like two tickets for tonight, please.|Dua tiket untuk malam ini.
-f|All I have left is one in the balcony.|Yang tersisa cuma satu, di balkon.
+m|I'd like two tickets for tonight, please. My wife and I were hoping to sit somewhere near the front.|Dua tiket untuk malam ini. Saya dan istri ingin duduk agak di depan.
+f|I'm afraid you're a little late. All I have left is one in the balcony. There are more seats for Sunday afternoon.|Sayangnya agak terlambat. Yang tersisa cuma satu, di balkon. Untuk Minggu sore kursinya masih banyak.
 ? What does the woman mean?
 = There are not enough seats.
 - The show has already started.
@@ -46,8 +46,8 @@ f|All I have left is one in the balcony.|Yang tersisa cuma satu, di balkon.
 - She has lost one of the tickets.
 ! Hanya tersisa satu, sedangkan ia butuh dua.
 #
-f|Do you mind if I turn on the radio?|Keberatan kalau radionya kunyalakan?
-m|As a matter of fact, I'm trying to take a nap.|Sebenarnya aku sedang mencoba tidur sebentar.
+f|Do you mind if I turn on the radio? There's a program about jazz that I've been waiting for all day.|Keberatan kalau radionya kunyalakan? Ada acara tentang jazz yang kutunggu dari pagi.
+m|As a matter of fact, I'm trying to take a nap. I was up all night with the baby, and I have to work this evening.|Sebenarnya aku sedang mencoba tidur sebentar. Semalaman aku menjaga bayi, dan nanti malam harus kerja.
 ? What does the man mean?
 = He would prefer silence.
 - He likes to listen to the radio.
@@ -55,8 +55,8 @@ m|As a matter of fact, I'm trying to take a nap.|Sebenarnya aku sedang mencoba t
 - He does not know how to turn it on.
 ! Ia sedang mau tidur, jadi keberatan.
 #
-m|My car broke down on the way to the wedding.|Mobilku mogok di jalan ke pernikahan itu.
-f|You poor thing! So you missed it?|Kasihan! Jadi kamu tidak sempat ikut?
+m|My car broke down on the way to the wedding. I stood by the road for an hour in my best suit.|Mobilku mogok di jalan ke pernikahan itu. Sejam aku berdiri di pinggir jalan memakai jas terbaikku.
+f|You poor thing! So you missed it? After you'd bought that lovely present and practiced your speech?|Kasihan! Jadi kamu tidak sempat ikut? Padahal kamu sudah beli kado bagus dan berlatih pidato?
 ? What does the woman want to know?
 = If the man got to the wedding
 - Where the wedding took place
@@ -64,8 +64,8 @@ f|You poor thing! So you missed it?|Kasihan! Jadi kamu tidak sempat ikut?
 - How much the man had to pay
 ! Ia menanyakan apakah lelaki itu melewatkan pernikahannya.
 #
-f|Your report was supposed to be three pages.|Laporanmu harusnya tiga halaman.
-m|I had more to say than I thought.|Ternyata yang mau kukatakan lebih banyak.
+f|Your report was supposed to be three pages. I can only put a short article in the newsletter this month.|Laporanmu harusnya tiga halaman. Bulan ini aku cuma bisa memuat tulisan pendek di buletin.
+m|I had more to say than I thought. Maybe you could take out the part about the old mill.|Ternyata yang mau kukatakan lebih banyak. Mungkin bagian tentang kincir tua itu bisa dibuang.
 ? What can be inferred about the man's report?
 = It is longer than it should be.
 - It has not been finished.
@@ -73,8 +73,8 @@ m|I had more to say than I thought.|Ternyata yang mau kukatakan lebih banyak.
 - It does not say anything new.
 ! Ia menulis lebih banyak dari yang diminta.
 #
-m|Do you think the shop will exchange this shirt?|Menurutmu tokonya mau menukar kemeja ini?
-f|They're usually quite reasonable.|Biasanya mereka cukup pengertian.
+m|Do you think the shop will exchange this shirt? My sister gave it to me, but the sleeves come down to my fingers.|Menurutmu tokonya mau menukar kemeja ini? Ini dari adikku, tapi lengannya sampai menutupi jariku.
+f|They're usually quite reasonable. I took back a pair of boots last month, and nobody asked me a thing.|Biasanya mereka cukup pengertian. Bulan lalu aku mengembalikan sepatu bot, dan tidak ditanya apa-apa.
 ? What does the woman imply?
 = The man should be able to exchange it.
 - The shirts in the shop are cheap.
@@ -82,8 +82,8 @@ f|They're usually quite reasonable.|Biasanya mereka cukup pengertian.
 - The shop is usually closed at this time.
 ! "Reasonable" berarti mereka biasanya mau membantu.
 #
-f|I hope I'm not disturbing you.|Semoga aku tidak mengganggu.
-m|Not at all. I was just finishing up.|Tidak sama sekali. Aku baru saja mau selesai.
+f|I hope I'm not disturbing you. Your door was open, and I only have one short question about the exam.|Semoga aku tidak mengganggu. Pintunya terbuka, dan saya cuma punya satu pertanyaan singkat soal ujian.
+m|Not at all. I was just finishing up. Have a seat. You can put those books on the floor.|Tidak sama sekali. Aku baru saja mau selesai. Silakan duduk. Buku-buku itu taruh saja di lantai.
 ? What does the man mean?
 = The woman may come in.
 - The woman should come back later.
@@ -91,8 +91,8 @@ m|Not at all. I was just finishing up.|Tidak sama sekali. Aku baru saja mau sele
 - He is busy for the rest of the day.
 ! Pekerjaannya hampir beres, jadi tidak terganggu.
 #
-m|Paul told me he's an excellent skier.|Kata Paul dia jago main ski.
-f|Then why did he come back with a broken leg?|Lalu kenapa dia pulang dengan kaki patah?
+m|Paul told me he's an excellent skier. He says he's been down the most difficult trails in the country.|Kata Paul dia jago main ski. Katanya dia sudah melewati jalur tersulit di negeri ini.
+f|Then why did he come back with a broken leg? And he was on the beginners' hill when it happened, according to his wife.|Lalu kenapa dia pulang dengan kaki patah? Dan kata istrinya, kejadiannya di bukit untuk pemula.
 ? What does the woman think about Paul?
 = He is not as good as he says.
 - He should see another doctor.
@@ -100,8 +100,8 @@ f|Then why did he come back with a broken leg?|Lalu kenapa dia pulang dengan kak
 - He did not really go skiing.
 ! Kakinya patah, jadi klaimnya diragukan.
 #
-f|Have the Millers sold their house?|Keluarga Miller sudah menjual rumahnya?
-m|The sign came down yesterday.|Papannya sudah diturunkan kemarin.
+f|Have the Millers sold their house? They've been trying since last fall, and the price has gone down twice.|Keluarga Miller sudah menjual rumahnya? Mereka mencoba sejak musim gugur lalu, dan harganya sudah turun dua kali.
+m|The sign came down yesterday. And there were some young people measuring the windows this morning.|Papannya sudah diturunkan kemarin. Dan tadi pagi ada beberapa anak muda mengukur jendelanya.
 ? What does the man imply?
 = The house has probably been sold.
 - The wind has damaged the house.
@@ -109,8 +109,8 @@ m|The sign came down yesterday.|Papannya sudah diturunkan kemarin.
 - The Millers put up a new sign.
 ! Papan "dijual" yang diturunkan berarti sudah laku.
 #
-m|I can't stand this heat any longer.|Aku tidak tahan panas ini lagi.
-f|Why do you think I spend my days in the library?|Menurutmu kenapa aku seharian di perpustakaan?
+m|I can't stand this heat any longer. My fan is broken, and my room is like an oven by noon.|Aku tidak tahan panas ini lagi. Kipasku rusak, dan siang hari kamarku seperti oven.
+f|Why do you think I spend my days in the library? I haven't opened a book there in a week.|Menurutmu kenapa aku seharian di perpustakaan? Sudah seminggu aku tidak membuka buku di sana.
 ? What does the woman imply?
 = The library is cool.
 - The library has long hours.
@@ -118,8 +118,8 @@ f|Why do you think I spend my days in the library?|Menurutmu kenapa aku seharian
 - The man should read more books.
 ! Ia di perpustakaan karena di sana sejuk.
 #
-f|You forgot to put a stamp on this letter.|Kamu lupa menempel prangko di surat ini.
-m|I'm going to deliver that one myself.|Yang itu mau kuantar sendiri.
+f|You forgot to put a stamp on this letter. I was going to drop them all in the mailbox on my way to class.|Kamu lupa menempel prangko di surat ini. Semuanya mau kumasukkan ke kotak pos sekalian berangkat kuliah.
+m|You can take the others. I'm going to deliver that one myself. The office is just around the corner from my dentist.|Yang lain boleh dibawa. Yang itu mau kuantar sendiri. Kantornya persis di dekat dokter gigiku.
 ? What does the man mean?
 = The letter does not need a stamp.
 - He has run out of stamps.
@@ -127,8 +127,8 @@ m|I'm going to deliver that one myself.|Yang itu mau kuantar sendiri.
 - He would like the woman to mail it.
 ! Diantar sendiri, jadi tidak perlu prangko.
 #
-m|What's the best way to get to the airport from here?|Cara terbaik ke bandara dari sini?
-f|At this time of day? Certainly not by car.|Jam segini? Yang jelas bukan naik mobil.
+m|What's the best way to get to the airport from here? My flight leaves at seven, and I've got two heavy bags.|Cara terbaik ke bandara dari sini? Pesawat saya jam tujuh, dan saya membawa dua koper berat.
+f|At this time of day? Certainly not by car. The train may be crowded, but at least it moves.|Jam segini? Yang jelas bukan naik mobil. Kereta mungkin penuh, tapi setidaknya jalan.
 ? What does the woman imply?
 = The roads are full of traffic.
 - The airport is very near.
@@ -136,8 +136,8 @@ f|At this time of day? Certainly not by car.|Jam segini? Yang jelas bukan naik m
 - The man's car is not safe to drive.
 ! Jam segini jalanan macet.
 #
-f|Did you lose weight? You look different.|Kamu turun berat badan? Kelihatan beda.
-m|No, I shaved off my mustache.|Tidak, kumisku kucukur.
+f|Did you lose weight? You look different. I walked right past you in the hall this morning without saying hello.|Kamu turun berat badan? Kelihatan beda. Tadi pagi aku melewatimu di lorong tanpa menyapa.
+m|No, I shaved off my mustache. My own daughter didn't want to sit on my lap last night.|Tidak, kumisku kucukur. Semalam anakku sendiri tidak mau duduk di pangkuanku.
 ? Why does the man look different?
 = He no longer has a mustache.
 - He has become much thinner.
@@ -145,8 +145,8 @@ m|No, I shaved off my mustache.|Tidak, kumisku kucukur.
 - He has been ill for some time.
 ! Ia mencukur kumisnya.
 #
-m|I still haven't heard from the company about the job.|Aku masih belum dapat kabar dari perusahaan soal pekerjaan itu.
-f|Why sit and wait? Give them a call.|Kenapa menunggu saja? Telepon mereka.
+m|I still haven't heard from the company about the job. The interview was three weeks ago, and they promised to write within ten days.|Aku masih belum dapat kabar dari perusahaan soal pekerjaan itu. Wawancaranya tiga minggu lalu, dan mereka janji memberi kabar dalam sepuluh hari.
+f|Why sit and wait? Give them a call. The worst they can do is say no.|Kenapa menunggu saja? Telepon mereka. Paling buruk mereka cuma bilang tidak.
 ? What does the woman suggest?
 = Contacting the company
 - Looking for a different job
@@ -154,8 +154,8 @@ f|Why sit and wait? Give them a call.|Kenapa menunggu saja? Telepon mereka.
 - Visiting the man's old boss
 ! "Give them a call" berarti menelepon.
 #
-f|I've never tasted anything like this before!|Aku belum pernah mencicipi yang seperti ini!
-m|I hope that's a compliment.|Semoga itu pujian.
+f|I've never tasted anything like this before! What did you put in the sauce? Is it orange, or some kind of flower?|Aku belum pernah mencicipi yang seperti ini! Sausnya pakai apa? Jeruk, atau semacam bunga?
+m|I hope that's a compliment. It's my grandmother's recipe, and I changed one or two things.|Semoga itu pujian. Resep nenekku, dan ada satu dua hal yang kuubah.
 ? What does the man mean?
 = He is not sure if she likes the food.
 - He is happy that she has finished.
@@ -163,8 +163,8 @@ m|I hope that's a compliment.|Semoga itu pujian.
 - He has never cooked for her before.
 ! Ucapan perempuan itu bisa berarti enak atau tidak enak.
 #
-m|Let's hang this picture above the sofa.|Lukisan ini kita gantung di atas sofa saja.
-f|It'd look better by the window, wouldn't it?|Lebih bagus dekat jendela, kan?
+m|Let's hang this picture above the sofa. I've got the hammer, and the wall there is completely empty.|Lukisan ini kita gantung di atas sofa saja. Palunya sudah ada, dan dinding di situ kosong sama sekali.
+f|I don't know. It's rather dark in that corner. It'd look better by the window, wouldn't it?|Entahlah. Pojok itu agak gelap. Lebih bagus dekat jendela, kan?
 ? What does the woman suggest?
 = Putting the picture in another place
 - Moving the sofa near the window
@@ -172,8 +172,8 @@ f|It'd look better by the window, wouldn't it?|Lebih bagus dekat jendela, kan?
 - Opening the window for a while
 ! Ia lebih suka lukisannya di dekat jendela.
 #
-f|I'm so nervous about meeting your parents.|Aku gugup sekali mau bertemu orang tuamu.
-m|They don't bite, you know.|Mereka tidak menggigit, kok.
+f|I'm so nervous about meeting your parents. I don't know what to wear, and I've forgotten your father's first name.|Aku gugup sekali mau bertemu orang tuamu. Aku tidak tahu harus pakai baju apa, dan lupa nama depan ayahmu.
+m|They don't bite, you know. My mother has already asked me twice what you like to eat.|Mereka tidak menggigit, kok. Ibuku sudah dua kali bertanya kamu suka makan apa.
 ? What does the man mean?
 = His parents are friendly.
 - His parents have already eaten.
@@ -181,8 +181,8 @@ m|They don't bite, you know.|Mereka tidak menggigit, kok.
 - His parents do not know the woman.
 ! "They don't bite" berarti tidak perlu takut.
 #
-m|The movie got terrible reviews.|Ulasan filmnya jelek sekali.
-f|I'd rather see for myself.|Aku lebih suka menilai sendiri.
+m|The movie got terrible reviews. One paper said it was the longest two hours of the year.|Ulasan filmnya jelek sekali. Satu koran menyebutnya dua jam terpanjang tahun ini.
+f|I'd rather see for myself. They hated the last one, too, and I laughed from beginning to end.|Aku lebih suka menilai sendiri. Yang sebelumnya juga mereka benci, padahal aku tertawa dari awal sampai akhir.
 ? What does the woman mean?
 = She still wants to see the movie.
 - She has written a review herself.
@@ -190,8 +190,8 @@ f|I'd rather see for myself.|Aku lebih suka menilai sendiri.
 - She would prefer to stay at home.
 ! Ia mau menonton dan menilai sendiri.
 #
-f|What are you doing with that flashlight?|Senter itu untuk apa?
-m|My contact lens fell under the bed.|Lensa kontakku jatuh ke kolong tempat tidur.
+f|What are you doing with that flashlight? It's the middle of the day, and you're lying on the floor.|Senter itu untuk apa? Ini siang hari, dan kamu tiduran di lantai.
+m|My contact lens fell under the bed. Please don't come any closer until I've checked the rug.|Lensa kontakku jatuh ke kolong tempat tidur. Tolong jangan mendekat sebelum karpetnya kuperiksa.
 ? What is the man doing?
 = Looking for something small
 - Repairing the bed
@@ -199,8 +199,8 @@ m|My contact lens fell under the bed.|Lensa kontakku jatuh ke kolong tempat tidu
 - Cleaning the floor
 ! Ia mencari lensa kontaknya di kolong.
 #
-m|We're out of coffee, I'm afraid.|Sayangnya kopinya habis.
-f|Tea will do.|Teh juga boleh.
+m|We're out of coffee, I'm afraid. I meant to stop at the store on my way home, but it slipped my mind.|Sayangnya kopinya habis. Tadinya mau mampir ke toko waktu pulang, tapi lupa.
+f|Tea will do. Just sit down and tell me about your trip.|Teh juga boleh. Duduk saja dan ceritakan perjalananmu.
 ? What does the woman mean?
 = She is happy to have tea.
 - She does not like tea at all.
@@ -208,8 +208,8 @@ f|Tea will do.|Teh juga boleh.
 - She has just had some tea.
 ! "Will do" berarti itu pun cukup.
 #
-f|How did you manage to finish so quickly?|Bagaimana kamu bisa selesai secepat itu?
-m|I skipped the parts I didn't understand.|Bagian yang tidak kupahami kulewati.
+f|How did you manage to finish so quickly? I'm only on the second page, and we started at the same time.|Bagaimana kamu bisa selesai secepat itu? Aku baru halaman dua, padahal kita mulai bersamaan.
+m|I skipped the parts I didn't understand. I'll have to ask the professor about them on Monday.|Bagian yang tidak kupahami kulewati. Senin nanti harus kutanyakan ke profesor.
 ? What can be inferred about the man's work?
 = It is not complete.
 - It was easier than he expected.
@@ -217,8 +217,8 @@ m|I skipped the parts I didn't understand.|Bagian yang tidak kupahami kulewati.
 - It took him a long time.
 ! Ada bagian yang dilewati, jadi belum lengkap.
 #
-m|Is there somewhere I can charge my phone?|Ada tempat untuk mengisi baterai teleponku?
-f|There's an outlet behind the plant.|Ada colokan di belakang tanaman itu.
+m|Is there somewhere I can charge my phone? I'm waiting for an important call, and the battery is almost dead.|Ada tempat untuk mengisi baterai teleponku? Aku menunggu telepon penting, dan baterainya hampir habis.
+f|There's an outlet behind the plant. Just be careful not to knock over the lamp when you reach for it.|Ada colokan di belakang tanaman itu. Hati-hati, jangan sampai lampunya tersenggol.
 ? What does the woman tell the man?
 = Where he can find electricity
 - How much a phone call costs
@@ -226,8 +226,8 @@ f|There's an outlet behind the plant.|Ada colokan di belakang tanaman itu.
 - Why the plant was moved
 ! "Outlet" adalah colokan listrik.
 #
-f|You look worn out. Late night?|Kamu tampak kelelahan. Tidur larut?
-m|The people upstairs were moving furniture until two.|Orang di atas menggeser perabot sampai jam dua.
+f|You look worn out. Late night? You've had three cups of coffee, and you still can't keep your eyes open.|Kamu tampak kelelahan. Tidur larut? Sudah tiga cangkir kopi, matamu masih saja mau tertutup.
+m|The people upstairs were moving furniture until two. I thought the piano was going to come through the ceiling.|Orang di atas menggeser perabot sampai jam dua. Kukira pianonya akan menembus langit-langit.
 ? What does the man imply?
 = Noise kept him awake.
 - He helped someone to move.
@@ -235,8 +235,8 @@ m|The people upstairs were moving furniture until two.|Orang di atas menggeser p
 - He worked until two o'clock.
 ! Suara dari lantai atas membuatnya tidak bisa tidur.
 #
-m|Would you sign this card for Helen? She's leaving on Friday.|Mau tanda tangan kartu ini untuk Helen? Dia pergi hari Jumat.
-f|Leaving? Nobody tells me anything!|Pergi? Tidak ada yang memberitahuku apa-apa!
+m|Would you sign this card for Helen? She's leaving on Friday. We're all going to have lunch together on her last day.|Mau tanda tangan kartu ini untuk Helen? Dia pergi hari Jumat. Kita semua mau makan siang bersama di hari terakhirnya.
+f|Leaving? Nobody tells me anything! I had coffee with her this morning, and she didn't say a word.|Pergi? Tidak ada yang memberitahuku apa-apa! Tadi pagi aku minum kopi dengannya, dan dia tidak bilang apa-apa.
 ? What can be inferred about the woman?
 = She did not know that Helen was leaving.
 - She does not want to sign the card.
@@ -244,8 +244,8 @@ f|Leaving? Nobody tells me anything!|Pergi? Tidak ada yang memberitahuku apa-apa
 - She told everyone about Helen's plans.
 ! Seruannya menunjukkan ia baru tahu.
 #
-f|The guidebook says the castle opens at nine.|Buku panduannya bilang kastilnya buka jam sembilan.
-m|That book is older than I am.|Buku itu lebih tua dari aku.
+f|The guidebook says the castle opens at nine. If we take the early bus, we'll be first in line.|Buku panduannya bilang kastilnya buka jam sembilan. Kalau naik bus pagi, kita paling depan di antrean.
+m|That book is older than I am. I'd call the ticket office before we get up at six.|Buku itu lebih tua dari aku. Sebaiknya telepon loketnya dulu sebelum kita bangun jam enam.
 ? What does the man imply?
 = The information may be wrong.
 - The castle is not very old.
@@ -253,8 +253,8 @@ m|That book is older than I am.|Buku itu lebih tua dari aku.
 - They should arrive before nine.
 ! Buku setua itu isinya bisa saja sudah berubah.
 #
-m|Thanks for watering my garden while I was away.|Terima kasih sudah menyirami kebunku selama aku pergi.
-f|The rain did most of the work.|Hujan yang mengerjakan sebagian besarnya.
+m|Thanks for watering my garden while I was away. Three weeks is a long time, and the roses have never looked better.|Terima kasih sudah menyirami kebunku selama aku pergi. Tiga minggu itu lama, dan mawarnya belum pernah sebagus ini.
+f|The rain did most of the work. I only came by twice, and once was to borrow your ladder.|Hujan yang mengerjakan sebagian besarnya. Aku cuma datang dua kali, yang sekali untuk meminjam tanggamu.
 ? What does the woman mean?
 = She did not have to do very much.
 - She forgot to water the garden.
@@ -262,8 +262,8 @@ f|The rain did most of the work.|Hujan yang mengerjakan sebagian besarnya.
 - She would like to have a garden.
 ! Karena sering hujan, ia jarang perlu menyiram.
 #
-f|So, are you going to accept the offer or not?|Jadi, tawarannya kamu terima atau tidak?
-m|I'd like to sleep on it.|Mau kupikirkan dulu semalam.
+f|So, are you going to accept the offer or not? They want you to start in Chicago on the first of the month.|Jadi, tawarannya kamu terima atau tidak? Mereka mau kamu mulai di Chicago tanggal satu.
+m|I'd like to sleep on it. It's good money, but I'd have to leave everyone I know.|Mau kupikirkan dulu semalam. Gajinya bagus, tapi aku harus meninggalkan semua orang yang kukenal.
 ? What does the man mean?
 = He will decide later.
 - He is too tired to work.
@@ -353,10 +353,10 @@ f|I taught there for a year. I'll write to that one by hand. And Ben, have someb
 `,
 c: `
 # Questions 39 through 42. Listen to a guide at Grand Central Terminal in New York.
-m|Please stay together, folks. Half a million people pass through this hall every day, and I'd like to finish with the same number I started with.|Jangan terpisah ya. Setengah juta orang melewati aula ini setiap hari, dan saya mau selesai dengan jumlah yang sama seperti saat mulai.
+m|Please stay together, folks. Half a million people pass through this hall every day, and I'd like to finish with the same number I started with. If we do get separated, meet me at the clock with four faces over the information desk. New Yorkers have been meeting there for more than a hundred years.|Jangan terpisah ya. Setengah juta orang melewati aula ini setiap hari, dan saya mau selesai dengan jumlah yang sama seperti saat mulai. Kalau sampai terpisah, temui saya di jam bermuka empat di atas meja informasi. Orang New York sudah bertemu di situ lebih dari seratus tahun.
 m|Grand Central was opened in 1913. Look up at the ceiling. You see the stars of the winter sky in gold on green. But a passenger noticed something a few weeks after the opening: almost everything is backward. East is west. The painter may have held the drawing the wrong way. The railroad preferred to say that it shows the sky as God sees it, from the outside.|Grand Central dibuka tahun 1913. Lihat ke langit-langit. Kalian melihat bintang langit musim dingin berwarna emas di atas hijau. Tetapi seorang penumpang menyadari sesuatu beberapa minggu setelah pembukaan: hampir semuanya terbalik. Timur jadi barat. Mungkin pelukisnya memegang gambarnya terbalik. Perusahaan kereta lebih suka mengatakan bahwa itulah langit seperti yang dilihat Tuhan, dari luar.
-m|In that corner there's a small dark patch. When the ceiling was cleaned in the 1990s, they left it to show how dirty it had been. Most of that dirt came from cigarettes.|Di sudut itu ada bercak gelap kecil. Saat langit-langitnya dibersihkan tahun 1990-an, bagian itu dibiarkan untuk menunjukkan betapa kotornya dulu. Sebagian besar kotorannya dari rokok.
-m|And here's a secret. The clocks on the departure boards are one minute fast. If you think you've just missed your train, run anyway. Now let's go down to the whispering gallery.|Dan ini rahasianya. Jam di papan keberangkatan dimajukan satu menit. Kalau kalian merasa baru saja ketinggalan kereta, larilah saja. Sekarang kita turun ke lorong bisik.
+m|In that corner there's a small dark patch. When the ceiling was cleaned in the 1990s, they left it to show how dirty it had been. Most of that dirt came from cigarettes. It's no bigger than a book, and most people never notice it.|Di sudut itu ada bercak gelap kecil. Saat langit-langitnya dibersihkan tahun 1990-an, bagian itu dibiarkan untuk menunjukkan betapa kotornya dulu. Sebagian besar kotorannya dari rokok. Besarnya cuma seukuran buku, dan kebanyakan orang tidak pernah memperhatikannya.
+m|And here's a secret. The clocks on the departure boards are one minute fast. If you think you've just missed your train, run anyway. Now let's go down to the whispering gallery. Stand in one corner, let a friend stand in the opposite one, and you'll hear each other perfectly.|Dan ini rahasianya. Jam di papan keberangkatan dimajukan satu menit. Kalau kalian merasa baru saja ketinggalan kereta, larilah saja. Sekarang kita turun ke lorong bisik. Berdirilah di satu sudut, teman kalian di sudut seberangnya, dan kalian bisa saling mendengar dengan jelas.
 ? What is unusual about the stars on the ceiling?
 = They are in the wrong direction.
 - They change color with the seasons.
@@ -384,7 +384,7 @@ m|And here's a secret. The clocks on the departure boards are one minute fast. I
 # Questions 43 through 46. Listen to a lecture about the arctic fox.
 f|When we talk about animals in the cold, we usually think of the polar bear. But for its size, the champion is much smaller. It's the arctic fox, which weighs about as much as a house cat.|Kalau bicara soal hewan di daerah dingin, kita biasanya memikirkan beruang kutub. Tetapi untuk ukurannya, juaranya jauh lebih kecil. Yaitu rubah arktik, yang beratnya kira-kira seperti kucing rumah.
 f|A human being without clothes begins to shiver at about twenty-five degrees Celsius. This fox doesn't begin to shiver until about minus seventy. How does it do that? First, its winter fur is the warmest of any mammal, and it covers even the bottoms of its feet. Second, look at its shape. Short legs, short nose, small round ears. A round body loses less heat than a long one.|Manusia tanpa baju mulai menggigil pada sekitar dua puluh lima derajat Celsius. Rubah ini baru mulai menggigil pada sekitar minus tujuh puluh. Bagaimana caranya? Pertama, bulu musim dinginnya paling hangat di antara semua mamalia, dan menutupi bahkan telapak kakinya. Kedua, lihat bentuknya. Kaki pendek, hidung pendek, telinga kecil bulat. Tubuh bulat kehilangan panas lebih sedikit daripada tubuh panjang.
-f|Third, it's a wonderful thief. It follows polar bears across the ice and lives on what they leave. It also has hearing so sharp that it can find a mouse under the snow, and then it jumps straight up and dives in, headfirst.|Ketiga, ia pencuri ulung. Ia mengikuti beruang kutub menyeberangi es dan hidup dari sisa makanannya. Pendengarannya juga begitu tajam sehingga bisa menemukan tikus di bawah salju, lalu ia melompat tegak lurus dan menyelam dengan kepala lebih dulu.
+f|Third, it's a wonderful thief. It follows polar bears across the ice and lives on what they leave. It also has hearing so sharp that it can find a mouse under the snow, and then it jumps straight up and dives in, headfirst. And it's a great traveler. One young female walked from Norway's islands to Canada in seventy-six days, about thirty-five hundred kilometers over ice.|Ketiga, ia pencuri ulung. Ia mengikuti beruang kutub menyeberangi es dan hidup dari sisa makanannya. Pendengarannya juga begitu tajam sehingga bisa menemukan tikus di bawah salju, lalu ia melompat tegak lurus dan menyelam dengan kepala lebih dulu. Dan ia penjelajah hebat. Seekor betina muda berjalan dari kepulauan Norwegia ke Kanada dalam tujuh puluh enam hari, sekitar tiga ribu lima ratus kilometer di atas es.
 f|In summer the white fur falls out and brown fur takes its place. So if the snow melts too early, a white fox on brown ground is in trouble. And that's happening more and more often.|Pada musim panas bulu putihnya rontok dan bulu cokelat menggantikannya. Jadi kalau salju mencair terlalu cepat, rubah putih di tanah cokelat berada dalam masalah. Dan itu makin sering terjadi.
 ? What does the speaker compare to show how well the fox stands the cold?
 = The temperature at which it begins to shiver
@@ -411,10 +411,10 @@ f|In summer the white fur falls out and brown fur takes its place. So if the sno
 - The fox's fur may not grow back.
 ! Salju mencair terlalu cepat sehingga rubah putih mudah terlihat.
 # Questions 47 through 50. Listen to a talk about Amelia Earhart.
-m|In 1928 a young social worker in Boston got a telephone call at work. A man asked, "Would you like to fly the Atlantic?" She thought it was a joke.|Pada tahun 1928 seorang pekerja sosial muda di Boston mendapat telepon di tempat kerja. Seorang lelaki bertanya, "Mau terbang menyeberangi Atlantik?" Ia mengira itu lelucon.
+m|In 1928 a young social worker in Boston got a telephone call at work. A man asked, "Would you like to fly the Atlantic?" She thought it was a joke. She was thirty years old, and she'd been flying in her free time, mostly at weekends.|Pada tahun 1928 seorang pekerja sosial muda di Boston mendapat telepon di tempat kerja. Seorang lelaki bertanya, "Mau terbang menyeberangi Atlantik?" Ia mengira itu lelucon. Umurnya tiga puluh tahun, dan ia terbang di waktu luangnya, kebanyakan akhir pekan.
 m|It wasn't. Amelia Earhart became the first woman to cross the ocean by air, and she came home famous. But she wasn't proud. Two men had flown the plane. She said that she'd been just baggage, like a sack of potatoes.|Ternyata bukan. Amelia Earhart menjadi perempuan pertama yang menyeberangi samudra lewat udara, dan pulang sebagai orang terkenal. Tetapi ia tidak bangga. Yang menerbangkan pesawatnya dua lelaki. Katanya ia cuma jadi bagasi, seperti sekarung kentang.
 m|So in May 1932 she did it alone. There was ice on the wings, and flames were coming from the engine. She landed in a field in Northern Ireland, and a farmhand asked her, "Have you come far?" "From America," she said.|Jadi pada Mei 1932 ia melakukannya sendirian. Ada es di sayapnya, dan api keluar dari mesinnya. Ia mendarat di ladang di Irlandia Utara, dan seorang pekerja ladang bertanya, "Datang dari jauh?" "Dari Amerika," jawabnya.
-m|You all know how the story ends. In 1937 she and her navigator disappeared over the Pacific on a flight around the world, and the plane has never been found. But I don't want you to write about the mystery. Every year I get thirty papers about it. Write about what she did for other women who wanted to fly.|Kalian semua tahu akhir ceritanya. Pada tahun 1937 ia dan navigatornya hilang di atas Pasifik dalam penerbangan keliling dunia, dan pesawatnya tidak pernah ditemukan. Tetapi saya tidak mau kalian menulis tentang misterinya. Setiap tahun saya dapat tiga puluh makalah soal itu. Tulislah apa yang ia lakukan untuk perempuan lain yang ingin terbang.
+m|You all know how the story ends. In 1937 she and her navigator disappeared over the Pacific on a flight around the world, and the plane has never been found. But I don't want you to write about the mystery. Every year I get thirty papers about it. Write about what she did for other women who wanted to fly. She helped to start a club for women pilots, and she never stopped telling girls to learn a trade. In every town where she spoke, there were a few more of them at the airfield the next morning.|Kalian semua tahu akhir ceritanya. Pada tahun 1937 ia dan navigatornya hilang di atas Pasifik dalam penerbangan keliling dunia, dan pesawatnya tidak pernah ditemukan. Tetapi saya tidak mau kalian menulis tentang misterinya. Setiap tahun saya dapat tiga puluh makalah soal itu. Tulislah apa yang ia lakukan untuk perempuan lain yang ingin terbang. Ia ikut mendirikan perkumpulan pilot perempuan, dan terus menyuruh anak perempuan belajar keahlian. Di tiap kota tempat ia berpidato, besok paginya ada beberapa lagi yang datang ke lapangan terbang.
 ? How did Earhart feel about her flight in 1928?
 = She had not done enough herself.
 - She had been treated badly by the pilots.

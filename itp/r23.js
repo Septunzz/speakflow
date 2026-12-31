@@ -35,13 +35,13 @@ r: `
 - How the king of England was cured
 - How food is changed inside the liver
 ! Bacaan membahas penemuan peredaran darah oleh Harvey.
-? simpul | How did Harvey differ from earlier doctors?
-@ 1, 2
-= He used numbers instead of old books.
-- He refused to treat members of the court.
-- He believed that the liver was not needed.
-- He was able to see the finest vessels.
-! Yang lain belajar dari buku Galen, Harvey menghitung.
+? kata | The word "estimated" in the passage is closest in meaning to
+@ 3
+= roughly calculated
+- carefully measured
+- publicly announced
+- secretly recorded
+! "Estimated" berarti menaksir.
 ? rinci | What did Harvey's calculation show?
 @ 4
 = The body could not make so much new blood.
@@ -230,13 +230,6 @@ r: `
 - The use of satellites to watch the weather
 - The daily life of scientists in Antarctica
 ! Bacaan membahas lapisan ozon: rusak lalu dipulihkan.
-? hubung | Why is ozone important to life on the Earth?
-@ 3
-= It keeps out harmful light.
-- It provides oxygen for plants.
-- It makes the clouds heavier.
-- It holds the heat near the ground.
-! Ozon menahan sinar ultraungu.
 ? kecuali | All of the following are mentioned as qualities of the new gases EXCEPT
 @ 4
 = They were heavy.
@@ -286,6 +279,13 @@ r: `
 - sell
 - hide
 ! "Give up the gases" berarti berhenti memakai.
+? kata | The word "persistent" in the passage is closest in meaning to
+@ 11
+= long-lasting
+- highly poisonous
+- fast-moving
+- slow-burning
+! "Persistent" berarti bertahan lama.
 ? kecuali | All of the following are given as reasons for the success of the agreement EXCEPT
 @ 13
 = The gases were used only in rich countries.
@@ -321,13 +321,6 @@ r: `
 ~ confined = dikurung
 ~ accompanying = mengiringi
 ~ subsequently = kemudian
-? ide | What is the main topic of the passage?
-@ 1, 2, 11
-= The effort to save traditional songs
-- The invention of the recording machine
-- The conditions in Southern prisons
-- The rise of radio in the United States
-! Bacaan membahas pengumpulan lagu rakyat oleh keluarga Lomax.
 ? hubung | According to the passage, why were old songs disappearing?
 @ 3
 = People were learning new ones from the radio.
@@ -377,6 +370,13 @@ r: `
 - languages
 - stories
 ! "Tunes" berarti lagu, melodi.
+? kata | The word "perishing" in the passage is closest in meaning to
+@ 3
+= dying out
+- catching on
+- moving away
+- starting over
+! "Perishing" berarti mati, musnah.
 ? kata | The word "confined" in the passage is closest in meaning to
 @ 4
 = shut in
@@ -440,13 +440,6 @@ r: `
 - The speed of the cars
 - The place where they sat
 ! "Hit" dan "smashed into".
-? simpul | What was the correct answer to the question about glass?
-@ 5
-= There was no broken glass in the film.
-- The glass was broken before the accident.
-- Only one of the cars had broken glass.
-- The film did not show the cars clearly.
-! "There had been none."
 ? rujuk | The word "it" in the phrase "remembered it" in the passage refers to
 @ 5, 6
 = broken glass
@@ -482,6 +475,13 @@ r: `
 - politely
 - quickly
 ! "Explicitly" berarti terang-terangan, dengan jelas.
+? kata | The word "controversial" in the passage is closest in meaning to
+@ 14
+= disputed
+- respected
+- mysterious
+- wealthy
+! "Controversial" berarti diperdebatkan.
 ? letak | Where in the passage does the author mention an objection to Loftus's research?
 @ 14
 = 14

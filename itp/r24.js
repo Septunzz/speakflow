@@ -35,13 +35,6 @@ r: `
 - The travels of Henry Bates
 - The colors of tropical butterflies
 ! Bacaan membahas hewan yang meniru hewan lain.
-? hubung | How does a wasp benefit from its colors?
-@ 2
-= Birds learn to avoid it.
-- Birds cannot see it easily.
-- It can find other wasps.
-- It is able to fly faster.
-! Burung yang pernah disengat mengingat polanya.
 ? rinci | What surprised Bates about some of the butterflies?
 @ 5
 = They were not related to those they looked like.
@@ -91,6 +84,13 @@ r: `
 - used to
 - filled with
 ! "Spared pain" berarti terhindar dari rasa sakit.
+? kata | The word "conceals" in the passage is closest in meaning to
+@ 10
+= hides
+- folds
+- twists
+- rests
+! "Conceals" berarti menyembunyikan.
 ? hubung | How do two poisonous species benefit from looking alike?
 @ 14
 = Each loses fewer members to young birds.
@@ -126,13 +126,6 @@ r: `
 ~ confident = yakin
 ~ uniform = seragam
 ~ persisted = bertahan
-? ide | What does the passage mainly describe?
-@ 1, 5, 10
-= How ice became an article of trade
-- How ice is made by a machine
-- How ships were built in Boston
-- How ponds were used by farmers
-! Bacaan membahas perdagangan es Frederic Tudor.
 ? simpul | What did the newspaper suggest about Tudor's plan?
 @ 2
 = It would probably fail.
@@ -189,6 +182,13 @@ r: `
 - spread
 - changed
 ! "Has persisted" berarti tetap bertahan.
+? kata | The word "outbreaks" in the passage is closest in meaning to
+@ 15
+= sudden appearances
+- effective cures
+- frequent victims
+- reliable reports
+! "Outbreaks" berarti wabah.
 ? letak | Where in the passage does the author mention a health problem connected with natural ice?
 @ 15
 = 15
@@ -230,13 +230,6 @@ r: `
 - The movement of birds over the ocean
 - The use of airplanes in bad weather
 ! Bacaan membahas cara kerja badai topan.
-? hubung | Why does the hurricane season in the Atlantic begin in June?
-@ 2
-= The water is then warm enough.
-- The winds change their direction.
-- The days begin to grow shorter.
-- The rain stops in the tropics.
-! Permukaan laut harus sedikitnya 26,5 derajat.
 ? rinci | What makes the air in a storm rise higher and higher?
 @ 4
 = The heat released when rain forms
@@ -293,6 +286,13 @@ r: `
 - heavier rain from each storm
 - floods that reach farther inland
 ! Jumlah badainya diperkirakan "remain about the same or even decline", jadi tidak bertambah banyak.
+? kata | The word "proportion" in the passage is closest in meaning to
+@ 13
+= share
+- series
+- variety
+- succession
+! "Proportion" berarti bagian, perbandingan.
 # Seni | Sculpture That Moves
 > For thousands of years a statue remained stationary and people walked around it; Alexander Calder made statues that walk around by themselves.|Selama ribuan tahun patung berdiri diam dan orang berjalan mengelilinginya; Alexander Calder membuat patung yang bergerak berkeliling sendiri.
 > Although his father and his grandfather had been sculptors in stone and bronze, he was trained as an engineer, and in Paris in the 1920s he amused his friends with a miniature circus of wire, cork, and cloth, in which acrobats really flew from one swing to another.|Walaupun ayah dan kakeknya pematung batu dan perunggu, ia dididik sebagai insinyur, dan di Paris pada 1920-an ia menghibur teman-temannya dengan sirkus mini dari kawat, gabus, dan kain, yang pemain akrobatnya sungguh terbang dari satu ayunan ke ayunan lain.
@@ -327,13 +327,6 @@ r: `
 - The history of the circus in Paris
 - The training of engineers in the 1920s
 ! Bacaan membahas Calder dan mobile.
-? simpul | How were Calder's statues different from earlier ones?
-@ 1
-= They were in motion.
-- They were made of stone.
-- They were larger.
-- They were in color.
-! Patung Calder bergerak sendiri.
 ? kecuali | All of the following were used in Calder's circus EXCEPT
 @ 2
 = stone
@@ -383,6 +376,13 @@ r: `
 - prevented
 - delayed
 ! "Initiated" berarti memulai.
+? kata | The word "precisely" in the passage is closest in meaning to
+@ 6
+= exactly
+- loosely
+- lightly
+- slowly
+! "Precisely" berarti dengan tepat.
 ? simpul | What does the passage suggest about the citizens of Grand Rapids?
 @ 14
 = They came to be proud of Calder's work.
@@ -417,13 +417,6 @@ r: `
 ~ demanded = menuntut
 ~ witness = menyaksikan
 ~ gradually = sedikit demi sedikit
-? ide | What is the main topic of the passage?
-@ 3, 6, 10
-= A writer who warned about dangerous chemicals
-- A method of protecting houses from mosquitoes
-- A disease that spread among birds in one town
-- A government agency that studied the ocean
-! Bacaan membahas Rachel Carson dan Silent Spring.
 ? hubung | What made Carson begin her work on poisons?
 @ 1
 = News from a friend
@@ -487,5 +480,12 @@ r: `
 - Carson had never written about DDT.
 - DDT had never killed any mosquitoes.
 ! Larangannya "applied only to the United States", dan semprotan tetap dipakai di tempat lain.
+? kata | The word "resistant" in the passage is closest in meaning to
+@ 12
+= immune
+- dangerous
+- numerous
+- attracted
+! "Resistant" berarti kebal.
 `
 });

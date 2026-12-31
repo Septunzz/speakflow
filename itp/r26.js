@@ -133,13 +133,13 @@ r: `
 - The friendship between a queen and a president
 - The growth of the paper business in New York
 ! Bacaan membahas kabel telegraf Atlantik.
-? hubung | Why were two ships used in the first attempts?
-@ 4
-= One ship could not hold the whole cable.
-- One of the ships had to carry the money.
-- The ships were racing against each other.
-- The weather was too dangerous for one ship.
-! Tidak ada kapal yang sanggup membawa semuanya.
+? kata | The word "favorable" in the passage is closest in meaning to
+@ 1
+= good
+- cool
+- stormy
+- changeable
+! "Favorable" berarti mendukung, baik.
 ? rujuk | The word "They" in the phrase "They took sixteen hours" in the passage refers to
 @ 5, 6
 = the words
@@ -224,13 +224,6 @@ r: `
 ~ toxic = beracun
 ~ endure = bertahan
 ~ encounter = menemui
-? ide | What is the main topic of the passage?
-@ 5, 7, 10
-= Living things that do not need sunlight
-- The dangers of working in a submarine
-- The islands that were formed by hot springs
-- The gases that are used to make food
-! Bacaan membahas kehidupan di mata air panas dasar laut.
 ? hubung | Why was no biologist in the submarine?
 @ 2
 = The scientists thought that they would see few living things.
@@ -294,6 +287,13 @@ r: `
 - Mining might make the water colder.
 - The licenses are too expensive.
 ! Banyak penghuninya "exist nowhere else" dan bahkan belum diberi nama.
+? kata | The word "thoroughly" in the passage is closest in meaning to
+@ 15
+= completely
+- recently
+- secretly
+- officially
+! "Thoroughly" berarti secara menyeluruh.
 # Seni | Houses of Earth
 > The least expensive building material in the world lies under our feet.|Bahan bangunan termurah di dunia ada di bawah kaki kita.
 + Mix clay and sand with water and a little straw, press it into a wooden frame, and expose the brick to the sun for a few weeks.|Campurkan tanah liat dan pasir dengan air dan sedikit jerami, tekan ke dalam cetakan kayu, dan jemur batanya beberapa minggu.
@@ -342,13 +342,6 @@ r: `
 - colored
 - prevented
 ! "Retained the damp" berarti menahan lembap di dalam.
-? hubung | Why were there no doors on the ground floor in Taos?
-@ 5
-= To make the houses easier to defend
-- To keep the rooms cool in the summer
-- To save the wood that doors require
-- To leave more room for the animals
-! Saat bahaya tangganya ditarik ke atas.
 ? tujuan | Why does the author compare the walls to a clock?
 @ 6, 7
 = They let the heat through after a certain time.
@@ -384,6 +377,13 @@ r: `
 - clean
 - sweet
 ! "Fresh mud" berarti lumpur baru.
+? kata | The word "drawbacks" in the passage is closest in meaning to
+@ 13
+= weaknesses
+- expenses
+- origins
+- advantages
+! "Drawbacks" berarti kekurangan.
 ? letak | Where in the passage does the author compare the environmental effects of two building materials?
 @ 12
 = 12
@@ -425,13 +425,6 @@ r: `
 - The prices of grain before the Revolution
 - The road signs that are used in America
 ! Bacaan membahas lahirnya sistem metrik.
-? simpul | What problem did the old measures cause for farmers?
-@ 1, 2
-= They could easily be cheated.
-- They had to learn many languages.
-- They could not sell their baskets.
-- They had to travel to Paris to weigh grain.
-! Tuan tanah bisa membesarkan keranjangnya.
 ? rujuk | The word "them" in the phrase "a quarter of a million of them" in the passage refers to
 @ 1
 = measures
@@ -439,6 +432,13 @@ r: `
 - names
 - pounds
 ! Ada seperempat juta ukuran yang dipakai.
+? kata | The word "equivalent" in the passage is closest in meaning to
+@ 1
+= equal
+- linked
+- superior
+- familiar
+! "Equivalent" berarti sama nilainya.
 ? rinci | On what was the meter based?
 @ 3
 = The size of the Earth

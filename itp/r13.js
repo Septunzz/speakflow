@@ -35,13 +35,6 @@ r: `
 - The kinds of fruit that birds prefer
 - The care of young trees in a forest
 ! Bacaan membahas berbagai cara biji berpindah tempat.
-? hubung | Why is it an advantage for a seed to leave its parent plant?
-@ 1
-= It will receive more light.
-- It will be hidden from birds.
-- It will find richer soil.
-- It will be protected from wind.
-! Di bawah pohon tua, tunas sulit mencapai cahaya.
 ? rinci | What makes the coconut suited to a long trip?
 @ 5
 = It carries its own food and water.
@@ -91,6 +84,13 @@ r: `
 - regular
 - useless
 ! "Extraordinary" berarti luar biasa.
+? kata | The word "propelling" in the passage is closest in meaning to
+@ 11
+= throwing
+- hiding
+- drying
+- planting
+! "Propelling" berarti melontarkan.
 ? rinci | According to the passage, why do some fruits in Central America rot on the ground?
 @ 13
 = The animals that ate them no longer exist.
@@ -127,13 +127,6 @@ r: `
 ~ fragments = pecahan
 ~ contradiction = pertentangan
 ~ confront = menghadapi
-? ide | What does the passage mainly discuss?
-@ 2, 11
-= How a new kind of public place began
-- How the army trained soldiers in the West
-- How Congress voted on scientific reports
-- How native peoples hunted at Yellowstone
-! Bacaan membahas lahirnya taman nasional pertama.
 ? kata | The phrase "set aside" in the passage is closest in meaning to
 @ 2
 = reserved
@@ -190,6 +183,13 @@ r: `
 - Five hundred
 - Several thousand
 ! "In about a hundred countries."
+? kata | The word "confront" in the passage is closest in meaning to
+@ 12
+= face
+- ignore
+- settle
+- avoid
+! "Confront" berarti menghadapi.
 ? rinci | What do critics dislike about the new rules?
 @ 16
 = They are unfair to some visitors.
@@ -260,13 +260,6 @@ r: `
 - follows
 - creates
 ! "Absorbs" berarti menyerap ke dalam dirinya.
-? rinci | What may cause the color of the Spot?
-@ 7
-= Sunlight acting on gases
-- Heat from the planet's center
-- Dust carried by strong winds
-- Fire inside the clouds
-! Sinar matahari memecah gas menjadi zat berwarna.
 ? rinci | How has the Spot changed since the 1880s?
 @ 8, 9
 = It has become smaller in width.
@@ -288,6 +281,13 @@ r: `
 - hardly
 - originally
 ! "Predominantly hydrogen" berarti sebagian besar hidrogen.
+? kata | The word "diminishing" in the passage is closest in meaning to
+@ 8
+= decreasing
+- changing
+- varying
+- expanding
+! "Diminishing" berarti mengecil.
 ? letak | Where in the passage does the author mention the conclusion that an early astronomer had seen a different storm?
 @ 14
 = 14
@@ -330,13 +330,6 @@ r: `
 - The cleaning of floors in Roman homes
 - The repair of old church paintings
 ! Bacaan membahas mosaik dari lantai Romawi sampai dinding gereja.
-? rinci | According to the passage, what happens when one looks at a mosaic from far away?
-@ 2
-= A picture can be recognized.
-- The colors seem to disappear.
-- The separate stones become clearer.
-- The picture appears to be a painting.
-! Titik-titiknya menyatu menjadi wajah.
 ? kecuali | All of the following are mentioned as advantages of a stone floor EXCEPT
 @ 3
 = It was cheap.
@@ -393,6 +386,13 @@ r: `
 - By measuring the size of the stone cubes
 - By comparing the red paint with the glass
 ! Batas antar bagian plester "allow experts to count the days", karena tiap bagian dikerjakan dalam sehari.
+? kata | The word "evidently" in the passage is closest in meaning to
+@ 15
+= clearly
+- rarely
+- secretly
+- formerly
+! "Evidently" berarti rupanya, terlihat jelas.
 # Sejarah | The Ten Days That Never Were
 > On the evening of Thursday, October 4, 1582, the inhabitants of Rome went to bed; when they awoke, it was Friday, October 15.|Pada malam Kamis, 4 Oktober 1582, penduduk Roma pergi tidur; saat bangun, hari sudah Jumat, 15 Oktober.
 + They had not slept for ten days; the calendar had been corrected.|Mereka tidak tidur sepuluh hari; kalendernya yang dibetulkan.
@@ -425,13 +425,6 @@ r: `
 ~ modifications = perubahan
 ~ eliminated = dihapus
 ~ remainder = sisa
-? ide | What is the main topic of the passage?
-@ 2, 8, 15
-= The correction of an old calendar
-- The life of Julius Caesar in Rome
-- The movement of the Earth around the Sun
-- The birthdays of famous Americans
-! Bacaan membahas pembetulan kalender pada tahun 1582.
 ? tujuan | Why does the author begin with the people of Rome?
 @ 1, 2
 = To show a surprising effect of the change
@@ -453,6 +446,13 @@ r: `
 - growing warmer
 - returning quickly
 ! "Drifting" berarti bergeser perlahan.
+? kata | The word "insignificant" in the passage is closest in meaning to
+@ 7
+= unimportant
+- unexpected
+- unavoidable
+- unexplained
+! "Insignificant" berarti tidak berarti.
 ? simpul | According to the rule of Pope Gregory, which of these years has an extra day?
 @ 9, 10
 = 2400

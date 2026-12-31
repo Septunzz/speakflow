@@ -27,13 +27,6 @@ r: `
 ~ excessive = berlebihan
 ~ contamination = pencemaran
 ~ deprived of = diambil (darahnya)
-? ide | What is the main topic of the passage?
-@ 2, 5, 7
-= An ancient animal and its importance
-- The migration of a small seabird
-- The dangers of swimming in Delaware Bay
-- The invention of modern vaccines
-! Bacaan membahas belangkas: hidupnya, telurnya, dan darahnya.
 ? tujuan | Why does the author mention army helmets?
 @ 1
 = To describe the shape of the animals
@@ -97,6 +90,13 @@ r: `
 - The animals can be caught without any limits.
 - The substitute requires even more blood.
 ! Mereka enggan mengganti "a test that has protected patients for decades".
+? kata | The word "stranded" in the passage is closest in meaning to
+@ 13
+= left helpless
+- washed clean
+- badly injured
+- recently born
+! "Stranded" berarti terdampar.
 # Sejarah Amerika | The Farmer's Bible
 > In 1890 a farm family in Nebraska could purchase only what the local storekeeper had on his shelves, at whatever price he chose to demand.|Pada tahun 1890 keluarga petani di Nebraska hanya bisa membeli apa yang ada di rak penjaga toko setempat, dengan harga berapa pun yang ia minta.
 + Then the mailman began to bring them a store of their own.|Lalu tukang pos mulai membawakan mereka toko sendiri.
@@ -139,13 +139,6 @@ r: `
 - A room for keeping food
 - A wagon full of goods
 ! Tukang pos membawa katalog.
-? hubung | How could Ward sell his goods at low prices?
-@ 4
-= He bought large amounts from the makers.
-- He made most of the goods himself.
-- He sold only things that had been used.
-- He paid nothing for the delivery.
-! Ia membeli banyak langsung dari pabrik.
 ? rinci | What did Ward promise his customers?
 @ 4
 = They could have their money returned.
@@ -188,6 +181,13 @@ r: `
 - modern
 - wealthy
 ! "Isolated families" adalah keluarga yang tinggal terpencil, jauh dari kota.
+? kata | The word "necessity" in the passage is closest in meaning to
+@ 14
+= need
+- luxury
+- duty
+- privilege
+! "Necessity" berarti kebutuhan.
 ? tujuan | Why does the author mention shops on the Internet?
 @ 15
 = To show that an old idea became successful again
@@ -250,13 +250,6 @@ r: `
 - the clouds
 - the winds
 ! Tetes air melapisi butir es.
-? hubung | What determines how large a hailstone can become?
-@ 5, 6
-= The strength of the wind
-- The color of the cloud
-- The temperature of the soil
-- The hour of the day
-! Batu es membesar selama angin masih kuat menahannya.
 ? tujuan | Why does the author mention an onion?
 @ 7
 = To describe the layers in a hailstone
@@ -285,6 +278,13 @@ r: `
 - enrich
 - surround
 ! "Devastate" berarti menghancurkan.
+? kata | The word "shatter" in the passage is closest in meaning to
+@ 10
+= break up
+- melt away
+- slow down
+- drive off
+! "Shatter" berarti memecahkan.
 ? hubung | Why is it difficult to judge whether silver iodide prevents hail?
 @ 13
 = No one knows what an untreated cloud would have done.
@@ -318,13 +318,6 @@ r: `
 ~ pigment = zat warna
 ~ integral = tak terpisahkan
 ~ dismantled = membongkar
-? ide | What is the main topic of the passage?
-@ 2, 4, 5
-= The colored windows of a cathedral
-- The history of the Middle Ages in Paris
-- The way in which bread was once made
-- The dangers of building with glass
-! Bacaan membahas kaca patri katedral Chartres.
 ? simpul | Why does the visitor see almost nothing at first?
 @ 1
 = It is dark inside the building.
@@ -332,6 +325,13 @@ r: `
 - The windows have been removed.
 - The walls are painted black.
 ! Mata perlu terbiasa dengan gelapnya ruangan.
+? kata | The word "ornament" in the passage is closest in meaning to
+@ 2
+= decoration
+- entrance
+- improvement
+- protection
+! "Ornament" berarti hiasan.
 ? hubung | What made large windows possible in the twelfth century?
 @ 3
 = New ways of supporting the roof

@@ -158,13 +158,6 @@ r: `
 - owned
 - decorated
 ! "Supervised by an older woman" berarti dikelola dan diawasi perempuan yang lebih tua.
-? rinci | What was the Lowell Offering?
-@ 8
-= A publication written by the workers
-- A school for the daughters of farmers
-- A novel about factories by Charles Dickens
-- A gift of money given to the best workers
-! Itu majalah buatan para pekerja, berisi puisi dan cerita.
 ? kata | The word "astonished" in the passage is closest in meaning to
 @ 9
 = amazed
@@ -186,6 +179,13 @@ r: `
 - They moved the mills to another river.
 - They asked the workers to stay longer in the evening.
 ! Upah dipotong dan mesin dipercepat.
+? kata | The word "endure" in the passage is closest in meaning to
+@ 10
+= last
+- grow
+- improve
+- matter
+! "Endure" berarti bertahan lama.
 ? tujuan | Why does the author describe the strikes of 1834 and 1836 as important even though they failed?
 @ 12
 = They were early examples of protest by American women.
@@ -259,13 +259,6 @@ r: `
 - a tree or a building
 - the difference in charge
 ! Saluran dari tanah naik menyambut saluran yang turun dari awan.
-? rinci | When do we see the flash?
-@ 8
-= When the two channels of charge touch
-- When the ice in the cloud begins to melt
-- When the cloud first becomes electrically charged
-- When the sound of thunder reaches the ground
-! Kilatan muncul begitu kedua saluran bersambung.
 ? tujuan | Why does the author mention the surface of the Sun?
 @ 9
 = To show how hot lightning makes the air
@@ -294,6 +287,13 @@ r: `
 - It gives warning that rain is on the way.
 - It supplies electricity to nearby buildings.
 ! Panasnya membentuk senyawa nitrogen yang menyuburkan tumbuhan.
+? kata | The word "decisive" in the passage is closest in meaning to
+@ 17
+= crucial
+- minor
+- unusual
+- temporary
+! "Decisive" berarti menentukan.
 ? letak | Where in the passage does the author offer two possible explanations for the start of a lightning flash?
 @ 17
 = 17

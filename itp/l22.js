@@ -1,8 +1,8 @@
 ITP.add(22, "listen", {
 a: `
 #
-f|My sister's wedding is in Paris!|Pernikahan kakakku di Paris!
-m|Lucky you! When do you leave?|Beruntungnya! Kapan berangkat?
+f|My sister's wedding is in Paris! She met him there last year, and they've invited almost a hundred people.|Pernikahan kakakku di Paris! Tahun lalu mereka bertemu di sana, dan tamunya hampir seratus orang.
+m|Lucky you! When do you leave? And don't forget to pack a pair of comfortable shoes.|Beruntungnya! Kapan berangkat? Dan jangan lupa bawa sepatu yang nyaman.
 ? What does the man assume?
 = The woman is going to Paris.
 - The woman is getting married.
@@ -10,8 +10,8 @@ m|Lucky you! When do you leave?|Beruntungnya! Kapan berangkat?
 - The woman does not like to travel.
 ! Ia langsung bertanya kapan berangkat.
 #
-m|Can you believe it? I've been called for jury duty again.|Bayangkan? Aku dipanggil jadi juri lagi.
-f|I've been waiting twenty years for my first time.|Aku menunggu dua puluh tahun dan belum sekali pun.
+m|Can you believe it? I've been called for jury duty again. It's the second time in three years, and I've got so much work to do.|Bayangkan? Aku dipanggil jadi juri lagi. Ini kedua kalinya dalam tiga tahun, dan pekerjaanku banyak sekali.
+f|I've been waiting twenty years for my first time. I'd be happy to sit there and listen.|Aku menunggu dua puluh tahun dan belum sekali pun. Aku malah senang duduk di sana mendengarkan.
 ? What does the woman mean?
 = She has never been called.
 - She served on a jury before.
@@ -19,8 +19,8 @@ f|I've been waiting twenty years for my first time.|Aku menunggu dua puluh tahun
 - She does not want to be on a jury.
 ! Ia belum pernah dipanggil sama sekali.
 #
-f|These boots are killing my feet.|Sepatu bot ini menyiksa kakiku.
-m|You've got sandals in the car, don't you?|Di mobil ada sandalmu, kan?
+f|These boots are killing my feet. I only bought them on Saturday, and we haven't even reached the bridge.|Sepatu bot ini menyiksa kakiku. Baru kubeli hari Sabtu, dan kita belum sampai jembatan.
+m|You've got sandals in the car, don't you? I'll sit here and enjoy the view until you get back.|Di mobil ada sandalmu, kan? Aku duduk di sini menikmati pemandangan sampai kamu kembali.
 ? What does the man suggest?
 = Changing her shoes
 - Walking more slowly
@@ -28,8 +28,8 @@ m|You've got sandals in the car, don't you?|Di mobil ada sandalmu, kan?
 - Buying larger boots
 ! Ia mengingatkan ada sandal di mobil.
 #
-m|I still don't understand why we have to fill in this form.|Aku masih tidak paham kenapa kita harus mengisi formulir ini.
-f|Join the club.|Sama, bukan kamu saja.
+m|I still don't understand why we have to fill in this form. They've already got my name, my address, and my picture.|Aku masih tidak paham kenapa kita harus mengisi formulir ini. Nama, alamat, dan fotoku sudah ada pada mereka.
+f|Join the club. I asked the woman at the desk, and she just pointed to the sign.|Sama, bukan kamu saja. Kutanya petugasnya, dia cuma menunjuk papan.
 ? What does the woman mean?
 = She does not understand it either.
 - She will fill in the form for him.
@@ -37,8 +37,8 @@ f|Join the club.|Sama, bukan kamu saja.
 - She has already explained it.
 ! "Join the club" berarti aku juga begitu.
 #
-f|Would you like to hear my speech one more time?|Mau dengar pidatoku sekali lagi?
-m|I could give it myself by now.|Aku sendiri sudah bisa membawakannya sekarang.
+f|Would you like to hear my speech one more time? I've changed two words in the middle and one near the end.|Mau dengar pidatoku sekali lagi? Dua kata di tengah kuubah, dan satu di dekat akhir.
+m|I could give it myself by now. I was saying the part about the bridges in the shower this morning.|Aku sendiri sudah bisa membawakannya sekarang. Tadi pagi di kamar mandi aku mengucapkan bagian tentang jembatan.
 ? What does the man imply?
 = He has heard it many times.
 - He would like to give a speech.
@@ -46,8 +46,8 @@ m|I could give it myself by now.|Aku sendiri sudah bisa membawakannya sekarang.
 - He did not hear it the first time.
 ! Saking seringnya mendengar, ia sudah hafal.
 #
-m|Shouldn't we call before we visit your aunt?|Bukankah kita harus menelepon dulu sebelum mengunjungi bibimu?
-f|She'd be hurt if we did.|Dia malah tersinggung kalau kita begitu.
+m|Shouldn't we call before we visit your aunt? It's Sunday morning, and she may still be in her bathrobe.|Bukankah kita harus menelepon dulu sebelum mengunjungi bibimu? Ini Minggu pagi, mungkin beliau masih pakai jubah mandi.
+f|She'd be hurt if we did. Her door is always open, and there's always a cake on the table.|Dia malah tersinggung kalau kita begitu. Pintunya selalu terbuka, dan selalu ada kue di meja.
 ? What does the woman imply about her aunt?
 = She likes people to come without calling.
 - She does not have a telephone.
@@ -55,8 +55,8 @@ f|She'd be hurt if we did.|Dia malah tersinggung kalau kita begitu.
 - She was hurt in an accident.
 ! Bibinya lebih suka didatangi langsung.
 #
-f|I can't believe that you ate the whole pizza.|Aku tidak percaya kamu menghabiskan satu piza utuh.
-m|You said that you weren't hungry.|Katamu kamu tidak lapar.
+f|I can't believe that you ate the whole pizza. I only went upstairs for ten minutes to take a shower.|Aku tidak percaya kamu menghabiskan satu piza utuh. Aku cuma ke atas sepuluh menit untuk mandi.
+m|You said that you weren't hungry. I asked you twice, and the second time you just laughed at me.|Katamu kamu tidak lapar. Kutanya dua kali, dan yang kedua kamu cuma tertawa.
 ? What can be inferred from the conversation?
 = There is no pizza left for the woman.
 - The woman ate before the man came.
@@ -64,8 +64,8 @@ m|You said that you weren't hungry.|Katamu kamu tidak lapar.
 - The woman made the pizza herself.
 ! Pizanya sudah habis semua.
 #
-m|Why do you always take the seat by the aisle?|Kenapa kamu selalu ambil kursi dekat lorong?
-f|I've got long legs.|Kakiku panjang.
+m|Why do you always take the seat by the aisle? You can't see the mountains from there, and people keep bumping into you.|Kenapa kamu selalu ambil kursi dekat lorong? Dari situ gunungnya tidak kelihatan, dan orang lewat menyenggolmu terus.
+f|I've got long legs. After an hour by the window, I can hardly stand up.|Kakiku panjang. Sejam di dekat jendela, berdiri saja aku susah.
 ? What does the woman mean?
 = She needs more space.
 - She likes to look out.
@@ -73,8 +73,8 @@ f|I've got long legs.|Kakiku panjang.
 - She wants to leave first.
 ! Di dekat lorong ada tempat untuk kaki.
 #
-f|I've finally learned how to use chopsticks.|Akhirnya aku bisa pakai sumpit.
-m|I noticed. Your shirt's still clean.|Kelihatan. Bajumu masih bersih.
+f|I've finally learned how to use chopsticks. Tom showed me how to do it with a bowl of peanuts.|Akhirnya aku bisa pakai sumpit. Tom mengajariku dengan semangkuk kacang.
+m|I noticed. Your shirt's still clean. I had a box of paper napkins ready for you, just in case.|Kelihatan. Bajumu masih bersih. Aku sudah siapkan sekotak tisu untukmu, jaga-jaga.
 ? What does the man imply?
 = The woman used to spill her food.
 - The woman should wash her shirt.
@@ -82,8 +82,8 @@ m|I noticed. Your shirt's still clean.|Kelihatan. Bajumu masih bersih.
 - The woman bought a new shirt.
 ! Dulu bajunya kotor setiap makan dengan sumpit.
 #
-m|There's no answer at the travel agency.|Agen perjalanannya tidak menjawab.
-f|It's Sunday, Jeff.|Ini hari Minggu, Jeff.
+m|There's no answer at the travel agency. I've let it ring twenty times, and I need those tickets this week.|Agen perjalanannya tidak menjawab. Sudah dua puluh kali berdering, dan tiketnya kubutuhkan minggu ini.
+f|It's Sunday, Jeff. Why don't you put down the phone and come have some breakfast?|Ini hari Minggu, Jeff. Taruh teleponnya, ayo sarapan.
 ? What does the woman imply?
 = The agency is closed.
 - The agency has moved.
@@ -91,8 +91,8 @@ f|It's Sunday, Jeff.|Ini hari Minggu, Jeff.
 - Jeff should go there himself.
 ! Hari Minggu kantornya tutup.
 #
-f|Our team needs a new goalkeeper.|Tim kita butuh penjaga gawang baru.
-m|My cousin's six foot five and never blinks.|Sepupuku tingginya hampir dua meter dan tidak pernah berkedip.
+f|Our team needs a new goalkeeper. We've lost four games in a row, and poor Eddie is afraid of the ball.|Tim kita butuh penjaga gawang baru. Sudah empat kali kalah berturut-turut, dan Eddie takut bola.
+m|My cousin's six foot five and never blinks. I'll bring him along to practice on Thursday.|Sepupuku tingginya hampir dua meter dan tidak pernah berkedip. Kamis kuajak dia ke latihan.
 ? What does the man imply?
 = His cousin would be a good choice.
 - His cousin does not like sports.
@@ -100,8 +100,8 @@ m|My cousin's six foot five and never blinks.|Sepupuku tingginya hampir dua mete
 - His cousin has trouble with his eyes.
 ! Tinggi dan tidak gentar cocok jadi penjaga gawang.
 #
-m|I'd like this in a larger size, but in green.|Saya mau yang ukurannya lebih besar, tetapi hijau.
-f|I'll have to order it for you.|Harus saya pesankan dulu.
+m|I'd like this in a larger size, but in green. It's just the right weight for the fall, but the sleeves are short.|Saya mau yang ukurannya lebih besar, tetapi hijau. Tebalnya pas untuk musim gugur, tapi lengannya kependekan.
+f|I'll have to order it for you. It usually takes about ten days, and there's no extra charge.|Harus saya pesankan dulu. Biasanya sekitar sepuluh hari, tanpa biaya tambahan.
 ? What does the woman mean?
 = She does not have it at the moment.
 - The man must buy two of them.
@@ -109,8 +109,8 @@ f|I'll have to order it for you.|Harus saya pesankan dulu.
 - The man should try another store.
 ! Barangnya tidak ada stok, harus dipesan.
 #
-f|What a day! I locked myself out twice.|Hari yang berat! Dua kali aku terkunci di luar.
-m|Twice? Give me a spare key.|Dua kali? Beri aku kunci cadangan.
+f|What a day! I locked myself out twice. The second time I was in my slippers, and it had started to snow.|Hari yang berat! Dua kali aku terkunci di luar. Yang kedua aku cuma pakai sandal rumah, dan salju mulai turun.
+m|Twice? Give me a spare key. I'm just across the street, and I'm home most evenings.|Dua kali? Beri aku kunci cadangan. Rumahku di seberang jalan, dan malam biasanya aku di rumah.
 ? Why does the man want a key?
 = To be able to help the woman next time
 - To visit the woman while she is away
@@ -118,8 +118,8 @@ m|Twice? Give me a spare key.|Dua kali? Beri aku kunci cadangan.
 - To open his own front door
 ! Kalau ia pegang cadangan, nanti bisa menolong.
 #
-m|Is this milk for the cat?|Susu ini untuk kucing?
-f|It was going to be for my cereal.|Tadinya untuk serealku.
+m|Is this milk for the cat? I found it on the counter, and she finished it in half a minute.|Susu ini untuk kucing? Kutemukan di meja dapur, dan setengah menit saja sudah dia habiskan.
+f|It was going to be for my cereal. I only went to the door to get the newspaper.|Tadinya untuk serealku. Aku cuma ke pintu mengambil koran.
 ? What probably happened?
 = The man gave the milk to the cat.
 - The woman gave the cat some cereal.
@@ -127,8 +127,8 @@ f|It was going to be for my cereal.|Tadinya untuk serealku.
 - The woman forgot to buy milk.
 ! "Was going to be" berarti sudah terlanjur diberikan.
 #
-f|Do you want to look at the apartment again?|Mau lihat apartemennya lagi?
-m|I've seen all I need to see. Where do I sign?|Sudah cukup yang kulihat. Aku tanda tangan di mana?
+f|Do you want to look at the apartment again? The owner says we can come back tomorrow, when it's light.|Mau lihat apartemennya lagi? Kata pemiliknya, besok boleh datang lagi waktu terang.
+m|I've seen all I need to see. Where do I sign? You can't find a kitchen like that anywhere else in the city.|Sudah cukup yang kulihat. Aku tanda tangan di mana? Dapur seperti itu tidak ada lagi di kota ini.
 ? What does the man mean?
 = He wants to take the apartment.
 - He does not like the apartment.
@@ -136,8 +136,8 @@ m|I've seen all I need to see. Where do I sign?|Sudah cukup yang kulihat. Aku ta
 - He would like to see other apartments.
 ! Ia langsung mau tanda tangan kontrak.
 #
-m|I hear you're giving up coffee.|Kudengar kamu berhenti minum kopi.
-f|I gave up giving it up.|Aku berhenti dari usaha berhenti itu.
+m|I hear you're giving up coffee. I was going to offer you a cup, but I don't want to make it harder.|Kudengar kamu berhenti minum kopi. Tadinya mau kutawari secangkir, tapi takut malah menyulitkanmu.
+f|I gave up giving it up. It lasted four days, and nobody at home would speak to me.|Aku berhenti dari usaha berhenti itu. Cuma tahan empat hari, dan orang rumah tidak ada yang mau bicara denganku.
 ? What does the woman mean?
 = She is drinking coffee again.
 - She has never liked coffee.
@@ -145,8 +145,8 @@ f|I gave up giving it up.|Aku berhenti dari usaha berhenti itu.
 - She gave her coffee to the man.
 ! Ia menyerah untuk berhenti, jadi minum kopi lagi.
 #
-f|The bus was so full that I had to stand all the way.|Busnya penuh sekali sampai aku berdiri sepanjang jalan.
-m|And after a day on your feet, too!|Padahal seharian sudah berdiri!
+f|The bus was so full that I had to stand all the way. A boy in the front row looked right at me and went on eating.|Busnya penuh sekali sampai aku berdiri sepanjang jalan. Anak laki-laki di baris depan menatapku lalu lanjut makan.
+m|And after a day on your feet, too! Sit down here, and I'll make you some tea.|Padahal seharian sudah berdiri! Duduk di sini, kubuatkan teh.
 ? What can be inferred about the woman?
 = She has a tiring job.
 - She got off at the wrong stop.
@@ -154,8 +154,8 @@ m|And after a day on your feet, too!|Padahal seharian sudah berdiri!
 - She hurt her feet on the bus.
 ! "A day on your feet" berarti kerjanya banyak berdiri.
 #
-m|Do you have this novel in paperback?|Novel ini ada yang sampul tipis?
-f|Not until the spring.|Baru ada musim semi.
+m|Do you have this novel in paperback? I want to take it on the train, and this one weighs as much as a brick.|Novel ini ada yang sampul tipis? Mau kubawa di kereta, dan yang ini seberat bata.
+f|Not until the spring. You could put your name down, and we'll send you a card.|Baru ada musim semi. Tulis saja namanya, nanti kami kirim kartu.
 ? What does the woman mean?
 = The cheaper edition has not come out yet.
 - The novel has been sold out since spring.
@@ -163,8 +163,8 @@ f|Not until the spring.|Baru ada musim semi.
 - The man should read another book.
 ! Edisi sampul tipis baru terbit musim semi.
 #
-f|I'm sorry I missed your concert. How did it go?|Maaf aku tidak datang ke konsermu. Bagaimana hasilnya?
-m|They wouldn't let us leave the stage.|Kami tidak dibiarkan turun panggung.
+f|I'm sorry I missed your concert. How did it go? My plane was late, and I got to the hall just as people were leaving.|Maaf aku tidak datang ke konsermu. Bagaimana hasilnya? Pesawatku terlambat, dan aku sampai waktu orang-orang sudah keluar.
+m|They wouldn't let us leave the stage. We had to play that last song three times.|Kami tidak dibiarkan turun panggung. Lagu terakhirnya sampai kami mainkan tiga kali.
 ? What does the man imply?
 = The audience loved the concert.
 - The stage was very crowded.
@@ -172,8 +172,8 @@ m|They wouldn't let us leave the stage.|Kami tidak dibiarkan turun panggung.
 - The door was locked from outside.
 ! Penonton terus minta tambah lagu.
 #
-m|The dentist says I grind my teeth at night.|Kata dokter gigi aku menggertakkan gigi saat tidur.
-f|Exams will do that to you.|Ujian memang bisa bikin begitu.
+m|The dentist says I grind my teeth at night. She wants me to wear a piece of plastic in my mouth.|Kata dokter gigi aku menggertakkan gigi saat tidur. Beliau menyuruhku memakai alat plastik di mulut.
+f|Exams will do that to you. Mine stopped as soon as I'd handed in my last paper.|Ujian memang bisa bikin begitu. Punyaku berhenti begitu makalah terakhirku kukumpulkan.
 ? What does the woman think is the cause?
 = The man is under stress.
 - The man eats hard food.
@@ -181,8 +181,8 @@ f|Exams will do that to you.|Ujian memang bisa bikin begitu.
 - The man needs new teeth.
 ! Tekanan ujian membuatnya tegang.
 #
-f|You're the last person I expected to see in a gym.|Kamu orang terakhir yang kusangka ada di gimnasium.
-m|You should have seen my doctor's face.|Harusnya kamu lihat wajah dokterku.
+f|You're the last person I expected to see in a gym. You used to take the elevator to the second floor.|Kamu orang terakhir yang kusangka ada di gimnasium. Dulu ke lantai dua saja kamu naik lift.
+m|You should have seen my doctor's face. He looked at my test results, and then he took off his glasses.|Harusnya kamu lihat wajah dokterku. Beliau melihat hasil tesku, lalu melepas kacamatanya.
 ? What does the man imply?
 = His doctor was worried about his health.
 - His doctor goes to the same gym.
@@ -190,8 +190,8 @@ m|You should have seen my doctor's face.|Harusnya kamu lihat wajah dokterku.
 - He is looking for his doctor.
 ! Dokternya khawatir, makanya ia mulai berolahraga.
 #
-m|I'm not sure this chair will hold me.|Aku tidak yakin kursi ini kuat menahanku.
-f|My uncle Fred sat in it last Christmas.|Pamanku Fred mendudukinya Natal lalu.
+m|I'm not sure this chair will hold me. The legs are thin, and it made a strange noise when I touched it.|Aku tidak yakin kursi ini kuat menahanku. Kakinya tipis, dan berbunyi aneh waktu kusentuh.
+f|My uncle Fred sat in it last Christmas. And you've seen how he fills up a doorway.|Pamanku Fred mendudukinya Natal lalu. Dan kamu tahu sendiri dia sampai memenuhi pintu.
 ? What does the woman imply?
 = Her uncle is heavier than the man.
 - Her uncle broke the chair.
@@ -199,8 +199,8 @@ f|My uncle Fred sat in it last Christmas.|Pamanku Fred mendudukinya Natal lalu.
 - The man should sit somewhere else.
 ! Kalau Paman Fred saja kuat ditahan, ia pasti aman.
 #
-f|Did you get that part in the play?|Kamu dapat peran di drama itu?
-m|You're looking at the third tree from the left.|Kamu sedang bicara dengan pohon ketiga dari kiri.
+f|Did you get that part in the play? I saw you waiting outside the theater with all the others.|Kamu dapat peran di drama itu? Kulihat kamu menunggu di luar teater bersama yang lain.
+m|You're looking at the third tree from the left. I'm on the stage for two minutes, and I get to wave my arms.|Kamu sedang bicara dengan pohon ketiga dari kiri. Dua menit di panggung, dan boleh melambaikan tangan.
 ? What does the man mean?
 = He has a very small part.
 - He did not get any part.
@@ -208,8 +208,8 @@ m|You're looking at the third tree from the left.|Kamu sedang bicara dengan poho
 - He stood behind a tree.
 ! Perannya hanya jadi pohon.
 #
-m|I just don't have time to exercise.|Aku benar-benar tidak punya waktu olahraga.
-f|You had time to tell me about every game this weekend.|Tetapi sempat menceritakan semua pertandingan akhir pekan ini kepadaku.
+m|I just don't have time to exercise. My doctor wants me to walk for half an hour every day.|Aku benar-benar tidak punya waktu olahraga. Dokterku menyuruh jalan kaki setengah jam tiap hari.
+f|You had time to tell me about every game this weekend. There were five of them, if I remember right, and one went into overtime.|Tetapi sempat menceritakan semua pertandingan akhir pekan ini kepadaku. Seingatku ada lima, dan yang satu sampai perpanjangan waktu.
 ? What does the woman imply?
 = The man spends his time watching sports.
 - The man exercises every weekend.
@@ -217,8 +217,8 @@ f|You had time to tell me about every game this weekend.|Tetapi sempat mencerita
 - The man talks too fast.
 ! Ia punya waktu menonton, jadi harusnya punya waktu berolahraga.
 #
-f|Would it be possible to change my appointment to Friday?|Bisa janji saya dipindah ke Jumat?
-m|I can squeeze you in at eight.|Bisa saya selipkan jam delapan.
+f|Would it be possible to change my appointment to Friday? I have to take my mother to the airport on Thursday afternoon.|Bisa janji saya dipindah ke Jumat? Kamis sore saya harus mengantar ibu ke bandara.
+m|I can squeeze you in at eight. The doctor doesn't usually come in until nine, but she won't mind.|Bisa saya selipkan jam delapan. Biasanya dokter baru datang jam sembilan, tapi beliau tidak keberatan.
 ? What does the man mean?
 = Friday is busy, but there is a time for her.
 - Friday is completely full.
@@ -226,8 +226,8 @@ m|I can squeeze you in at eight.|Bisa saya selipkan jam delapan.
 - The office opens after eight on Friday.
 ! "Squeeze in" berarti menyelipkan di jadwal yang padat.
 #
-m|This dictionary doesn't have the word I need.|Kamus ini tidak memuat kata yang kucari.
-f|Try the big one on the stand.|Coba yang besar di atas penyangga itu.
+m|This dictionary doesn't have the word I need. I've looked under both spellings, and there's nothing.|Kamus ini tidak memuat kata yang kucari. Sudah kucari dengan dua ejaan, dan tidak ada.
+f|Try the big one on the stand. It's by the window, next to the newspapers, but you can't take it home.|Coba yang besar di atas penyangga itu. Dekat jendela, di sebelah koran, tapi tidak boleh dibawa pulang.
 ? Where does this conversation probably take place?
 = In a library
 - In a kitchen
@@ -235,8 +235,8 @@ f|Try the big one on the stand.|Coba yang besar di atas penyangga itu.
 - In a bank
 ! Kamus besar di atas penyangga biasa ada di perpustakaan.
 #
-f|I can't stop thinking about that job in Seattle.|Aku terus memikirkan pekerjaan di Seattle itu.
-m|Then why are you still here?|Lalu kenapa kamu masih di sini?
+f|I can't stop thinking about that job in Seattle. I keep looking at pictures of the harbor and the mountains.|Aku terus memikirkan pekerjaan di Seattle itu. Aku terus melihat foto pelabuhan dan gunungnya.
+m|Then why are you still here? I haven't seen you smile like that since you graduated.|Lalu kenapa kamu masih di sini? Sejak lulus aku tidak pernah lihat kamu tersenyum begitu.
 ? What does the man imply?
 = The woman should take the job.
 - The woman should think again.
@@ -244,8 +244,8 @@ m|Then why are you still here?|Lalu kenapa kamu masih di sini?
 - The woman should forget about it.
 ! Kalau terus dipikirkan, berarti ambil saja.
 #
-m|How much did you pay for that bicycle?|Berapa kamu bayar sepeda itu?
-f|Two weeks of washing my brother's car.|Dua minggu mencuci mobil kakakku.
+m|How much did you pay for that bicycle? It looks almost new, and those are very good tires.|Berapa kamu bayar sepeda itu? Kelihatannya hampir baru, dan bannya bagus.
+f|Two weeks of washing my brother's car. He's going away to college in the fall, and he won't need it there.|Dua minggu mencuci mobil kakakku. Musim gugur ini dia berangkat kuliah, dan tidak butuh itu di sana.
 ? What can be inferred about the bicycle?
 = It came from her brother.
 - It was very expensive.
@@ -253,8 +253,8 @@ f|Two weeks of washing my brother's car.|Dua minggu mencuci mobil kakakku.
 - It needs to be washed.
 ! Ia "membayar" kakaknya dengan mencuci mobil.
 #
-f|Look, there's Carol. Isn't she supposed to be in bed with the flu?|Lihat, itu Carol. Bukankah harusnya dia di rumah kena flu?
-m|I think somebody had tickets to the game.|Sepertinya ada yang punya tiket pertandingan.
+f|Look, there's Carol. Isn't she supposed to be in bed with the flu? She told the boss that she couldn't even lift her head.|Lihat, itu Carol. Bukankah harusnya dia di rumah kena flu? Dia bilang ke bos, mengangkat kepala saja tidak kuat.
+m|I think somebody had tickets to the game. And that's quite a sunburn for somebody who's been under a blanket.|Sepertinya ada yang punya tiket pertandingan. Dan untuk orang yang berselimut, kulitnya gosong juga.
 ? What does the man imply about Carol?
 = She was not really ill.
 - She should see a doctor.
@@ -262,8 +262,8 @@ m|I think somebody had tickets to the game.|Sepertinya ada yang punya tiket pert
 - She gave her tickets away.
 ! Ia pura-pura sakit supaya bisa menonton.
 #
-m|My landlord is raising the rent again.|Pemilik rumah menaikkan sewa lagi.
-f|There's a room free in our house.|Di rumah kami ada kamar kosong.
+m|My landlord is raising the rent again. That's the second time this year, and the roof still leaks.|Pemilik rumah menaikkan sewa lagi. Ini kedua kalinya tahun ini, dan atapnya masih bocor.
+f|There's a room free in our house. It's small, but it gets the sun, and we all take turns cooking.|Di rumah kami ada kamar kosong. Kecil, tapi kena matahari, dan kami bergantian masak.
 ? What does the woman imply?
 = The man could move in with them.
 - The man should talk to his landlord.
@@ -358,8 +358,8 @@ f|Do. But go out there with a camera before the snow comes. A bridge looks diffe
 c: `
 # Questions 39 through 42. Listen to a lecture about vending machines.
 m|You probably think that the vending machine is a modern invention. The first one that we know of stood in a temple in Egypt about two thousand years ago. It was designed by Hero of Alexandria. A visitor dropped in a coin, the coin fell on a metal plate, the plate went down like a seesaw and opened a valve, and a little holy water ran out. When the coin slid off, the valve closed again.|Kalian mungkin mengira mesin penjual otomatis penemuan modern. Yang pertama yang kita ketahui berdiri di sebuah kuil di Mesir sekitar dua ribu tahun lalu. Perancangnya Hero dari Alexandria. Pengunjung memasukkan koin, koinnya jatuh ke pelat logam, pelatnya turun seperti jungkat-jungkit dan membuka katup, lalu keluar sedikit air suci. Saat koinnya tergelincir, katupnya menutup lagi.
-m|Why did he build it? People had been taking more water than they had paid for.|Kenapa ia membuatnya? Orang-orang mengambil air lebih banyak daripada yang mereka bayar.
-m|Then the idea slept for a very long time. In the 1880s machines in London sold postcards, and one bookseller used them to sell books that the government had forbidden. He claimed that no person had sold them. The judge was not amused, and he went to prison.|Lalu gagasan itu tertidur sangat lama. Pada tahun 1880-an mesin di London menjual kartu pos, dan ada pedagang buku yang memakainya untuk menjual buku yang dilarang pemerintah. Ia berdalih tidak ada orang yang menjualnya. Hakimnya tidak terhibur, dan ia masuk penjara.
+m|Why did he build it? People had been taking more water than they had paid for. With the machine everybody got the same amount, and no priest had to stand there and watch.|Kenapa ia membuatnya? Orang-orang mengambil air lebih banyak daripada yang mereka bayar. Dengan mesin itu semua orang dapat jumlah yang sama, dan tidak perlu ada pendeta yang berdiri mengawasi.
+m|Then the idea slept for a very long time. In the 1880s machines in London sold postcards, and one bookseller used them to sell books that the government had forbidden. He claimed that no person had sold them. The judge was not amused, and he went to prison. In America the first ones sold chewing gum to people who were waiting for a train in New York.|Lalu gagasan itu tertidur sangat lama. Pada tahun 1880-an mesin di London menjual kartu pos, dan ada pedagang buku yang memakainya untuk menjual buku yang dilarang pemerintah. Ia berdalih tidak ada orang yang menjualnya. Hakimnya tidak terhibur, dan ia masuk penjara. Di Amerika yang pertama menjual permen karet kepada orang yang menunggu kereta di New York.
 m|Today the world leader is Japan, with one machine for about every thirty people. They sell umbrellas, hot soup, and fresh eggs. Your assignment is to find out why there and not here. Think about crime, about space, and about the price of labor.|Sekarang juaranya Jepang, dengan satu mesin untuk kira-kira setiap tiga puluh orang. Mesin itu menjual payung, sup panas, dan telur segar. Tugas kalian mencari tahu kenapa di sana dan bukan di sini. Pikirkan soal kejahatan, tempat, dan upah kerja.
 ? What did the ancient machine give in return for a coin?
 = Water
@@ -386,9 +386,9 @@ m|Today the world leader is Japan, with one machine for about every thirty peopl
 - Write a report about an ancient temple
 ! "Find out why there and not here."
 # Questions 43 through 46. Listen to a lecture about oases.
-f|In cartoons an oasis is one palm tree and a puddle. In reality some of them are as large as a small state and feed a million people. But where does the water come from, in a place that may get no rain for years?|Di kartun, oasis itu satu pohon palem dan genangan. Kenyataannya ada yang seluas negara bagian kecil dan memberi makan sejuta orang. Tetapi dari mana airnya, di tempat yang bisa bertahun-tahun tanpa hujan?
+f|In cartoons an oasis is one palm tree and a puddle. In reality some of them are as large as a small state and feed a million people. But where does the water come from, in a place that may get no rain for years? Even the word is ancient. It came to us from Egypt, by way of Greek.|Di kartun, oasis itu satu pohon palem dan genangan. Kenyataannya ada yang seluas negara bagian kecil dan memberi makan sejuta orang. Tetapi dari mana airnya, di tempat yang bisa bertahun-tahun tanpa hujan? Kata "oasis" sendiri sudah kuno. Asalnya dari Mesir, masuk lewat bahasa Yunani.
 f|It comes from under the ground, and it's old. Ten thousand years ago the Sahara was green. There were lakes, and people swam in them. We know that because they painted pictures of swimmers on the rocks. The rain of that time sank into the sandstone, and it's still there. Where the land dips low enough, or where the rock is cracked, the water reaches the surface.|Dari bawah tanah, dan airnya tua. Sepuluh ribu tahun lalu Sahara itu hijau. Ada danau, dan orang berenang di sana. Kita tahu karena mereka melukis perenang di batu. Hujan zaman itu meresap ke batu pasir, dan masih ada di sana. Di tempat tanahnya cukup rendah, atau batunya retak, airnya mencapai permukaan.
-f|An oasis is really a garden in three floors. On top are the date palms, which don't mind the sun. In their shade grow oranges and olives, and in the shade of those, vegetables. Without the palms, everything below would burn.|Oasis sebenarnya kebun tiga tingkat. Paling atas pohon kurma, yang tahan matahari. Di bawah naungannya tumbuh jeruk dan zaitun, dan di bawah naungan itu lagi, sayuran. Tanpa kurma, semua di bawahnya akan terbakar.
+f|An oasis is really a garden in three floors. On top are the date palms, which don't mind the sun. In their shade grow oranges and olives, and in the shade of those, vegetables. Without the palms, everything below would burn. People have been farming in this way for thousands of years, with very simple tools.|Oasis sebenarnya kebun tiga tingkat. Paling atas pohon kurma, yang tahan matahari. Di bawah naungannya tumbuh jeruk dan zaitun, dan di bawah naungan itu lagi, sayuran. Tanpa kurma, semua di bawahnya akan terbakar. Orang sudah bertani dengan cara ini ribuan tahun, dengan alat yang sangat sederhana.
 f|The trouble is that nobody's refilling the tank. With modern pumps, some countries are using in fifty years what took ten thousand to collect. We'll look at Libya after the break.|Masalahnya, tidak ada yang mengisi ulang tangkinya. Dengan pompa modern, ada negara yang menghabiskan dalam lima puluh tahun apa yang terkumpul selama sepuluh ribu tahun. Sesudah istirahat kita bahas Libya.
 ? Where does the water of an oasis come from?
 = Rain that fell long ago
@@ -416,7 +416,7 @@ f|The trouble is that nobody's refilling the tank. With modern pumps, some count
 ! Dihabiskan dalam 50 tahun, terkumpulnya 10.000 tahun.
 # Questions 47 through 50. Listen to a guide speaking in a concert hall.
 m|Please take any seat you like. It's the only time you'll sit in the front row for free. Now listen. I'm going to drop this pin on the stage. Did you hear it? The people in the last row are nodding.|Silakan duduk di mana saja. Cuma kali ini kalian duduk gratis di baris depan. Sekarang dengarkan. Saya akan menjatuhkan peniti ini di panggung. Terdengar? Yang di baris terakhir mengangguk.
-m|This hall was finished in 1900, and it was the first one designed with the help of a scientist. His name was Wallace Sabine, a young physics professor. He'd been asked to improve a terrible lecture room at his university. Every night for two years he and his assistants carried seat cushions in and out, and he measured with an organ pipe and a watch how long a sound stayed in the air.|Gedung ini selesai tahun 1900, dan yang pertama dirancang dengan bantuan ilmuwan. Namanya Wallace Sabine, profesor fisika muda. Ia diminta memperbaiki ruang kuliah yang parah di universitasnya. Setiap malam selama dua tahun ia dan asistennya mengangkut bantalan kursi keluar masuk, dan ia mengukur dengan pipa organ dan jam berapa lama bunyi bertahan di udara.
+m|This hall was finished in 1900, and it was the first one designed with the help of a scientist. His name was Wallace Sabine, a young physics professor. He'd been asked to improve a terrible lecture room at his university. Every night for two years he and his assistants carried seat cushions in and out, and he measured with an organ pipe and a watch how long a sound stayed in the air. During the day the room was needed for classes.|Gedung ini selesai tahun 1900, dan yang pertama dirancang dengan bantuan ilmuwan. Namanya Wallace Sabine, profesor fisika muda. Ia diminta memperbaiki ruang kuliah yang parah di universitasnya. Setiap malam selama dua tahun ia dan asistennya mengangkut bantalan kursi keluar masuk, dan ia mengukur dengan pipa organ dan jam berapa lama bunyi bertahan di udara. Siang harinya ruangan itu dipakai kuliah.
 m|He found that soft things drink sound and that hard things throw it back. A person in a winter coat is as good as a cushion. For music about two seconds is perfect. For speech it's half of that.|Ia mendapati bahwa benda lunak menyerap bunyi dan benda keras memantulkannya. Orang bermantel tebal sama bagusnya dengan bantalan. Untuk musik, sekitar dua detik itu sempurna. Untuk pidato, separuhnya.
 m|So the architects changed their plans. They made the hall narrow and high, and they put statues in the walls. The statues aren't there to look pretty. They break up the echo. And that's why, when the wooden floor had to be replaced, we used the same kind of nails, made by hand.|Jadi para arsitek mengubah rancangannya. Gedungnya dibuat sempit dan tinggi, dan dinding diberi patung. Patung itu bukan supaya indah. Patung memecah gema. Dan itu sebabnya, saat lantai kayunya harus diganti, kami memakai jenis paku yang sama, buatan tangan.
 ? Why does the guide drop a pin?

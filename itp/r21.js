@@ -41,13 +41,6 @@ r: `
 - To describe the noise that a herd makes
 - To compare the speed of two animals
 ! Kepala bison menyingkirkan salju untuk mencapai rumput.
-? hubung | How did bison make ponds?
-@ 5
-= They rolled on the ground.
-- They ate the tall grasses.
-- They dug holes for their young.
-- They drank from small rivers.
-! Berguling di debu membuat cekungan yang terisi hujan.
 ? kecuali | All of the following are mentioned as things made from the bison EXCEPT
 @ 6
 = candles
@@ -83,6 +76,13 @@ r: `
 - They were going to work on a farm.
 - They were afraid of large animals.
 ! Bison sudah hampir punah, jadi cucu-cucu itu belum pernah melihatnya.
+? kata | The word "inhabited" in the passage is closest in meaning to
+@ 1
+= lived in
+- fed on
+- marched across
+- returned to
+! "Inhabited" berarti mendiami.
 ? kata | The word "obtain" in the passage is closest in meaning to
 @ 3
 = get
@@ -124,13 +124,6 @@ r: `
 ~ accustomed = membiasakan
 ~ diseased = berpenyakit
 ~ invariably = selalu
-? ide | What is the main topic of the passage?
-@ 1, 4, 9
-= The development of a way to preserve food
-- The long wars between France and England
-- The discoveries of Louis Pasteur
-- The invention of the can opener
-! Bacaan membahas pengawetan makanan dalam botol dan kaleng.
 ? hubung | Why was a prize offered in 1795?
 @ 1
 = The army needed food that would last.
@@ -187,6 +180,13 @@ r: `
 - selling
 - throwing away
 ! "Turning out" berarti menghasilkan.
+? kata | The word "invariably" in the passage is closest in meaning to
+@ 11
+= always
+- often
+- really
+- completely
+! "Invariably" berarti selalu.
 ? hubung | Why did the producers ask the state to inspect their factories?
 @ 13
 = To protect the good name of the industry
@@ -228,13 +228,6 @@ r: `
 - How astronauts prepare to live on the Moon
 - How volcanoes are formed in the desert
 ! Bacaan membahas asal-usul Meteor Crater.
-? hubung | Why did geologists think that the hole was a volcano?
-@ 2
-= There were many volcanoes in the area.
-- Smoke was coming out of the ground.
-- Pieces of iron had been found there.
-- It was deeper than any other hole.
-! Ada beberapa ratus gunung berapi di dekatnya.
 ? rinci | What did Barringer hope to find?
 @ 3, 4
 = A large quantity of iron
@@ -284,6 +277,13 @@ r: `
 - colored
 - cooled
 ! "Eroded by rain and wind" berarti terkikis.
+? kata | The word "catastrophes" in the passage is closest in meaning to
+@ 12
+= disasters
+- miracles
+- changes
+- discoveries
+! "Catastrophes" berarti bencana besar.
 ? letak | Where in the passage does the author describe how geologists once explained the surface of the Earth?
 @ 12
 = 12
@@ -422,13 +422,6 @@ r: `
 - The building of the pyramids with ropes
 - The life of rich families on Broadway
 ! Bacaan membahas lift aman buatan Otis dan akibatnya bagi kota.
-? hubung | Why did Otis have the rope cut?
-@ 2, 3
-= To prove that his machine was safe
-- To surprise his assistant with a trick
-- To show how strong the rope was
-- To bring the platform down quickly
-! Panggungnya berhenti walaupun talinya diputus.
 ? simpul | What was the problem with older lifting machines?
 @ 4
 = They were dangerous if the rope broke.
@@ -478,6 +471,13 @@ r: `
 - lifted
 - tested
 ! "Severed the rope" berarti memutus talinya.
+? kata | The word "contemplate" in the passage is closest in meaning to
+@ 9
+= gaze at
+- step on
+- point to
+- wait for
+! "Contemplate" berarti menatap, memandangi.
 ? rinci | What problem do additional elevators cause in very tall buildings?
 @ 12
 = They reduce the space that can be used.

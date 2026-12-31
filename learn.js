@@ -144,7 +144,8 @@ const createLearn = (ctx) => {
   /** Keadaan satu materi dalam kata-kata. */
   function topicState(m) {
     const left = L.MASTER.of - m.tried;
-    return { baru: "belum dicoba", jalan: left > 0 ? `${m.right} dari ${m.of} benar, ${left} soal lagi untuk dinilai` : "coba juga bentuk soal yang satunya", lemah: `masih lemah, ${m.right} dari ${m.of} benar`, cukup: `cukup, ${m.right} dari ${m.of} benar`, hampir: `hampir dikuasai, ${m.wait} soal menunggu diulang`, kuasai: "dikuasai" }[m.state];
+    const wait = m.back && /^(lemah|cukup)$/.test(m.state) ? `. Semua soalnya sudah pernah dijawab, ulangan dinilai lagi mulai ${new Date(`${m.back}T00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "long" })}` : "";
+    return { baru: "belum dicoba", jalan: left > 0 ? `${m.right} dari ${m.of} benar, ${left} soal lagi untuk dinilai` : "coba juga bentuk soal yang satunya", lemah: `masih lemah, ${m.right} dari ${m.of} benar`, cukup: `cukup, ${m.right} dari ${m.of} benar`, hampir: `hampir dikuasai, ${m.wait} soal menunggu diulang`, kuasai: "dikuasai" }[m.state] + wait;
   }
   /** Penjelasan satu materi, lalu sepuluh soal. Setiap kali salah, soal baru dengan materi yang sama disisipkan. */
   function topic(id) {
@@ -192,6 +193,30 @@ const createLearn = (ctx) => {
     if (all) out.notes.push(`Ketiga bagian paket ${n} sudah lengkap. Perkiraan skor totalmu sekitar ${all}, dari 310 sampai 677.`);
     return { ...out, next: other ? { label: `Lanjut: ${SKILL[other].name} paket ${n}`, act: () => startPack(other, n) } : null };
   } }));
+  /** Simulasi penuh: ketiga bagian berurutan. Nilai dan pembahasannya baru dibuka sesudah reading. */
+  const FULL = { listen: "50 soal, sekitar 35 menit", struct: "40 soal, 25 menit", read: "50 soal, 55 menit" };
+  function full() {
+    if (!L.fullNow(learn())) { L.fullStart(learn()); save(); }
+    const { n, step, skill } = L.fullNow(learn());
+    if (!skill) return fullEnd(n);
+    withPack(skill, n, (test) => exam[SKILL[skill].test]({ test, full: step + 1, onFinish: (answers, extra) => {
+      L.saveTest(learn(), test.id, answers, today(), extra);
+      const out = award({}, 60), then = L.SKILLS[step + 1];
+      L.fullNow(learn()); save();
+      return { ...out, later: { stop: !!then, title: `${SKILL[skill].name} selesai`, text: then ? `Berikutnya ${SKILL[then].name}, ${FULL[then]}. Nilai dan pembahasannya dibuka sesudah bagian terakhir, seperti di hari ujian.` : "Ketiga bagian sudah selesai." }, next: then ? { label: `Lanjut ke ${SKILL[then].name}`, act: full } : { label: "Lihat hasil", act: () => { player.kit.close(); fullEnd(n); } } };
+    } }));
+  }
+  function fullEnd(n) {
+    const l = learn(), line = (k) => { const r = l.toefl[ITP.idOf(k, n)], s = L.itpScore(r.last, k, r.of); return `<tr><td>${SKILL[k].name}</td><td>${r.last} dari ${r.of}</td><td>${s.low} sampai ${s.high}</td></tr>`; };
+    l.penuh = null; save(); show(shown);
+    sheet(`<h2>Hasil simulasi penuh, paket ${n}</h2><p>Perkiraan skor total sekitar <b>${L.itpTotal(l, n)}</b>, dari 310 sampai 677.</p><table class="tb"><tbody>${L.SKILLS.map(line).join("")}</tbody></table><p class="note under">Ini perkiraan, karena tabel skor ETS berbeda untuk tiap paket. Hasilnya juga tersimpan di Progres.</p>`,
+      L.SKILLS.map((k, i) => [`Pembahasan ${SKILL[k].name}`, i ? "btn-ghost" : "btn-primary", () => withPack(k, n, (test) => exam.review({ test, all: L.packReview(learn(), test) }))]));
+  }
+  function fullRow() {
+    const p = L.fullNow(learn()), half = p && p.skill && (halfPack(p.skill) || {}).n === p.n;
+    return row({ title: "Simulasi penuh", text: !p ? `Listening, structure 40 soal, dan reading berurutan, 115 menit seperti di hari ujian. Nilai totalnya keluar di akhir. Cukup seminggu sekali.` : p.skill ? `Paket ${p.n}, bagian ${p.step + 1} dari 3: ${SKILL[p.skill].name}, ${half ? "belum selesai" : FULL[p.skill]}.` : `Paket ${p.n} sudah selesai ketiganya.`,
+      state: p ? `${p.step} dari 3` : "", act: "full", label: !p ? "Mulai" : p.skill ? "Lanjutkan" : "Lihat hasil" });
+  }
   const againPack = (skill, n) => withPack(skill, n, (test) => practice(skill, L.packWrong(learn(), test), `Paket ${n}, soal yang salah`, () => null));
   /** Paket yang sudah dikerjakan bisa dibahas lagi, diulang yang salah saja, atau diulang semuanya. */
   function pack(skill, no) {
@@ -343,7 +368,7 @@ const createLearn = (ctx) => {
   const page = (id, html) => { const p = $(`tab-${id}`); p.innerHTML = html; return p; };
   const wire = (root, map) => on(root, "[data-act]", (b) => { const [k, v] = b.dataset.act.split(":"); map[k](v); });
   const two = (f) => (v) => { const i = v.indexOf("-"); return f(v.slice(0, i), v.slice(i + 1)); };
-  const go = { topic, marked, tempo, core, verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, train: two(train), file: (k) => (k === "simpan" ? saveFile() : openFile()), talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), book: two(book), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), daily: (more) => speak.daily(more === "lagi"), wrong: () => speak.missed(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
+  const go = { full, topic, marked, tempo, core, verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, train: two(train), file: (k) => (k === "simpan" ? saveFile() : openFile()), talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), book: two(book), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), daily: (more) => speak.daily(more === "lagi"), wrong: () => speak.missed(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
 
   const entry = (w) => { const [b, c] = L.v23(w); return `<p class="entry-w" lang="en">${esc(w.en)}</p><p class="entry-f" lang="en">${esc(w.en)}, ${esc(b)}, ${esc(c)}</p><p class="entry-id">${esc(w.id)}</p><p class="entry-x"><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><button class="btn btn-ghost" data-say="${esc(`${w.en}. ${w.ex}`)}">${SPEAKER}Dengar</button>`; };
   const nextDay = () => Math.min(30, [...Array(30)].findIndex((_, i) => !state.campDone.includes(i + 1)) + 1 || 30);
@@ -437,8 +462,8 @@ const createLearn = (ctx) => {
         ${row({ title: `Kelas ${talkNow ? talkNow.day : day}`, text: talkNow ? partTitle(talkNow) : `Ngobrol dengan Alex: ${esc(CAMP_DAYS[day - 1].t)}`, act: talkNow ? partAct(talkNow) : `talk:${day}`, label: talkNow && talkNow.part !== "alex" ? "Mulai" : "Ngobrol", main: !first })}
       </ul>
       <h2>TOEFL lengkap hari ini</h2>
-      <p class="note">Satu paket berisi 50 soal dengan waktu, seperti di ujian aslinya. Satu bagian sehari sudah bagus. Ketiganya sekaligus sekitar dua jam.</p>
-      <ul class="rows">${L.SKILLS.map((k) => packRow(k, { title: SKILL[k].name })).join("")}</ul>
+      <p class="note">Satu paket berisi 50 soal dengan waktu, seperti di ujian aslinya. Satu bagian sehari sudah bagus. Kalau mau mencoba suasana ujian, kerjakan simulasi penuh.</p>
+      <ul class="rows">${fullRow()}${L.SKILLS.map((k) => packRow(k, { title: SKILL[k].name })).join("")}</ul>
       <h2>Bacaan hari ini</h2>
       <p class="note">${readToday()}</p>
       <ul class="rows">${readRow(L.nextRead(l), { next: true })}</ul>

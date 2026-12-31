@@ -1,8 +1,8 @@
 ITP.add(30, "listen", {
 a: `
 #
-f|Do you need a hand with those dishes?|Perlu dibantu cuci piringnya?
-m|I'm down to the last cup, thanks.|Tinggal cangkir terakhir, terima kasih.
+f|Do you need a hand with those dishes? You cooked for all of us, and you haven't sat down since six.|Perlu dibantu cuci piringnya? Kamu memasak untuk kami semua, dan dari jam enam belum duduk.
+m|I'm down to the last cup, thanks. You could put on some music and pour us both some tea.|Tinggal cangkir terakhir, terima kasih. Kamu bisa putar musik dan tuangkan teh untuk kita berdua.
 ? What does the man mean?
 = He has almost finished.
 - He needs another cup.
@@ -10,8 +10,8 @@ m|I'm down to the last cup, thanks.|Tinggal cangkir terakhir, terima kasih.
 - He would like some coffee.
 ! Tinggal satu cangkir, jadi hampir selesai.
 #
-m|I hear the exam will cover all twelve chapters.|Kudengar ujiannya mencakup semua dua belas bab.
-f|Then I've only got eleven to go.|Kalau begitu tinggal sebelas bab lagi.
+m|I hear the exam will cover all twelve chapters. My roommate has colored cards all over the kitchen wall.|Kudengar ujiannya mencakup semua dua belas bab. Teman sekamarku menempel kartu warna-warni di seluruh dinding dapur.
+f|Then I've only got eleven to go. I'd better cancel my weekend at the beach.|Kalau begitu tinggal sebelas bab lagi. Akhir pekanku di pantai harus kubatalkan.
 ? What does the woman imply?
 = She has read only one chapter.
 - She has read almost everything.
@@ -19,8 +19,8 @@ f|Then I've only got eleven to go.|Kalau begitu tinggal sebelas bab lagi.
 - The man is wrong about the exam.
 ! Dua belas dikurangi satu, sisa sebelas.
 #
-f|I'm sorry I broke your favorite mug.|Maaf aku memecahkan cangkir kesukaanmu.
-m|It had a crack in it anyway.|Memang sudah retak, kok.
+f|I'm sorry I broke your favorite mug. It slipped right out of my hand when the phone rang.|Maaf aku memecahkan cangkir kesukaanmu. Lepas dari tanganku waktu teleponnya berdering.
+m|It had a crack in it anyway. I've been meaning to use it for pencils for a year.|Memang sudah retak, kok. Setahun ini memang mau kujadikan tempat pensil.
 ? What does the man mean?
 = The woman should not feel bad.
 - The woman should buy a new mug.
@@ -28,8 +28,8 @@ m|It had a crack in it anyway.|Memang sudah retak, kok.
 - He has never liked the mug.
 ! Ia menenangkan karena cangkirnya sudah retak.
 #
-m|Is there a doctor on this flight?|Ada dokter di penerbangan ini?
-f|I'm a dentist. Will that do?|Saya dokter gigi. Apa bisa?
+m|Is there a doctor on this flight? The man in seat nine feels dizzy, and we're still three hours from land.|Ada dokter di penerbangan ini? Bapak di kursi sembilan pusing, dan kita masih tiga jam dari daratan.
+f|I'm a dentist. Will that do? Just let me get my bag down from the shelf.|Saya dokter gigi. Apa bisa? Saya turunkan tas saya dulu.
 ? What does the woman mean?
 = She is willing to help.
 - She needs a doctor herself.
@@ -37,8 +37,8 @@ f|I'm a dentist. Will that do?|Saya dokter gigi. Apa bisa?
 - She is looking for her seat.
 ! Ia menawarkan bantuan sebagai dokter gigi.
 #
-f|I've been saving these stamps since I was seven.|Prangko ini kukumpulkan sejak umur tujuh.
-m|You could buy a car with some of them.|Beberapa di antaranya bisa untuk membeli mobil.
+f|I've been saving these stamps since I was seven. My uncle was a sailor, and he used to mail me one from every port.|Prangko ini kukumpulkan sejak umur tujuh. Pamanku pelaut, dan dari tiap pelabuhan beliau mengirimiku satu.
+m|You could buy a car with some of them. I wouldn't leave that book out on the coffee table.|Beberapa di antaranya bisa untuk membeli mobil. Kalau aku, buku itu tidak kutinggal di meja tamu.
 ? What does the man imply?
 = Some of the stamps are valuable.
 - The stamps have pictures of cars.
@@ -46,8 +46,8 @@ m|You could buy a car with some of them.|Beberapa di antaranya bisa untuk membel
 - The woman paid too much for them.
 ! Nilainya setara harga mobil.
 #
-m|That's the third time this week that you've had pancakes.|Sudah tiga kali minggu ini kamu makan panekuk.
-f|It's the only thing I know how to cook.|Cuma itu yang bisa kumasak.
+m|That's the third time this week that you've had pancakes. There's flour on the ceiling, and even the cat is tired of them.|Sudah tiga kali minggu ini kamu makan panekuk. Di langit-langit ada tepung, dan kucingnya saja sudah bosan.
+f|It's the only thing I know how to cook. My mother taught my brothers, but I was always out on my bicycle.|Cuma itu yang bisa kumasak. Ibuku mengajari kakak-kakakku, tapi aku selalu keluar naik sepeda.
 ? What does the woman mean?
 = She cannot make anything else.
 - She does not like to eat pancakes.
@@ -55,8 +55,8 @@ f|It's the only thing I know how to cook.|Cuma itu yang bisa kumasak.
 - She eats only three meals a week.
 ! Hanya panekuk yang bisa dimasaknya.
 #
-f|Could you hold the elevator, please?|Tolong tahan liftnya!
-m|Hurry! It doesn't like to wait.|Cepat! Liftnya tidak suka menunggu.
+f|Could you hold the elevator, please? I've got a cake in one hand and a dog in the other.|Tolong tahan liftnya! Tangan yang satu membawa kue, yang satunya membawa anjing.
+m|Hurry! It doesn't like to wait. It took off without my wife this morning.|Cepat! Liftnya tidak suka menunggu. Tadi pagi istriku ditinggal.
 ? What does the man imply?
 = The doors will soon close.
 - The elevator is already full.
@@ -64,8 +64,8 @@ m|Hurry! It doesn't like to wait.|Cepat! Liftnya tidak suka menunggu.
 - He is waiting for another person.
 ! Pintunya cepat menutup.
 #
-m|My teacher says that I have a gift for math.|Kata guruku aku berbakat matematika.
-f|Then maybe you can tell me why we're always broke.|Kalau begitu mungkin kamu bisa jelaskan kenapa kita selalu bokek.
+m|My teacher says that I have a gift for math. She wants me to enter a contest in the capital this spring.|Kata guruku aku berbakat matematika. Beliau mau aku ikut lomba di ibu kota musim semi ini.
+f|Then maybe you can tell me why we're always broke. It's the ninth of the month, and we're eating beans again.|Kalau begitu mungkin kamu bisa jelaskan kenapa kita selalu bokek. Baru tanggal sembilan, dan kita makan kacang lagi.
 ? What does the woman imply?
 = The man does not manage money well.
 - The man should become a teacher.
@@ -73,8 +73,8 @@ f|Then maybe you can tell me why we're always broke.|Kalau begitu mungkin kamu b
 - She is not good at mathematics.
 ! Pintar hitung tetapi uang selalu habis.
 #
-f|The brochure said the beach was a short walk from the hotel.|Brosurnya bilang pantainya dekat dari hotel, jalan kaki sebentar.
-m|For whom? A camel?|Untuk siapa? Unta?
+f|The brochure said the beach was a short walk from the hotel. I've got sand in my shoes, and I still can't see the water.|Brosurnya bilang pantainya dekat dari hotel, jalan kaki sebentar. Sepatuku penuh pasir, dan airnya belum juga kelihatan.
+m|For whom? A camel? Let's sit down under that tree and finish the lemonade.|Untuk siapa? Unta? Duduk dulu di bawah pohon itu dan habiskan limunnya.
 ? What does the man imply?
 = The beach is quite far away.
 - There are camels on the beach.
@@ -82,8 +82,8 @@ m|For whom? A camel?|Untuk siapa? Unta?
 - The brochure has been lost.
 ! Ternyata jauh sekali.
 #
-m|Would you like to dance?|Mau berdansa?
-f|In these shoes? You'd have to carry me.|Dengan sepatu ini? Kamu harus menggendongku.
+m|Would you like to dance? They're playing our song, and the floor is almost empty.|Mau berdansa? Lagu kita diputar, dan lantainya hampir kosong.
+f|In these shoes? You'd have to carry me. I've been sitting here for an hour, dreaming of my slippers.|Dengan sepatu ini? Kamu harus menggendongku. Sejam aku duduk di sini membayangkan sandal rumahku.
 ? What does the woman mean?
 = Her shoes are not comfortable.
 - She does not know how to dance.
@@ -91,8 +91,8 @@ f|In these shoes? You'd have to carry me.|Dengan sepatu ini? Kamu harus menggend
 - She is not feeling very well.
 ! Sepatunya menyakitkan untuk berdansa.
 #
-f|You still have your winter tires on, and it's June!|Ban musim dinginmu masih terpasang, padahal sudah Juni!
-m|I like to be early for next year.|Aku suka siap lebih awal untuk tahun depan.
+f|You still have your winter tires on, and it's June! I could hear you coming from the other end of the street.|Ban musim dinginmu masih terpasang, padahal sudah Juni! Dari ujung jalan pun suaranya sudah terdengar.
+m|I like to be early for next year. The snow shovel is in the trunk, too, in case you need it.|Aku suka siap lebih awal untuk tahun depan. Sekop saljunya juga di bagasi, siapa tahu kamu butuh.
 ? What is the man doing?
 = Joking about something he forgot
 - Planning a trip to the mountains
@@ -100,8 +100,8 @@ m|I like to be early for next year.|Aku suka siap lebih awal untuk tahun depan.
 - Complaining about the weather
 ! Ia bergurau karena lupa menggantinya.
 #
-m|I think that man over there is waving at you.|Sepertinya orang di sana melambai kepadamu.
-f|He's trying to get the waiter's attention.|Dia sedang mencoba memanggil pelayan.
+m|I think that man over there is waving at you. He's got a mustache, and he's been doing it for a while now.|Sepertinya orang di sana melambai kepadamu. Dia berkumis, dan dari tadi begitu terus.
+f|He's trying to get the waiter's attention. We'd better hope our soup gets here before his does.|Dia sedang mencoba memanggil pelayan. Mudah-mudahan sup kita datang duluan.
 ? What does the woman mean?
 = The man is not waving at her.
 - The man is an old friend of hers.
@@ -109,8 +109,8 @@ f|He's trying to get the waiter's attention.|Dia sedang mencoba memanggil pelaya
 - The man would like to sit with them.
 ! Lambaiannya untuk pelayan.
 #
-f|This is the best coffee I've had in weeks.|Ini kopi terenak yang kuminum berminggu-minggu ini.
-m|It should be. I ground the beans myself.|Pantas. Bijinya kugiling sendiri.
+f|This is the best coffee I've had in weeks. The stuff at the office tastes as if they washed the pot in it.|Ini kopi terenak yang kuminum berminggu-minggu ini. Yang di kantor rasanya seperti air cucian teko.
+m|It should be. I ground the beans myself. I found the machine at a yard sale, and it took me a month to clean it.|Pantas. Bijinya kugiling sendiri. Mesinnya kudapat di obral halaman, dan sebulan kubersihkan.
 ? How does the man feel?
 = Proud
 - Tired
@@ -118,8 +118,8 @@ m|It should be. I ground the beans myself.|Pantas. Bijinya kugiling sendiri.
 - Disappointed
 ! "It should be" menunjukkan kebanggaan.
 #
-m|I got your postcard from Rome this morning.|Kartu posmu dari Roma baru sampai tadi pagi.
-f|But I've been home for a month!|Tetapi aku sudah pulang sebulan!
+m|I got your postcard from Rome this morning. It's got the big fountain on it, and you say it's raining.|Kartu posmu dari Roma baru sampai tadi pagi. Gambarnya air mancur besar, dan katamu di sana hujan.
+f|But I've been home for a month! It must have come by way of the South Pole.|Tetapi aku sudah pulang sebulan! Jangan-jangan lewat Kutub Selatan dulu.
 ? What can be inferred about the postcard?
 = It took a long time to arrive.
 - It was sent to the wrong person.
@@ -127,8 +127,8 @@ f|But I've been home for a month!|Tetapi aku sudah pulang sebulan!
 - It never reached the man.
 ! Kartunya baru sampai sebulan setelah ia pulang.
 #
-f|Let's not tell Grandpa how much this phone cost.|Harga telepon ini jangan diberitahukan ke Kakek.
-m|He'd say that he bought his first house for less.|Dia pasti bilang rumah pertamanya lebih murah.
+f|Let's not tell Grandpa how much this phone cost. He still turns off the lights when he leaves the room for a minute.|Harga telepon ini jangan diberitahukan ke Kakek. Keluar kamar semenit saja beliau mematikan lampu.
+m|He'd say that he bought his first house for less. And then we'd have to hear about the price of bread in his day.|Dia pasti bilang rumah pertamanya lebih murah. Lalu kita harus mendengar harga roti zaman beliau.
 ? What do the speakers imply about the grandfather?
 = He would be shocked by the price.
 - He would like to have a telephone.
@@ -136,8 +136,8 @@ m|He'd say that he bought his first house for less.|Dia pasti bilang rumah perta
 - He pays for everything they buy.
 ! Baginya harga itu keterlaluan.
 #
-m|I need something to read on the train.|Aku butuh bacaan untuk di kereta.
-f|Take this one. I missed my stop because of it.|Bawa yang ini. Gara-gara buku ini aku kelewatan stasiun.
+m|I need something to read on the train. It's four hours to Montreal, and I can't sleep sitting up.|Aku butuh bacaan untuk di kereta. Ke Montreal empat jam, dan aku tidak bisa tidur sambil duduk.
+f|Take this one. I missed my stop because of it. I had to take a taxi back from the end of the line.|Bawa yang ini. Gara-gara buku ini aku kelewatan stasiun. Aku harus naik taksi pulang dari stasiun terakhir.
 ? What does the woman imply about the book?
 = It is very exciting.
 - It is about trains.
@@ -145,8 +145,8 @@ f|Take this one. I missed my stop because of it.|Bawa yang ini. Gara-gara buku i
 - It belongs to the library.
 ! Saking serunya ia lupa turun.
 #
-f|Mr. Brown canceled our meeting again.|Pak Brown membatalkan rapat kita lagi.
-m|I'm beginning to wonder if he really exists.|Aku mulai ragu dia benar-benar ada.
+f|Mr. Brown canceled our meeting again. That's four times now, and I've bought a new suit for it.|Pak Brown membatalkan rapat kita lagi. Ini sudah empat kali, dan aku sampai beli jas baru.
+m|I'm beginning to wonder if he really exists. His secretary says he's a tall man with a beard, but I'm not so sure.|Aku mulai ragu dia benar-benar ada. Kata sekretarisnya orangnya tinggi berjanggut, tapi aku tidak yakin.
 ? What does the man imply?
 = They have never been able to meet Mr. Brown.
 - They should cancel the next meeting.
@@ -154,8 +154,8 @@ m|I'm beginning to wonder if he really exists.|Aku mulai ragu dia benar-benar ad
 - Mr. Brown will come a little later.
 ! Rapatnya batal terus sehingga tidak pernah bertemu.
 #
-m|What's the secret of a long marriage?|Apa rahasia pernikahan yang awet?
-f|Two bathrooms.|Dua kamar mandi.
+m|What's the secret of a long marriage? You and Harold have been together for fifty years, and you still laugh.|Apa rahasia pernikahan yang awet? Ibu dan Pak Harold sudah lima puluh tahun, dan masih suka tertawa.
+f|Two bathrooms. And we never talk about anything important before breakfast.|Dua kamar mandi. Dan sebelum sarapan kami tidak pernah membahas hal penting.
 ? What does the woman imply?
 = People need some space of their own.
 - People should buy expensive houses.
@@ -163,8 +163,8 @@ f|Two bathrooms.|Dua kamar mandi.
 - She does not want to answer.
 ! Masing-masing butuh ruang sendiri.
 #
-f|I bought this lamp to go with the sofa.|Aku membeli lampu ini supaya cocok dengan sofanya.
-m|Now we just need a sofa to go with the rug.|Sekarang tinggal cari sofa yang cocok dengan karpetnya.
+f|I bought this lamp to go with the sofa. It was the only one in the shop with a green shade.|Aku membeli lampu ini supaya cocok dengan sofanya. Cuma ini yang tudungnya hijau di toko itu.
+m|Now we just need a sofa to go with the rug. I suppose we could always change the walls and start again.|Sekarang tinggal cari sofa yang cocok dengan karpetnya. Bisa saja dindingnya kita ubah lalu mulai dari awal.
 ? What does the man imply?
 = The sofa and the rug do not match.
 - They do not have a sofa yet.
@@ -172,8 +172,8 @@ m|Now we just need a sofa to go with the rug.|Sekarang tinggal cari sofa yang co
 - He bought the rug without asking her.
 ! Sofanya tidak cocok dengan karpet.
 #
-m|I'd like two seats near the front, on the aisle.|Saya mau dua kursi dekat depan, di sisi lorong.
-f|For tonight? All I have is standing room.|Untuk malam ini? Yang ada tinggal tempat berdiri.
+m|I'd like two seats near the front, on the aisle. My father turns eighty today, and he doesn't hear very well.|Saya mau dua kursi dekat depan, di sisi lorong. Ayah saya hari ini delapan puluh tahun, dan pendengarannya kurang.
+f|For tonight? All I have is standing room. I could do much better for the Wednesday matinee.|Untuk malam ini? Yang ada tinggal tempat berdiri. Untuk pertunjukan siang hari Rabu pilihannya lebih baik.
 ? What does the woman mean?
 = All of the seats have been sold.
 - The seats in front cost more.
@@ -181,8 +181,8 @@ f|For tonight? All I have is standing room.|Untuk malam ini? Yang ada tinggal te
 - The man must stand in line.
 ! Tinggal tempat berdiri, kursinya habis.
 #
-f|I've turned the whole house upside down looking for my passport.|Seisi rumah sudah kubongkar mencari pasporku.
-m|Did you look in the suitcase you already packed?|Sudah lihat di koper yang sudah kamu kemas?
+f|I've turned the whole house upside down looking for my passport. The taxi's coming in an hour, and I've even looked in the oven.|Seisi rumah sudah kubongkar mencari pasporku. Sejam lagi taksinya datang, dan di oven pun sudah kucari.
+m|Did you look in the suitcase you already packed? I found my toothbrush in mine once, at the airport.|Sudah lihat di koper yang sudah kamu kemas? Sikat gigiku pernah kutemukan di situ, waktu di bandara.
 ? What does the man suggest?
 = The passport may be in her suitcase.
 - The woman should clean the house.
@@ -190,8 +190,8 @@ m|Did you look in the suitcase you already packed?|Sudah lihat di koper yang sud
 - The trip has to be canceled.
 ! Mungkin sudah ikut terkemas.
 #
-m|Our neighbor's rooster woke me up at four again.|Ayam jago tetangga membangunkanku jam empat lagi.
-f|I've got a wonderful recipe for soup.|Aku punya resep sup yang enak.
+m|Our neighbor's rooster woke me up at four again. He sits on the fence right under my window, and he never gets tired.|Ayam jago tetangga membangunkanku jam empat lagi. Dia bertengger di pagar tepat di bawah jendelaku, dan tidak pernah capek.
+f|I've got a wonderful recipe for soup. All it needs is some carrots and a very large pot.|Aku punya resep sup yang enak. Tinggal butuh wortel dan panci besar.
 ? What does the woman jokingly suggest?
 = Cooking the rooster
 - Getting up earlier
@@ -199,8 +199,8 @@ f|I've got a wonderful recipe for soup.|Aku punya resep sup yang enak.
 - Buying a rooster of their own
 ! Gurauan: ayamnya dibuat sup.
 #
-f|Did your nephew like the puzzle I sent?|Keponakanmu suka puzzle kirimanku?
-m|He's been under the table with it since breakfast.|Sejak sarapan dia di bawah meja bersama puzzle itu.
+f|Did your nephew like the puzzle I sent? It's a map of the world, and I was afraid it might be too hard.|Keponakanmu suka puzzle kirimanku? Gambarnya peta dunia, dan aku takut terlalu susah.
+m|He's been under the table with it since breakfast. He came out once to ask me where Peru was.|Sejak sarapan dia di bawah meja bersama puzzle itu. Sekali dia keluar, bertanya letak Peru.
 ? What does the man mean?
 = His nephew enjoys the puzzle a lot.
 - His nephew has lost some of the pieces.
@@ -208,8 +208,8 @@ m|He's been under the table with it since breakfast.|Sejak sarapan dia di bawah 
 - His nephew did not eat his breakfast.
 ! Sejak pagi asyik mengerjakannya.
 #
-m|The paint store's having a sale. Everything's half off.|Toko cat sedang diskon. Semuanya setengah harga.
-f|We've still got six cans from their last one.|Kita masih punya enam kaleng dari diskon yang lalu.
+m|The paint store's having a sale. Everything's half off. It ends tonight at eight, and I've got the truck until tomorrow.|Toko cat sedang diskon. Semuanya setengah harga. Berakhir malam ini jam delapan, dan truknya kupegang sampai besok.
+f|We've still got six cans from their last one. I can hardly get the car into the garage.|Kita masih punya enam kaleng dari diskon yang lalu. Mobil saja susah masuk garasi.
 ? What does the woman imply?
 = They do not need any more paint.
 - They should hurry to the store.
@@ -217,8 +217,8 @@ f|We've still got six cans from their last one.|Kita masih punya enam kaleng dar
 - The store has a sale every week.
 ! Sisa yang lama masih banyak.
 #
-f|You could hear a pin drop during his speech.|Waktu dia berpidato, suasananya hening sekali.
-m|I've never seen that class pay attention before.|Aku belum pernah lihat kelas itu memperhatikan.
+f|You could hear a pin drop during his speech. I looked around, and nobody was even holding a pencil.|Waktu dia berpidato, suasananya hening sekali. Aku melihat sekeliling, memegang pensil pun tidak ada.
+m|I've never seen that class pay attention before. They usually start packing up their books after ten minutes.|Aku belum pernah lihat kelas itu memperhatikan. Biasanya sepuluh menit saja mereka sudah membereskan buku.
 ? What do the speakers say about the speech?
 = Everyone listened carefully.
 - Nobody could hear the speaker.
@@ -226,8 +226,8 @@ m|I've never seen that class pay attention before.|Aku belum pernah lihat kelas 
 - It was too quiet to understand.
 ! "Hear a pin drop" berarti sunyi karena menyimak.
 #
-m|I've finally got a parking space right in front of the building!|Akhirnya aku dapat parkir tepat di depan gedung!
-f|You might want to read the sign next to it.|Coba baca papan di sebelahnya.
+m|I've finally got a parking space right in front of the building! I've been driving around since eight, and somebody pulled out just in time.|Akhirnya aku dapat parkir tepat di depan gedung! Dari jam delapan aku berputar-putar, dan pas ada yang keluar.
+f|You might want to read the sign next to it. They towed a man's truck from there on Monday.|Coba baca papan di sebelahnya. Hari Senin truk orang diderek dari situ.
 ? What does the woman imply?
 = The man is not allowed to park there.
 - The man should have come earlier.
@@ -235,8 +235,8 @@ f|You might want to read the sign next to it.|Coba baca papan di sebelahnya.
 - The sign has a spelling mistake.
 ! Papannya menunjukkan larangan parkir.
 #
-f|I can't believe that you're afraid of a little spider.|Aku tidak percaya kamu takut laba-laba kecil.
-m|Little? It was wearing shoes!|Kecil? Dia pakai sepatu!
+f|I can't believe that you're afraid of a little spider. I heard you all the way from the garage.|Aku tidak percaya kamu takut laba-laba kecil. Suaramu terdengar sampai garasi.
+m|Little? It was wearing shoes! I'm going to sleep on the sofa until you find out where it went.|Kecil? Dia pakai sepatu! Aku tidur di sofa sampai kamu tahu perginya ke mana.
 ? What does the man mean?
 = The spider was quite large.
 - The spider was in his shoe.
@@ -244,8 +244,8 @@ m|Little? It was wearing shoes!|Kecil? Dia pakai sepatu!
 - He stepped on the spider.
 ! Ia melebih-lebihkan ukurannya.
 #
-m|How was the lecture on the history of soap?|Bagaimana kuliah tentang sejarah sabun?
-f|Believe it or not, I'm going to the second part.|Percaya tidak, aku akan datang ke bagian keduanya.
+m|How was the lecture on the history of soap? I saw the poster, and I thought it was some kind of joke.|Bagaimana kuliah tentang sejarah sabun? Aku lihat posternya, kukira bercanda.
+f|Believe it or not, I'm going to the second part. He brought pieces that were made two thousand years ago.|Percaya tidak, aku akan datang ke bagian keduanya. Beliau membawa potongan yang dibuat dua ribu tahun lalu.
 ? What does the woman imply?
 = The lecture was interesting.
 - The lecture was too short.
@@ -253,8 +253,8 @@ f|Believe it or not, I'm going to the second part.|Percaya tidak, aku akan datan
 - The lecture is hard to believe.
 ! Mau datang lagi berarti menarik.
 #
-f|If I have to hear that song one more time, I'll scream.|Kalau harus mendengar lagu itu sekali lagi, aku akan menjerit.
-m|Sorry. It's been stuck in my head all day.|Maaf. Seharian lagunya terngiang di kepalaku.
+f|If I have to hear that song one more time, I'll scream. I went for a walk around the block, and it was still going when I got back.|Kalau harus mendengar lagu itu sekali lagi, aku akan menjerit. Aku jalan keliling blok, dan waktu kembali masih terdengar.
+m|Sorry. It's been stuck in my head all day. I didn't even know that I was doing it out loud.|Maaf. Seharian lagunya terngiang di kepalaku. Aku tidak sadar suaraku keluar.
 ? What has the man probably been doing?
 = Singing the same song
 - Listening to the woman sing
@@ -262,8 +262,8 @@ m|Sorry. It's been stuck in my head all day.|Maaf. Seharian lagunya terngiang di
 - Shouting at the woman
 ! Ia terus menyenandungkan lagu itu.
 #
-m|Well, that was our last class. What are you going to do now?|Nah, itu kelas terakhir kita. Sekarang kamu mau apa?
-f|Sleep until Thursday, and then look for a job.|Tidur sampai Kamis, lalu cari kerja.
+m|Well, that was our last class. What are you going to do now? Four years, and it feels as if we only just found the library.|Nah, itu kelas terakhir kita. Sekarang kamu mau apa? Empat tahun, dan rasanya baru kemarin kita menemukan perpustakaan.
+f|Sleep until Thursday, and then look for a job. I've promised my parents that I'll be on my own by fall.|Tidur sampai Kamis, lalu cari kerja. Aku sudah janji ke orang tuaku, musim gugur nanti sudah mandiri.
 ? What can be inferred about the woman?
 = She has finished her studies.
 - She starts a new job on Thursday.
@@ -358,8 +358,8 @@ f|The bean soup, and the pie if there's any left. And tell them you're from wind
 `,
 c: `
 # Questions 39 through 42. Listen to a lecture about food in space.
-f|In 1961, when the first people flew into space, doctors weren't sure that a human being could swallow up there. Without weight, would the food just float in the throat? So the first meals came in tubes, like toothpaste. Yuri Gagarin squeezed out some meat, and he was fine. The muscles do the work, not gravity.|Pada tahun 1961, saat manusia pertama terbang ke antariksa, para dokter tidak yakin orang bisa menelan di atas sana. Tanpa berat, apa makanannya cuma mengambang di tenggorokan? Jadi makanan pertama dikemas dalam tabung, seperti pasta gigi. Yuri Gagarin memencet keluar daging, dan ia baik-baik saja. Ototnya yang bekerja, bukan gravitasi.
-f|The next problem was crumbs. On the earth a crumb falls on the floor. In space it floats into your eye or into a computer. In 1965 an astronaut named John Young secretly carried a corned beef sandwich in his pocket. He took one bite, saw the pieces fly, and put it away. Congress was not pleased. That's why astronauts today use tortillas instead of bread.|Masalah berikutnya remah. Di bumi, remah jatuh ke lantai. Di antariksa, remah melayang ke mata atau ke komputer. Pada tahun 1965 seorang astronaut bernama John Young diam-diam membawa roti isi daging di sakunya. Ia menggigit sekali, melihat remahnya beterbangan, lalu menyimpannya. Kongres tidak senang. Itu sebabnya astronaut sekarang memakai tortila, bukan roti.
+f|In 1961, when the first people flew into space, doctors weren't sure that a human being could swallow up there. Without weight, would the food just float in the throat? So the first meals came in tubes, like toothpaste. Yuri Gagarin squeezed out some meat, and he was fine. The muscles do the work, not gravity. A year later John Glenn had applesauce, and he was fine, too.|Pada tahun 1961, saat manusia pertama terbang ke antariksa, para dokter tidak yakin orang bisa menelan di atas sana. Tanpa berat, apa makanannya cuma mengambang di tenggorokan? Jadi makanan pertama dikemas dalam tabung, seperti pasta gigi. Yuri Gagarin memencet keluar daging, dan ia baik-baik saja. Ototnya yang bekerja, bukan gravitasi. Setahun kemudian John Glenn makan saus apel, dan ia juga baik-baik saja.
+f|The next problem was crumbs. On the earth a crumb falls on the floor. In space it floats into your eye or into a computer. In 1965 an astronaut named John Young secretly carried a corned beef sandwich in his pocket. He took one bite, saw the pieces fly, and put it away. Congress was not pleased. That's why astronauts today use tortillas instead of bread. You can roll one around almost anything, and it doesn't fall apart.|Masalah berikutnya remah. Di bumi, remah jatuh ke lantai. Di antariksa, remah melayang ke mata atau ke komputer. Pada tahun 1965 seorang astronaut bernama John Young diam-diam membawa roti isi daging di sakunya. Ia menggigit sekali, melihat remahnya beterbangan, lalu menyimpannya. Kongres tidak senang. Itu sebabnya astronaut sekarang memakai tortila, bukan roti. Tortila bisa digulungkan ke hampir semua isi, dan tidak hancur.
 f|Now they have about two hundred dishes, but they all complain about the same thing. Nothing tastes strong enough. Without gravity the liquid in the body rises to the head, and it's like having a cold. So the most popular thing on the space station isn't chocolate. It's hot sauce.|Sekarang ada sekitar dua ratus hidangan, tetapi keluhannya sama. Rasanya selalu kurang kuat. Tanpa gravitasi, cairan tubuh naik ke kepala, dan rasanya seperti sedang pilek. Jadi yang paling digemari di stasiun antariksa bukan cokelat. Tetapi saus pedas.
 f|You'll find some freeze-dried ice cream on the table by the door. Real astronauts hardly ever eat it. Try it, and you'll know why.|Di meja dekat pintu ada es krim kering beku. Astronaut sungguhan hampir tidak pernah memakannya. Cobalah, nanti kalian tahu sebabnya.
 ? What did doctors worry about in 1961?
@@ -387,8 +387,8 @@ f|You'll find some freeze-dried ice cream on the table by the door. Real astrona
 - It is too expensive to buy.
 ! "Try it, and you'll know why."
 # Questions 43 through 46. Listen to a talk about chopsticks.
-m|About one and a half billion people use them every day, and they began as a kitchen tool. More than three thousand years ago Chinese cooks used long sticks to reach into boiling pots. Nobody ate with them. People ate with their hands or a spoon.|Sekitar satu setengah miliar orang memakainya setiap hari, dan asalnya alat dapur. Lebih dari tiga ribu tahun lalu juru masak Tiongkok memakai tongkat panjang untuk meraih isi panci mendidih. Tidak ada yang makan dengannya. Orang makan dengan tangan atau sendok.
-m|Then, around two thousand years ago, the population was growing, and wood for the fire was short. Cooks began to cut the food into small pieces, because small pieces cook faster. And if everything's already cut, you don't need a knife at the table. Two sticks will do.|Lalu, sekitar dua ribu tahun lalu, penduduk bertambah, dan kayu bakar langka. Juru masak mulai memotong makanan kecil-kecil, karena potongan kecil lebih cepat matang. Dan kalau semuanya sudah dipotong, tidak perlu pisau di meja. Dua batang cukup.
+m|About one and a half billion people use them every day, and they began as a kitchen tool. More than three thousand years ago Chinese cooks used long sticks to reach into boiling pots. Nobody ate with them. People ate with their hands or a spoon. The oldest ones that we've found are made of bronze.|Sekitar satu setengah miliar orang memakainya setiap hari, dan asalnya alat dapur. Lebih dari tiga ribu tahun lalu juru masak Tiongkok memakai tongkat panjang untuk meraih isi panci mendidih. Tidak ada yang makan dengannya. Orang makan dengan tangan atau sendok. Yang tertua yang pernah ditemukan terbuat dari perunggu.
+m|Then, around two thousand years ago, the population was growing, and wood for the fire was short. Cooks began to cut the food into small pieces, because small pieces cook faster. And if everything's already cut, you don't need a knife at the table. Two sticks will do. It's also said that Confucius disliked knives at dinner, because they reminded him of fighting.|Lalu, sekitar dua ribu tahun lalu, penduduk bertambah, dan kayu bakar langka. Juru masak mulai memotong makanan kecil-kecil, karena potongan kecil lebih cepat matang. Dan kalau semuanya sudah dipotong, tidak perlu pisau di meja. Dua batang cukup. Konon Konfusius juga tidak suka pisau di meja makan, karena mengingatkannya pada perkelahian.
 m|From China they traveled to Korea, Vietnam, and Japan, and each country changed them. Chinese ones are long and blunt, because people share dishes in the middle of a big table. Japanese ones are shorter and pointed, good for taking bones out of fish. In Korea they're made of metal. One explanation is that kings used silver, which was believed to change color if there was poison in the food.|Dari Tiongkok sumpit menyebar ke Korea, Vietnam, dan Jepang, dan setiap negara mengubahnya. Yang Tiongkok panjang dan tumpul, karena orang berbagi hidangan di tengah meja besar. Yang Jepang lebih pendek dan runcing, cocok untuk mencabut duri ikan. Di Korea terbuat dari logam. Satu penjelasannya, para raja memakai perak, yang dipercaya berubah warna kalau ada racun di makanan.
 m|A few manners before our dinner on Friday. Don't point with them, and never stand them up in a bowl of rice. That's done at funerals.|Sedikit sopan santun sebelum makan malam kita hari Jumat. Jangan menunjuk dengan sumpit, dan jangan pernah menancapkannya tegak di semangkuk nasi. Itu dilakukan di pemakaman.
 ? What were chopsticks first used for?
@@ -416,9 +416,9 @@ m|A few manners before our dinner on Friday. Don't point with them, and never st
 - Bring their own sticks to dinner
 ! Itu kebiasaan di pemakaman.
 # Questions 47 through 50. Listen to a speaker at the end of a student orientation.
-f|You've listened to people like me for three days, so I'll be quick. I have one story and one request.|Kalian sudah mendengarkan orang-orang seperti saya selama tiga hari, jadi saya singkat saja. Saya punya satu cerita dan satu permintaan.
-f|Thirty-one years ago I sat where you're sitting, in the last row, next to the exit. I was sure that they'd made a mistake when they let me in. Everyone else looked so confident. At the end of my first week I had already filled in the form to go home. The office was closed for lunch, so I sat down on the steps to wait. A girl sat down beside me with the same form. We looked at each other and began to laugh. We tore up both of them. She's now the dean of this college, and she's trying to hide behind that plant.|Tiga puluh satu tahun lalu saya duduk di tempat kalian duduk, di baris terakhir, di sebelah pintu keluar. Saya yakin mereka salah menerima saya. Semua orang lain tampak begitu percaya diri. Di akhir minggu pertama saya sudah mengisi formulir untuk pulang. Kantornya tutup istirahat siang, jadi saya duduk menunggu di tangga. Seorang gadis duduk di sebelah saya dengan formulir yang sama. Kami saling memandang dan tertawa. Keduanya kami sobek. Sekarang dia dekan kampus ini, dan dia sedang berusaha bersembunyi di balik tanaman itu.
-f|So here's my request. Before you leave this room, turn to someone you don't know and tell them one thing that worries you. Not your major, not your hometown. You'll be surprised how often the answer is "Me, too."|Jadi inilah permintaan saya. Sebelum keluar dari ruangan ini, menolehlah ke orang yang tidak kalian kenal dan ceritakan satu hal yang kalian khawatirkan. Bukan jurusan, bukan kota asal. Kalian akan heran betapa sering jawabannya "Aku juga."
+f|You've listened to people like me for three days, so I'll be quick. I have one story and one request. I know that some of you haven't slept, and I can see that two of you are sleeping right now.|Kalian sudah mendengarkan orang-orang seperti saya selama tiga hari, jadi saya singkat saja. Saya punya satu cerita dan satu permintaan. Saya tahu sebagian kalian belum tidur, dan saya lihat dua orang sedang tidur sekarang.
+f|Thirty-one years ago I sat where you're sitting, in the last row, next to the exit. I was sure that they'd made a mistake when they let me in. Everyone else looked so confident. At the end of my first week I had already filled in the form to go home. The office was closed for lunch, so I sat down on the steps to wait. A girl sat down beside me with the same form. We looked at each other and began to laugh. We tore up both of them. She's now the dean of this college, and she's trying to hide behind that plant. She told me that she'd packed and unpacked her suitcase twice that morning.|Tiga puluh satu tahun lalu saya duduk di tempat kalian duduk, di baris terakhir, di sebelah pintu keluar. Saya yakin mereka salah menerima saya. Semua orang lain tampak begitu percaya diri. Di akhir minggu pertama saya sudah mengisi formulir untuk pulang. Kantornya tutup istirahat siang, jadi saya duduk menunggu di tangga. Seorang gadis duduk di sebelah saya dengan formulir yang sama. Kami saling memandang dan tertawa. Keduanya kami sobek. Sekarang dia dekan kampus ini, dan dia sedang berusaha bersembunyi di balik tanaman itu. Ia bercerita bahwa pagi itu kopernya sudah dua kali dikemas dan dibongkar.
+f|So here's my request. Before you leave this room, turn to someone you don't know and tell them one thing that worries you. Not your major, not your hometown. You'll be surprised how often the answer is "Me, too." I'll go first. I'm worried that nobody will laugh at my story.|Jadi inilah permintaan saya. Sebelum keluar dari ruangan ini, menolehlah ke orang yang tidak kalian kenal dan ceritakan satu hal yang kalian khawatirkan. Bukan jurusan, bukan kota asal. Kalian akan heran betapa sering jawabannya "Aku juga." Saya duluan. Saya khawatir tidak ada yang tertawa mendengar cerita saya.
 f|Lunch is outside on the grass. Classes begin at eight tomorrow. Welcome home.|Makan siang di luar, di rumput. Kuliah mulai jam delapan besok. Selamat datang di rumah.
 ? How did the speaker feel during her first week at college?
 = She thought that she did not belong there.

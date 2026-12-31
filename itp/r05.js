@@ -71,13 +71,6 @@ r: `
 - It removes dead needles.
 - It destroys other plants.
 ! Tanah menjadi lebih basah tidak disebut.
-? hubung | Why are adult sequoias seldom killed by small fires?
-@ 10
-= Their bark does not burn easily.
-- Their branches begin high above the ground.
-- Their wood contains a great deal of water.
-- Their roots are deep under the surface.
-! Kulit kayunya tebal dan hampir tanpa resin.
 ? kata | The word "deliberately" in the passage is closest in meaning to
 @ 11
 = on purpose
@@ -92,6 +85,13 @@ r: `
 - It becomes cooler and wetter as the years pass.
 - It is visited by more people than other forests.
 ! Kayu keringnya menumpuk dan bisa memicu api yang sangat besar.
+? kata | The word "drought" in the passage is closest in meaning to
+@ 14
+= dry spell
+- hard winter
+- high wind
+- rainy season
+! "Drought" berarti kemarau panjang.
 ? letak | Where in the passage does the author mention evidence of fires that happened in the distant past?
 @ 15
 = 15
@@ -136,13 +136,6 @@ r: `
 - The history of hospitals in New York City
 - The reasons that people left Europe after 1892
 ! Bacaan menggambarkan pemeriksaan pendatang di Ellis Island.
-? rinci | Which passengers did not have to go to Ellis Island?
-@ 4
-= Those who traveled in the better classes
-- Those who had relatives living in Manhattan
-- Those who were able to speak English well
-- Those who had visited the country before
-! Penumpang kelas satu dan dua diperiksa di kapal.
 ? kata | The word "congested" in the passage is closest in meaning to
 @ 5
 = overcrowded
@@ -192,6 +185,13 @@ r: `
 - The eye examinations were very painful.
 - Families were too poor to buy food there.
 ! Yang dipulangkan sedikit, tetapi cukup banyak untuk memberi nama itu.
+? kata | The word "detained" in the passage is closest in meaning to
+@ 12
+= held back
+- sent home
+- called in
+- looked after
+! "Detained" berarti ditahan.
 ? hubung | Why did Ellis Island become less important after the 1920s?
 @ 15
 = Most inspections were moved to other countries.
@@ -228,13 +228,6 @@ r: `
 ~ accumulates = menumpuk
 ~ penetrates = meresap
 ~ acknowledge = mengakui
-? ide | What is the main topic of the passage?
-@ 2, 3, 9
-= The conditions needed to form and find a fossil
-- The methods scientists use to date ancient bones
-- The most important dinosaur fossils ever found
-- The differences between lakes and volcanoes
-! Bacaan menjelaskan syarat terbentuknya fosil sampai bisa ditemukan.
 ? simpul | Why does the author say that a body must be "very unlucky in just the right way"?
 @ 2, 4
 = The animal has to die in a special kind of place.
@@ -256,6 +249,13 @@ r: `
 - Fish have lived longer than birds or insects.
 - Fish are seldom eaten by other animals.
 ! Hewan air mudah terkubur lumpur di dasar danau.
+? kata | The word "decomposition" in the passage is closest in meaning to
+@ 4
+= decay
+- growth
+- erosion
+- heating
+! "Decomposition" berarti pembusukan.
 ? kata | The word "vanish" in the passage is closest in meaning to
 @ 6
 = disappear
@@ -441,13 +441,6 @@ r: `
 - To explain what sailors ate on long journeys
 - To compare the size of the Earth with a small fruit
 ! Kulit jeruk yang diratakan pasti robek atau berubah, sama seperti peta Bumi.
-? hubung | For whom did Mercator make his map?
-@ 4
-= People who traveled by sea
-- Teachers in Flemish schools
-- Other geographers and printers
-- Merchants who owned land in Africa
-! "With sailors in mind."
 ? kata | The word "constant" in the passage is closest in meaning to
 @ 5
 = unchanging
@@ -490,6 +483,13 @@ r: `
 - a telephone
 - a city street
 ! Peta di telepon memakai salah satu bentuk karya Mercator.
+? kata | The word "intensified" in the passage is closest in meaning to
+@ 14
+= became stronger
+- came to an end
+- began again
+- moved elsewhere
+! "Intensified" berarti memanas.
 ? rinci | What did cartographers criticize about the map that Peters presented?
 @ 16
 = It distorted the shapes of the continents.

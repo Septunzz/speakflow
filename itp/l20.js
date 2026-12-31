@@ -1,8 +1,8 @@
 ITP.add(20, "listen", {
 a: `
 #
-f|Has anybody turned in a brown leather glove?|Ada yang menyerahkan sarung tangan kulit cokelat?
-m|I've got a whole box of gloves here. Take a look.|Saya punya sekotak penuh sarung tangan. Lihat saja.
+f|Has anybody turned in a brown leather glove? I think I dropped it on the bus yesterday, somewhere near the back.|Ada yang menyerahkan sarung tangan kulit cokelat? Sepertinya jatuh di bus kemarin, di bagian belakang.
+m|I've got a whole box of gloves here. Take a look. People leave them behind every day at this time of year.|Saya punya sekotak penuh sarung tangan. Lihat saja. Musim begini tiap hari ada yang ketinggalan.
 ? What does the man suggest?
 = The woman should look for her glove.
 - The woman should buy new gloves.
@@ -10,8 +10,8 @@ m|I've got a whole box of gloves here. Take a look.|Saya punya sekotak penuh sar
 - The woman should come back with the box.
 ! Ia menyuruh perempuan itu mencari di kotak barang temuan.
 #
-m|That was the longest speech I've ever heard.|Itu pidato terpanjang yang pernah kudengar.
-f|And he said he'd be brief!|Padahal dia bilang akan singkat!
+m|That was the longest speech I've ever heard. I counted all the lights on the ceiling, and then I counted them again.|Itu pidato terpanjang yang pernah kudengar. Lampu di langit-langit kuhitung semua, lalu kuhitung lagi.
+f|And he said he'd be brief! My parking ran out before he got to his second point.|Padahal dia bilang akan singkat! Waktu parkirku habis sebelum dia sampai ke poin kedua.
 ? What does the woman imply?
 = The speaker talked longer than he promised.
 - The speech was shorter than she expected.
@@ -19,8 +19,8 @@ f|And he said he'd be brief!|Padahal dia bilang akan singkat!
 - She would like to hear the speech again.
 ! Ia berjanji singkat tetapi ternyata panjang.
 #
-f|I can't tell which twin is which.|Aku tidak bisa membedakan si kembar.
-m|Tim's the one who never stops talking.|Tim itu yang bicaranya tidak pernah berhenti.
+f|I can't tell which twin is which. They've got the same coat, the same haircut, and the same glasses.|Aku tidak bisa membedakan si kembar. Mantelnya sama, potongan rambutnya sama, kacamatanya juga sama.
+m|Tim's the one who never stops talking. Ted will just nod and let him finish the story.|Tim itu yang bicaranya tidak pernah berhenti. Ted cuma mengangguk dan membiarkan dia menyelesaikan ceritanya.
 ? What does the man do?
 = He explains how to recognize Tim.
 - He introduces the woman to Tim.
@@ -28,8 +28,8 @@ m|Tim's the one who never stops talking.|Tim itu yang bicaranya tidak pernah ber
 - He complains about both brothers.
 ! Ciri Tim: tidak pernah berhenti bicara.
 #
-m|I'd like to return these library books, but there's a fine, I think.|Aku mau mengembalikan buku perpustakaan ini, tetapi sepertinya ada denda.
-f|Not this week. It's amnesty week.|Minggu ini tidak. Ini minggu bebas denda.
+m|I'd like to return these library books, but there's a fine, I think. They were under my bed, and I'm almost three months late.|Aku mau mengembalikan buku perpustakaan ini, tetapi sepertinya ada denda. Bukunya di bawah kasur, dan saya terlambat hampir tiga bulan.
+f|Not this week. It's amnesty week. Just put them on the cart, and we'll be happy to have them back.|Minggu ini tidak. Ini minggu bebas denda. Taruh saja di keretanya, kami senang bukunya kembali.
 ? What does the woman mean?
 = The man does not have to pay.
 - The library is closed this week.
@@ -37,8 +37,8 @@ f|Not this week. It's amnesty week.|Minggu ini tidak. Ini minggu bebas denda.
 - The books are in good condition.
 ! "Amnesty week" berarti denda dihapuskan.
 #
-f|You said that you'd call me last night.|Katamu semalam mau meneleponku.
-m|I did, but your line was busy for hours.|Sudah, tetapi salurannya sibuk berjam-jam.
+f|You said that you'd call me last night. I sat by the phone with your birthday list until eleven.|Katamu semalam mau meneleponku. Aku duduk dekat telepon membawa daftar ulang tahunmu sampai jam sebelas.
+m|I did, but your line was busy for hours. Was your roommate talking to her boyfriend in Texas again?|Sudah, tetapi salurannya sibuk berjam-jam. Teman sekamarmu menelepon pacarnya di Texas lagi?
 ? What does the man mean?
 = He was not able to reach her.
 - He was too busy to call.
@@ -46,8 +46,8 @@ m|I did, but your line was busy for hours.|Sudah, tetapi salurannya sibuk berjam
 - He talked to someone for hours.
 ! Saluran sibuk, jadi tidak tersambung.
 #
-m|Do you think this jacket goes with these pants?|Menurutmu jaket ini cocok dengan celana ini?
-f|I'd close my eyes before I answered that.|Aku mau tutup mata dulu sebelum menjawab.
+m|Do you think this jacket goes with these pants? My brother gave me one, and I bought the other at the market.|Menurutmu jaket ini cocok dengan celana ini? Yang satu dari kakakku, yang satunya kubeli di pasar.
+f|I'd close my eyes before I answered that. Why don't you wear the gray ones that you had on yesterday?|Aku mau tutup mata dulu sebelum menjawab. Kenapa tidak pakai yang abu-abu kemarin?
 ? What does the woman imply?
 = The clothes do not match.
 - The clothes are very fashionable.
@@ -55,8 +55,8 @@ f|I'd close my eyes before I answered that.|Aku mau tutup mata dulu sebelum menj
 - The jacket is much too small.
 ! Sindiran bahwa padanannya tidak enak dilihat.
 #
-f|I wish I had your talent for languages.|Andai aku punya bakat bahasa sepertimu.
-m|It isn't talent. I study two hours a day.|Bukan bakat. Aku belajar dua jam sehari.
+f|I wish I had your talent for languages. You were in Lisbon for one summer, and you sound like you were born there.|Andai aku punya bakat bahasa sepertimu. Baru satu musim panas di Lisbon, bicaramu seperti orang sana.
+m|It isn't talent. I study two hours a day. I've got little cards in my pockets, in my car, and next to the sink.|Bukan bakat. Aku belajar dua jam sehari. Kartu kecilku ada di saku, di mobil, dan di dekat wastafel.
 ? What does the man mean?
 = Hard work is the reason for his success.
 - He has no interest in languages.
@@ -64,8 +64,8 @@ m|It isn't talent. I study two hours a day.|Bukan bakat. Aku belajar dua jam seh
 - He would like to teach the woman.
 ! Ia berhasil karena rajin, bukan karena bakat.
 #
-m|This is where I get off. Nice talking to you.|Aku turun di sini. Senang mengobrol denganmu.
-f|Oh! It's my stop, too!|Oh! Aku juga turun di sini!
+m|This is where I get off. Nice talking to you. I hope you find that restaurant that you were telling me about.|Aku turun di sini. Senang mengobrol denganmu. Semoga restoran yang kamu ceritakan itu ketemu.
+f|Oh! It's my stop, too! I was so busy listening that I almost rode right past it.|Oh! Aku juga turun di sini! Aku asyik mendengarkan sampai hampir terlewat.
 ? What does the woman mean?
 = She will also leave the bus here.
 - She would like to stop talking.
@@ -73,8 +73,8 @@ f|Oh! It's my stop, too!|Oh! Aku juga turun di sini!
 - She did not enjoy the conversation.
 ! Pemberhentiannya sama.
 #
-f|I don't suppose you've got an aspirin.|Kamu tidak punya aspirin, ya?
-m|There should be some in the top drawer.|Harusnya ada di laci paling atas.
+f|I don't suppose you've got an aspirin. I've been looking at this screen since seven this morning.|Kamu tidak punya aspirin, ya? Dari jam tujuh pagi aku menatap layar ini.
+m|There should be some in the top drawer. And why don't you turn off that bright light for a while?|Harusnya ada di laci paling atas. Dan lampu terang itu matikan saja dulu.
 ? What can be inferred about the woman?
 = She has a headache.
 - She is a nurse.
@@ -82,8 +82,8 @@ m|There should be some in the top drawer.|Harusnya ada di laci paling atas.
 - She is looking for a pen.
 ! Ia butuh aspirin, jadi kemungkinan sakit kepala.
 #
-m|Our flight leaves at six in the morning.|Penerbangan kita berangkat jam enam pagi.
-f|Then there's no point in going to bed.|Kalau begitu percuma tidur.
+m|Our flight leaves at six in the morning. We have to be there two hours early, and it's an hour's drive.|Penerbangan kita berangkat jam enam pagi. Kita harus di sana dua jam sebelumnya, dan perjalanannya sejam.
+f|Then there's no point in going to bed. I'll make a pot of coffee, and we can finish packing.|Kalau begitu percuma tidur. Aku buat kopi, lalu kita selesaikan berkemas.
 ? What does the woman imply?
 = They will have to get up very early.
 - They have already missed the flight.
@@ -91,8 +91,8 @@ f|Then there's no point in going to bed.|Kalau begitu percuma tidur.
 - She does not want to go on the trip.
 ! Saking paginya, tidur pun rasanya percuma.
 #
-f|How much longer until the cookies are done?|Berapa lama lagi kuenya matang?
-m|You can't hurry a good thing.|Yang enak tidak bisa diburu-buru.
+f|How much longer until the cookies are done? The whole house smells of butter, and I skipped my lunch.|Berapa lama lagi kuenya matang? Seisi rumah bau mentega, dan aku tidak makan siang.
+m|You can't hurry a good thing. The last time I listened to you, they were soft in the middle.|Yang enak tidak bisa diburu-buru. Terakhir kali aku menurutimu, tengahnya masih lembek.
 ? What does the man mean?
 = The woman should be patient.
 - The cookies are already done.
@@ -100,8 +100,8 @@ m|You can't hurry a good thing.|Yang enak tidak bisa diburu-buru.
 - He would like to eat them now.
 ! Ia menyuruh bersabar.
 #
-m|I'm amazed that you kept all my letters.|Aku kagum kamu menyimpan semua suratku.
-f|I never throw anything away. Ask my husband.|Aku tidak pernah membuang apa pun. Tanya suamiku.
+m|I'm amazed that you kept all my letters. I wrote the first one in this box when I was nineteen.|Aku kagum kamu menyimpan semua suratku. Yang pertama di kotak ini kutulis waktu umurku sembilan belas.
+f|I never throw anything away. Ask my husband. He can't park in the garage because of my old magazines.|Aku tidak pernah membuang apa pun. Tanya suamiku. Dia tidak bisa parkir di garasi gara-gara majalah lamaku.
 ? What does the woman say about herself?
 = She keeps everything.
 - She wrote many letters.
@@ -109,8 +109,8 @@ f|I never throw anything away. Ask my husband.|Aku tidak pernah membuang apa pun
 - She asks her husband for advice.
 ! Ia tidak pernah membuang barang.
 #
-f|Do you want to try the spicy sauce?|Mau coba saus pedasnya?
-m|I'd like to be able to taste my food tomorrow.|Aku ingin besok masih bisa merasakan makanan.
+f|Do you want to try the spicy sauce? My uncle makes it himself, and he puts four kinds of pepper in it.|Mau coba saus pedasnya? Pamanku membuatnya sendiri, dengan empat macam cabai.
+m|I'd like to be able to taste my food tomorrow. I saw what one spoonful did to your brother.|Aku ingin besok masih bisa merasakan makanan. Aku lihat sendiri akibat satu sendok pada kakakmu.
 ? What does the man mean?
 = He does not want the sauce.
 - He will try the sauce tomorrow.
@@ -118,8 +118,8 @@ m|I'd like to be able to taste my food tomorrow.|Aku ingin besok masih bisa mera
 - He likes food with a lot of flavor.
 ! Saus terlalu pedas bisa membuat lidahnya mati rasa.
 #
-m|Who's going to tell the boss that the project failed?|Siapa yang mau bilang ke bos bahwa proyeknya gagal?
-f|Why don't we draw straws?|Bagaimana kalau kita undi saja?
+m|Who's going to tell the boss that the project failed? She's in a wonderful mood today, and I'd hate to be the one to spoil it.|Siapa yang mau bilang ke bos bahwa proyeknya gagal? Hari ini beliau sedang senang, dan aku tidak mau jadi perusaknya.
+f|Why don't we draw straws? There are four of us, and I've got a pencil and some paper.|Bagaimana kalau kita undi saja? Kita berempat, dan aku punya pensil dan kertas.
 ? What does the woman suggest?
 = Letting chance decide who will do it
 - Making a drawing of the project
@@ -127,8 +127,8 @@ f|Why don't we draw straws?|Bagaimana kalau kita undi saja?
 - Starting the project again
 ! "Draw straws" berarti mengundi.
 #
-f|This radio station plays the same ten songs.|Stasiun radio ini memutar sepuluh lagu yang itu-itu saja.
-m|There's a knob on the front, you know.|Ada kenopnya di depan, lho.
+f|This radio station plays the same ten songs. If I hear that one about the train again, I'm going to scream.|Stasiun radio ini memutar sepuluh lagu yang itu-itu saja. Kalau lagu kereta itu diputar lagi, aku bakal menjerit.
+m|There's a knob on the front, you know. There's some good jazz up near the end, around this time of night.|Ada kenopnya di depan, lho. Malam begini di ujung sana biasanya ada jazz bagus.
 ? What does the man suggest?
 = Listening to another station
 - Turning up the volume
@@ -136,8 +136,8 @@ m|There's a knob on the front, you know.|Ada kenopnya di depan, lho.
 - Calling the radio station
 ! Maksudnya tinggal ganti saluran.
 #
-m|I failed my driving test because I went too slowly.|Aku gagal ujian SIM karena terlalu pelan.
-f|I've never heard of that before!|Baru kali ini aku mendengarnya!
+m|I failed my driving test because I went too slowly. The man wrote on his paper all the way around the block.|Aku gagal ujian SIM karena terlalu pelan. Orangnya menulis terus sepanjang putaran.
+f|I've never heard of that before! When I took mine, he told me to slow down three times.|Baru kali ini aku mendengarnya! Waktu aku ujian, tiga kali aku disuruh pelan-pelan.
 ? What does the woman imply?
 = The man's reason is unusual.
 - The man should drive more slowly.
@@ -145,8 +145,8 @@ f|I've never heard of that before!|Baru kali ini aku mendengarnya!
 - She did not hear what the man said.
 ! Gagal karena terlalu pelan memang jarang terjadi.
 #
-f|Shall we eat inside or on the terrace?|Kita makan di dalam atau di teras?
-m|Look at those clouds.|Lihat awannya.
+f|Shall we eat inside or on the terrace? There's one table left out there, right next to the water.|Kita makan di dalam atau di teras? Di luar tinggal satu meja, persis di tepi air.
+m|Look at those clouds. And the wind has already taken two of the napkins.|Lihat awannya. Dan dua serbetnya sudah diterbangkan angin.
 ? What does the man imply?
 = They had better eat inside.
 - They should watch the sunset.
@@ -154,8 +154,8 @@ m|Look at those clouds.|Lihat awannya.
 - He would rather not eat.
 ! Awannya mendung, jadi sebaiknya di dalam.
 #
-m|I'm having second thoughts about buying that house.|Aku jadi ragu mau membeli rumah itu.
-f|It's not too late to change your mind.|Belum terlambat untuk berubah pikiran.
+m|I'm having second thoughts about buying that house. The papers are on my desk, and all they need is my name.|Aku jadi ragu mau membeli rumah itu. Berkasnya di mejaku, tinggal tanda tanganku.
+f|It's not too late to change your mind. Why don't you go and look at it one more time in the daylight?|Belum terlambat untuk berubah pikiran. Coba dilihat sekali lagi waktu siang.
 ? What is the man's problem?
 = He is not sure about his decision.
 - He cannot find a house to buy.
@@ -163,8 +163,8 @@ f|It's not too late to change your mind.|Belum terlambat untuk berubah pikiran.
 - He was too late to buy the house.
 ! "Second thoughts" berarti mulai ragu.
 #
-f|You've been a big help. What do I owe you?|Kamu sangat membantu. Aku harus bayar berapa?
-m|Just a cup of that wonderful coffee.|Cukup secangkir kopi enak itu.
+f|You've been a big help. What do I owe you? I'd never have gotten that piano up the steps without you.|Kamu sangat membantu. Aku harus bayar berapa? Tanpa kamu, piano itu tidak akan sampai ke atas.
+m|Just a cup of that wonderful coffee. I've been smelling it ever since I took off my coat.|Cukup secangkir kopi enak itu. Dari tadi aku menciumnya sejak melepas mantel.
 ? What does the man mean?
 = He does not want any money.
 - He would like to buy some coffee.
@@ -172,8 +172,8 @@ m|Just a cup of that wonderful coffee.|Cukup secangkir kopi enak itu.
 - The woman should help him later.
 ! Bayarannya cukup secangkir kopi.
 #
-m|Why isn't the printer working?|Kenapa printernya tidak jalan?
-f|It helps if you turn it on.|Akan jalan kalau dinyalakan.
+m|Why isn't the printer working? I've checked the cable, and I put in fresh paper this morning.|Kenapa printernya tidak jalan? Kabelnya sudah kuperiksa, dan tadi pagi kertasnya kuisi.
+f|It helps if you turn it on. It's the little green button on the side, behind the plant.|Akan jalan kalau dinyalakan. Tombol hijau kecil di samping, di belakang tanaman.
 ? What does the woman imply?
 = The printer is switched off.
 - The printer has no paper.
@@ -181,8 +181,8 @@ f|It helps if you turn it on.|Akan jalan kalau dinyalakan.
 - She does not know the reason.
 ! Printernya belum dinyalakan.
 #
-f|My apartment is right above a bakery.|Apartemenku tepat di atas toko roti.
-m|I'd gain fifty pounds in a month!|Aku bisa naik lima puluh pon dalam sebulan!
+f|My apartment is right above a bakery. They start at four, and the smell comes right up through the floor.|Apartemenku tepat di atas toko roti. Mereka mulai jam empat, dan baunya naik menembus lantai.
+m|I'd gain fifty pounds in a month! I can't even walk past a shop window with rolls in it.|Aku bisa naik lima puluh pon dalam sebulan! Lewat etalase yang ada rotinya saja aku tidak kuat.
 ? What does the man imply?
 = He would eat too much there.
 - He would like to work in a bakery.
@@ -190,8 +190,8 @@ m|I'd gain fifty pounds in a month!|Aku bisa naik lima puluh pon dalam sebulan!
 - He does not like the smell of bread.
 ! Karena terus tergoda roti.
 #
-m|Did Rob really say that he'd run the marathon?|Rob benar bilang mau ikut maraton?
-f|He gets tired walking to the mailbox.|Jalan ke kotak surat saja dia capek.
+m|Did Rob really say that he'd run the marathon? He told everyone at lunch, and he's already bought the shoes.|Rob benar bilang mau ikut maraton? Waktu makan siang dia bilang ke semua orang, dan sepatunya sudah dibeli.
+f|He gets tired walking to the mailbox. Last week he took a taxi to the drugstore on the corner.|Jalan ke kotak surat saja dia capek. Minggu lalu dia naik taksi ke apotek di pojok.
 ? What does the woman imply?
 = Rob is not fit enough to do it.
 - Rob has already finished the race.
@@ -199,8 +199,8 @@ f|He gets tired walking to the mailbox.|Jalan ke kotak surat saja dia capek.
 - Rob should mail a letter for her.
 ! Jalan sedekat itu saja lelah, apalagi maraton.
 #
-f|I'm looking for something for a six-year-old.|Saya mencari sesuatu untuk anak enam tahun.
-m|Does he like to build things?|Dia suka merakit?
+f|I'm looking for something for a six-year-old. It's my nephew's birthday, and he's already got every kind of ball.|Saya mencari sesuatu untuk anak enam tahun. Keponakanku ulang tahun, dan bola jenis apa pun dia sudah punya.
+m|Does he like to build things? These wooden trains come with their own bridge.|Dia suka merakit? Kereta kayu ini ada jembatannya sekalian.
 ? Where are the speakers probably?
 = In a toy store
 - In a bookstore
@@ -208,8 +208,8 @@ m|Does he like to build things?|Dia suka merakit?
 - In a doctor's office
 ! Penjual menanyakan minat anak itu untuk memilih mainan.
 #
-m|I haven't got a thing to wear tonight.|Aku tidak punya baju untuk nanti malam.
-f|What's in that closet, then? Vegetables?|Lalu isi lemari itu apa? Sayuran?
+m|I haven't got a thing to wear tonight. Everybody's going to be so well dressed, and I look like a gardener.|Aku tidak punya baju untuk nanti malam. Semua orang bakal rapi, dan aku seperti tukang kebun.
+f|What's in that closet, then? Vegetables? You wore a very nice blue one to my mother's birthday.|Lalu isi lemari itu apa? Sayuran? Waktu ulang tahun ibuku kamu pakai yang biru, bagus sekali.
 ? What does the woman imply?
 = The man has plenty of clothes.
 - The man should cook some dinner.
@@ -217,8 +217,8 @@ f|What's in that closet, then? Vegetables?|Lalu isi lemari itu apa? Sayuran?
 - She will lend the man a shirt.
 ! Lemarinya penuh baju.
 #
-f|The instructions say to shake the bottle first.|Petunjuknya bilang botolnya dikocok dulu.
-m|Now I know why it tasted like water.|Pantas rasanya seperti air.
+f|The instructions say to shake the bottle first. It's right here on the label, in big red letters.|Petunjuknya bilang botolnya dikocok dulu. Ada di labelnya, hurufnya merah besar.
+m|Now I know why it tasted like water. I drank almost half of it, and all the fruit is still at the bottom.|Pantas rasanya seperti air. Hampir separuh sudah kuminum, dan buahnya masih di bawah semua.
 ? What did the man forget to do?
 = Shake the bottle
 - Read the price
@@ -226,8 +226,8 @@ m|Now I know why it tasted like water.|Pantas rasanya seperti air.
 - Close the bottle
 ! Karena tidak dikocok, rasanya hambar.
 #
-m|I've got to be at the station by five, and it's ten to.|Aku harus di stasiun jam lima, dan sekarang kurang sepuluh.
-f|You'll never make it on foot.|Kalau jalan kaki tidak akan sempat.
+m|I've got to be at the station by five, and it's ten to. My sister's coming in from Montreal, and she's never been here before.|Aku harus di stasiun jam lima, dan sekarang kurang sepuluh. Kakakku datang dari Montreal, dan belum pernah ke sini.
+f|You'll never make it on foot. It's two miles from here, and most of it is uphill.|Kalau jalan kaki tidak akan sempat. Dari sini tiga kilometer, dan kebanyakan menanjak.
 ? What does the woman imply?
 = The man should take a car or a bus.
 - The man should leave in ten minutes.
@@ -235,8 +235,8 @@ f|You'll never make it on foot.|Kalau jalan kaki tidak akan sempat.
 - The man has missed the train.
 ! Dengan berjalan kaki tidak akan sempat, jadi perlu kendaraan.
 #
-f|Are you finished with the newspaper?|Korannya sudah selesai kamu baca?
-m|You can have the sports section.|Bagian olahraganya boleh kamu ambil.
+f|Are you finished with the newspaper? I'd like to see what they wrote about the concert last night.|Korannya sudah selesai kamu baca? Aku mau baca tulisan mereka soal konser semalam.
+m|You can have the sports section. I've still got the front page and that long story about the harbor.|Bagian olahraganya boleh kamu ambil. Aku masih pegang halaman depan dan berita panjang soal pelabuhan itu.
 ? What does the man mean?
 = He is still reading part of the paper.
 - He does not want to share the paper.
@@ -244,8 +244,8 @@ m|You can have the sports section.|Bagian olahraganya boleh kamu ambil.
 - He has not started to read yet.
 ! Hanya bagian olahraga yang sudah selesai dibacanya.
 #
-m|I don't know how I can ever repay you.|Aku tidak tahu bagaimana membalas kebaikanmu.
-f|You'd have done the same for me.|Kamu pasti juga akan begitu untukku.
+m|I don't know how I can ever repay you. You drove all that way in the snow just to bring me my medicine.|Aku tidak tahu bagaimana membalas kebaikanmu. Kamu menyetir sejauh itu di tengah salju hanya untuk mengantar obatku.
+f|You'd have done the same for me. Now get back into bed, and I'll heat up some soup.|Kamu pasti juga akan begitu untukku. Sekarang kembali ke tempat tidur, aku panaskan sup.
 ? What does the woman mean?
 = The man does not need to thank her.
 - The man still owes her some money.
@@ -253,8 +253,8 @@ f|You'd have done the same for me.|Kamu pasti juga akan begitu untukku.
 - The man should do the same thing again.
 ! Ucapan itu berarti tidak perlu dibalas.
 #
-f|I hear the food at the conference was terrible.|Kudengar makanan di konferensinya parah.
-m|Let's just say I've never enjoyed airplane food so much.|Pokoknya belum pernah aku menikmati makanan pesawat seenak itu.
+f|I hear the food at the conference was terrible. My roommate lived on crackers for three days.|Kudengar makanan di konferensinya parah. Tiga hari teman sekamarku cuma makan biskuit asin.
+m|Let's just say I've never enjoyed airplane food so much. I even asked the flight attendant for a second tray.|Pokoknya belum pernah aku menikmati makanan pesawat seenak itu. Aku bahkan minta nampan kedua ke pramugarinya.
 ? What does the man imply?
 = The food at the conference was very bad.
 - The food on the plane was cooked by a famous chef.
@@ -262,8 +262,8 @@ m|Let's just say I've never enjoyed airplane food so much.|Pokoknya belum pernah
 - He enjoyed the meals at the conference.
 ! Makanan pesawat pun terasa enak dibandingkan makanan konferensi.
 #
-m|Could we go over the schedule one more time?|Bisa kita bahas jadwalnya sekali lagi?
-f|Again? All right, but take notes this time.|Lagi? Baiklah, tetapi kali ini dicatat.
+m|Could we go over the schedule one more time? I know that we meet on Tuesday, but I'm not sure which room.|Bisa kita bahas jadwalnya sekali lagi? Aku tahu kita bertemu hari Selasa, tapi tidak yakin ruangannya.
+f|Again? All right, but take notes this time. I've got to leave in five minutes to pick up my son.|Lagi? Baiklah, tetapi kali ini dicatat. Lima menit lagi aku harus menjemput anakku.
 ? What does the woman imply?
 = She has already explained the schedule.
 - She does not know the schedule.
@@ -355,9 +355,9 @@ f|Until four. But the machine outside never closes.|Sampai jam empat. Tetapi mes
 c: `
 # Questions 39 through 42. Listen to a lecture about the cotton gin.
 m|Some inventions do the opposite of what people expect. The cotton gin is the saddest example I know.|Ada penemuan yang akibatnya berlawanan dengan harapan orang. Mesin pemisah kapas adalah contoh paling menyedihkan yang saya tahu.
-m|In 1793 Eli Whitney, a young man just out of college, was staying on a farm in Georgia. The farmers there could grow a kind of cotton with green seeds, but the seeds stuck to the fibers so tightly that a person needed a whole day to clean one pound. Whitney built a box with wire hooks on a roller. The hooks pulled the cotton through narrow openings, and the seeds stayed behind. With it one worker could clean fifty pounds a day.|Pada tahun 1793 Eli Whitney, pemuda yang baru lulus kuliah, menginap di sebuah pertanian di Georgia. Petani di sana bisa menanam sejenis kapas berbiji hijau, tetapi bijinya menempel begitu erat pada seratnya sehingga satu orang butuh seharian untuk membersihkan satu pon. Whitney membuat kotak dengan kait kawat pada penggulung. Kaitnya menarik kapas lewat celah sempit, dan bijinya tertinggal. Dengan alat itu satu pekerja bisa membersihkan lima puluh pon sehari.
+m|In 1793 Eli Whitney, a young man just out of college, was staying on a farm in Georgia. The farmers there could grow a kind of cotton with green seeds, but the seeds stuck to the fibers so tightly that a person needed a whole day to clean one pound. Whitney built a box with wire hooks on a roller. The hooks pulled the cotton through narrow openings, and the seeds stayed behind. With it one worker could clean fifty pounds a day. He was supposed to be there as a teacher, but the job had fallen through.|Pada tahun 1793 Eli Whitney, pemuda yang baru lulus kuliah, menginap di sebuah pertanian di Georgia. Petani di sana bisa menanam sejenis kapas berbiji hijau, tetapi bijinya menempel begitu erat pada seratnya sehingga satu orang butuh seharian untuk membersihkan satu pon. Whitney membuat kotak dengan kait kawat pada penggulung. Kaitnya menarik kapas lewat celah sempit, dan bijinya tertinggal. Dengan alat itu satu pekerja bisa membersihkan lima puluh pon sehari. Sebenarnya ia ke sana untuk mengajar, tetapi pekerjaannya batal.
 m|You'd think that this would reduce the need for slaves. Many people hoped so. But now cotton was worth growing everywhere. The fields spread west to Texas, and somebody had to plant and pick. In sixty years the number of slaves rose from seven hundred thousand to nearly four million.|Kalian mungkin mengira ini mengurangi kebutuhan akan budak. Banyak yang berharap begitu. Tetapi sekarang kapas layak ditanam di mana-mana. Ladangnya menyebar ke barat sampai Texas, dan harus ada yang menanam dan memetik. Dalam enam puluh tahun jumlah budak naik dari tujuh ratus ribu menjadi hampir empat juta.
-m|And Whitney himself? The machine was so simple that every blacksmith could copy it. He spent most of what he earned on lawyers.|Dan Whitney sendiri? Mesinnya begitu sederhana sehingga setiap pandai besi bisa menirunya. Sebagian besar pendapatannya habis untuk pengacara.
+m|And Whitney himself? The machine was so simple that every blacksmith could copy it. He spent most of what he earned on lawyers. Later he made guns for the army, and only then did he become rich. In next week's reading you'll see letters from people who worked in those fields.|Dan Whitney sendiri? Mesinnya begitu sederhana sehingga setiap pandai besi bisa menirunya. Sebagian besar pendapatannya habis untuk pengacara. Belakangan ia membuat senapan untuk tentara, dan baru saat itulah ia kaya. Di bacaan minggu depan ada surat dari orang yang bekerja di ladang itu.
 ? What did the cotton gin do?
 = It separated seeds from the cotton.
 - It picked cotton in the fields.
@@ -383,9 +383,9 @@ m|And Whitney himself? The machine was so simple that every blacksmith could cop
 - He gave it away without charge.
 ! Setiap pandai besi bisa menirunya.
 # Questions 43 through 46. Listen to a talk about the size of the moon.
-f|Last night the full moon came up behind the football stadium, and it looked enormous. Several of you mentioned it. An hour later it was high in the sky, and it had shrunk to the size of a coin. What happened?|Tadi malam bulan purnama terbit di belakang stadion, dan tampak besar sekali. Beberapa dari kalian menyebutkannya. Sejam kemudian ia tinggi di langit, dan menyusut jadi sebesar koin. Apa yang terjadi?
+f|Last night the full moon came up behind the football stadium, and it looked enormous. Several of you mentioned it. An hour later it was high in the sky, and it had shrunk to the size of a coin. What happened? One of you even called the observatory and asked whether something was wrong.|Tadi malam bulan purnama terbit di belakang stadion, dan tampak besar sekali. Beberapa dari kalian menyebutkannya. Sejam kemudian ia tinggi di langit, dan menyusut jadi sebesar koin. Apa yang terjadi? Salah satu dari kalian bahkan menelepon observatorium dan bertanya apakah ada yang tidak beres.
 f|Nothing at all. Take a picture of it at both times and measure. The two moons are the same. Or try this: hold a pencil at the end of your arm. The eraser covers the moon when it's low, and it covers it when it's high. The change is in your head.|Tidak terjadi apa-apa. Potretlah di kedua waktu dan ukur. Kedua bulannya sama. Atau coba ini: pegang pensil dengan tangan terentang. Penghapusnya menutupi bulan saat rendah, dan menutupinya juga saat tinggi. Perubahannya ada di kepala kalian.
-f|People have been arguing about the reason for more than two thousand years. The most common explanation is this. Near the horizon we see houses and trees in front of the moon. They tell the brain that the moon is far away. And if something far away still covers so much space, the brain decides that it must be huge.|Orang memperdebatkan sebabnya selama lebih dari dua ribu tahun. Penjelasan yang paling umum begini. Di dekat cakrawala kita melihat rumah dan pohon di depan bulan. Itu memberi tahu otak bahwa bulan itu jauh. Dan kalau sesuatu yang jauh masih menutupi ruang sebesar itu, otak menyimpulkan pasti ukurannya raksasa.
+f|People have been arguing about the reason for more than two thousand years. The most common explanation is this. Near the horizon we see houses and trees in front of the moon. They tell the brain that the moon is far away. And if something far away still covers so much space, the brain decides that it must be huge. Yet even that can't be the whole story, because pilots see the same thing with nothing in front of them.|Orang memperdebatkan sebabnya selama lebih dari dua ribu tahun. Penjelasan yang paling umum begini. Di dekat cakrawala kita melihat rumah dan pohon di depan bulan. Itu memberi tahu otak bahwa bulan itu jauh. Dan kalau sesuatu yang jauh masih menutupi ruang sebesar itu, otak menyimpulkan pasti ukurannya raksasa. Tetapi itu pun belum menjelaskan semuanya, karena pilot juga melihatnya tanpa ada apa-apa di depan mereka.
 f|There's a simple test. The next time you see one of those giants, turn around, bend over, and look at it between your legs. For most people it shrinks at once. But do it where nobody can see you.|Ada tes sederhana. Lain kali melihat bulan raksasa itu, berbaliklah, membungkuk, dan lihat dari sela kaki. Bagi kebanyakan orang langsung menyusut. Tetapi lakukan di tempat yang tidak terlihat orang.
 ? What is the main topic of the talk?
 = Why the moon seems to change its size
@@ -412,9 +412,9 @@ f|There's a simple test. The next time you see one of those giants, turn around,
 - Compare the moon with a coin
 ! Melihatnya terbalik dari sela kaki.
 # Questions 47 through 50. Listen to a teacher in a speech class.
-m|Before you give your first speech on Monday, let me tell you a secret. Everybody in this room is afraid. I've been teaching this course for nineteen years, and my hands were cold when I walked in this morning.|Sebelum kalian berpidato pertama kali hari Senin, saya beri tahu satu rahasia. Semua orang di ruangan ini takut. Saya mengajar kelas ini sembilan belas tahun, dan tangan saya dingin saat masuk tadi pagi.
-m|That fear is energy. Don't fight it. Use it. Walk to the front slowly, look at one friendly face, and breathe before you say your first word. The silence will seem like a year to you, but to the audience it's two seconds, and it makes you look confident.|Rasa takut itu energi. Jangan dilawan. Manfaatkan. Berjalanlah ke depan perlahan, lihat satu wajah yang ramah, dan tarik napas sebelum kata pertama. Keheningannya terasa setahun bagi kalian, tetapi bagi penonton cuma dua detik, dan membuat kalian tampak percaya diri.
-m|Now, the most common mistake. Don't write the speech out and read it. We can all read. Write five words on a small card, no more. If you forget a sentence, nobody will know it except you.|Nah, kesalahan paling umum. Jangan menulis pidatonya lalu membacanya. Kami semua bisa membaca. Tulis lima kata di kartu kecil, tidak lebih. Kalau lupa satu kalimat, tidak ada yang tahu selain kalian.
+m|Before you give your first speech on Monday, let me tell you a secret. Everybody in this room is afraid. I've been teaching this course for nineteen years, and my hands were cold when I walked in this morning. So if your knees shake, you're in good company.|Sebelum kalian berpidato pertama kali hari Senin, saya beri tahu satu rahasia. Semua orang di ruangan ini takut. Saya mengajar kelas ini sembilan belas tahun, dan tangan saya dingin saat masuk tadi pagi. Jadi kalau lutut kalian gemetar, temannya banyak.
+m|That fear is energy. Don't fight it. Use it. Walk to the front slowly, look at one friendly face, and breathe before you say your first word. The silence will seem like a year to you, but to the audience it's two seconds, and it makes you look confident. Actors learn this in their first year.|Rasa takut itu energi. Jangan dilawan. Manfaatkan. Berjalanlah ke depan perlahan, lihat satu wajah yang ramah, dan tarik napas sebelum kata pertama. Keheningannya terasa setahun bagi kalian, tetapi bagi penonton cuma dua detik, dan membuat kalian tampak percaya diri. Aktor belajar ini di tahun pertama.
+m|Now, the most common mistake. Don't write the speech out and read it. We can all read. Write five words on a small card, no more. If you forget a sentence, nobody will know it except you. And please don't begin by telling us that you're not a good speaker. We'd like to find that out for ourselves.|Nah, kesalahan paling umum. Jangan menulis pidatonya lalu membacanya. Kami semua bisa membaca. Tulis lima kata di kartu kecil, tidak lebih. Kalau lupa satu kalimat, tidak ada yang tahu selain kalian. Dan jangan memulai dengan bilang kalian tidak pandai bicara. Biar kami yang menilai sendiri.
 m|The speech should be about an object that's important to you. Bring it along. Four minutes, not five. When I raise my pen, you have thirty seconds left. When I put it down, I start to clap, whether you've finished or not.|Pidatonya tentang benda yang penting bagi kalian. Bawa bendanya. Empat menit, bukan lima. Kalau saya mengangkat pena, waktunya tinggal tiga puluh detik. Kalau saya menaruhnya, saya mulai bertepuk tangan, selesai atau belum.
 ? What does the teacher say about fear?
 = It can be useful to a speaker.
