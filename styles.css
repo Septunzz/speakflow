@@ -301,7 +301,16 @@ a.btn { text-decoration: none; }
   .is-talking .hint-chip, .is-talking .talk-help .btn { flex-shrink: 0; }
   .is-talking .talk-tasks { display: grid; }
 }
-@media (max-width: 480px) { .nav-tabs .nav-tab { padding: 0 1px; font-size: 0.88rem; letter-spacing: -0.01em; } } /* tujuh menu tetap muat di HP */
-@media (max-width: 370px) { .nav-tabs .nav-tab { padding: 0; font-size: 0.8rem; letter-spacing: -0.02em; } }
-@media (max-width: 345px) { .nav-tabs .nav-tab { font-size: 0.74rem; } }
+/* HP: delapan menu dalam dua baris, semuanya terlihat dan mudah ditekan. Waktu digulir, baris nama aplikasinya ikut naik dan kedua baris menu tetap di atas. */
+@media (max-width: 560px) {
+  .topbar { top: -46px; }
+  .topbar-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 46px 44px 44px; padding: 0 8px; gap: 0; }
+  .nav-tabs, .topbar-side { display: contents; }
+  .brand { grid-column: 1 / 4; justify-self: start; padding: 0 8px; }
+  .nav-tab-like { order: 1; justify-self: end; padding: 0 8px; }
+  .nav-tabs .nav-tab, .topbar-side .nav-tab { order: 2; padding: 0; min-height: 44px; font-size: 0.96rem; border-bottom-width: 3px; }
+  .topbar-side .nav-tab { order: 3; }
+  .topbar-side .nav-tab.active { text-decoration: none; }
+}
+@media (max-width: 560px) and (max-height: 420px), (max-width: 860px) and (max-height: 420px) { .topbar { position: static; } } /* HP yang dimiringkan: menunya tidak menutupi isi */
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

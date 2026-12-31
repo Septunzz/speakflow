@@ -510,6 +510,9 @@ const LearnCore = (() => {
     else if (learn.ans[q] === 0) learn.ulang[q] = shift(today, 3);
     else if (learn.ulang[q] <= today) delete learn.ulang[q];
   }
+  /** Nomor urut jawaban yang dinilai untuk penguasaan materi (learn.urut): harinya, lalu ke berapa di hari itu. */
+  const dayNo = (k) => { const [y, m, d] = String(k).slice(0, 10).split("-").map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5) * 10000; };
+  function nextTurn(learn, today) { const from = dayNo(today); return Object.values(learn.urut).reduce((most, x) => (x >= from && x < from + 9999 && x > most ? x : most), from) + 1; }
   /** answers: { idSoal: benar atau salah }. Disimpan setiap satu rekaman atau bacaan selesai, jadi latihan boleh dicicil. */
   function saveAnswers(learn, answers, today = dayKey()) {
     const ids = Object.keys(answers).filter(skillOf);
@@ -522,8 +525,8 @@ const LearnCore = (() => {
     });
     ids.forEach((q) => {
       const k = skillOf(q), g = q.slice(0, q.lastIndexOf("."));
-      if (k === "struct" && !(q in learn.ans)) learn.awal[q] = answers[q] ? 1 : 0; // jawaban pertama, untuk menilai penguasaan materi
-      else if (k === "struct" && learn.seen[g] && learn.seen[g] <= shift(today, -MASTER.gap) && !stock(learn, topicOf(q.split(/\d*-/)[0])).length) learn.lagi[q] = `${today} ${answers[q] ? 1 : 0}`; // soal barunya habis: ulangan yang jaraknya cukup lama ikut dinilai
+      if (k === "struct" && !(q in learn.ans)) { learn.awal[q] = answers[q] ? 1 : 0; learn.urut[q] = nextTurn(learn, today); } // jawaban pertama, untuk menilai penguasaan materi
+      else if (k === "struct" && learn.seen[g] && learn.seen[g] <= shift(today, -MASTER.gap) && !stock(learn, topicOf(q.split(/\d*-/)[0])).length) { learn.lagi[q] = `${today} ${answers[q] ? 1 : 0}`; learn.urut[q] = nextTurn(learn, today); } // soal barunya habis: ulangan yang jaraknya cukup lama ikut dinilai
       comeBack(learn, q, !!answers[q], today);
       learn.ans[q] = answers[q] ? 1 : 0;
       learn.seen[g] = today;
@@ -575,27 +578,48 @@ const LearnCore = (() => {
     const all = SKILLS.map((k) => { const r = learn.toefl[ITP_.idOf(k, n)]; return r && itpScore(r.last, k, r.of).score; });
     return all.every(Boolean) ? Math.round((all.reduce((a, b) => a + b, 0) * 10) / 3) : null;
   }
-  // Simulasi penuh: listening, structure 40 soal, lalu reading dari satu paket, berurutan seperti di hari ujian. learn.penuh = { n, step, had }, had: berapa kali bagian itu sudah pernah dikerjakan.
+  // Simulasi penuh: listening, structure 40 soal, lalu reading dari satu paket, berurutan seperti di hari ujian. learn.penuh = { n, step, parts }, parts: hasil { last, of } tiap bagian yang sudah selesai.
+  // Yang belum selesai disimpan di learn.fullAt, terpisah dari latihan paket, supaya jawabannya tidak pernah tercampur.
   const triesOf = (learn, n, step) => (learn.toefl[ITP_.idOf(SKILLS[step], n)] || {}).n || 0;
-  /** Paket untuk simulasi penuh berikutnya: yang ketiga bagiannya belum pernah dibuka, lalu yang paling sedikit dikerjakan. */
-  const fullPack = (learn) => [...PACKS].sort((a, b) => { const c = (n) => SKILLS.reduce((s, _, i) => s + triesOf(learn, n, i), 0); return c(a) - c(b) || a - b; })[0];
-  const fullStart = (learn, n = fullPack(learn)) => (learn.penuh = { n, step: 0, had: triesOf(learn, n, 0) });
-  /** Bagian yang sekarang harus dikerjakan, atau null kalau tidak ada yang berjalan. Bagian yang sudah diselesaikan lewat halamannya sendiri ikut dihitung. */
+  const halfIn = (learn, n, k) => { const a = learn[HALF[k]]; return !!a && a.left > 0 && a.id === ITP_.idOf(k, n); };
+  /** Paket untuk simulasi penuh berikutnya: yang ketiga bagiannya belum pernah dibuka, lalu yang paling sedikit dikerjakan. Yang sedang dilatih setengah jalan dianggap sudah dibuka. */
+  const fullPack = (learn) => [...PACKS].sort((a, b) => { const c = (n) => SKILLS.reduce((s, k, i) => s + triesOf(learn, n, i) + (halfIn(learn, n, k) ? 1 : 0), 0); return c(a) - c(b) || a - b; })[0];
+  const fullStart = (learn, n = fullPack(learn)) => { learn.fullAt = null; return (learn.penuh = { n, step: 0, parts: [] }); };
+  /** Satu bagian simulasi penuh selesai dengan hasil { last, of }. */
+  function fullDone(learn, { last, of }) { const p = learn.penuh; learn.fullAt = null; if (p && p.step < SKILLS.length) learn.penuh = { n: p.n, step: p.step + 1, parts: [...p.parts, { last, of }] }; }
+  /** Hasil simulasi penuh: tiap bagian, dan perkiraan skor totalnya. */
+  function fullResult(learn) { const { n, parts } = learn.penuh, s = parts.map((r, i) => itpScore(r.last, SKILLS[i], r.of).score); return { n, parts, total: Math.round((s.reduce((a, b) => a + b, 0) * 10) / 3) }; }
+  /** Bagian yang sekarang harus dikerjakan, atau null kalau tidak ada yang berjalan. skill null: ketiganya sudah selesai. */
   function fullNow(learn) {
-    let p = learn.penuh;
-    if (!p || !PACKS.includes(p.n) || ![0, 1, 2].includes(p.step)) return null;
-    while (triesOf(learn, p.n, p.step) > p.had) { if (p.step === SKILLS.length - 1) return { n: p.n, step: SKILLS.length, skill: null }; p = learn.penuh = { n: p.n, step: p.step + 1, had: triesOf(learn, p.n, p.step + 1) }; }
-    return { n: p.n, step: p.step, skill: SKILLS[p.step] };
+    const p = learn.penuh;
+    return p && PACKS.includes(p.n) && [0, 1, 2, 3].includes(p.step) && Array.isArray(p.parts) && p.parts.length === p.step ? { n: p.n, step: p.step, skill: SKILLS[p.step] || null } : null;
+  }
+  /** Simulasi penuh dari versi 31 Desember 2026 pagi: hasilnya belum dicatat sendiri, dan yang setengah jalan masih satu tempat dengan latihan paket. */
+  function oldFull(out) {
+    const p = out.penuh, res = (i) => out.toefl[ITP_.idOf(SKILLS[i], p.n)];
+    if (!p || p.parts || !PACKS.includes(p.n) || ![0, 1, 2].includes(p.step)) return;
+    let step = p.step;
+    if (triesOf(out, p.n, step) > p.had) step += 1;
+    const parts = SKILLS.slice(0, step).map((_, i) => res(i));
+    if (parts.some((r) => !r)) { out.penuh = null; return; }
+    out.penuh = { n: p.n, step, parts: parts.map(({ last, of }) => ({ last, of })) };
+    const k = SKILLS[step], a = k && out[HALF[k]];
+    if (a && a.id === ITP_.idOf(k, p.n) && a.of === (k === "struct" ? ITP_.REAL.of : a.of)) { out.fullAt = a; out[HALF[k]] = null; }
   }
   /** Tempat simpan simulasi yang belum selesai, masing-masing satu. Structure dan reading menyimpan sisa detiknya di left, listening menyimpan sisa soalnya. */
   const HALF = { listen: "listenAt", struct: "structAt", read: "simAt" };
   const halfOf = (test) => `${HALF[test.skill]}${test.book ? "Book" : ""}`; // soal dari buku punya tempatnya sendiri, supaya paket ITP yang belum selesai tidak tertimpa
-  /** Tanda isi paket. Kalau soalnya diperbarui, pilihan lama tidak dipasangkan ke soal yang baru. */
-  const packSign = (test) => { let h = 7; for (const c of test.groups.flatMap((g) => g.qs.map((q) => [q.q, q.right, ...q.wrong].join("|"))).join("|")) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
+  const hash = (s) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); };
+  const asksOf = (g) => g.qs.map((q) => [q.q, q.right, ...q.wrong].join("|"));
+  /** Tanda isi paket: rekaman atau bacaannya, soalnya, dan pilihannya. Kalau salah satunya diperbarui, hasil lama tidak dipasangkan ke isi yang baru. */
+  const packSign = (test) => `2.${hash(test.groups.map((g) => [...g.lines.map((l) => l.en), ...asksOf(g)].join("|")).join("|"))}`;
+  /** Tanda dari versi sebelumnya, yang belum menghitung rekaman dan bacaannya. Tetap diterima supaya hasil lama masih bisa dibuka. */
+  const oldSign = (test) => hash(test.groups.flatMap(asksOf).join("|"));
+  const packFits = (test, v) => !!v && (v === packSign(test) || v === oldSign(test));
   /** Paket dengan urutan soal seperti waktu hasil bertanda v itu disimpan. */
-  const asSaved = (test, v) => { const old = test.was && v && v !== packSign(test) && { ...test, groups: test.was }; return old && v === packSign(old) ? old : test; };
+  const asSaved = (test, v) => { const old = test.was && v && !packFits(test, v) && { ...test, groups: test.was }; return old && packFits(old, v) ? old : test; };
   /** Hasil yang disimpan masih cocok dengan soalnya. Hasil lama yang belum bertanda hanya dipercaya untuk listening, karena soal reading sudah diganti. */
-  const packSame = (learn, test) => { const r = learn.toefl[test.id]; return !!r && (r.v ? r.v === packSign(asSaved(test, r.v)) : ITP_.where(test.id).skill === "listen"); };
+  const packSame = (learn, test) => { const r = learn.toefl[test.id]; return !!r && (r.v ? packFits(asSaved(test, r.v), r.v) : ITP_.where(test.id).skill === "listen"); };
   /** Jawaban terakhir sebuah paket untuk dibahas lagi: { q, g, ok, said }. Hasil lama yang belum menyimpan pilihannya dibaca dari jawaban per soal. */
   function packReview(learn, test) {
     const r = learn.toefl[test.id];
@@ -721,7 +745,9 @@ const LearnCore = (() => {
   function mastery(learn, id, today = dayKey()) {
     const all = OF_TOPIC[id], mine = new Set(all.map((x) => x.q.id));
     const old = all.filter(({ q }) => q.id in learn.ans && !(q.id in learn.awal)).map(({ q }) => (learn.ans[q.id] && !(q.id in learn.ulang) ? 1 : 0)); // dijawab sebelum jawaban pertamanya dicatat
-    const tries = [...old, ...Object.keys(learn.awal).filter((q) => mine.has(q) && !(q in learn.lagi)).map((q) => learn.awal[q]), ...Object.keys(learn.lagi).filter((q) => mine.has(q)).sort((a, b) => learn.lagi[a].localeCompare(learn.lagi[b])).map((q) => +learn.lagi[q].slice(-1))], last = tries.slice(-MASTER.of), right = last.reduce((a, b) => a + b, 0);
+    // Diurutkan dari waktu menjawabnya, bukan dari benar atau salahnya. Catatan lama belum bernomor urut: jawaban pertama dianggap paling awal, dan ulangan memakai tanggalnya.
+    const turn = (q) => +learn.urut[q] || (q in learn.lagi ? dayNo(learn.lagi[q]) : 0), marks = [...Object.keys(learn.awal).filter((q) => !(q in learn.lagi)), ...Object.keys(learn.lagi)].filter((q) => mine.has(q));
+    const tries = [...old, ...marks.sort((a, b) => turn(a) - turn(b)).map((q) => (q in learn.lagi ? +learn.lagi[q].slice(-1) : learn.awal[q]))], last = tries.slice(-MASTER.of), right = last.reduce((a, b) => a + b, 0);
     const wait = all.filter(({ q }) => learn.ans[q.id] === 0 || q.id in learn.ulang).length;
     const thin = [true, false].some((cut) => { const x = all.filter(({ q }) => !!q.cut === cut); return x.length && x.filter(({ q }) => q.id in learn.ans).length < 5; }); // materi dengan dua bentuk soal harus dicoba dua-duanya
     const fresh = stock(learn, id).length, back = fresh ? "" : shift(all.map(({ g }) => learn.seen[g.id] || today).sort()[0], MASTER.gap); // tanggal ulangan mulai dihitung lagi
@@ -735,6 +761,43 @@ const LearnCore = (() => {
       return { ...m, rate: n >= 5 ? ok / n : 1, open: !/^(kuasai|hampir)$/.test(m.state) && !m.back }; // yang soalnya habis disimpan dulu sampai ulangannya bisa dihitung
     });
     return list.filter((m) => m.open && m.rate < 0.7).sort((a, b) => a.rate - b.rate)[0] || list.find((m) => m.open && m.state === "jalan") || list.find((m) => m.open) || list.find((m) => m.state === "hampir") || null;
+  }
+  // ---------- Tes penempatan ----------
+  // 40 soal yang belum pernah dibuka: 10 Listening, 20 Structure (satu untuk tiap materi), dan 10 Reading. learn.tempat = { ids, ans, at }, at: hari selesainya.
+  const PLACE_LISTEN = ["sinonim", "idiom", "bunyi", "negatif", "setuju", "andai", "kuliah"];
+  function placeStart(learn, today = dayKey()) {
+    const first = (list) => [...list].sort((a, b) => a.qs.some((q) => q.id in learn.ans) - b.qs.some((q) => q.id in learn.ans) || (learn.seen[a.id] || "").localeCompare(learn.seen[b.id] || ""))[0].id;
+    const own = (k) => BANK[k].groups.filter((g) => !g.from);
+    const ids = {
+      listen: PLACE_LISTEN.map((kind) => first(own("listen").filter((g) => g.kind === kind))),
+      struct: TOPIC_IDS.map((id, i) => { const all = OF_TOPIC[id].map((x) => x.g), cut = all.filter((g) => !!g.qs[0].cut === (i % 2 === 1)); return first(cut.length ? cut : all); }),
+      read: [first(own("read").filter((g) => g.kind === "utuh"))]
+    };
+    return (learn.tempat = { ids, ans: {}, from: today, at: "" });
+  }
+  /** Bagian tes yang harus dikerjakan sekarang dan soalnya yang tersisa, atau null kalau tidak ada yang berjalan. */
+  function placeNow(learn) {
+    const t = learn.tempat;
+    if (!t || t.at || !t.ids) return null;
+    for (const skill of SKILLS) { const left = (t.ids[skill] || []).map((id) => GROUP[id]).filter((g) => g && g.qs.some((q) => !(q.id in t.ans))); if (left.length) return { skill, left }; }
+    return null;
+  }
+  /** Jawaban tes: yang dihitung hanya jawaban pertama. */
+  function placeSave(learn, answers, today = dayKey()) {
+    const t = learn.tempat;
+    if (!t || t.at) return;
+    Object.entries(answers).forEach(([q, ok]) => { if (!(q in t.ans)) t.ans[q] = ok ? 1 : 0; });
+    if (!placeNow(learn)) t.at = today;
+  }
+  /** Hasil tes: nilai tiap bagian, dan jenis soal yang salah menurut urutan belajar yang disarankan. */
+  function placeResult(learn) {
+    const t = learn.tempat;
+    if (!t || !t.at) return null;
+    const parts = SKILLS.map((skill) => {
+      const qs = t.ids[skill].flatMap((id) => (GROUP[id] ? GROUP[id].qs.map((q) => ({ g: GROUP[id], q })) : [])).filter(({ q }) => q.id in t.ans), miss = qs.filter(({ q }) => !t.ans[q.id]);
+      return { skill, ok: qs.length - miss.length, of: qs.length, miss: [...new Set(miss.map(({ g, q }) => (skill === "read" ? q.type : skill === "struct" ? topicOf(g.kind) : g.kind)))] };
+    });
+    return { at: t.at, parts, first: [...parts].sort((a, b) => a.ok / a.of - b.ok / b.of)[0].skill };
   }
   const lastSeen = (learn) => (a, b) => (learn.seen[a.g.id] || "").localeCompare(learn.seen[b.g.id] || "");
   /** Sepuluh soal satu materi: paling banyak empat yang masih salah, lalu soal baru dari kedua bentuknya bergantian. */
@@ -883,9 +946,9 @@ const LearnCore = (() => {
 
   // ---------- Kemajuan ----------
   const blank = () => ({
-    v: 3, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, ans: {}, seen: {}, ulang: {}, awal: {}, lagi: {}, inti: {}, salah: null, tempo: 0, readBack: "", drill: null, mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
+    v: 3, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, ans: {}, seen: {}, ulang: {}, awal: {}, lagi: {}, urut: {}, inti: {}, salah: null, tempo: 0, readBack: "", drill: null, mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
     hearts: 5, heartsAt: 0, useHearts: false, sfx: true, claimed: {}, badges: {}, aiStories: [], pairs: {}, totals: { speak: 0, listen: 0, struct: 0, read: 0, perfect: 0, review: 0, sessions: 0 },
-    speak: { steps: {}, reports: [], cards: {}, hard: {}, daily: null, sets: {}, lupa: {} }, baca: {}, bacaAt: null, bacaSize: 1, coret: {}, simAt: null, structAt: null, listenAt: null, penuh: null
+    speak: { steps: {}, reports: [], cards: {}, hard: {}, daily: null, sets: {}, lupa: {} }, baca: {}, bacaAt: null, bacaSize: 1, coret: {}, simAt: null, structAt: null, listenAt: null, penuh: null, fullAt: null, tempat: null
   });
   function withDefaults(l) {
     const d = blank();
@@ -906,6 +969,7 @@ const LearnCore = (() => {
       out.v = 3;
     }
     delete out.toeflMiss;
+    oldFull(out);
     if (!GOALS.includes(out.vocabGoal)) out.vocabGoal = 30;
     return out;
   }
@@ -924,7 +988,7 @@ const LearnCore = (() => {
     if (plain(a) && plain(b)) return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, join(a[k], b[k])]));
     return b;
   }
-  const NOW = ["drill", "salah", "vocabDay", "vocabGoal", "goal", "hearts", "heartsAt", "useHearts", "sfx", "freezes", "simAt", "structAt", "listenAt", "bacaAt", "bacaSize", "simAtBook", "structAtBook", "penuh"]; // keadaan sekarang, bukan catatan: diambil dari yang paling baru
+  const NOW = ["drill", "salah", "vocabDay", "vocabGoal", "goal", "hearts", "heartsAt", "useHearts", "sfx", "freezes", "simAt", "structAt", "listenAt", "bacaAt", "bacaSize", "simAtBook", "structAtBook", "penuh", "fullAt", "tempat"]; // keadaan sekarang, bukan catatan: diambil dari yang paling baru
   /** old dan now: dua catatan belajar, now yang terakhir dipakai. Hasilnya catatan baru, keduanya tidak diubah. */
   function mergeLearn(old, now) {
     old = withDefaults(JSON.parse(JSON.stringify(old || {}))); now = withDefaults(JSON.parse(JSON.stringify(now || {})));
@@ -936,6 +1000,15 @@ const LearnCore = (() => {
       const g = q.slice(0, q.lastIndexOf(".")), from = !(q in now.ans) ? old : !(q in old.ans) ? now : (old.seen[g] || "") > (now.seen[g] || "") ? old : now;
       out.ans[q] = from.ans[q];
       if (q in from.ulang) out.ulang[q] = from.ulang[q];
+    });
+    // Penguasaan materi: ulangan dari yang paling baru, jawaban pertama dari yang paling awal, dan nomor urutnya mengikuti yang dipakai
+    out.awal = {}; out.lagi = {}; out.urut = {};
+    const turnOf = (l, q) => +l.urut[q] || (q in l.lagi ? dayNo(l.lagi[q]) : 0);
+    new Set([old, now].flatMap((l) => [...Object.keys(l.awal), ...Object.keys(l.lagi)])).forEach((q) => {
+      const again = [old, now].filter((l) => q in l.lagi).sort((a, b) => turnOf(b, q) - turnOf(a, q))[0], first = [old, now].filter((l) => q in l.awal).sort((a, b) => (q in a.lagi) - (q in b.lagi) || turnOf(a, q) - turnOf(b, q))[0], from = again || first;
+      if (first) out.awal[q] = first.awal[q];
+      if (again) out.lagi[q] = again.lagi[q];
+      if (q in from.urut) out.urut[q] = from.urut[q];
     });
     out.seen = Object.fromEntries([...new Set([...Object.keys(old.seen), ...Object.keys(now.seen)])].map((g) => [g, (old.seen[g] || "") > (now.seen[g] || "") ? old.seen[g] : now.seen[g]]));
     Object.keys(out.toefl).forEach((id) => {
@@ -1127,7 +1200,7 @@ const LearnCore = (() => {
     builder, makeLesson, makeExam, makeReview, makeVerbs, makeVerbTest, makeVocab, makeDictation, makeStoryDrill, makePairs, makeNumbers, numberSays, gradeNumber,
     vocabToday, setVocabGoal, moreVocab, learnVocab, GOALS, basicTheme, learnBasic,
     TOPIC_IDS, topicOf, MASTER, mastery, nextTopic, trainTopic, twin, salahToday, TEMPO, tempoSet, tempoDone, INTI, intiNext,
-    BANK, SKILLS, SETS, GROUP, QCOUNT, qCount, prepGroups, inkSize, itpScore, itpTotal, HALF, halfOf, setStat, saveAnswers, saveTest, PACKS, nextPack, packsDone, packReview, packWrong, packSign, packSame, asSaved, fullPack, fullStart, fullNow, missGroups, missCount, drillToday, moreDrill, kindStats, weekStats, trainKind, DAILY, findWord, askedAt,
+    BANK, SKILLS, SETS, GROUP, QCOUNT, qCount, prepGroups, inkSize, itpScore, itpTotal, HALF, halfOf, setStat, saveAnswers, saveTest, PACKS, nextPack, packsDone, packReview, packWrong, packSign, oldSign, packFits, packSame, asSaved, fullPack, fullStart, fullNow, fullDone, fullResult, placeStart, placeNow, placeSave, placeResult, missGroups, missCount, drillToday, moreDrill, kindStats, weekStats, trainKind, DAILY, findWord, askedAt,
     READS, READ_WORDS, LEVELS, readById, readMarks, nextRead, finishRead, readSpeed, keepWord, dropWord,
     blank, withDefaults, mergeLearn, mergeState, toFile, fromFile, dayKey, shift, count, streak, rollStreak, markWord, dueWords, pendingFixes, record, strong,
     hearts, loseHeart, FULL, HEART_MS, map, passExam, quests, claim, REWARD, badges, newBadges

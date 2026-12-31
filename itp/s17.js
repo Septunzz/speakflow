@@ -18,36 +18,36 @@ sifat|The students ___ projects won prizes in the national science competition l
 susun|There are ___ kinds of beetles, according to scientists who have been counting them for two centuries, than of any other insect.|more|many|most|the more|Ada "than", jadi bentuk perbandingan "more".
 partisip|___ too heavy to fly but having extremely powerful legs, the ostrich escapes most of its enemies by running.|Being|It is|Because being|Is|"Being too heavy" adalah frasa pembuka yang menjelaskan sebab.
 benda|The success of the crop, on which most families in the region depend for their income, depends on ___ rain falls in the spring.|how much|how many|much|that how|"Rain" tidak bisa dihitung, dan anak kalimatnya dimulai kata tanya.
-verb|When she was questioned in court on the second day, the witness said that she ___ the man before.|had never seen|has never seeing|never sees|never see|Kalimat tak langsung di masa lampau memakai "had + V3".
+verb|When she was questioned in court on the second day, the witness said that she ___ the man before.|had never seen|was never seen|never sees|never see|Kalimat tak langsung di masa lampau memakai "had + V3".
 `, b: `
-sv|The number of [whales] [in] the [northern] oceans, once thought to be close to disappearing, [have increased] since hunting them was banned.|D|has increased|"The number of" selalu tunggal.
-kt|Wind and water, working together over thousands of years, [slow] wear away rocks [until] [they] turn [into] sand.|A|slowly|Menjelaskan verb "wear away", jadi adverb.
-vb|Hawaii, which [became] a state in 1959, only a few months after Alaska, [is consist] [of] eight main [islands] and many smaller ones.|B|consists|"Consist" tidak memakai "is" karena tidak punya bentuk pasif.
+sv|The number of [whales] in the [northern] oceans, once [thought] to be close to disappearing, [have increased] since hunting them was banned.|D|has increased|"The number of" selalu tunggal.
+kt|Wind and water, working [together] over thousands of years, [slow] wear away rocks [until] they turn [into] sand.|B|slowly|Menjelaskan verb "wear away", jadi adverb.
+vb|Hawaii, which [became] a state in 1959, [only] a few months after Alaska, [is consist] of eight main [islands] and many smaller ones.|C|consists|"Consist" tidak memakai "is" karena tidak punya bentuk pasif.
 jm|[Every] autumn, as the days grow shorter and colder, millions of monarch [butterfly] fly [from] Canada [to] Mexico.|B|butterflies|"Millions of" diikuti benda jamak.
-gt|The museum moved [its] collection of maps and rare books to a new building [because] [they] had outgrown [the old one].|C|it|Menunjuk "the museum", tunggal, seperti "its" di depannya.
-pr|The [discovery] of silver in Nevada in the summer of 1859 [resulted] [to] the growth of many small [towns] in the mountains.|C|in|Polanya "result in".
-bd|A tortoise, with its slow movements and its hard, heavy shell, lives much [long] than [most] other animals, [often] for [more than] a hundred years.|A|longer|Ada "than", jadi bentuk perbandingan.
-pl|A nurse in the emergency room of a large hospital must be patient, [careful], and [able] to work [quickly] and [making] decisions under pressure.|D|to make|Sejajar dengan "to work": "able to work ... and to make".
-hb|To a person who has never studied music, the violin looks [simple], [or] it is made [of] more than seventy [separate] pieces of wood.|B|but|Maknanya bertentangan, jadi "but".
+gt|The museum moved [its] collection of maps and rare [books] to a new building because [they] had outgrown [the old one].|C|it|Menunjuk "the museum", tunggal, seperti "its" di depannya.
+pr|The [discovery] of silver in Nevada in the [summer] of 1859 resulted [to] the growth of many small [towns] in the mountains.|C|in|Polanya "result in".
+bd|A tortoise, with its slow movements and [its] hard, heavy shell, lives much [long] than most other animals, [often] for more than a hundred [years].|B|longer|Ada "than", jadi bentuk perbandingan.
+pl|A nurse [in] the emergency room of a [large] hospital must be patient, [careful], and able to work quickly and [making] decisions under pressure.|D|to make|Sejajar dengan "to work": "able to work ... and to make".
+hb|To a person [who] has never studied music, the violin looks simple, [or] it is [made] of more than seventy [separate] pieces of wood.|B|but|Maknanya bertentangan, jadi "but".
 kt|Yellowstone, the first [nation] park [in the world] and still one of the most popular, was [created] by Congress [in 1872].|A|national|Sebelum benda "park" dibutuhkan adjektiva.
-sv|Every bone and muscle [in the body], even while a person is asleep, [need] [a steady] supply [of blood].|B|needs|"Every ... and ..." tetap tunggal.
-ti|Many people, bringing cameras and warm clothes, enjoy [to watch] the [whales] that [pass] the coast [each] winter.|A|watching|"Enjoy" diikuti "-ing".
+sv|Every bone and muscle [in the body], even while a [person] is asleep, [need] a steady supply [of blood].|C|needs|"Every ... and ..." tetap tunggal.
+ti|Many [people], bringing cameras and warm clothes, enjoy [to watch] the whales that [pass] the coast [each] winter.|B|watching|"Enjoy" diikuti "-ing".
 ar|[An] visitor to the Sahara, even one who travels by car, must carry [enough] water, because [the nearest] well may be [a day] away.|A|A|"Visitor" diawali bunyi konsonan, jadi "a".
-jl|Thanks to modern ships and airplanes, there [are] not [much] places on Earth [where] people [have never] been.|B|many|"Places" bisa dihitung, jadi "many".
-vb|Apart from a few new roofs and a paved road, the village has not [change] [much] since the painter [lived] there [in the 1880s].|A|changed|Present perfect: "has not + V3".
+jl|[Thanks to] modern ships and airplanes, there are not [much] places on Earth [where] people have never [been].|B|many|"Places" bisa dihitung, jadi "many".
+vb|Apart from a few [new] roofs and a paved road, the village has not [change] much since the painter [lived] there [in the 1880s].|B|changed|Present perfect: "has not + V3".
 kt|Good [healthy], as doctors have been telling their patients for centuries, depends [on] regular exercise, [enough] sleep, and [a balanced] diet.|A|health|Setelah adjektiva "good" dibutuhkan benda sebagai subjek.
-ur|Biologists who study the animals of the coast would like to learn [why] [do some whales] [swim] onto beaches and [die].|B|some whales|Di dalam anak kalimat tidak memakai "do" di depan subjek.
-lb|The first bicycles, built mostly of wood by a German inventor in 1817, [had] no pedals, [and] riders [pushed] them [forward ahead] with their feet.|D|forward|"Forward" dan "ahead" bermakna sama, jadi salah satu berlebih.
-gt|The pilot and [her] crew, all of them people of long experience, checked [the engines] twice [before] [he] took off for London.|D|they|Menunjuk "the pilot and her crew", jamak.
-sv|Beyond the mountains that form the northern border of the park [lies] several [small] lakes [that] can be [reached] only on foot.|A|lie|Subjeknya "several small lakes" di belakang, jamak.
-pr|The guitar player Andrés Segovia, largely self-taught as a boy, was [responsible] [of] making [classical] guitar [popular] around the world.|B|for|Polanya "be responsible for".
+ur|Biologists [who] study the animals of the coast [would] like to learn why [do some whales] swim onto beaches and [die].|C|some whales|Di dalam anak kalimat tidak memakai "do" di depan subjek.
+lb|The first bicycles, [built] mostly of wood [by] a German inventor in 1817, [had] no pedals, and riders pushed them [forward ahead] with their feet.|D|forward|"Forward" dan "ahead" bermakna sama, jadi salah satu berlebih.
+gt|The pilot [and] her crew, all of them [people] of long experience, checked [the engines] twice before [he] took off for London.|D|they|Menunjuk "the pilot and her crew", jamak.
+sv|Beyond the mountains [that] form the [northern] border of the park [lies] several small lakes that can be [reached] only on foot.|C|lie|Subjeknya "several small lakes" di belakang, jamak.
+pr|The guitar player Andrés Segovia, [largely] self-taught as a boy, was responsible [of] making [classical] guitar popular [around] the world.|B|for|Polanya "be responsible for".
 bd|The more [often] a muscle [is used], provided that it is also given enough time to rest, [strong] it [becomes].|C|the stronger|Polanya "the more ..., the stronger ...".
-jm|Before 1870, when the first large factories were opened in Massachusetts, [most] shoes were made by [hand] in small [shop] by [skilled] workers.|C|shops|Tanpa artikel, benda yang bisa dihitung harus jamak.
-vb|The Great Wall, stretching for thousands of kilometers across northern China, was [built] [over] many [centuries] and [rebuild] several times by different rulers.|D|rebuilt|Sejajar dengan "was built", jadi V3: "rebuilt".
-kt|The Mona Lisa, a small portrait of the wife of an Italian merchant, is [probable] [the most] famous [painting] [in the world].|A|probably|Menjelaskan seluruh pernyataan, jadi adverb.
-hb|The road over the mountain was closed [because] the heavy snow, [so] the travelers [spent] the night [in] a small hotel in the valley.|A|because of|"The heavy snow" adalah frasa benda, jadi "because of".
-pl|The early telephone, found at first only in offices and in the homes of the rich, was used for business, [for] [emergencies], and [to talk] [with] friends.|C|for talking|Deretnya "for ...": for business, for emergencies, for talking.
-kt|Seaweed, gathered along the shore or grown on long ropes in the sea, is [rich in] minerals and is [an importance] part of the [diet] in [many] Asian countries.|B|an important|Sebelum benda "part" dibutuhkan adjektiva.
-gt|[Those] who plant trees, as an old saying reminds us, do not always live long enough to enjoy [its] shade or [to see] [them] fully grown.|B|their|Menunjuk "trees", jamak.
+jm|[Before 1870], when the first large factories were opened in Massachusetts, [most] shoes were made by [hand] in small [shop] by skilled workers.|D|shops|Tanpa artikel, benda yang bisa dihitung harus jamak.
+vb|The old theater, [damaged] twice by fire in the nineteenth century, was [rebuild] each time with the money [of] the people [who] lived in the town.|B|rebuilt|Pasif: "was + V3". V3 dari "rebuild" adalah "rebuilt".
+kt|The Mona Lisa, a [small] portrait of the [wife] of an Italian merchant, is [probable] the most famous [painting] in the world.|C|probably|Menjelaskan seluruh pernyataan, jadi adverb.
+hb|The road over the mountain was closed [because] the heavy snow, so the travelers [spent] the night in a [small] hotel [in] the valley.|A|because of|"The heavy snow" adalah frasa benda, jadi "because of".
+pl|The early telephone, [found] at first only in offices and in the [homes] of the rich, was used [for] business, for emergencies, and [to talk] with friends.|D|for talking|Deretnya "for ...": for business, for emergencies, for talking.
+kt|Seaweed, [gathered] along the shore or grown on long ropes in the sea, is [rich in] minerals and is [an importance] part of the diet in [many] Asian countries.|C|an important|Sebelum benda "part" dibutuhkan adjektiva.
+gt|[Those] who plant trees, as an [old] saying reminds us, do not [always] live long enough to enjoy [its] shade or to see them fully grown.|D|their|Menunjuk "trees", jamak.
 jm|[When] the Moon is full or new and pulls together with the Sun, [high] tides on this part of the coast [can rise] more than ten [meter].|D|meters|Setelah angka sepuluh satuannya jamak.
 ` });

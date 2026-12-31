@@ -51,10 +51,16 @@ const createExam = (kit, ctx) => {
   const answer = (q) => (q.cut ? `<span lang="en">${esc(q.right)}</span> ${q.fix ? `diganti <b lang="en">${esc(q.fix)}</b>` : "harus dihapus"}` : `<b lang="en">${esc(q.right)}</b>`);
 
   /** Kenapa bukan pilihan yang lain (kenapa.js). said: yang dipilih, supaya mudah ditemukan. */
-  const others = (q, said) => { const rows = KENAPA.rest(q); return rows.length ? `<ul class="tq-not" aria-label="Kenapa bukan yang lain">${rows.map(([k, t, why]) => `<li${t === said ? ' class="mine"' : ""}>${k ? `<b>${k}</b>` : ""}<span><b lang="en">${esc(t)}</b> ${esc(why)}</span></li>`).join("")}</ul>` : ""; };
+  const notList = (rows, said) => (rows.length ? `<ul class="tq-not" aria-label="Kenapa bukan yang lain">${rows.map(([k, t, why]) => `<li${t === said ? ' class="mine"' : ""}>${k ? `<b>${k}</b>` : ""}<span><b lang="en">${esc(t)}</b> ${esc(why)}</span></li>`).join("")}</ul>` : "");
+  /** Kenapa pilihan yang lain salah. Di Listening dan Reading (g diisi) pilihanmu yang salah langsung dijelaskan, sisanya dilipat karena soalnya banyak dalam satu layar. */
+  function others(q, said, g = null) {
+    if (!g) return notList(KENAPA.rest(q), said);
+    const rows = JEBAKAN.rest(q, g), rest = rows.filter((r) => r[1] !== said);
+    return notList(rows.filter((r) => r[1] === said), said) + (rest.length ? `<details class="tq-more"><summary>Kenapa bukan yang lain</summary>${notList(rest)}</details>` : "");
+  }
 
   /** Satu soal: pertanyaan dan empat pilihan. */
-  function question(q, { no, show = true, onPick, pen = false }) {
+  function question(q, { no, show = true, onPick, pen = false, g = null }) { // g: rekaman atau bacaannya, untuk menjelaskan pilihan yang salah
     const box = el("div", "tq"), home = pen ? el("div", "tq-in") : box; // tq-in: bagian yang boleh dicoret
     if (pen) box.append(home);
     box.setAttribute("role", "group");
@@ -82,7 +88,7 @@ const createExam = (kit, ctx) => {
       reveal: () => {
         btns.forEach((b, i) => { b.disabled = true; b.classList.toggle("right", i === q.answer); b.classList.toggle("bad", i === pick && pick !== q.answer); });
         box.append(el("p", `tq-why ${pick === q.answer ? "ok" : "no"}`, `<b>${pick === q.answer ? "Benar." : pick < 0 ? `${q.cut ? "Yang salah" : "Jawabannya"} ${ABCD[q.answer]}.` : `Belum tepat. ${q.cut ? "Yang salah" : "Jawabannya"} ${ABCD[q.answer]}.`}</b> ${esc(q.why)}`));
-        box.insertAdjacentHTML("beforeend", others(q, q.options[pick]));
+        box.insertAdjacentHTML("beforeend", others(q, q.options[pick], g));
       }
     };
   }
@@ -175,7 +181,7 @@ const createExam = (kit, ctx) => {
       again.addEventListener("click", () => { quiet(); go(RATE); });
       slow.addEventListener("click", () => { quiet(); go(SLOW); });
       stop.addEventListener("click", () => { quiet(); idle(); });
-      const qs = g.qs.map((q, i) => question(q, { no: first + i, show: !once, onPick: () => { kit.ready(qs.every((x) => x.value() >= 0)); } }));
+      const qs = g.qs.map((q, i) => question(q, { g, no: first + i, show: !once, onPick: () => { kit.ready(qs.every((x) => x.value() >= 0)); } }));
       page.append(el("h2", "pl-title", esc(NAMES[partA(g) && !same ? "pendek" : g.kind])), bar, ...qs.map((q) => q.box));
       note.setAttribute("role", "status");
       kit.stage(page);
@@ -284,7 +290,7 @@ const createExam = (kit, ctx) => {
       page.append(text.box, side);
       let i = 0;
       const show = () => {
-        const q = question(g.qs[i], { no: done + 1, onPick: () => kit.ready(true) });
+        const q = question(g.qs[i], { g, no: done + 1, onPick: () => kit.ready(true) });
         document.getElementById("plStage").scrollTop = 0;
         side.replaceChildren(el("p", "pl-note", `${NAMES[g.kind]}${g.field ? ` (${esc(g.field)})` : ""}. Jenis soal: ${TYPES[q.q.type].toLowerCase()}.`), q.box);
         if (i) text.ask(q.q);
@@ -466,7 +472,7 @@ const createExam = (kit, ctx) => {
     const limit = seconds || rule.wait;
     const list = L.prepGroups(test.groups);
     const total = L.QCOUNT(test);
-    const picks = {}, old = unfinished(test, L.HALF.listen);
+    const slot = full ? slotOf(test, full) : L.HALF.listen, picks = {}, old = unfinished(test, slot);
     let from = 0; // rekaman pertama yang diputar. Kalau dilanjutkan: yang belum dijawab
     const run = kit.begin({ mode: "toefl", total, live: false, note: "Soal yang sudah lewat tersimpan, jadi bisa dilanjutkan nanti." });
     const page = el("div", "tx", `${partOf(full)}<h2 class="pl-title">${esc(test.title)}</h2><p>${esc(test.about || "50 soal, sekitar 35 menit. Susunannya sama dengan TOEFL ITP Level 1: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.")}</p><ul class="tx-rules">${rule.text.map((x) => `<li>${x}</li>`).join("")}</ul>${old ? `<p>Simulasi ini belum selesai. Sudah sampai <b>soal ${total - old.left} dari ${total}</b>.</p>` : ""}<p class="pl-note">Pakai headset kalau ada, dan pastikan tidak diganggu. Kalau keluar di tengah jalan, simulasinya bisa dilanjutkan dari soal terakhir.</p>`);
@@ -487,7 +493,7 @@ const createExam = (kit, ctx) => {
       quiet();
       let done = Object.keys(picks).length;
       const sign = L.packSign(test);
-      const store = () => { learn()[L.HALF.listen] = done < total ? { id: test.id, v: sign, of: total, said: list.flatMap((g) => g.qs).filter((q) => picks[q.id]).map((q) => code(q, picks[q.id].said)).join(""), left: total - done } : null; save(); };
+      const store = () => { learn()[slot] = done < total ? { id: test.id, v: sign, of: total, said: list.flatMap((g) => g.qs).filter((q) => picks[q.id]).map((q) => code(q, picks[q.id].said)).join(""), left: total - done } : null; save(); };
       const alive = () => kit.is(run);
       /** Petunjuk satu Part, seperti di awal tiap bagian ITP. */
       async function guide(kind) {
@@ -588,7 +594,7 @@ const createExam = (kit, ctx) => {
         ${(out.notes || []).map((n) => `<p class="pl-win">${esc(n)}</p>`).join("")}`);
     if (read || struct) view.append(pdf.button(() => packPaper(test, all), struct ? PDF_STRUCT : PDF_NOTE));
     const item = (x) => {
-      const d = el("details", "rv", `<summary><b>${all.indexOf(x) + 1}</b> <span lang="en">${struct ? asks(x.q).replace(/<button class="mk" aria-pressed="false">/g, '<span class="mk">').replace(/<\/button>/g, "</span>") : esc(x.q.q || x.g.lines[0].en)}</span></summary><p>Jawabanmu: ${x.said ? `<span lang="en">${esc(x.said)}</span>` : x.said === null ? "tidak tercatat" : "tidak dijawab"}</p><p>${x.q.cut ? "Yang salah" : "Jawaban benar"}: ${answer(x.q)}</p><p>${esc(x.q.why)}</p>${struct ? `<p>Kalimat yang benar: <span lang="en">${whole(x.q)}</span></p>${others(x.q, x.said)}` : ""}`);
+      const d = el("details", "rv", `<summary><b>${all.indexOf(x) + 1}</b> <span lang="en">${struct ? asks(x.q).replace(/<button class="mk" aria-pressed="false">/g, '<span class="mk">').replace(/<\/button>/g, "</span>") : esc(x.q.q || x.g.lines[0].en)}</span></summary><p>Jawabanmu: ${x.said ? `<span lang="en">${esc(x.said)}</span>` : x.said === null ? "tidak tercatat" : "tidak dijawab"}</p><p>${x.q.cut ? "Yang salah" : "Jawaban benar"}: ${answer(x.q)}</p><p>${esc(x.q.why)}</p>${struct ? `<p>Kalimat yang benar: <span lang="en">${whole(x.q)}</span></p>` : ""}${others(x.q, x.said, struct ? null : x.g)}`);
       if (!struct) d.addEventListener("toggle", () => { if (d.open && !d.dataset.full) { d.dataset.full = "1"; d.append(read ? proofBox(x.g, x.q) : transcript(x.g)); } });
       return d;
     };
@@ -625,13 +631,16 @@ const createExam = (kit, ctx) => {
   }
 
   const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
-  /** Simulasi yang belum selesai dan masih cocok dengan soalnya. */
-  const unfinished = (test, slot) => { const a = learn()[slot]; return a && a.id === test.id && a.v === L.packSign(test) && a.left > 0 ? a : null; };
+  /** Tempat simpan yang belum selesai. Simulasi penuh punya tempat sendiri, jadi jawaban latihan paket tidak pernah terbawa ke sana. */
+  const slotOf = (test, full) => (full ? "fullAt" : L.halfOf(test));
+  /** Simulasi yang belum selesai dan masih cocok dengan soalnya. sizes: jumlah soal yang ditawarkan di layar ini. */
+  const unfinished = (test, slot, sizes = [L.QCOUNT(test)]) => { const a = learn()[slot]; return a && a.id === test.id && L.packFits(test, a.v) && sizes.includes(a.of) && a.left > 0 ? a : null; };
   /** Simulasi dengan satu waktu untuk semua halaman: jawabannya bisa diubah sampai dikumpulkan. Kalau keluar di tengah jalan, jawaban dan sisa waktunya disimpan.
       build(tick, store) membuat halamannya: { page, qs, g, ready, key }. starts: tombol mulai, masing-masing { label, of, seconds }. */
-  function timed({ test, slot, wide, rules, starts, build, onFinish, full = 0 }) {
+  function timed({ test, wide, rules, starts, build, onFinish, full = 0 }) {
+    const slot = slotOf(test, full);
     test = L.asSaved(test, (learn()[slot] || {}).id === test.id ? learn()[slot].v : null); // yang belum selesai dilanjutkan dengan urutan soal yang sama
-    const old = unfinished(test, slot);
+    const old = unfinished(test, slot, starts.map((x) => x.of));
     const run = kit.begin({ mode: "toefl", total: L.QCOUNT(test), live: false, wide, note: "Jawaban dan sisa waktunya disimpan, jadi bisa dilanjutkan nanti.", onClose: () => { if (keep) keep(); } });
     let keep = null;
     const begin = (start, from) => { run.live = true; session(start, from); };
@@ -716,7 +725,7 @@ const createExam = (kit, ctx) => {
   /** Simulasi reading: satu bacaan per halaman. */
   function readSimulate({ test, onFinish, seconds, full }) {
     timed({
-      test, onFinish, full, slot: L.halfOf(test), wide: true, starts: [{ of: L.QCOUNT(test), seconds: seconds || test.minutes * 60 }],
+      test, onFinish, full, wide: true, starts: [{ of: L.QCOUNT(test), seconds: seconds || test.minutes * 60 }],
       rules: [`${test.groups.length} bacaan dengan waktu ${test.minutes} menit untuk semuanya. Waktunya terus berjalan.`, "Kamu boleh kembali ke bacaan sebelumnya dan mengubah jawaban sebelum dikumpulkan.", "Tidak ada nilai minus. Kalau ragu, tetap pilih satu jawaban.", "Angka di kiri bacaan adalah nomor baris, seperti di kertas ujian. Stabilo dan pena boleh dipakai.", "Arti kata dan pembahasan baru muncul setelah selesai."],
       build: ({ groups, fresh, onPick }) => {
         let first = 1;
@@ -742,7 +751,7 @@ const createExam = (kit, ctx) => {
   function structSimulate({ test, onFinish, seconds, full }) {
     const real = ITP.REAL, all = L.QCOUNT(test);
     timed({
-      test, onFinish, full, slot: L.halfOf(test),
+      test, onFinish, full,
       starts: full ? [{ label: "Mulai simulasi", of: real.of, seconds: seconds || real.minutes * 60 }] : [{ label: `${all} soal, ${test.minutes} menit`, of: all, seconds: seconds || test.minutes * 60 }, ...(all === real.of ? [] : [{ label: `${real.of} soal, ${real.minutes} menit`, of: real.of, seconds: seconds || real.minutes * 60 }])],
       rules: [...(full || all === real.of ? [] : [`Paket lengkap: ${all} soal dalam ${test.minutes} menit, terdiri dari 20 pilihan ganda dan 30 error analysis.`]), `Sama persis dengan ujian ITP: ${real.of} soal dalam ${real.minutes} menit, terdiri dari ${real.take.pilih} pilihan ganda dan ${real.take.salah} error analysis.`, "Kamu boleh kembali dan mengubah jawaban sebelum dikumpulkan. Tidak ada nilai minus.", "Stabilo dan pena boleh dipakai. Pembahasan baru muncul setelah selesai."],
       build: ({ groups, fresh, onPick }) => {
