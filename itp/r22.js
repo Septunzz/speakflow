@@ -278,7 +278,7 @@ r: `
 - Their farms were damaged by a fishing company.
 - Their lakes were filled with mud from the river.
 ! Perbatasannya berpindah bersama sungai.
-? kata | The word "diverts" in the passage refers to something that is
+? kata | The word "diverts" in the passage is closest in meaning to
 @ 3
 = turns
 - warms
@@ -459,12 +459,12 @@ r: `
 - sulfur
 - sugar
 ! Lada tidak disebut.
-? kata | The word "springy" in the passage refers to something that
+? kata | The word "springy" in the passage is closest in meaning to
 @ 6
-= returns to its shape
-- smells like flowers
-- melts in the sun
-- breaks very easily
+= elastic
+- fragrant
+- sticky
+- fragile
 ! "Springy" berarti lenting.
 ? rujuk | The word "they" in the phrase "so that they can be pulled" in the passage refers to
 @ 7

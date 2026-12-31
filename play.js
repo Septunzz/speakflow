@@ -35,7 +35,8 @@ const createPlayer = (ctx) => {
     } catch { if (my === audioTurn) toast("Suaranya belum bisa diputar. Coba tekan tombol dengar lagi."); }
   }
   const hush = () => { audioTurn += 1; stopSpeech(); };
-  const preload = (x) => { if (x && x.say && Ears.ready("tts")) Ears.clip(x.say, pace(false), x.voice || "m"); };
+  const early = (text, voice) => { if (Ears.ready("tts")) Promise.resolve(Ears.clip(text, pace(false), voice)).catch(() => {}); }; // yang gagal diambil dicoba lagi saat diputar
+  const preload = (x) => { if (x && x.say) early(x.say, x.voice || "m"); };
 
   let audio = null;
   function tone(notes) {
@@ -450,7 +451,7 @@ const createPlayer = (ctx) => {
     stage(page);
     const steps = [...s.steps];
     const lines = steps.filter((x) => x.en);
-    lines.slice(0, 2).forEach((x) => { if (Ears.ready("tts")) Ears.clip(x.en, pace(false), x.voice); });
+    lines.slice(0, 2).forEach((x) => early(x.en, x.voice));
     const down = () => { const st = $("plStage"); st.scrollTo({ top: st.scrollHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
 
     const go = async () => {
@@ -475,7 +476,7 @@ const createPlayer = (ctx) => {
       page.append(row);
       down();
       const nextLine = steps.find((y) => y.en);
-      if (nextLine && Ears.ready("tts")) Ears.clip(nextLine.en, pace(false), nextLine.voice);
+      if (nextLine) early(nextLine.en, nextLine.voice);
       let moved = false;
       foot({ label: "Lanjut", act: () => { if (moved) return; moved = true; reveal(); mine.solved += 1; bar(); go(); }, side: { label: "Dengar pelan", act: () => say(x.en, { slow: true, voice: x.voice }) } });
       await say(x.en, { voice: x.voice });

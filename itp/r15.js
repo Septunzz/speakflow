@@ -50,12 +50,12 @@ r: `
 - It is laid during the night.
 - It is smaller than the others.
 ! Warnanya sangat mirip.
-? kata | The word "naked" in the passage means that the young bird is without
+? kata | The word "naked" in the passage is closest in meaning to
 @ 7
-= feathers
-- food
-- parents
-- strength
+= without feathers
+- without food
+- without parents
+- without strength
 ! "Naked" berarti telanjang, belum berbulu.
 ? rujuk | The word "them" in the phrase "pushes them over the edge" in the passage refers to
 @ 7

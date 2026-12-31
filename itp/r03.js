@@ -51,13 +51,13 @@ r: `
 - To give an example of a bird that eats insects
 - To show that some birds can also fly backward
 ! Robin mewakili burung biasa, yang cara terbangnya berbeda dari kolibri.
-? kata | The word "expensive" in the passage means that hummingbird flight
+? kata | The word "expensive" in the passage is closest in meaning to
 @ 7
-= uses a lot of energy
-- is dangerous for the bird
-- can be seen only rarely
-- interests many scientists
-! Yang "mahal" adalah energinya, sebab itu ia harus minum banyak nektar.
+= costly
+- dangerous
+- unusual
+- interesting
+! "Mahal" di sini soal energi, sebab itu burungnya harus minum banyak nektar.
 ? rinci | Why do hummingbirds eat insects?
 @ 8
 = They need more than sugar to build muscle.

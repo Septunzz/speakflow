@@ -237,12 +237,12 @@ r: `
 - To show how the lights change their shape
 - To explain why snow falls in Finland
 ! Dongeng Finlandia: ekor rubah menyapu salju ke langit.
-? kata | The word "arch" in the passage refers to something that is
+? kata | The word "arch" in the passage is closest in meaning to
 @ 1
-= curved
-- broken
-- straight
-- frozen
+= curve
+- crack
+- cloud
+- shadow
 ! "Arch" berarti lengkungan.
 ? tujuan | Why does the author compare the magnetic field to a rock in a river?
 @ 4
@@ -444,7 +444,7 @@ r: `
 - The value of each present
 - The distance each guest had traveled
 ! Urutannya menunjukkan kedudukan.
-? kata | The word "comprehend" in the passage refers to people who
+? kata | The word "comprehend" in the passage is closest in meaning to
 @ 8
 = understand
 - punish

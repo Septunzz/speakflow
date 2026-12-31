@@ -504,16 +504,40 @@ const LearnCore = (() => {
     return { of: ids.length, seen: ids.filter((q) => q in learn.ans).length, right: ids.filter((q) => learn.ans[q]).length };
   }
   const skillOf = (qid) => SKILLS.find((k) => BANK[k].qids.has(qid));
+  /** Kapan sebuah soal keluar lagi di soal harian (learn.ulang: { idSoal: tanggal }). Salah: besoknya. Benar sesudah pernah salah: tiga hari lagi, sekali saja. Benar lagi waktu itu: selesai. */
+  function comeBack(learn, q, ok, today) {
+    if (!ok) learn.ulang[q] = shift(today, 1);
+    else if (learn.ans[q] === 0) learn.ulang[q] = shift(today, 3);
+    else if (learn.ulang[q] <= today) delete learn.ulang[q];
+  }
   /** answers: { idSoal: benar atau salah }. Disimpan setiap satu rekaman atau bacaan selesai, jadi latihan boleh dicicil. */
   function saveAnswers(learn, answers, today = dayKey()) {
     const ids = Object.keys(answers).filter(skillOf);
+    // Soal paket yang dilatih lagi: yang sudah benar tidak diminta lagi, tetapi nilai simulasinya tetap
+    Object.keys(answers).filter((q) => !skillOf(q)).forEach((q) => {
+      const r = learn.toefl[(/^[rs]?itp\d+/.exec(q) || [])[0]];
+      if (!r) return;
+      if (answers[q]) r.fixed = { ...r.fixed, [q]: 1 };
+      else if (r.fixed) delete r.fixed[q];
+    });
     ids.forEach((q) => {
       const k = skillOf(q), g = q.slice(0, q.lastIndexOf("."));
+      if (k === "struct" && !(q in learn.ans)) learn.awal[q] = answers[q] ? 1 : 0; // jawaban pertama, untuk menilai penguasaan materi
+      comeBack(learn, q, !!answers[q], today);
       learn.ans[q] = answers[q] ? 1 : 0;
       learn.seen[g] = today;
       count(learn, `${k}q`, 1, today);
+      count(learn, `${k}r`, answers[q] ? 1 : 0, today); // untuk ketepatan per minggu
       if (answers[q]) { count(learn, k, 1, today); learn.totals[k] += 1; }
-      if (learn.drill && learn.drill.date === today && !learn.drill.did.includes(g)) learn.drill.did.push(g);
+      const d = learn.drill;
+      if (!d || d.date !== today || d.did.includes(g)) return;
+      if (GROUP[g].qs.length > 1) { // bacaan disimpan per soal: selesai kalau semua soalnya sudah dijawab hari ini
+        const part = d.part || (d.part = {});
+        part[g] = [...new Set([...(part[g] || []), q])];
+        if (part[g].length < GROUP[g].qs.length) return;
+        delete part[g];
+      }
+      d.did.push(g);
     });
     return ids.filter((q) => answers[q]).length;
   }
@@ -524,7 +548,7 @@ const LearnCore = (() => {
     if (itp) {
       const n = Object.keys(answers).length;
       right = Object.values(answers).filter(Boolean).length;
-      count(learn, `${itp.skill}q`, n, today); count(learn, `${itp.skill}p`, n, today); count(learn, itp.skill, right, today); learn.totals[itp.skill] += right;
+      count(learn, `${itp.skill}q`, n, today); count(learn, `${itp.skill}p`, n, today); count(learn, `${itp.skill}r`, right, today); count(learn, itp.skill, right, today); learn.totals[itp.skill] += right;
     } else right = saveAnswers(learn, answers, today);
     const old = learn.toefl[id];
     const of = Object.keys(answers).length;
@@ -550,8 +574,8 @@ const LearnCore = (() => {
     const all = SKILLS.map((k) => { const r = learn.toefl[ITP_.idOf(k, n)]; return r && itpScore(r.last, k, r.of).score; });
     return all.every(Boolean) ? Math.round((all.reduce((a, b) => a + b, 0) * 10) / 3) : null;
   }
-  /** Tempat simpan simulasi yang belum selesai. Structure dan reading masing-masing satu. */
-  const HALF = { struct: "structAt", read: "simAt" };
+  /** Tempat simpan simulasi yang belum selesai, masing-masing satu. Structure dan reading menyimpan sisa detiknya di left, listening menyimpan sisa soalnya. */
+  const HALF = { listen: "listenAt", struct: "structAt", read: "simAt" };
   const halfOf = (test) => `${HALF[test.skill]}${test.book ? "Book" : ""}`; // soal dari buku punya tempatnya sendiri, supaya paket ITP yang belum selesai tidak tertimpa
   /** Tanda isi paket. Kalau soalnya diperbarui, pilihan lama tidak dipasangkan ke soal yang baru. */
   const packSign = (test) => { let h = 7; for (const c of test.groups.flatMap((g) => g.qs.map((q) => [q.q, q.right, ...q.wrong].join("|"))).join("|")) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
@@ -569,7 +593,7 @@ const LearnCore = (() => {
       return { g, q, ok: c === "0", said: c === "0" ? q.right : c === "-" ? "" : q.wrong[+c - 1] };
     });
   }
-  const packWrong = (learn, test) => { const bad = new Set(packReview(learn, test).filter((x) => !x.ok).map((x) => x.q.id)); return test.groups.map((g) => ({ ...g, qs: g.qs.filter((q) => bad.has(q.id)) })).filter((g) => g.qs.length); };
+  const packWrong = (learn, test) => { const done = (learn.toefl[test.id] || {}).fixed || {}, bad = new Set(packReview(learn, test).filter((x) => !x.ok && !done[x.q.id]).map((x) => x.q.id)); return test.groups.map((g) => ({ ...g, qs: g.qs.filter((q) => bad.has(q.id)) })).filter((g) => g.qs.length); };
 
   // ---------- Soal per hari ----------
   const DAILY = { listen: 20, struct: 20, read: 15, speak: 20 };
@@ -581,9 +605,56 @@ const LearnCore = (() => {
     read: [[["utuh"], 1], [["akademik"], 1]] };
   /** Urutan soal dicampur supaya jenisnya tidak bisa ditebak, tetapi tetap sama kalau halamannya dibuka lagi. */
   const mixUp = (ids) => { const h = (s) => { let n = 7; for (const c of s) { n = Math.imul(n ^ c.charCodeAt(0), 0x5bd1e995); n ^= n >>> 13; } return Math.imul(n ^ (n >>> 15), 0x85ebca6b) >>> 0; }; return [...ids].sort((a, b) => h(a) - h(b)); };
-  /** Yang belum pernah dikerjakan dulu. Kalau sudah habis: yang banyak salahnya, lalu yang paling lama tidak disentuh. have: soal yang sudah ada di paket hari ini, jadi hanya kekurangannya yang diambil. */
-  function pickDrill(learn, skill, skip = [], have = []) {
-    const ids = RECIPE[skill].flatMap(([kinds, all1]) => {
+  /** Ketepatan per jenis soal, dari jawaban terakhir tiap soal dan dari paket 50 soal: { jenis: [benar, jumlah] }. */
+  function kindStats(learn, skill) {
+    const out = {}, add = (k, ok, n) => { const x = out[k] = out[k] || [0, 0]; x[0] += ok; x[1] += n; };
+    BANK[skill].groups.forEach((g) => g.qs.forEach((q) => { if (q.id in learn.ans) add(skill === "listen" ? g.kind : q.type, learn.ans[q.id], 1); }));
+    Object.entries(learn.toefl).forEach(([id, r]) => { const w = ITP_.where(id); if (w && w.skill === skill && r.kinds) Object.entries(r.kinds).forEach(([k, [ok, n]]) => add(k, ok, n)); });
+    return out;
+  }
+  /** Error analysis di paket dan pilihan ganda harian yang menguji hal yang sama. */
+  const SAME = { pl: "paralel", bd: "banding", hb: "sambung", ti: "toing", vb: "verb", ur: "susun" };
+  /** Ketepatan tujuh hari per minggu, minggu ini dulu: [{ listen: [benar, jumlah], ... }]. */
+  const weekStats = (learn, weeks = 4, today = dayKey()) => Array.from({ length: weeks }, (_, w) => Object.fromEntries(SKILLS.map((k) => [k, Array.from({ length: 7 }, (_, i) => learn.days[shift(today, -7 * w - i)] || {}).reduce(([a, b], d) => (`${k}r` in d ? [a + d[`${k}r`], b + d[`${k}q`]] : [a, b]), [0, 0])])));
+  /** Materi yang lemah mendapat tiga soal lebih banyak, diambil satu-satu dari materi yang paling kuat. Materi yang jatahnya satu soal tidak dikurangi, jadi semuanya tetap keluar setiap hari. */
+  function weigh(learn, skill) {
+    const stat = kindStats(learn, skill), rate = (k) => { const [ok, n] = [k, ...Object.keys(SAME).filter((x) => SAME[x] === k)].reduce((s, x) => (stat[x] ? [s[0] + stat[x][0], s[1] + stat[x][1]] : s), [0, 0]); return n >= 6 ? ok / n : null; };
+    const plan = RECIPE[skill].map(([kinds, n]) => ({ kinds, n, k: kinds[0], base: n }));
+    if (skill === "read") return { plan, more: [] };
+    const fresh = (x) => BANK[skill].groups.filter((g) => g.kind === x.k && !g.qs.every((q) => q.id in learn.ans)).length;
+    const low = plan.filter((x) => rate(x.k) !== null && rate(x.k) < 0.7 && fresh(x) >= x.n + 3).sort((a, b) => rate(a.k) - rate(b.k)).slice(0, 2);
+    if (low.length) [low[0], low[0], low[1] || low[0]].forEach((to) => {
+      const from = plan.filter((x) => !low.includes(x) && x.n === x.base && x.n > 1).sort((a, b) => (rate(b.k) ?? 0.75) - (rate(a.k) ?? 0.75) || b.n - a.n)[0];
+      if (from) { from.n -= 1; to.n += 1; }
+    });
+    return { plan, more: low.filter((x) => x.n > x.base).map((x) => x.k) };
+  }
+  /** Soal yang sudah waktunya keluar lagi. Listening dan structure: 5 soal, atau 8 kalau sudah menumpuk: yang terakhir salah dulu, dan paling banyak dua untuk memastikan yang sudah dibetulkan. */
+  function backAgain(learn, skill, today, skip) {
+    const mine = new Set(RECIPE[skill].flatMap(([kinds]) => kinds));
+    const all = BANK[skill].groups.filter((g) => mine.has(g.kind) && !g.from && !skip.includes(g.id) && g.qs.some((q) => q.id in learn.ans));
+    const wrong = (g) => g.qs.filter((q) => learn.ans[q.id] === 0).length;
+    const seen = (g) => learn.seen[g.id] || "";
+    if (skill === "read") { // bacaan yang jawabannya banyak salah diulang utuh sesudah tiga hari, satu saja dan tidak dua hari berturut-turut
+      if ((learn.readBack || "") >= shift(today, -1)) return [];
+      return all.filter((g) => wrong(g) / g.qs.length >= 0.4 && g.qs.every((q) => q.id in learn.ans) && seen(g) <= shift(today, -3)).sort((a, b) => wrong(b) / b.qs.length - wrong(a) / a.qs.length || seen(a).localeCompare(seen(b))).slice(0, 1).map((g) => g.id);
+    }
+    const due = all.filter((g) => g.qs.some((q) => (q.id in learn.ulang ? learn.ulang[q.id] <= today : learn.ans[q.id] === 0 && seen(g) < today)));
+    const bad = due.filter(wrong).sort((a, b) => seen(b).localeCompare(seen(a))), sure = due.filter((g) => !wrong(g)).sort((a, b) => seen(a).localeCompare(seen(b)));
+    const most = due.length > 15 ? 8 : 5, first = bad.slice(0, most - Math.min(2, sure.length));
+    return [...first, ...sure.slice(0, most - first.length)].map((g) => g.id);
+  }
+  /** Soal yang waktunya keluar lagi, lalu yang belum pernah dikerjakan. Kalau yang baru sudah habis: yang banyak salahnya, lalu yang paling lama tidak disentuh. have: soal yang sudah ada di paket hari ini, jadi hanya kekurangannya yang diambil. */
+  function pickDrill(learn, skill, today, skip = [], have = []) {
+    const { plan, more } = have.length ? { plan: RECIPE[skill].map(([kinds, n]) => ({ kinds, n, k: kinds[0] })), more: [] } : weigh(learn, skill);
+    const back = have.length ? [] : backAgain(learn, skill, today, skip);
+    back.forEach((id) => { const own = plan.find((x) => x.kinds.includes(GROUP[id].kind)); (own.n > 1 || skill === "read" ? own : [...plan].sort((a, b) => b.n - a.n)[0]).n -= 1; });
+    if (skill === "read" && back.length) learn.readBack = today;
+    const note = learn.drill;
+    note.back = { ...note.back, [skill]: [...((note.back || {})[skill] || []), ...back] };
+    if (!have.length) note.more = { ...note.more, [skill]: more };
+    skip = [...skip, ...back];
+    const ids = plan.flatMap(({ kinds, n: all1 }) => {
       const n = Math.max(0, all1 - have.filter((id) => kinds.includes(GROUP[id].kind)).length);
       const lists = kinds.map((k) => BANK[skill].parts.find((p) => p.id === k).sets.flatMap((s) => s.groups));
       const all = Array.from({ length: Math.max(...lists.map((x) => x.length)) }, (_, i) => lists.map((x) => x[i])).flat().filter((g) => g && !skip.includes(g.id));
@@ -592,24 +663,122 @@ const LearnCore = (() => {
       const old = all.filter((g) => !fresh.includes(g)).sort((a, b) => wrong(b) - wrong(a) || (learn.seen[a.id] || "").localeCompare(learn.seen[b.id] || ""));
       return [...fresh, ...old].slice(0, n).map((g) => g.id);
     });
-    return skill === "read" ? ids : mixUp(ids);
+    return skill === "read" ? [...ids, ...back].sort((a, b) => GROUP[b].qs.length - GROUP[a].qs.length) : mixUp([...ids, ...back]);
   }
   /** Paket hari ini dibuat sekali, supaya susunannya tidak berubah kalau dikerjakan separuh. */
   function drillToday(learn, skill, today = dayKey()) {
     if (!learn.drill || learn.drill.date !== today) learn.drill = { date: today, did: [] };
     const d = learn.drill;
     // Soal yang sudah tidak ada di bank diganti, tanpa mengubah paket yang satunya.
-    SKILLS.forEach((k) => { if (!d[k] || !d[k].every((id) => GROUP[id])) d[k] = pickDrill(learn, k, d.did); else if (d[k].reduce((n, id) => n + GROUP[id].qs.length, 0) < DAILY[k]) d[k].push(...pickDrill(learn, k, [...d[k], ...d.did], d[k])); }); // paket dari versi lama yang soalnya kurang ditambah
+    SKILLS.forEach((k) => { if (!d[k] || !d[k].every((id) => GROUP[id])) d[k] = pickDrill(learn, k, today, d.did); else if (d[k].reduce((n, id) => n + GROUP[id].qs.length, 0) < DAILY[k]) d[k].push(...pickDrill(learn, k, today, [...d[k], ...d.did], d[k])); }); // paket dari versi lama yang soalnya kurang ditambah
     const plan = learn.drill[skill];
     const left = plan.filter((id) => !learn.drill.did.includes(id));
-    return { all: plan.map((id) => GROUP[id]), left: left.map((id) => GROUP[id]), done: !left.length };
+    const back = (d.back || {})[skill] || [];
+    return { all: plan.map((id) => GROUP[id]), left: left.map((id) => { const was = (d.part || {})[id]; return was ? { ...GROUP[id], qs: GROUP[id].qs.filter((q) => !was.includes(q.id)) } : GROUP[id]; }), done: !left.length, back: left.filter((id) => back.includes(id)).length, more: (d.more || {})[skill] || [] };
   }
   /** Paket tambahan kalau yang hari ini sudah habis. */
   function moreDrill(learn, skill, today = dayKey()) {
     drillToday(learn, skill, today);
-    learn.drill[skill].push(...pickDrill(learn, skill, learn.drill[skill]));
+    learn.drill[skill].push(...pickDrill(learn, skill, today, learn.drill[skill]));
     return drillToday(learn, skill, today).left;
   }
+
+  /** Latihan untuk satu jenis soal, paling banyak sepuluh: yang masih salah dulu, lalu yang belum pernah. Reading hanya yang masih salah, supaya bacaan hariannya tidak terpakai. */
+  function trainKind(learn, skill, kind) {
+    if (skill === "struct") return trainTopic(learn, topicOf(kind));
+    const of = (g, q) => (skill === "listen" ? g.kind : q.type) === kind;
+    const all = BANK[skill].groups.filter((g) => !g.from), pick = (test) => all.map((g) => ({ ...g, qs: g.qs.filter((q) => of(g, q) && test(q)) })).filter((g) => g.qs.length);
+    const out = [];
+    [...pick((q) => learn.ans[q.id] === 0), ...(skill === "read" ? [] : pick((q) => !(q.id in learn.ans)))].forEach((g) => { if (!out.length || qCount(out) + g.qs.length <= 10) out.push(g); });
+    return out;
+  }
+
+  // ---------- Structure per materi ----------
+  // Dua puluh materi. Enam di antaranya diuji dalam dua bentuk: pilihan ganda dan cari yang salah.
+  const topicOf = (type) => SAME[type] || type;
+  const TOPIC_IDS = STRUCT_.MATERI.flatMap(([, ids]) => ids);
+  const OF_TOPIC = Object.fromEntries(TOPIC_IDS.map((id) => [id, BANK.struct.groups.filter((g) => !g.from && topicOf(g.kind) === id).map((g) => ({ g, q: g.qs[0] }))]));
+  const MASTER = { of: 20, need: 17 }; // dikuasai: 17 dari 20 jawaban pertama yang terakhir benar (85%), dan tidak ada soal salah yang masih menunggu
+  /** Penguasaan satu materi, dari jawaban pertama setiap soal. Mengulang soal yang sama tidak menaikkannya. */
+  function mastery(learn, id) {
+    const all = OF_TOPIC[id], mine = new Set(all.map((x) => x.q.id));
+    const old = all.filter(({ q }) => q.id in learn.ans && !(q.id in learn.awal)).map(({ q }) => (learn.ans[q.id] && !(q.id in learn.ulang) ? 1 : 0)); // dijawab sebelum jawaban pertamanya dicatat
+    const tries = [...old, ...Object.keys(learn.awal).filter((q) => mine.has(q)).map((q) => learn.awal[q])], last = tries.slice(-MASTER.of), right = last.reduce((a, b) => a + b, 0);
+    const wait = all.filter(({ q }) => learn.ans[q.id] === 0 || q.id in learn.ulang).length;
+    const thin = [true, false].some((cut) => { const x = all.filter(({ q }) => !!q.cut === cut); return x.length && x.filter(({ q }) => q.id in learn.ans).length < 5; }); // materi dengan dua bentuk soal harus dicoba dua-duanya
+    return { id, tried: tries.length, of: last.length, right, wait, all: all.length, state: !tries.length ? "baru" : tries.length < MASTER.of || thin ? "jalan" : right < 14 ? "lemah" : right < MASTER.need ? "cukup" : wait ? "hampir" : "kuasai" };
+  }
+  /** Materi yang disarankan sekarang: yang paling lemah (hasil paket ikut dihitung), lalu yang sedang berjalan, lalu yang berikutnya dari dasar. */
+  function nextTopic(learn) {
+    const stat = kindStats(learn, "struct");
+    const list = TOPIC_IDS.map((id) => {
+      const m = mastery(learn, id), [ok, n] = m.tried >= 10 ? [m.right, m.of] : Object.keys(stat).filter((k) => topicOf(k) === id).reduce((s, k) => [s[0] + stat[k][0], s[1] + stat[k][1]], [0, 0]);
+      return { ...m, rate: n >= 5 ? ok / n : 1, open: !/^(kuasai|hampir)$/.test(m.state) };
+    });
+    return list.filter((m) => m.open && m.rate < 0.7).sort((a, b) => a.rate - b.rate)[0] || list.find((m) => m.state === "jalan") || list.find((m) => m.open) || list.find((m) => m.state === "hampir") || null;
+  }
+  const lastSeen = (learn) => (a, b) => (learn.seen[a.g.id] || "").localeCompare(learn.seen[b.g.id] || "");
+  /** Sepuluh soal satu materi: paling banyak empat yang masih salah, lalu soal baru dari kedua bentuknya bergantian. */
+  function trainTopic(learn, id, size = 10) {
+    const all = OF_TOPIC[id] || [], wrong = all.filter(({ q }) => learn.ans[q.id] === 0).sort(lastSeen(learn)), fresh = all.filter(({ q }) => !(q.id in learn.ans));
+    const [a, b] = [false, true].map((cut) => fresh.filter(({ q }) => !!q.cut === cut)), mixed = Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter(Boolean);
+    const rest = all.filter(({ q }) => learn.ans[q.id] === 1).sort(lastSeen(learn));
+    return [...wrong.slice(0, 4), ...mixed, ...wrong.slice(4), ...rest].slice(0, size).map((x) => x.g);
+  }
+  /** Soal baru yang menguji hal yang sama, untuk ditanyakan sesudah salah. */
+  const twin = (learn, q, used) => { const x = (OF_TOPIC[topicOf(q.type)] || []).find((y) => y.q.type === q.type && !(y.q.id in learn.ans) && !used.includes(y.q.id)); return x ? x.q : null; };
+
+  // Cari bagian yang salah: sepuluh soal sehari. Jenis yang sering keluar di ujian dan yang masih lemah mendapat lebih banyak.
+  const SALAH = { need: 10, weight: { kt: 5, sv: 3, vb: 3, gt: 3, jm: 2, bd: 2, pr: 2, pl: 2, hb: 2, ti: 1, ur: 1, jl: 1, lb: 1, ar: 1 } };
+  const MARKED = BANK.struct.groups.filter((g) => !g.from && g.qs[0].cut);
+  function pickSalah(learn, today, skip = [], size = SALAH.need) {
+    const free = MARKED.filter((g) => !skip.includes(g.id)), id = (g) => g.qs[0].id, stat = {}, tries = Object.keys(learn.awal), add = (k, ok, n) => { const x = stat[k] = stat[k] || [0, 0]; x[0] += ok; x[1] += n; };
+    // Kelemahan dilihat dari 15 jawaban pertama yang terakhir dan dari paket, bukan dari soal yang sudah diulang
+    Object.keys(SALAH.weight).forEach((k) => tries.filter((q) => q.startsWith(`${k}-`)).slice(-15).forEach((q) => add(k, learn.awal[q], 1)));
+    Object.entries(learn.toefl).forEach(([t, r]) => { if (r.kinds && (ITP_.where(t) || {}).skill === "struct") Object.entries(r.kinds).forEach(([k, [ok, n]]) => { if (SALAH.weight[k]) add(k, ok, n); }); });
+    const due = free.filter((g) => (id(g) in learn.ulang ? learn.ulang[id(g)] <= today : learn.ans[id(g)] === 0 && (learn.seen[g.id] || "") < today)).sort((a, b) => learn.ans[id(a)] - learn.ans[id(b)] || (learn.seen[b.id] || "").localeCompare(learn.seen[a.id] || "")).slice(0, 3);
+    const out = [...due], many = {}, used = {};
+    MARKED.forEach((g) => { if (id(g) in learn.ans) used[g.kind] = (used[g.kind] || 0) + 1; });
+    const weight = (k) => { const [ok, n] = stat[k] || [0, 0]; return SALAH.weight[k] * (n >= 4 ? 1 + 2 * (1 - ok / n) : 1.5); };
+    while (out.length < size) {
+      const k = Object.keys(SALAH.weight).filter((x) => (many[x] || 0) < 3 && free.some((g) => g.kind === x && !(id(g) in learn.ans) && !out.includes(g))).sort((a, b) => ((used[a] || 0) + 0.5) / weight(a) - ((used[b] || 0) + 0.5) / weight(b))[0];
+      if (!k) break;
+      out.push(free.find((g) => g.kind === k && !(id(g) in learn.ans) && !out.includes(g)));
+      many[k] = (many[k] || 0) + 1; used[k] = (used[k] || 0) + 1;
+    }
+    const rest = free.filter((g) => !out.includes(g)).sort((a, b) => (learn.seen[a.id] || "").localeCompare(learn.seen[b.id] || "")); // soal baru sudah habis: yang paling lama tidak disentuh
+    return mixUp([...out, ...rest].slice(0, size).map((g) => g.id));
+  }
+  /** Paket cari-yang-salah hari ini. Dibuat sekali sehari, jadi boleh dicicil. */
+  function salahToday(learn, today = dayKey(), more = false) {
+    if (!learn.salah || learn.salah.date !== today || !learn.salah.ids.every((id) => GROUP[id])) learn.salah = { date: today, ids: pickSalah(learn, today) };
+    const s = learn.salah, open = () => s.ids.filter((id) => learn.seen[id] !== today);
+    if (more && !open().length) s.ids.push(...pickSalah(learn, today, s.ids));
+    const left = open();
+    return { all: s.ids.map((id) => GROUP[id]), left: left.map((id) => GROUP[id]), have: Math.min(SALAH.need, s.ids.length - left.length), need: SALAH.need, done: s.ids.length - left.length >= SALAH.need };
+  }
+
+  // Latihan cepat: waktunya turun setiap kali lulus
+  const TEMPO = { seconds: [60, 45, 37, 30, 25], need: 9, of: 10 };
+  /** Empat soal yang dulu benar dan paling lama tidak dilihat, sisanya soal baru dari kedua bentuk. */
+  function tempoSet(learn, today = dayKey()) {
+    const old = BANK.struct.groups.filter((g) => !g.from && learn.ans[g.qs[0].id] === 1 && learn.seen[g.id] < today).sort((a, b) => learn.seen[a.id].localeCompare(learn.seen[b.id])).slice(0, 4).map((g) => g.id);
+    const plan = [...((learn.drill || {}).struct || []), ...((learn.salah || {}).ids || [])], salah = pickSalah(learn, today, [...old, ...plan], 3), ids = [...old, ...salah];
+    TOPIC_IDS.map((k) => OF_TOPIC[k].filter(({ g, q }) => !q.cut && !(q.id in learn.ans) && !plan.includes(g.id))).filter((x) => x.length).sort((a, b) => b.length - a.length).forEach((x) => ids.push(x[0].g.id)); // dari materi yang stoknya paling banyak
+    if (ids.length < TEMPO.of) ids.push(...pickSalah(learn, today, [...ids, ...plan]));
+    return mixUp([...new Set(ids)].slice(0, TEMPO.of)).map((id) => GROUP[id]);
+  }
+  /** Mencatat hasil latihan cepat. Mengembalikan true kalau naik tingkat. */
+  function tempoDone(learn, right) {
+    if (right < TEMPO.need || learn.tempo >= TEMPO.seconds.length) return false;
+    learn.tempo += 1;
+    return true;
+  }
+
+  // Mencari subjek dan verb: { nomor kalimat: benar atau salah }
+  const INTI = STRUCT_.inti.map((x, n) => ({ ...x, n }));
+  /** Sepuluh kalimat: yang dulu salah, lalu yang belum, lalu dari awal lagi. */
+  const intiNext = (learn, size = 10) => [...INTI.filter((x) => learn.inti[x.n] === 0).slice(0, 4), ...INTI.filter((x) => !(x.n in learn.inti)), ...INTI.filter((x) => learn.inti[x.n] === 1)].slice(0, size);
 
   // ---------- Bacaan ----------
   /** Letak kata penting di dalam satu kalimat, termasuk kalau akhirannya berubah: apply for, applying for. */
@@ -695,9 +864,9 @@ const LearnCore = (() => {
 
   // ---------- Kemajuan ----------
   const blank = () => ({
-    v: 3, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, ans: {}, seen: {}, drill: null, mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
+    v: 3, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, ans: {}, seen: {}, ulang: {}, awal: {}, inti: {}, salah: null, tempo: 0, readBack: "", drill: null, mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
     hearts: 5, heartsAt: 0, useHearts: false, sfx: true, claimed: {}, badges: {}, aiStories: [], pairs: {}, totals: { speak: 0, listen: 0, struct: 0, read: 0, perfect: 0, review: 0, sessions: 0 },
-    speak: { steps: {}, reports: [], cards: {}, hard: {}, daily: null, sets: {}, lupa: {} }, baca: {}, bacaAt: null, bacaSize: 1, coret: {}, simAt: null, structAt: null
+    speak: { steps: {}, reports: [], cards: {}, hard: {}, daily: null, sets: {}, lupa: {} }, baca: {}, bacaAt: null, bacaSize: 1, coret: {}, simAt: null, structAt: null, listenAt: null
   });
   function withDefaults(l) {
     const d = blank();
@@ -720,6 +889,77 @@ const LearnCore = (() => {
     delete out.toeflMiss;
     if (!GOALS.includes(out.vocabGoal)) out.vocabGoal = 30;
     return out;
+  }
+
+  // ---------- Menggabungkan kemajuan dari dua tempat ----------
+  const plain = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+  /** Tanda yang bisa membuka tag atau atribut halaman diganti tanda yang mirip. */
+  const SAFE = { "<": "\u2039", ">": "\u203a", '"': "\u201d", "`": "\u2019" }, safe = (s) => s.replace(/[<>"`]/g, (c) => SAFE[c]);
+  const same = (x) => JSON.stringify(x, (k, v) => (typeof v === "string" ? safe(v) : v)); // isi dari berkas sudah dibersihkan, jadi dibandingkan dalam bentuk bersih
+  /** Isi keduanya disatukan: angka diambil yang terbesar (jadi berkas yang sama boleh dimasukkan dua kali), daftar disatukan, dan sisanya mengikuti b. */
+  function join(a, b) {
+    if (a === undefined || a === null) return b === undefined ? a : b;
+    if (b === undefined || b === null) return a;
+    if (typeof a === "number" && typeof b === "number") return Math.max(a, b);
+    if (Array.isArray(a) && Array.isArray(b)) { const has = new Set(a.map(same)); return [...a, ...b.filter((x) => !has.has(same(x)))]; }
+    if (plain(a) && plain(b)) return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, join(a[k], b[k])]));
+    return b;
+  }
+  const NOW = ["drill", "salah", "vocabDay", "vocabGoal", "goal", "hearts", "heartsAt", "useHearts", "sfx", "freezes", "simAt", "structAt", "listenAt", "bacaAt", "bacaSize", "simAtBook", "structAtBook"]; // keadaan sekarang, bukan catatan: diambil dari yang paling baru
+  /** old dan now: dua catatan belajar, now yang terakhir dipakai. Hasilnya catatan baru, keduanya tidak diubah. */
+  function mergeLearn(old, now) {
+    old = withDefaults(JSON.parse(JSON.stringify(old || {}))); now = withDefaults(JSON.parse(JSON.stringify(now || {})));
+    const out = join(old, now);
+    NOW.forEach((k) => { if (k in now) out[k] = now[k]; else delete out[k]; });
+    // Jawaban tiap soal: dari tempat yang mengerjakannya paling akhir, berikut jadwal keluarnya lagi
+    out.ans = {}; out.ulang = {};
+    new Set([...Object.keys(old.ans), ...Object.keys(now.ans)]).forEach((q) => {
+      const g = q.slice(0, q.lastIndexOf(".")), from = !(q in now.ans) ? old : !(q in old.ans) ? now : (old.seen[g] || "") > (now.seen[g] || "") ? old : now;
+      out.ans[q] = from.ans[q];
+      if (q in from.ulang) out.ulang[q] = from.ulang[q];
+    });
+    out.seen = Object.fromEntries([...new Set([...Object.keys(old.seen), ...Object.keys(now.seen)])].map((g) => [g, (old.seen[g] || "") > (now.seen[g] || "") ? old.seen[g] : now.seen[g]]));
+    Object.keys(out.toefl).forEach((id) => {
+      const a = old.toefl[id], b = now.toefl[id];
+      if (!a || !b) { out.toefl[id] = a || b; return; }
+      const last = a.at > b.at ? a : b, part = (r) => r.best / (r.bestOf || r.of), top = part(a) > part(b) ? a : b, { bestOf, ...rest } = last;
+      out.toefl[id] = { ...rest, best: top.best, n: Math.max(a.n, b.n), ...(a.at === b.at && a.said === b.said && (a.fixed || b.fixed) && { fixed: { ...a.fixed, ...b.fixed } }), ...((top.bestOf || top.of) !== last.of && { bestOf: top.bestOf || top.of }) };
+    });
+    Object.keys(out.words).forEach((w) => { const a = old.words[w], b = now.words[w]; out.words[w] = !a ? b : !b ? a : a.n > b.n ? a : b; });
+    Object.keys(out.baca).forEach((id) => { const a = old.baca[id], b = now.baca[id]; out.baca[id] = !a ? b : !b ? a : a.at > b.at ? a : b; });
+    out.coret = { ...old.coret, ...now.coret };
+    out.frozen = [...new Set(out.frozen)].sort();
+    out.mistakes = out.mistakes.slice(-60);
+    out.aiStories = out.aiStories.filter((x, i, all) => all.findIndex((y) => y.id === x.id) === i).slice(0, 12);
+    out.speak.daily = now.speak.daily || old.speak.daily;
+    out.speak.reports = out.speak.reports.sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(-60);
+    if (out.readBack < old.readBack) out.readBack = old.readBack;
+    return out;
+  }
+  /** Kemajuan seutuhnya (yang disimpan app.js). Pengaturan tetap mengikuti perangkat ini. */
+  function mergeState(mine, theirs) {
+    const newer = (theirs.savedAt || 0) > (mine.savedAt || 0), [old, now] = newer ? [mine, theirs] : [theirs, mine], out = { ...mine };
+    out.learn = mergeLearn(old.learn, now.learn);
+    ["sfx", "useHearts", "vocabGoal"].forEach((k) => { if (mine.learn && k in mine.learn) out.learn[k] = mine.learn[k]; });
+    ["xp", "completed", "campDay"].forEach((k) => { out[k] = Math.max(+mine[k] || 0, +theirs[k] || 0); });
+    [["campDone", 40], ["campLog", 200], ["masteredLessons", 500], ["fixes", 60], ["memory", 20], ["freeHistory", 12]].forEach(([k, most]) => { out[k] = join(old[k] || [], now[k] || []).slice(-most); });
+    out.campDone = [...new Set(out.campDone)].sort((a, b) => a - b);
+    if (!mine.greeted && theirs.greeted) { out.userName = theirs.userName; out.greeted = true; }
+    return out;
+  }
+  /** Isi berkas cadangan. Kunci Gemini tidak pernah ikut. */
+  function toFile(state, at = Date.now()) { const { geminiApiKey, voiceURI, ...copy } = state; return JSON.stringify({ app: "SpeakFlow", v: 1, at, data: { ...copy, savedAt: state.savedAt || at } }); }
+  /** Membaca berkas cadangan. null kalau bukan berkas SpeakFlow. Berkas dari luar tidak boleh membawa tag atau atribut halaman, juga lewat nama bidang atau angka palsu. */
+  function fromFile(text) {
+    try {
+      let odd = false;
+      const x = JSON.parse(text, (k, v) => { if (safe(k) !== k) odd = true; return k === "__proto__" ? undefined : typeof v === "string" ? safe(v) : v; });
+      const d = x && x.app === "SpeakFlow" && x.data;
+      if (!plain(d) || !plain(d.learn) || !["ans", "seen", "days", "toefl", "words"].every((k) => plain(d.learn[k]))) return null;
+      if (odd || !Object.values(d.learn.toefl).every((r) => plain(r) && ["last", "of", "best", "bestOf", "n"].every((k) => r[k] === undefined || Number.isFinite(r[k])))) return null;
+      const { geminiApiKey, ...rest } = d;
+      return rest;
+    } catch { return null; }
   }
 
   function dayKey(d = new Date()) { return d.toLocaleDateString("en-CA"); }
@@ -809,13 +1049,18 @@ const LearnCore = (() => {
 
   // ---------- Tugas harian ----------
   const REWARD = 20;
+  /** Berapa soal dari paket hari itu yang sudah dijawab. Mengulang soal yang salah atau latihan lain tidak ikut dihitung. */
+  function planDone(learn, skill, k) {
+    const d = learn.drill;
+    return skill && d && d.date === k && d[skill] ? d[skill].reduce((n, id) => n + (!GROUP[id] ? 0 : d.did.includes(id) ? GROUP[id].qs.length : ((d.part || {})[id] || []).length), 0) : null;
+  }
   /** Lima tugas tetap setiap hari: verb, listening, structure, reading, speaking. Paket TOEFL 50 soal dihitung terpisah (listenp, structp, readp), jadi tidak menggantikan soal hariannya. */
   function quests(learn, k = dayKey()) {
     const d = learn.days[k] || {};
     const verbLeft = Object.keys(learn.vocab).length < VERB_LIST.length || d.vocab;
     const list = [verbLeft ? ["verb", "vocab", learn.vocabGoal, `${learn.vocabGoal} verb baru`] : null, ["listening", "listenq", DAILY.listen, `${DAILY.listen} soal listening`], ["structure", "structq", DAILY.struct, `${DAILY.struct} soal structure`], ["reading", "readq", DAILY.read, `${DAILY.read} soal reading`], ["speaking", "speakq", DAILY.speak, `${DAILY.speak} soal speaking`]].filter(Boolean);
     return list.map(([g, field, need, text]) => {
-      const have = Math.min(need, Math.max(0, (d[field] || 0) - (d[field.replace(/q$/, "p")] || 0) * /q$/.test(field)));
+      const have = Math.min(need, planDone(learn, SKILLS.find((s) => `${s}q` === field), k) ?? Math.max(0, (d[field] || 0) - (d[field.replace(/q$/, "p")] || 0) * /q$/.test(field)));
       return { id: `${k}-${g}`, kind: g, text, need, have, done: have >= need, claimed: !!learn.claimed[`${k}-${g}`] };
     });
   }
@@ -862,9 +1107,10 @@ const LearnCore = (() => {
     forms, usedForm, v23, clash, isIrregular,
     builder, makeLesson, makeExam, makeReview, makeVerbs, makeVerbTest, makeVocab, makeDictation, makeStoryDrill, makePairs, makeNumbers, numberSays, gradeNumber,
     vocabToday, setVocabGoal, moreVocab, learnVocab, GOALS, basicTheme, learnBasic,
-    BANK, SKILLS, SETS, GROUP, QCOUNT, qCount, prepGroups, inkSize, itpScore, itpTotal, HALF, halfOf, setStat, saveAnswers, saveTest, PACKS, nextPack, packsDone, packReview, packWrong, packSign, packSame, missGroups, missCount, drillToday, moreDrill, DAILY, findWord, askedAt,
+    TOPIC_IDS, topicOf, MASTER, mastery, nextTopic, trainTopic, twin, salahToday, TEMPO, tempoSet, tempoDone, INTI, intiNext,
+    BANK, SKILLS, SETS, GROUP, QCOUNT, qCount, prepGroups, inkSize, itpScore, itpTotal, HALF, halfOf, setStat, saveAnswers, saveTest, PACKS, nextPack, packsDone, packReview, packWrong, packSign, packSame, missGroups, missCount, drillToday, moreDrill, kindStats, weekStats, trainKind, DAILY, findWord, askedAt,
     READS, READ_WORDS, LEVELS, readById, readMarks, nextRead, finishRead, readSpeed, keepWord, dropWord,
-    blank, withDefaults, dayKey, shift, count, streak, rollStreak, markWord, dueWords, pendingFixes, record, strong,
+    blank, withDefaults, mergeLearn, mergeState, toFile, fromFile, dayKey, shift, count, streak, rollStreak, markWord, dueWords, pendingFixes, record, strong,
     hearts, loseHeart, FULL, HEART_MS, map, passExam, quests, claim, REWARD, badges, newBadges
   };
 })();

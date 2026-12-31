@@ -84,7 +84,7 @@ r: `
 - beauty of the flowers
 - taste of the nuts
 ! "Resistance" berarti daya tahan terhadap penyakit.
-? kata | The word "contain" in the passage refers to a tree that is
+? kata | The word "contain" in the passage is closest in meaning to
 @ 7
 = stop
 - feed
@@ -341,7 +341,7 @@ r: `
 - The real building was larger than the cathedral.
 - People could not see well through a small hole.
 ! Lukisannya cocok persis dengan bangunan aslinya.
-? kata | The word "astounded" in the passage shows that the people were
+? kata | The word "astounded" in the passage is closest in meaning to
 @ 5
 = greatly surprised
 - rather tired

@@ -241,7 +241,7 @@ r: `
 - The animal has to be killed by another animal.
 - The animal has to live longer than others of its kind.
 - The animal has to have very few bones in its body.
-! Matinya harus di lumpur atau tertutup abu supaya cepat terkubur.
+! Bangkainya harus cepat terkubur, dan itu hanya terjadi di tempat tertentu, misalnya di lumpur atau di bawah abu.
 ? rinci | What usually happens to an animal that dies on open ground?
 @ 3
 = Its body is quickly destroyed.

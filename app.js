@@ -95,12 +95,27 @@
     }
   }
 
+  let elsewhere = null;     // isi terbaru dari tab lain yang belum digabung
+  let fullTold = false;
+  /** Tab lain sudah menyimpan sesuatu: digabung dulu, supaya tidak saling menimpa. Objeknya tetap sama, karena halaman lain memegangnya. */
+  function takeOther() {
+    const text = elsewhere;
+    elsewhere = null;
+    try { absorb(JSON.parse(text)); } catch (e) { console.warn(e); }
+  }
+  function absorb(theirs) {
+    const all = LearnCore.mergeState(state, theirs), learn = Object.assign(state.learn, all.learn);
+    Object.assign(state, all, { learn });
+  }
   function saveState() {
-    if (synced) state.savedAt = Date.now();
+    if (elsewhere) takeOther();
+    if (synced || WEB) state.savedAt = Date.now();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // ignore quota error
+      fullTold = false;
+    } catch (e) {
+      console.warn(e);
+      if (!fullTold) { fullTold = true; showToast("Penyimpanan browser penuh, jadi kemajuan terakhir belum tersimpan. Buka Progres, lalu simpan ke berkas."); }
     }
     if (synced) { clearTimeout(backupTimer); backupTimer = setTimeout(backup, 1500); }
   }
@@ -113,11 +128,19 @@
     return fetch("/api/progress", { method: "POST", keepalive: leaving === true, headers: { "Content-Type": "application/json", "X-SpeakFlow": "1" }, body: JSON.stringify(copy) }).catch(() => {});
   }
 
-  /** Yang lebih baru yang dipakai: di browser ini atau di laptop. */
+  /** Cadangan di laptop lebih baru: browser yang masih kosong memakainya utuh, yang sudah ada isinya digabung. */
   async function syncProgress() {
     try {
       const r = await fetch("/api/progress", { cache: "no-store" });
       const old = await r.json();
+      if (old.savedAt && old.savedAt > (state.savedAt || 0) && state.savedAt) {
+        absorb(old);
+        synced = true;
+        saveState();
+        renderHeader();
+        if (study && $("player").classList.contains("hidden")) study.refresh();
+        return;
+      }
       if (old.savedAt && old.savedAt > (state.savedAt || 0)) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...old, geminiApiKey: state.geminiApiKey }));
         location.reload();
@@ -1337,13 +1360,21 @@
       stopSpeech, speakText, score: evaluatePronunciation, refresh
     });
     study = createLearn({
-      state, save: saveState, esc: escapeHtml, toast: showToast, player, exam: createExam(player.kit, { learn: () => state.learn, save: saveState }), goTab: showTab, name: () => (state.userName || "Dina").trim(), addRawXp, refresh,
+      state, save: saveState, esc: escapeHtml, toast: showToast, player, exam: createExam(player.kit, { learn: () => state.learn, save: saveState }), goTab: showTab, name: () => (state.userName || "Dina").trim(), addRawXp, refresh, absorb,
       talkDay: (n) => { showTab("aichat"); talk.openDay(n); },
       mission: (m) => { showTab("aichat"); talk.openMission(m); }
     });
     bindEvents();
     study.bind();
     study.show("today");
+    window.addEventListener("storage", (e) => { if (e.key === STORAGE_KEY && e.newValue) elsewhere = e.newValue; });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && elsewhere) { takeOther(); if ($("player").classList.contains("hidden")) refresh(); } });
+    // Situs disimpan di browser (hosting/sw.js), supaya langsung terbuka dan tetap bisa dipakai tanpa internet
+    if (WEB && navigator.serviceWorker) navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+      if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => study.ahead(), 4000);
+    }).catch((e) => console.warn(e));
+    // Minta browser tidak membuang kemajuan saat memori perangkat penuh. Di Firefox ini memunculkan pertanyaan, jadi hanya di keluarga Chrome.
+    if (WEB && navigator.storage && navigator.storage.persist && /Chrome\//.test(navigator.userAgent)) navigator.storage.persist().catch(() => {});
     window.addEventListener("pagehide", () => { if (synced && backupTimer) backup(true); });
     talk.bind();
     Ears.setName(() => state.userName || "Dina");

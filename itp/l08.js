@@ -1,8 +1,8 @@
 ITP.add(8, "listen", {
 a: `
 #
-f|I've been waiting for this letter for two months.|Aku sudah menunggu surat ini dua bulan.
-m|Then what are you waiting for? Open it!|Lalu tunggu apa lagi? Buka!
+f|It's from the medical school! I've been waiting for this letter for two months. My hands are shaking so hard that I can hardly hold it.|Ini dari fakultas kedokteran! Aku sudah menunggu surat ini dua bulan. Tanganku gemetar sampai hampir tidak bisa memegangnya.
+m|Then what are you waiting for? Open it! Whatever it says, it was decided weeks ago.|Lalu tunggu apa lagi? Buka! Apa pun isinya, sudah diputuskan berminggu-minggu lalu.
 ? What does the man suggest the woman do?
 = Read the letter right away
 - Wait a little longer
@@ -10,8 +10,8 @@ m|Then what are you waiting for? Open it!|Lalu tunggu apa lagi? Buka!
 - Open the door for the mail carrier
 ! "What are you waiting for?" mendorong supaya segera dibuka.
 #
-m|I'm sorry, but we're out of the chicken tonight.|Maaf, ayamnya habis malam ini.
-f|In that case, I'll try the fish.|Kalau begitu, saya coba ikannya.
+m|I'm sorry, but we're out of the chicken tonight. We had a very large party in here at six o'clock.|Maaf, ayamnya habis malam ini. Jam enam tadi ada rombongan besar.
+f|In that case, I'll try the fish. And could you bring us some more bread and a glass of water when you have a moment?|Kalau begitu, saya coba ikannya. Dan kalau sempat, bisa tolong tambah roti dan segelas air?
 ? What is the man's job, most likely?
 = Waiter
 - Farmer
@@ -19,8 +19,8 @@ f|In that case, I'll try the fish.|Kalau begitu, saya coba ikannya.
 - Store clerk
 ! Ia memberi tahu menu yang habis, jadi ia pelayan restoran.
 #
-f|Do you think Mike will lend me his car?|Menurutmu Mike mau meminjamkan mobilnya?
-m|After what happened last time?|Setelah kejadian terakhir itu?
+f|Do you think Mike will lend me his car? I just need it for the afternoon to pick up some furniture.|Menurutmu Mike mau meminjamkan mobilnya? Cuma perlu sesorean untuk mengambil perabot.
+m|After what happened last time? He's still paying for the new door, and you never even filled the tank.|Setelah kejadian terakhir itu? Dia masih mencicil pintu barunya, dan bensinnya pun tidak kamu isi.
 ? What does the man imply?
 = Mike will probably refuse.
 - Mike has sold his car.
@@ -28,8 +28,8 @@ m|After what happened last time?|Setelah kejadian terakhir itu?
 - Mike was happy to help last time.
 ! Karena kejadian sebelumnya, Mike kemungkinan besar menolak.
 #
-m|This map must be ten years old.|Peta ini pasti sudah sepuluh tahun.
-f|No wonder we can't find the new highway on it.|Pantas saja jalan raya barunya tidak ada.
+m|This map must be ten years old. Half of these little roads aren't even paved on it.|Peta ini pasti sudah sepuluh tahun. Di sini separuh jalan kecilnya belum diaspal.
+f|No wonder we can't find the new highway on it. I'll stop at the next gas station and get a better one.|Pantas saja jalan raya barunya tidak ada. Nanti di pom bensin berikutnya kubeli yang lebih bagus.
 ? What can be inferred about the highway?
 = It was built after the map was made.
 - It has been closed for ten years.
@@ -37,8 +37,8 @@ f|No wonder we can't find the new highway on it.|Pantas saja jalan raya barunya 
 - It is shown on the back of the map.
 ! Peta lama tidak memuat jalan yang dibangun sesudahnya.
 #
-f|I'm not used to getting up this early.|Aku tidak terbiasa bangun sepagi ini.
-m|You will be after a week on the farm.|Nanti juga terbiasa setelah seminggu di pertanian.
+f|I'm not used to getting up this early. It's still dark, and I can hardly find my boots.|Aku tidak terbiasa bangun sepagi ini. Masih gelap, dan sepatu botku saja susah dicari.
+m|You will be after a week on the farm. The cows won't let anybody sleep past five anyway.|Nanti juga terbiasa setelah seminggu di pertanian. Lagi pula sapinya tidak akan membiarkan siapa pun tidur lewat jam lima.
 ? What does the man mean?
 = The woman will become used to it.
 - The woman may sleep late this week.
@@ -46,8 +46,8 @@ m|You will be after a week on the farm.|Nanti juga terbiasa setelah seminggu di 
 - He used to live on a farm as a child.
 ! "You will be" maksudnya "you will be used to it".
 #
-m|Didn't you find the movie a little slow?|Bukankah filmnya agak lambat?
-f|A little? I nearly walked out.|Agak? Aku hampir keluar.
+m|I'm glad we finally saw it, and the scenery was beautiful. Didn't you find the movie a little slow?|Aku senang akhirnya menontonnya, dan pemandangannya indah. Bukankah filmnya agak lambat?
+f|A little? I nearly walked out. I counted four people sleeping in our row alone.|Agak? Aku hampir keluar. Di baris kita saja kuhitung empat orang tertidur.
 ? What does the woman mean?
 = She found the movie very dull.
 - She arrived a little late.
@@ -55,8 +55,8 @@ f|A little? I nearly walked out.|Agak? Aku hampir keluar.
 - She walked slowly to the theater.
 ! Hampir meninggalkan bioskop berarti sangat bosan.
 #
-f|What did the doctor say about your knee?|Dokter bilang apa soal lututmu?
-m|No running for at least a month.|Tidak boleh lari paling sedikit sebulan.
+f|What did the doctor say about your knee? I heard you were at the clinic for almost two hours.|Dokter bilang apa soal lututmu? Kudengar kamu hampir dua jam di klinik.
+m|No running for at least a month. I'll have to tell the team to find somebody else for the relay.|Tidak boleh lari paling sedikit sebulan. Aku harus bilang ke tim supaya mencari pengganti untuk lari estafet.
 ? What does the man mean?
 = He must rest his knee.
 - He has not seen the doctor yet.
@@ -64,8 +64,8 @@ m|No running for at least a month.|Tidak boleh lari paling sedikit sebulan.
 - He ran to the doctor's office.
 ! Dokter melarangnya berlari sebulan.
 #
-m|Is there anything I can do to help with the party?|Ada yang bisa kubantu untuk pestanya?
-f|You could blow up the balloons.|Kamu bisa meniup balonnya.
+m|I'm sorry I'm early, but my last class was canceled. Is there anything I can do to help with the party?|Maaf aku datang terlalu awal, kelas terakhirku batal. Ada yang bisa kubantu untuk pestanya?
+f|You could blow up the balloons. The bag is on the kitchen table, and there must be fifty of them.|Kamu bisa meniup balonnya. Kantongnya di meja dapur, jumlahnya mungkin lima puluh.
 ? What does the woman want the man to do?
 = Get some decorations ready
 - Invite more people to the party
@@ -73,8 +73,8 @@ f|You could blow up the balloons.|Kamu bisa meniup balonnya.
 - Help to clean up afterward
 ! Meniup balon termasuk menyiapkan hiasan.
 #
-f|I've read this paragraph four times.|Aku sudah membaca paragraf ini empat kali.
-m|And it still doesn't make sense to you?|Dan masih belum masuk akal juga?
+f|I've read this paragraph four times. I've looked up every other word in the dictionary.|Aku sudah membaca paragraf ini empat kali. Hampir tiap kata sudah kucari di kamus.
+m|And it still doesn't make sense to you? Why don't you skip it for now and see what the next page says?|Dan masih belum masuk akal juga? Bagaimana kalau dilewati dulu dan lihat halaman berikutnya?
 ? What does the man assume about the paragraph?
 = It is hard to understand.
 - It is the best in the book.
@@ -82,8 +82,8 @@ m|And it still doesn't make sense to you?|Dan masih belum masuk akal juga?
 - It was written by the woman.
 ! Ia menduga paragrafnya sulit dimengerti sehingga dibaca berulang.
 #
-m|I'd like a room with a view of the ocean.|Saya mau kamar yang menghadap laut.
-f|We have only one left, on the fifth floor.|Tinggal satu, di lantai lima.
+m|I'd like a room with a view of the ocean. I know I should have called ahead, but my plans changed this morning.|Saya mau kamar yang menghadap laut. Aku tahu harusnya menelepon dulu, tapi rencanaku berubah tadi pagi.
+f|You're in luck, sir. We have only one left, on the fifth floor. The elevator is just behind you.|Bapak beruntung. Tinggal satu, di lantai lima. Liftnya persis di belakang Bapak.
 ? What does the woman mean?
 = The man can have the kind of room he wants.
 - The hotel does not have a view of the ocean.
@@ -91,8 +91,8 @@ f|We have only one left, on the fifth floor.|Tinggal satu, di lantai lima.
 - The hotel has only one floor open now.
 ! Masih ada satu kamar yang menghadap laut.
 #
-f|Your term paper is a week late, Mr. Dunn.|Makalahmu terlambat seminggu, Dunn.
-m|I know. My computer lost the whole thing.|Saya tahu. Komputer saya menghilangkan semuanya.
+f|Your term paper is a week late, Mr. Dunn. I'm afraid I'll have to take something off your grade.|Makalahmu terlambat seminggu, Dunn. Nilaimu terpaksa saya kurangi.
+m|I know. My computer lost the whole thing. I had only my notes left, and I've been typing every night since then.|Saya tahu. Komputer saya menghilangkan semuanya. Yang tersisa cuma catatan, dan sejak itu tiap malam saya mengetik.
 ? What does the man mean?
 = He had to start the paper again.
 - He did not know when it was due.
@@ -100,8 +100,8 @@ m|I know. My computer lost the whole thing.|Saya tahu. Komputer saya menghilangk
 - He left his computer in the classroom.
 ! Berkasnya hilang semua, jadi ia harus mengulang.
 #
-m|How about a walk along the river after dinner?|Bagaimana kalau jalan-jalan di tepi sungai sesudah makan malam?
-f|I was thinking of going to bed early.|Aku tadinya mau tidur lebih awal.
+m|How about a walk along the river after dinner? There's a full moon tonight, and they've put lights on the bridge.|Bagaimana kalau jalan-jalan di tepi sungai sesudah makan malam? Malam ini bulan purnama, dan jembatannya dipasangi lampu.
+f|I was thinking of going to bed early. I was on my feet from eight this morning until six.|Aku tadinya mau tidur lebih awal. Aku berdiri terus dari jam delapan pagi sampai jam enam.
 ? What does the woman imply?
 = She does not feel like walking.
 - She would like to have dinner earlier.
@@ -109,8 +109,8 @@ f|I was thinking of going to bed early.|Aku tadinya mau tidur lebih awal.
 - She will meet the man by the river.
 ! Ia menolak halus: mau tidur lebih awal.
 #
-f|Is this the line for the registration office?|Ini antrean untuk kantor pendaftaran?
-m|I hope so. I've been standing here for half an hour.|Semoga begitu. Aku sudah berdiri di sini setengah jam.
+f|There aren't any signs up, and nobody at the front desk could tell me. Is this the line for the registration office?|Tidak ada petunjuk, dan orang di meja depan tidak ada yang tahu. Ini antrean untuk kantor pendaftaran?
+m|I hope so. I've been standing here for half an hour. I just joined the end when I saw all these people with forms.|Semoga begitu. Aku sudah berdiri di sini setengah jam. Aku ikut antre saja waktu melihat orang-orang ini membawa formulir.
 ? What does the man mean?
 = He is not completely sure.
 - He is waiting for a friend.
@@ -118,8 +118,8 @@ m|I hope so. I've been standing here for half an hour.|Semoga begitu. Aku sudah 
 - He would like the woman to stand behind him.
 ! "I hope so" berarti ia pun tidak yakin sepenuhnya.
 #
-m|You missed a wonderful lecture this morning.|Kamu melewatkan kuliah yang luar biasa tadi pagi.
-f|Someone had to stay with the baby.|Harus ada yang menjaga bayinya.
+m|You missed a wonderful lecture this morning. She showed slides of the caves and passed around some real tools.|Kamu melewatkan kuliah yang luar biasa tadi pagi. Dia memperlihatkan foto gua dan mengedarkan perkakas asli.
+f|Someone had to stay with the baby. My husband's away until Friday, and the sitter has the flu.|Harus ada yang menjaga bayinya. Suamiku pergi sampai Jumat, dan pengasuhnya kena flu.
 ? What does the woman imply?
 = She was taking care of a child.
 - She heard the lecture at home.
@@ -127,8 +127,8 @@ f|Someone had to stay with the baby.|Harus ada yang menjaga bayinya.
 - She asked the man to stay with her.
 ! Ia tidak hadir karena menjaga bayi.
 #
-f|These directions say to add three spoons of salt!|Petunjuk ini bilang tambahkan tiga sendok garam!
-m|That can't be right.|Tidak mungkin benar.
+f|I'm making the bread that was in the Sunday paper. These directions say to add three spoons of salt!|Aku membuat roti yang ada di koran Minggu. Petunjuk ini bilang tambahkan tiga sendok garam!
+m|That can't be right. You'd have to drink a gallon of water with every slice.|Tidak mungkin benar. Tiap potong harus minum satu galon air.
 ? What does the man think?
 = There is a mistake in the directions.
 - The food does not have enough salt.
@@ -136,8 +136,8 @@ m|That can't be right.|Tidak mungkin benar.
 - The woman should use a larger spoon.
 ! "That can't be right" berarti petunjuknya pasti keliru.
 #
-m|Have you heard Bill's latest plan? He wants to sail around the world.|Sudah dengar rencana terbaru Bill? Dia mau berlayar keliling dunia.
-f|Last month it was climbing Mount Everest.|Bulan lalu mendaki Gunung Everest.
+m|Have you heard Bill's latest plan? He wants to sail around the world. He was looking at boats in the harbor all weekend.|Sudah dengar rencana terbaru Bill? Dia mau berlayar keliling dunia. Sepanjang akhir pekan dia melihat-lihat kapal di pelabuhan.
+f|Last month it was climbing Mount Everest. And before that he was going to open a restaurant, remember?|Bulan lalu mendaki Gunung Everest. Dan sebelum itu dia mau membuka restoran, ingat?
 ? What does the woman imply about Bill?
 = He often changes his plans.
 - He has climbed many mountains.
@@ -145,8 +145,8 @@ f|Last month it was climbing Mount Everest.|Bulan lalu mendaki Gunung Everest.
 - He is an experienced sailor.
 ! Bulan lalu rencananya lain, jadi ia sering berganti rencana.
 #
-f|I'm calling about the apartment in the newspaper.|Saya menelepon soal apartemen di koran.
-m|I'm afraid you're the tenth person today, and the third one took it.|Maaf, Anda orang kesepuluh hari ini, dan orang ketiga sudah mengambilnya.
+f|I'm calling about the apartment in the newspaper. It says there are two bedrooms and a garden.|Saya menelepon soal apartemen di koran. Tertulis ada dua kamar tidur dan taman.
+m|I'm afraid you're the tenth person today, and the third one took it. I should have asked them to take the notice out this morning.|Maaf, Anda orang kesepuluh hari ini, dan orang ketiga sudah mengambilnya. Harusnya tadi pagi iklannya saya minta dicabut.
 ? What does the man mean?
 = The apartment is no longer available.
 - The apartment is too small for ten people.
@@ -154,8 +154,8 @@ m|I'm afraid you're the tenth person today, and the third one took it.|Maaf, And
 - The woman should call again in three days.
 ! Penelepon ketiga sudah mengambil apartemennya.
 #
-m|I think I'll have another piece of pie.|Sepertinya aku mau sepotong pai lagi.
-f|What happened to your diet?|Bagaimana dengan dietmu?
+m|I think I'll have another piece of pie. Your sister really knows what to do with an apple.|Sepertinya aku mau sepotong pai lagi. Kakakmu memang pandai mengolah apel.
+f|What happened to your diet? You told the whole table on Sunday that you were finished with desserts.|Bagaimana dengan dietmu? Hari Minggu kamu bilang ke semua orang di meja bahwa kamu berhenti makan yang manis.
 ? What does the woman imply?
 = The man should not eat more pie.
 - The man has already lost weight.
@@ -163,8 +163,8 @@ f|What happened to your diet?|Bagaimana dengan dietmu?
 - She would like a piece of pie too.
 ! Ia mengingatkan bahwa lelaki itu sedang diet.
 #
-f|Can you believe Joan is getting married?|Percaya tidak, Joan mau menikah?
-m|Joan? I didn't even know she was seeing anyone.|Joan? Aku bahkan tidak tahu dia punya pacar.
+f|Can you believe Joan is getting married? The invitation came this morning. It's going to be on a boat in June.|Percaya tidak, Joan mau menikah? Undangannya datang tadi pagi. Acaranya di kapal bulan Juni.
+m|Joan? I didn't even know she was seeing anyone. I have lunch with her every week, and she never said a word.|Joan? Aku bahkan tidak tahu dia punya pacar. Tiap minggu aku makan siang dengannya, dan dia tidak pernah cerita.
 ? What does the man mean?
 = The news is a surprise to him.
 - He has not met Joan before.
@@ -172,8 +172,8 @@ m|Joan? I didn't even know she was seeing anyone.|Joan? Aku bahkan tidak tahu di
 - He has not seen Joan for a long time.
 ! Ia tidak tahu Joan punya kekasih, jadi kaget.
 #
-m|My flight leaves at seven, so I'll set the alarm for four.|Penerbanganku jam tujuh, jadi alarm kupasang jam empat.
-f|Set two. You sleep like a log.|Pasang dua. Tidurmu seperti kayu.
+m|I can't afford to miss this one. My flight leaves at seven, so I'll set the alarm for four.|Yang ini tidak boleh ketinggalan. Penerbanganku jam tujuh, jadi alarm kupasang jam empat.
+f|Set two. You sleep like a log. The smoke detector went off last month, and you just turned over.|Pasang dua. Tidurmu seperti kayu. Bulan lalu alarm asap berbunyi, dan kamu cuma berganti posisi tidur.
 ? What does the woman mean?
 = The man is hard to wake up.
 - The man should leave at two.
@@ -181,8 +181,8 @@ f|Set two. You sleep like a log.|Pasang dua. Tidurmu seperti kayu.
 - The man's clock is not working.
 ! "Sleep like a log" berarti tidur sangat nyenyak.
 #
-f|How was your first day of teaching?|Bagaimana hari pertamamu mengajar?
-m|The children were angels. It was the copy machine that gave me trouble.|Anak-anaknya manis sekali. Mesin fotokopinya yang bikin repot.
+f|How was your first day of teaching? You look as if you'd been in a fight.|Bagaimana hari pertamamu mengajar? Kamu seperti habis berkelahi.
+m|The children were angels. It was the copy machine that gave me trouble. I've got black ink all over my new shirt.|Anak-anaknya manis sekali. Mesin fotokopinya yang bikin repot. Kemeja baruku penuh tinta hitam.
 ? What does the man say about the children?
 = They behaved very well.
 - They caused a lot of trouble.
@@ -190,8 +190,8 @@ m|The children were angels. It was the copy machine that gave me trouble.|Anak-a
 - They helped him use the machine.
 ! "Angels" berarti sangat manis dan penurut.
 #
-m|I wonder whether I should take the job in Seattle.|Aku bingung apakah harus mengambil pekerjaan di Seattle.
-f|Why not make a list of the good and bad points?|Kenapa tidak membuat daftar baik dan buruknya?
+m|I wonder whether I should take the job in Seattle. The money's good, but I'd be a long way from my family.|Aku bingung apakah harus mengambil pekerjaan di Seattle. Gajinya bagus, tapi aku jadi jauh dari keluarga.
+f|Why not make a list of the good and bad points? I did that before I came here, and it made everything a lot clearer.|Kenapa tidak membuat daftar baik dan buruknya? Aku begitu sebelum pindah ke sini, dan semuanya jadi jauh lebih jelas.
 ? What does the woman suggest?
 = Comparing the advantages and disadvantages
 - Asking for a better job in Seattle
@@ -199,8 +199,8 @@ f|Why not make a list of the good and bad points?|Kenapa tidak membuat daftar ba
 - Talking to someone who lives there
 ! Ia menyarankan membandingkan sisi baik dan buruknya.
 #
-f|Did you get my message about the change of rooms?|Kamu menerima pesanku soal pindah ruangan?
-m|What change of rooms?|Pindah ruangan apa?
+f|There you are! We've been waiting for you on the second floor. Did you get my message about the change of rooms?|Ini dia! Kami menunggumu di lantai dua. Kamu menerima pesanku soal pindah ruangan?
+m|What change of rooms? I've been sitting outside room nineteen since a quarter to ten.|Pindah ruangan apa? Aku duduk di luar ruang sembilan belas dari jam sepuluh kurang seperempat.
 ? What can be inferred about the man?
 = He did not receive the message.
 - He has already moved to another room.
@@ -208,8 +208,8 @@ m|What change of rooms?|Pindah ruangan apa?
 - He does not like his new room.
 ! Ia tidak tahu apa-apa, jadi pesannya tidak sampai.
 #
-m|You're awfully quiet today.|Kamu diam sekali hari ini.
-f|I've lost my voice. I shouldn't have cheered so loud.|Suaraku habis. Seharusnya aku tidak bersorak sekeras itu.
+m|You're awfully quiet today. I thought you'd be telling everybody about the championship.|Kamu diam sekali hari ini. Kukira kamu akan bercerita ke semua orang soal kejuaraannya.
+f|I've lost my voice. I shouldn't have cheered so loud. By the last five minutes, nothing was coming out at all.|Suaraku habis. Seharusnya aku tidak bersorak sekeras itu. Lima menit terakhir sudah tidak keluar suara sama sekali.
 ? What does the woman mean?
 = It is difficult for her to speak.
 - She did not hear what the man said.
@@ -217,8 +217,8 @@ f|I've lost my voice. I shouldn't have cheered so loud.|Suaraku habis. Seharusny
 - She would like the man to be quiet.
 ! Suaranya hilang karena bersorak.
 #
-f|I'm looking for a gift for my nephew. He's seven.|Saya mencari hadiah untuk keponakan saya. Umurnya tujuh.
-m|Puzzles are popular at that age.|Teka-teki gambar disukai anak seusia itu.
+f|I'm looking for a gift for my nephew. He's seven. He already has every toy car that was ever made.|Saya mencari hadiah untuk keponakan saya. Umurnya tujuh. Semua mobil-mobilan yang pernah dibuat sudah dia punya.
+m|Puzzles are popular at that age. We've got a big one with two hundred pieces and a picture of a dinosaur on the box.|Teka-teki gambar disukai anak seusia itu. Kami punya yang besar, dua ratus keping, kotaknya bergambar dinosaurus.
 ? What does the man suggest the woman buy?
 = A puzzle
 - Seven gifts
@@ -226,8 +226,8 @@ m|Puzzles are popular at that age.|Teka-teki gambar disukai anak seusia itu.
 - A birthday card
 ! Puzzle disukai anak umur tujuh.
 #
-m|The faucet in the bathroom is still dripping.|Keran di kamar mandi masih menetes.
-f|I thought the plumber was coming this morning.|Kukira tukang ledeng datang pagi ini.
+m|The faucet in the bathroom is still dripping. I lay awake half the night listening to it.|Keran di kamar mandi masih menetes. Separuh malam aku tidak tidur mendengarkannya.
+f|I thought the plumber was coming this morning. I even stayed home from work until noon to let him in.|Kukira tukang ledeng datang pagi ini. Aku sampai di rumah terus sampai siang untuk membukakan pintu.
 ? What had the woman assumed?
 = That the faucet would be fixed
 - That the man would call the plumber
@@ -235,8 +235,8 @@ f|I thought the plumber was coming this morning.|Kukira tukang ledeng datang pag
 - That the bathroom was being cleaned
 ! Ia mengira tukang ledeng sudah memperbaikinya.
 #
-f|So you finally met my roommate. What did you think?|Akhirnya kamu bertemu teman sekamarku. Bagaimana menurutmu?
-m|She's nothing like the way you described her.|Dia sama sekali tidak seperti yang kamu ceritakan.
+f|So you finally met my roommate. What did you think? She told me the two of you talked for an hour.|Akhirnya kamu bertemu teman sekamarku. Bagaimana menurutmu? Katanya kalian mengobrol sejam.
+m|She's nothing like the way you described her. You made me think she was shy, and she never stopped telling jokes.|Dia sama sekali tidak seperti yang kamu ceritakan. Dari ceritamu kukira dia pemalu, ternyata bercanda terus.
 ? What does the man mean?
 = The roommate was not what he had expected.
 - The roommate looks a lot like the woman.
@@ -244,8 +244,8 @@ m|She's nothing like the way you described her.|Dia sama sekali tidak seperti ya
 - He had met the roommate before.
 ! Kenyataannya berbeda dari gambaran yang diberikan.
 #
-m|Should I put the milk back in the refrigerator?|Susunya kumasukkan kulkas lagi?
-f|Don't bother. There's hardly any left.|Tidak usah. Tinggal sedikit sekali.
+m|Should I put the milk back in the refrigerator? I'm just clearing the table before I start on the dishes.|Susunya kumasukkan kulkas lagi? Aku membereskan meja dulu sebelum mencuci piring.
+f|Don't bother. There's hardly any left. There might be just enough for the cat, if you want to give it to her.|Tidak usah. Tinggal sedikit sekali. Mungkin pas untuk kucing, kalau mau kamu berikan.
 ? What does the woman mean?
 = The milk is almost gone.
 - The milk has gone bad.
@@ -253,8 +253,8 @@ f|Don't bother. There's hardly any left.|Tidak usah. Tinggal sedikit sekali.
 - The man should buy more milk.
 ! "Hardly any left" berarti hampir habis.
 #
-f|I'd give anything to be on a beach right now.|Aku rela memberikan apa saja supaya bisa di pantai sekarang.
-m|You and me both.|Aku juga.
+f|Three days of snow, and now the radiator's making that noise again. I'd give anything to be on a beach right now.|Tiga hari salju, dan sekarang pemanasnya berisik lagi. Aku rela memberikan apa saja supaya bisa di pantai sekarang.
+m|You and me both. I've had a picture of Hawaii on my desk since November.|Aku juga. Sejak November di mejaku ada foto Hawaii.
 ? What does the man mean?
 = He would like to be at the beach too.
 - He is planning a trip with the woman.
@@ -262,8 +262,8 @@ m|You and me both.|Aku juga.
 - He has just come back from the beach.
 ! "You and me both" berarti perasaannya sama.
 #
-m|Excuse me, you dropped your glove.|Permisi, sarung tangan Anda jatuh.
-f|Oh, thank you! I would have been lost without it.|Oh, terima kasih! Saya pasti repot tanpa itu.
+m|Excuse me, you dropped your glove. It fell out of your pocket when you were getting off the bus.|Permisi, sarung tangan Anda jatuh. Jatuh dari sakumu waktu kamu turun dari bus.
+f|Oh, thank you! I would have been lost without it. My grandmother made the pair, and it's ten below zero out here.|Oh, terima kasih! Saya pasti repot tanpa itu. Sepasang ini buatan nenekku, dan di sini minus sepuluh derajat.
 ? What had the woman done?
 = Let something fall
 - Lost her way home

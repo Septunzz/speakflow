@@ -384,11 +384,11 @@ f|I gave up. It was awfully dull.|Aku menyerah. Membosankan sekali.
 f|Do I really need a reservation?|Apa aku benar-benar perlu pesan tempat?
 m|On weekends it's essential.|Kalau akhir pekan, wajib.
 ?mm
-=The woman has to have one.
+=She needs one on weekends.
 -The place is closed on weekends.
 -The weekend is the best time to go.
 -Reservations are not accepted on weekends.
-~essential=has to have
+~essential=needs
 !"Essential" berarti sangat perlu.
 
 m|What are they building behind the gym?|Mereka membangun apa di belakang gedung olahraga?

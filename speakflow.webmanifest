@@ -1,0 +1,31 @@
+{
+ "name": "SpeakFlow",
+ "short_name": "SpeakFlow",
+ "description": "Latihan bahasa Inggris untuk penutur Indonesia. Setiap hari 20 soal listening, 20 soal structure, dan 15 soal reading seperti TOEFL, 20 soal speaking, satu bacaan santai, dan 30 verb baru. Ada 30 paket simulasi TOEFL ITP. Gratis, tanpa daftar.",
+ "lang": "id",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -335,7 +335,7 @@ r: `
 - It is the Arabic word for a kind of straw.
 - It means "under our feet" in Spanish.
 ! Dari Mesir kuno ke Arab ke Spanyol.
-? kata | The word "retained" in the passage refers to a place
+? kata | The word "retained" in the passage is closest in meaning to
 @ 9
 = held
 - dried
@@ -446,7 +446,7 @@ r: `
 - The length of a king's arm
 - The distance between two cities
 ! Sepersepuluh juta jarak kutub ke khatulistiwa.
-? kata | The word "inconsistency" in the passage refers to something that
+? kata | The word "inconsistency" in the passage is closest in meaning to
 @ 6
 = lack of agreement
 - lack of space

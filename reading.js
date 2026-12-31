@@ -265,7 +265,7 @@ const READING = (() => {
 - They are stronger than human arms.
 - They stop working when it is dark.
 - They need the brain for every small movement.
-! Lengan bisa bereaksi "without waiting for the brain", jadi lengannya sebagian bekerja sendiri. Pilihan terakhir justru kebalikannya.
+! Lengan bisa bereaksi "without waiting for the brain", jadi lengannya sebagian bekerja sendiri. Yang mengatakan otak dibutuhkan untuk setiap gerakan kecil justru kebalikannya.
 `);
   set(`
 # Astronomi | One Side of the Moon
@@ -472,7 +472,7 @@ const READING = (() => {
 - Exams should be given in the afternoon.
 - Students need more time to study words.
 - The brain stops working when we are asleep at night.
-! Kedua paragraf mendukung satu gagasan: tidur membantu ingatan dan belajar. Pilihan terakhir bertentangan dengan "does not simply rest".
+! Semua paragraf mendukung satu gagasan: tidur membantu ingatan dan belajar. Otak yang berhenti bekerja saat tidur bertentangan dengan "does not simply rest".
 ? kata | The word "reinforces" in the passage is closest in meaning to
 @ 2
 = strengthens
@@ -1022,7 +1022,7 @@ const READING = (() => {
 - Washing took too much of their time.
 - It did not reduce the number of deaths.
 - He was not a real doctor.
-! "He could not explain why washing worked." Penurunan kematiannya nyata, jadi pilihan ketiga salah.
+! "He could not explain why washing worked." Penurunan kematiannya nyata, jadi "It did not reduce the number of deaths" salah.
 ? simpul | What can be inferred about the midwives?
 @ 2, 3
 = They did not usually examine dead bodies.
@@ -1323,7 +1323,7 @@ const READING = (() => {
 - To argue that cities should stop growing
 - To describe how the effect was first discovered
 - To show that nothing can be done about heat in large cities
-! Paragraf terakhir menyebut bahayanya (serius) lalu solusinya. Pilihan terakhir bertentangan dengan "fairly simple".
+! Paragraf terakhir menyebut bahayanya (serius) lalu solusinya. "Nothing can be done" bertentangan dengan "fairly simple".
 `);
   set(`
 # Arkeologi | A Clock Inside Dead Things
@@ -1542,7 +1542,7 @@ const READING = (() => {
 - It was played much more loudly.
 - It always moved toward a clear ending.
 - It was performed by only one musician at a time.
-! Musik Eropa menuju akhir yang jelas, sedangkan gamelan "seemed to float in a circle". Pilihan ketiga milik musik Eropa.
+! Musik Eropa menuju akhir yang jelas, sedangkan gamelan "seemed to float in a circle". "Moved toward a clear ending" adalah ciri musik Eropa.
 ? simpul | What can be inferred from the fact that Debussy "returned again and again"?
 @ 3
 = He was deeply interested in the music.

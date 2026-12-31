@@ -37,6 +37,8 @@
 .row.tall .sets { justify-content: start; }
 @media (min-width: 1000px) { .row.tall .sets { width: 548px; max-width: none; } }
 .sets { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 440px; }
+.tb.kinds .btn { min-height: 40px; padding: 5px 12px; }
+.tb.kinds td:last-child { text-align: right; padding-right: 0; }
 .set { width: 49px; padding: 5px 0 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); display: grid; justify-items: center; line-height: 1.25; }
 .set b { font-weight: 600; }
 .set span { font-size: 0.82rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
@@ -263,6 +265,30 @@ button.mk:hover:not(:disabled) { background: var(--bg-soft); }
 .mk.on kbd, .mk.right kbd, .mk.bad kbd { color: inherit; font-weight: 600; }
 .mk:disabled { cursor: default; }
 .sim-st { gap: 22px; }
+.tq.flag { position: relative; }
+.tq.flag .tq-q { padding-right: 70px; }
+.tq-doubt { position: absolute; top: -6px; right: 0; min-height: 36px; padding: 4px 10px; font-size: 0.94rem; color: var(--text-muted); background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.tq-doubt:hover { border-color: var(--border-strong); color: var(--text); }
+.tq-doubt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.nos { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 6px; margin: 4px 0 10px; }
+.nos button, .nos-key span { border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-soft); min-height: 40px; font-variant-numeric: tabular-nums; }
+.nos button:hover { border-color: var(--primary); }
+.nos .nil, .nos-key .nil { background: var(--bg); border-style: dashed; color: var(--text-muted); }
+.nos .ragu, .nos-key .ragu { background: var(--primary-soft); border-color: var(--primary); border-style: solid; color: var(--primary); font-weight: 600; }
+.nos-key { font-size: 0.94rem; color: var(--text-muted); }
+.nos-key span { display: inline-block; min-height: 0; padding: 0 7px; margin-right: 4px; }
+.nos-key span + span, .nos-key .ragu { margin-left: 12px; }
+.core { font-size: 1.32rem; line-height: 1.9; max-width: 62ch; }
+.core button { font: inherit; color: inherit; background: none; border: 0; border-radius: var(--radius-sm); padding: 4px 3px; margin: 0 -1px; min-height: 40px; cursor: pointer; }
+.core button:hover:not(:disabled) { background: var(--bg-soft); }
+.core button:disabled { cursor: default; }
+.core button.right { background: var(--success-soft); color: var(--success); font-weight: 600; }
+.core button.bad { background: var(--danger-soft); color: var(--danger); }
+.core button.off { color: var(--text-muted); }
+.lesson { display: grid; gap: 10px; }
+.lesson p { max-width: 62ch; }
+.topic-h { margin: 14px 0 0 18px; font-size: 1rem; color: var(--text-muted); font-weight: 600; }
+.fold > .topic-h + .rows { margin-bottom: 6px; }
 .st-full { display: grid; gap: 4px; padding-left: 10px; }
 .st-full p[lang="en"] { font-size: 1.12rem; }
 .tx.one, .pl.wide .pl-end { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
@@ -311,6 +337,8 @@ button.mk:hover:not(:disabled) { background: var(--bg-soft); }
   .irr .v3 { display: block; }
   .fold > .rows, .fold > .vbs, .fold > .note, .fold > form { margin-left: 0; }
   .themes { columns: 1; }
+  .btn-sm, .pill { min-height: 42px; }
+  p > .link-btn { min-height: 42px; padding: 0 2px; } /* cukup besar untuk jempol */
   .tb th, .tb td { padding-right: 8px; }
   .pl-top, .pl-stage, .pl-foot-in { padding-left: 16px; padding-right: 16px; }
   .pl-foot-in { flex-wrap: wrap; gap: 8px 14px; }

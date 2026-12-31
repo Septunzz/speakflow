@@ -43,7 +43,7 @@ r: `
 - the muscle
 - the skin
 ! Saat ototnya kendur, kantong warnanya yang menutup.
-? kata | The word "transform" in the passage means that something cannot be
+? kata | The word "transform" in the passage is closest in meaning to
 @ 5
 = change
 - protect

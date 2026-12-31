@@ -243,12 +243,12 @@ r: `
 - They were formed in a collision.
 - They are moving toward the planet.
 ! Dua bulan Mars tidak lebih besar daripada kota.
-? kata | The word "stranger" in the passage refers to something that
+? kata | The word "stranger" in the passage is closest in meaning to
 @ 5
-= came from somewhere else
-- had an unusual color
-- was difficult to explain
-- moved faster than the Earth
+= outsider
+- twin
+- fragment
+- mystery
 ! "Stranger" di sini benda yang datang dari tempat lain.
 ? rujuk | The word "them" in the phrase "None of them" in the passage refers to
 @ 4, 5, 6

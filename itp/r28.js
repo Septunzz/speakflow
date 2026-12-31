@@ -371,7 +371,7 @@ r: `
 - The pianos had to be moved very often.
 - Iron improved the look of the instrument.
 ! Kayu tidak sanggup menahan tarikan dawai.
-? kata | The word "withstand" in the passage refers to a
+? kata | The word "withstand" in the passage is closest in meaning to
 @ 9
 = resist
 - increase

@@ -344,12 +344,12 @@ r: `
 - It was easy to clean.
 - It lasted a long time.
 ! Harga murah tidak disebut.
-? kata | The word "indestructible" in the passage means that something cannot be
+? kata | The word "indestructible" in the passage is closest in meaning to
 @ 3
-= destroyed
-- decorated
-- replaced
-- moved
+= impossible to destroy
+- easy to decorate
+- difficult to replace
+- safe to move
 ! "Indestructible" berarti tidak bisa dihancurkan.
 ? simpul | What can be inferred about the floor covered with fish bones?
 @ 5

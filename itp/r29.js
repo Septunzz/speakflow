@@ -377,7 +377,7 @@ r: `
 - He painted the copy of the cave.
 - He never entered the cave again.
 ! Seumur hidupnya menjaga gua itu.
-? kata | The word "replica" in the passage refers to
+? kata | The word "replica" in the passage is closest in meaning to
 @ 9
 = copy
 - path

@@ -70,7 +70,7 @@ r: `
 - About a hundred
 - Nearly all
 ! Sekitar satu dari seribu.
-? kata | The word "extinguished" in the passage means moving
+? kata | The word "extinguished" in the passage is closest in meaning to
 @ 5
 = put out
 - painted red
@@ -426,12 +426,12 @@ r: `
 - How newspapers reported scientific events
 - How birds are able to stay in the air
 ! Bacaan membahas cara Wright bersaudara memecahkan masalah terbang.
-? kata | The word "crank" in the passage refers to a person who
+? kata | The word "crank" in the passage is closest in meaning to
 @ 2
-= has strange ideas
-- repairs machines
-- works very slowly
-- has a lot of money
+= person with strange ideas
+- person who repairs machines
+- person who works slowly
+- person with a lot of money
 ! "Not a crank" berarti bukan orang aneh.
 ? simpul | How did the Wrights' view differ from that of other inventors?
 @ 3, 4

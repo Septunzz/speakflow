@@ -25,7 +25,10 @@ const createExam = (kit, ctx) => {
   /** Part A: dua orang berbicara, lalu narator membacakan satu pertanyaan. */
   const partA = (g) => g.kind === "pendek" || MODELS.some((p) => p.id === g.kind);
   const spoken = (g) => [...clips(g), ...(partA(g) ? [{ en: g.qs[0].q, voice: narrator(g) }] : [])];
-  const preload = (g) => { if (g && Ears.ready("tts")) spoken(g).forEach((c) => Ears.clip(c.en, RATE, c.voice)); };
+  const preload = (g) => { if (g && Ears.ready("tts")) spoken(g).forEach((c) => Promise.resolve(Ears.clip(c.en, RATE, c.voice)).catch(() => {})); }; // yang gagal diambil dicoba lagi saat diputar
+
+  /** Versi web: rekaman soal listening hari ini diambil lebih dulu, satu per satu, supaya tidak menunggu di tengah latihan dan tetap jalan kalau internetnya putus. */
+  async function ahead(groups) { for (const g of groups) for (const c of spoken(g)) { try { await Ears.clip(c.en, RATE, c.voice); } catch { if (!navigator.onLine) return; } } }
 
   /** Memutar satu rekaman. Hasilnya false kalau dihentikan di tengah. */
   async function play(list, rate = RATE) {
@@ -118,12 +121,20 @@ const createExam = (kit, ctx) => {
     const low = Math.min(...rows.map((x) => x.ok / x.of)), weak = low < 1 ? rows.filter((x) => x.ok / x.of === low) : [];
     return `<table class="tb"><tbody>${rows.map((x) => `<tr><td>${esc(x.m.title)}</td><td>${x.ok} dari ${x.of}</td></tr>`).join("")}</tbody></table>${weak.length ? `<h3>Yang perlu dilatih lagi</h3>${weak.map((x) => `<p><b>${esc(x.m.title)}.</b> ${esc(x.m.about)}</p>`).join("")}` : ""}`;
   }
+  /** Lama menjawab, dari soal tampil sampai diperiksa. Waktu membaca pembahasan tidak ikut, dan yang ditinggal lama dihitung paling banyak lima menit. exam: jatah per soal di ujian ITP. */
+  function stopwatch(exam) {
+    let sum = 0, n = 0, from = 0;
+    return { exam, start: () => { from = Date.now(); }, stop: () => { sum += Math.min(300, (Date.now() - from) / 1000); n += 1; }, each: () => Math.max(1, Math.round(sum / Math.max(1, n))) };
+  }
+  /** Soal yang jawaban terakhirnya salah. Ditanyakan sebelum jawaban barunya disimpan. */
+  const wasWrong = (q) => learn().ans[q.id] === 0;
+  const FIXED = "Dulu soal ini salah, sekarang sudah benar.";
   /** Halaman hasil sesudah latihan. */
-  function ending({ title, answers, total, onFinish, page: where, extra = "", paper = null, note = PDF_NOTE }) {
+  function ending({ title, answers, total, onFinish, page: where, extra = "", paper = null, note = PDF_NOTE, pace = null }) {
     kit.state("end");
     const out = onFinish(answers);
     const right = Object.values(answers).filter(Boolean).length;
-    kit.stage(el("div", "pl-end", `<h2>${esc(title)}</h2><p class="pl-score"><b>${right} dari ${total}</b> benar</p>${extra}${(out.notes || []).map((n) => `<p class="pl-win">${esc(n)}</p>`).join("")}<p class="pl-note">${right === total ? "Semua benar. Lanjut ke latihan berikutnya." : `Soal yang salah tersimpan. Kamu bisa mengulanginya dari halaman ${where}.`}</p>`));
+    kit.stage(el("div", "pl-end", `<h2>${esc(title)}</h2><p class="pl-score"><b>${right} dari ${total}</b> benar</p>${pace && total >= 5 ? `<p>Rata-rata ${pace.each()} detik per soal. Di ujian jatahnya sekitar ${pace.exam} detik.</p>` : ""}${extra}${(out.notes || []).map((n) => `<p class="pl-win">${esc(n)}</p>`).join("")}<p class="pl-note">${right === total ? "Semua benar. Lanjut ke latihan berikutnya." : `Soal yang salah tersimpan. Kamu bisa mengulanginya dari halaman ${where}.`}</p>`));
     if (paper) document.querySelector("#plStage .pl-end").append(pdf.button(paper, note));
     kit.progress(total, total, "");
     kit.sfx.end();
@@ -168,6 +179,7 @@ const createExam = (kit, ctx) => {
       const check = () => {
         locked = false; quiet(); idle();
         qs.forEach((q) => { q.tell(); q.reveal(); answers[q.q.id] = q.ok(); });
+        const fixed = qs.length === 1 && qs[0].ok() && wasWrong(qs[0].q);
         onGroup(Object.fromEntries(qs.map((q) => [q.q.id, q.ok()])));
         done = last;
         const right = qs.filter((q) => q.ok()).length;
@@ -175,7 +187,7 @@ const createExam = (kit, ctx) => {
         kit.state("done");
         kit.progress(done, total, `Soal ${last} dari ${total}`);
         right === qs.length ? kit.sfx.ok() : kit.sfx.no();
-        kit.foot({ tone: right === qs.length ? "ok" : "no", msg: `<strong class="pl-head">${qs.length > 1 ? `${right} dari ${qs.length} benar.` : right ? "Benar." : "Belum tepat."}</strong><span>Baca pembahasan dan teksnya sebelum lanjut.</span>`, label: at < list.length ? "Lanjut" : "Lihat hasil", act: next });
+        kit.foot({ tone: right === qs.length ? "ok" : "no", msg: `<strong class="pl-head">${qs.length > 1 ? `${right} dari ${qs.length} benar.` : right ? "Benar." : "Belum tepat."}</strong><span>${fixed ? FIXED : "Baca pembahasan dan teksnya sebelum lanjut."}</span>`, label: at < list.length ? "Lanjut" : "Lihat hasil", act: next });
       };
       kit.foot({ enabled: false, label: "Periksa", act: check, side: { label: "Tidak tahu, lihat jawabannya", act: check } });
       go(RATE);
@@ -250,7 +262,7 @@ const createExam = (kit, ctx) => {
   function readPractice({ groups, title, onGroup, onFinish }) {
     const list = L.prepGroups(groups);
     const total = L.qCount(list);
-    const answers = {}, picks = {};
+    const answers = {}, picks = {}, pace = stopwatch(66);
     let at = 0, done = 0;
     kit.begin({ mode: "toefl", total, saved: true, wide: true });
     const paper = () => ({ title: `${/hari ini|tambahan/.test(title) ? "Reading TOEFL" : title}, ${pdf.long()}`, about: `${total} soal dari ${list.length} bacaan.`, groups: list, said: picks, ok: answers });
@@ -258,7 +270,7 @@ const createExam = (kit, ctx) => {
 
     const next = () => {
       const g = list[at++];
-      if (!g) return ending({ title, answers, total, onFinish, page: "Reading", paper });
+      if (!g) return ending({ title, answers, total, onFinish, page: "Reading", paper, pace });
       read(g);
     };
     const read = (g) => {
@@ -266,7 +278,6 @@ const createExam = (kit, ctx) => {
       const text = passage(g);
       const side = el("div", "rd-side");
       page.append(text.box, side);
-      const res = {};
       let i = 0;
       const show = () => {
         const q = question(g.qs[i], { no: done + 1, onPick: () => kit.ready(true) });
@@ -275,21 +286,24 @@ const createExam = (kit, ctx) => {
         if (i) text.ask(q.q);
         kit.progress(done, total, `Soal ${done + 1} dari ${total}`);
         kit.state("ask", { letters: true, key: (n) => q.choose(n) });
+        pace.start();
         const check = () => {
+          pace.stop();
+          const fixed = q.ok() && wasWrong(q.q);
           q.reveal();
           side.append(proofBox(g, q.q));
           text.proof(q.q);
-          answers[q.q.id] = res[q.q.id] = q.ok();
+          answers[q.q.id] = q.ok();
           picks[q.q.id] = said(q);
           i += 1; done += 1;
           const last = i === g.qs.length;
           const verdict = q.box.querySelector(".tq-why");
           if (narrow.matches && verdict) verdict.scrollIntoView({ block: "center" }); // di HP pembahasannya ada di bawah pilihan
-          if (last) onGroup(res);
+          onGroup({ [q.q.id]: q.ok() });
           kit.state("done");
           kit.progress(done, total, `Soal ${done} dari ${total}`);
           q.ok() ? kit.sfx.ok() : kit.sfx.no();
-          kit.foot({ tone: q.ok() ? "ok" : "no", msg: `<strong class="pl-head">${q.ok() ? "Benar." : "Belum tepat."}</strong><span>${q.ok() ? (last && g.lines[0].id ? "Arti seluruh bacaan sudah bisa dibuka." : "Kalimat buktinya disorot di bacaan.") : `Jawaban yang benar: <span lang="en">${esc(q.q.right)}</span>`}</span>`, label: label(), act: last ? next : show });
+          kit.foot({ tone: q.ok() ? "ok" : "no", msg: `<strong class="pl-head">${q.ok() ? "Benar." : "Belum tepat."}</strong><span>${fixed ? FIXED : q.ok() ? (last && g.lines[0].id ? "Arti seluruh bacaan sudah bisa dibuka." : "Kalimat buktinya disorot di bacaan.") : `Jawaban yang benar: <span lang="en">${esc(q.q.right)}</span>`}</span>`, label: label(), act: last ? next : show });
         };
         kit.foot({ enabled: false, label: "Periksa", act: check, side: { label: "Tidak tahu, lihat jawabannya", act: check } });
       };
@@ -327,16 +341,24 @@ const createExam = (kit, ctx) => {
     const list = Object.entries(rows).filter(([, [ok, of]]) => ok < of).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1] || b[1][1] - a[1][1]);
     return list.length ? `<h3>Materi yang masih salah</h3><table class="tb"><tbody>${list.map(([k, [ok, of]]) => `<tr><td>${esc(STRUCT.NAMES[k])}</td><td>${ok} dari ${of}</td></tr>`).join("")}</tbody></table>` : "";
   }
-  /** Satu kalimat per layar. Sesudah dijawab: pembahasan, kalimat yang benar, artinya, dan nama materinya. */
-  function structPractice({ groups, title, onGroup, onFinish }) {
+  /** Halaman penjelasan sebelum latihan satu materi: aturannya, lalu dua contoh. */
+  function lesson(name, [rules, examples], act) {
+    const en = (t) => t.replace(/<i>/g, '<i lang="en">');
+    kit.stage(el("div", "tx one", `<h2 class="pl-title">${esc(name)}</h2><ul class="tx-rules">${rules.map((x) => `<li>${en(x)}</li>`).join("")}</ul><section class="lesson"><h3>Contoh</h3>${examples.map(([x, why]) => `<p><span lang="en">${x}</span><br><span class="muted">${en(why)}</span></p>`).join("")}</section>`));
+    kit.state("info");
+    kit.foot({ label: "Mulai latihan", act });
+  }
+  /** Satu kalimat per layar. Sesudah dijawab: pembahasan, kalimat yang benar, artinya, dan nama materinya.
+      about: penjelasan materi yang ditampilkan dulu. twin: soal baru yang menguji hal yang sama, disisipkan sesudah salah (paling banyak lima). limit: batas detik per soal. */
+  function structPractice({ groups, title, onGroup, onFinish, about = null, twin = null, limit = 0 }) {
     const list = L.prepGroups(groups).flatMap((g) => g.qs).map((q) => (q.id in learn().ans ? q : dealt(q)));
-    const total = list.length, answers = {}, picks = {}, desk = coret.desk({ tip: PEN_TIP });
-    const paper = () => structPaper(`${/hari ini|tambahan/.test(title) ? "Structure TOEFL" : `Structure, ${title[0].toLowerCase()}${title.slice(1)}`}, ${pdf.long()}`, `${total} soal.`, list, picks, answers);
-    let at = 0;
-    kit.begin({ mode: "toefl", total, saved: true });
+    const answers = {}, picks = {}, pace = stopwatch(37), desk = coret.desk({ tip: PEN_TIP });
+    const paper = () => structPaper(`${/hari ini|tambahan/.test(title) ? "Structure TOEFL" : `Structure, ${title[0].toLowerCase()}${title.slice(1)}`}, ${pdf.long()}`, `${list.length} soal.`, list, picks, answers);
+    let at = 0, added = 0, timer = 0;
+    const run = kit.begin({ mode: "toefl", total: list.length, saved: true });
     const next = () => {
-      const q = list[at];
-      if (!q) return ending({ title, answers, total, onFinish, page: "Structure", extra: byTopic(list.map((x) => ({ q: x, ok: answers[x.id] }))), paper, note: PDF_STRUCT });
+      const q = list[at], total = list.length;
+      if (!q) return ending({ title, answers, total, onFinish, page: "Structure", extra: about ? "" : byTopic(list.map((x) => ({ q: x, ok: answers[x.id] }))), paper, note: PDF_STRUCT, pace });
       const x = question(q, { no: at + 1, onPick: () => kit.ready(true), pen: true });
       const page = el("div", "tx st");
       page.append(el("h2", "pl-title", q.cut ? "Cari bagian yang salah" : "Lengkapi kalimatnya"), desk.bar, desk.hint, x.box);
@@ -346,19 +368,81 @@ const createExam = (kit, ctx) => {
       pen.refresh();
       kit.progress(at, total, `Soal ${at + 1} dari ${total}`);
       kit.state("ask", { letters: true, key: (n) => x.choose(n) });
+      pace.start();
+      let late = false;
+      if (limit) {
+        const until = Date.now() + limit * 1000, no = at + 1;
+        const tick = () => {
+          if (!kit.is(run)) return clearInterval(timer);
+          const left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+          kit.progress(no - 1, total, `Soal ${no} dari ${total}, sisa ${left} detik`);
+          if (!left) { late = true; check(); }
+        };
+        clearInterval(timer);
+        timer = setInterval(tick, 250);
+        tick();
+      }
       const check = () => {
+        clearInterval(timer);
+        pace.stop();
+        const fixed = x.ok() && wasWrong(q);
         x.reveal();
         answers[q.id] = x.ok();
         picks[q.id] = said(x);
         onGroup({ [q.id]: x.ok() });
         at += 1;
         page.append(el("section", "st-full", `<h3>Kalimat yang benar</h3><p lang="en">${whole(q)}</p>${q.arti ? `<p>${esc(q.arti)}</p>` : ""}<p class="pl-note">Materi: ${esc(STRUCT.NAMES[q.type].toLowerCase())}</p>`));
+        const again = twin && !x.ok() && added < 5 ? twin(q, list.map((y) => y.id)) : null;
+        if (again) { added += 1; list.splice(Math.min(at + 1, list.length), 0, dealt(L.prepGroups([{ qs: [again] }])[0].qs[0])); page.append(el("p", "pl-note", "Sebentar lagi ada satu soal baru yang menguji hal yang sama.")); }
         kit.state("done");
-        kit.progress(at, total, `Soal ${at} dari ${total}`);
+        kit.progress(at, list.length, `Soal ${at} dari ${list.length}`);
         x.ok() ? kit.sfx.ok() : kit.sfx.no();
-        kit.foot({ tone: x.ok() ? "ok" : "no", msg: `<strong class="pl-head">${x.ok() ? "Benar." : "Belum tepat."}</strong>${x.ok() ? "" : `<span>${answer(q)}</span>`}`, label: at < total ? "Lanjut" : "Lihat hasil", act: next });
+        kit.foot({ tone: x.ok() ? "ok" : "no", msg: `<strong class="pl-head">${x.ok() ? "Benar." : late ? "Waktunya habis." : "Belum tepat."}</strong>${fixed ? `<span>${FIXED}</span>` : x.ok() ? "" : `<span>${answer(q)}</span>`}`, label: at < list.length ? "Lanjut" : "Lihat hasil", act: next });
       };
       kit.foot({ enabled: false, label: "Periksa", act: check, side: { label: "Tidak tahu, lihat jawabannya", act: check } });
+    };
+    if (about) { kit.progress(0, list.length, `${list.length} soal`); lesson(title, about, next); } else next();
+  }
+
+  /** Mencari inti kalimat: subjek dulu, lalu verb utama. Sesudah itu penjelasnya diredupkan, supaya kalimat intinya kelihatan. */
+  function core({ list, onEach, onFinish }) {
+    const total = list.length, answers = {};
+    let at = 0;
+    kit.begin({ mode: "toefl", total, saved: true });
+    const next = () => {
+      const x = list[at];
+      if (!x) return ending({ title: "Cari subjek dan verb", answers, total, onFinish, page: "Structure" });
+      const page = el("div", "tx st", `<h2 class="pl-title" id="coreAsk" aria-live="polite">Ketuk subjek intinya</h2><p class="core" lang="en">${x.bits.map((b, i) => `<button type="button" data-i="${i}">${esc(b.t)}</button>`).join(" ")}</p>`);
+      const words = [...page.querySelectorAll(".core button")], plain = (k) => x.bits.filter((b) => b.k === k).map((b) => b.t).join(" ").replace(/[,.]+$/, "");
+      const good = [];
+      let step = 0;
+      const tap = (i) => {
+        const k = "sv"[step], hit = i >= 0 && x.bits[i].k === k;
+        good.push(hit);
+        words.forEach((b, j) => { if (x.bits[j].k === k) { b.classList.add("right"); b.disabled = true; } });
+        if (i >= 0 && !hit) words[i].classList.add("bad");
+        step += 1;
+        hit ? kit.sfx.ok() : kit.sfx.no();
+        if (step === 1) {
+          page.querySelector("#coreAsk").textContent = "Sekarang ketuk verb utamanya";
+          return kit.foot({ tone: hit ? "ok" : "no", msg: `<strong class="pl-head">${hit ? "Benar." : "Belum tepat."}</strong><span>Subjek intinya <b lang="en">${esc(plain("s"))}</b>.</span>`, enabled: false, label: "Lanjut", act: () => {}, side: { label: "Tidak tahu, lihat jawabannya", act: () => tap(-1) } });
+        }
+        const ok = good.every(Boolean), main = x.bits.filter((b) => b.k !== "x").map((b) => b.t).join(" ").replace(/,/g, "").replace(/\.?$/, ".");
+        words.forEach((b, j) => { b.disabled = true; if (x.bits[j].k === "x") b.classList.add("off"); });
+        answers[x.n] = ok;
+        onEach(x.n, ok);
+        at += 1;
+        page.querySelector("#coreAsk").textContent = "Inti kalimatnya";
+        page.append(el("section", "st-full", `<p lang="en">${esc(main[0].toUpperCase() + main.slice(1))}</p><p>${esc(x.arti)}</p><p class="pl-note">Yang redup hanya penjelas. Di ujian, bagian itu boleh dilewati waktu mencocokkan subjek dan verb.</p>`));
+        kit.state("done");
+        kit.progress(at, total, `Kalimat ${at} dari ${total}`);
+        kit.foot({ tone: hit ? "ok" : "no", msg: `<strong class="pl-head">${hit ? "Benar." : "Belum tepat."}</strong><span>Verb utamanya <b lang="en">${esc(plain("v"))}</b>.</span>`, label: at < total ? "Lanjut" : "Lihat hasil", act: next });
+      };
+      words.forEach((b, i) => b.addEventListener("click", () => { if (step < 2 && !b.disabled) tap(i); }));
+      kit.stage(page);
+      kit.progress(at, total, `Kalimat ${at + 1} dari ${total}`);
+      kit.state("ask", {});
+      kit.foot({ enabled: false, label: "Lanjut", act: () => {}, side: { label: "Tidak tahu, lihat jawabannya", act: () => tap(-1) } });
     };
     next();
   }
@@ -376,18 +460,28 @@ const createExam = (kit, ctx) => {
     const limit = seconds || rule.wait;
     const list = L.prepGroups(test.groups);
     const total = L.QCOUNT(test);
-    const picks = {};
-    const run = kit.begin({ mode: "toefl", total, live: false });
-    const page = el("div", "tx", `<h2 class="pl-title">${esc(test.title)}</h2><p>${esc(test.about || "50 soal, sekitar 25 menit. Susunannya sama dengan TOEFL ITP Level 1: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.")}</p><ul class="tx-rules">${rule.text.map((x) => `<li>${x}</li>`).join("")}</ul><p class="pl-note">Pakai headset kalau ada, dan pastikan tidak diganggu. Kalau keluar di tengah jalan, hasilnya tidak disimpan.</p>`);
+    const picks = {}, old = unfinished(test, L.HALF.listen);
+    let from = 0; // rekaman pertama yang diputar. Kalau dilanjutkan: yang belum dijawab
+    const run = kit.begin({ mode: "toefl", total, live: false, note: "Soal yang sudah lewat tersimpan, jadi bisa dilanjutkan nanti." });
+    const page = el("div", "tx", `<h2 class="pl-title">${esc(test.title)}</h2><p>${esc(test.about || "50 soal, sekitar 25 menit. Susunannya sama dengan TOEFL ITP Level 1: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.")}</p><ul class="tx-rules">${rule.text.map((x) => `<li>${x}</li>`).join("")}</ul>${old ? `<p>Simulasi ini belum selesai. Sudah sampai <b>soal ${total - old.left} dari ${total}</b>.</p>` : ""}<p class="pl-note">Pakai headset kalau ada, dan pastikan tidak diganggu. Kalau keluar di tengah jalan, simulasinya bisa dilanjutkan dari soal terakhir.</p>`);
     kit.stage(page);
     kit.progress(0, total, `${total} soal`);
     kit.state("info");
-    preload(list[0]); preload(list[1]);
-    kit.foot({ label: "Mulai simulasi", act: () => { run.live = true; session(); }, side: { label: "Dengar contoh suara", act: () => { quiet(); kit.say("Hello. If you can hear this clearly, you are ready to begin.", { voice: "n", rate: RATE }); } } });
+    const resume = () => { // jawaban yang sudah ada dipasang lagi, lalu lanjut ke rekaman berikutnya
+      let at = 0;
+      while (from < list.length && at < total - old.left) { const g = list[from++]; g.qs.forEach((q) => { const c = old.said[at++]; picks[q.id] = { q, g, ok: c === "0", said: c === "-" ? "" : [q.right, ...q.wrong][+c] }; }); }
+      begin();
+    };
+    const begin = () => { run.live = true; session(); };
+    if (!old) { preload(list[0]); preload(list[1]); }
+    if (old) kit.foot({ label: "Lanjutkan", act: resume, side: { label: "Mulai dari awal", act: begin } });
+    else kit.foot({ label: "Mulai simulasi", act: begin, side: { label: "Dengar contoh suara", act: () => { quiet(); kit.say("Hello. If you can hear this clearly, you are ready to begin.", { voice: "n", rate: RATE }); } } });
 
     async function session() {
       quiet();
-      let done = 0;
+      let done = Object.keys(picks).length;
+      const sign = L.packSign(test);
+      const store = () => { learn()[L.HALF.listen] = done < total ? { id: test.id, v: sign, of: total, said: list.flatMap((g) => g.qs).filter((q) => picks[q.id]).map((q) => code(q, picks[q.id].said)).join(""), left: total - done } : null; save(); };
       const alive = () => kit.is(run);
       /** Petunjuk satu Part, seperti di awal tiap bagian ITP. */
       async function guide(kind) {
@@ -398,7 +492,7 @@ const createExam = (kit, ctx) => {
         kit.foot({ label: "Lewati petunjuk", act: quiet });
         await play(d.say.map(([voice, en]) => ({ en, voice })));
       }
-      for (let i = 0; i < list.length; i++) {
+      for (let i = from; i < list.length; i++) {
         const g = list[i];
         if (rule.spoken && (!i || list[i - 1].kind !== g.kind)) { await guide(g.kind); if (!alive()) return; }
         preload(list[i + 1]); preload(list[i + 2]);
@@ -444,6 +538,7 @@ const createExam = (kit, ctx) => {
           done += 1;
           kit.progress(done, total, where);
         }
+        store();
       }
       result();
     }
@@ -487,7 +582,7 @@ const createExam = (kit, ctx) => {
     };
     const fold = (title, note, nodes) => { const d = el("details", "fold", `<summary>${title} <span>${note}</span></summary>`); d.append(...nodes); return d; };
     view.append(el("h3", "", wrong.length ? `Pembahasan ${wrong.length} soal yang salah` : "Semua soal benar"), ...wrong.map(item));
-    if (good.length && wrong.length) view.append(fold("Soal yang benar", `${good.length} soal`, good.map(item)));
+    if (good.length) view.append(fold("Soal yang benar", `${good.length} soal`, good.map(item)));
     if (read) groups.forEach((g) => view.append(fold(`Baca lagi: <span lang="en">${esc(g.title)}</span>`, g.lines[0].id ? "dengan artinya" : "tanpa soal", both(g))));
     kit.stage(view);
     kit.progress(total, total, "");
@@ -546,14 +641,39 @@ const createExam = (kit, ctx) => {
       const left = () => Math.max(0, Math.ceil((until - Date.now()) / 1000));
       let at = 0, over = false;
       const count = () => pages.reduce((n, p) => n + p.qs.filter((q) => q.value() >= 0).length, 0);
-      const tick = () => kit.progress(count(), total, `Sisa ${clock(left())}`);
-      const store = () => { if (over) return; learn()[slot] = { id: test.id, v: sign, of: total, said: pages.flatMap((p) => p.qs.map((q) => code(q.q, said(q)))).join(""), left: left(), at }; save(); };
+      const doubt = new Set(from ? from.ragu || [] : []); // nomor soal yang ditandai ragu, mulai dari 0
+      const rest = () => { const empty = total - count(); return [empty ? `${empty} belum dijawab` : "", doubt.size ? `${doubt.size} ragu` : ""].filter(Boolean).join(", "); };
+      const tick = () => { kit.progress(count(), total, `Sisa ${clock(left())}`); const b = document.getElementById("simList"), t = `Daftar soal${rest() ? `: ${rest()}` : ""}`; if (b && b.textContent !== t) b.textContent = t; };
+      const store = () => { if (over) return; learn()[slot] = { id: test.id, v: sign, of: total, said: pages.flatMap((p) => p.qs.map((q) => code(q.q, said(q)))).join(""), left: left(), at, ...(doubt.size && { ragu: [...doubt] }) }; save(); };
       const pages = build({ groups: ITP.asked(test, total), fresh: !from, onPick: () => { tick(); store(); } });
       if (from) {
         const all = pages.flatMap((p) => p.qs);
         [...from.said].forEach((c, i) => { const q = all[i]; if (q && c !== "-") q.set(q.q.options.indexOf([q.q.right, ...q.q.wrong][+c])); });
         at = Math.min(from.at || 0, pages.length - 1);
       }
+      const flat = pages.flatMap((p, i) => p.qs.map((q) => ({ q, i })));
+      flat.forEach(({ q }, k) => {
+        const b = el("button", "tq-doubt", "Ragu");
+        b.type = "button";
+        b.setAttribute("aria-label", `Tandai ragu, soal ${k + 1}`);
+        b.setAttribute("aria-pressed", doubt.has(k));
+        b.addEventListener("click", () => { if (!doubt.delete(k)) doubt.add(k); b.setAttribute("aria-pressed", doubt.has(k)); tick(); store(); });
+        q.box.classList.add("flag");
+        q.box.append(b);
+      });
+      /** Semua nomor soal: mana yang belum dijawab dan mana yang ragu. Menekan nomornya langsung menuju soal itu. */
+      const list = () => {
+        kit.sheet(`<h3>Daftar soal</h3><p>${rest() ? `${rest()[0].toUpperCase()}${rest().slice(1)}.` : "Semua soal sudah dijawab."}</p><div class="nos">${flat.map(({ q }, k) => `<button type="button" data-k="${k}" class="${q.value() >= 0 ? "" : "nil"}${doubt.has(k) ? " ragu" : ""}" aria-label="Soal ${k + 1}, ${q.value() >= 0 ? "sudah dijawab" : "belum dijawab"}${doubt.has(k) ? ", ragu" : ""}">${k + 1}</button>`).join("")}</div><p class="nos-key"><span class="nil">1</span> belum dijawab <span class="ragu">2</span> ragu</p>`, [["Kembali", "btn-primary", () => {}]]);
+        const box = document.getElementById("plSheet");
+        box.querySelectorAll(".nos button").forEach((b) => b.addEventListener("click", () => {
+          const { q, i } = flat[+b.dataset.k];
+          box.classList.add("hidden");
+          if (at !== i) { at = i; store(); show(); }
+          q.box.scrollIntoView({ block: "center" });
+          const first = q.box.querySelector(".tq-opt, .mk");
+          if (first) first.focus({ preventScroll: true });
+        }));
+      };
       const end = () => {
         over = true; run.live = false; keep = null;
         learn()[slot] = null;
@@ -562,16 +682,17 @@ const createExam = (kit, ctx) => {
       };
       const send = () => {
         const empty = total - count();
-        if (!empty) return end();
-        kit.sheet(`<h3>Kumpulkan sekarang?</h3><p>Masih ada ${empty} soal yang belum dijawab. Tidak ada nilai minus, jadi sebaiknya semuanya diisi.</p>`, [["Kembali", "btn-primary", () => {}], ["Kumpulkan", "btn-ghost", end]]);
+        if (!empty && !doubt.size) return end();
+        kit.sheet(`<h3>Kumpulkan sekarang?</h3><p>${empty ? `Masih ada ${empty} soal yang belum dijawab${doubt.size ? ` dan ${doubt.size} yang kamu tandai ragu` : ""}. Tidak ada nilai minus, jadi sebaiknya semuanya diisi.` : `Semua sudah dijawab, tetapi ada ${doubt.size} soal yang kamu tandai ragu.`}</p>`, [["Lihat daftar soal", "btn-primary", list], ["Kembali", "btn-ghost", () => {}], ["Kumpulkan", "btn-ghost", end]]);
       };
       const show = () => {
         const p = pages[at];
         kit.stage(p.page);
         if (p.ready) p.ready();
         kit.state("ask", { letters: true, key: (n) => { const open = p.qs.find((q) => q.value() < 0); if (open) { open.choose(n); open.box.scrollIntoView({ block: "nearest" }); } } });
+        kit.foot({ msg: '<button type="button" class="link-btn" id="simList">Daftar soal</button>', label: at + 1 < pages.length ? "Berikutnya" : "Kumpulkan", act: at + 1 < pages.length ? () => { at += 1; store(); show(); } : send, side: at ? { label: "Sebelumnya", act: () => { at -= 1; store(); show(); } } : null });
+        document.getElementById("simList").addEventListener("click", list);
         tick();
-        kit.foot({ label: at + 1 < pages.length ? "Berikutnya" : "Kumpulkan", act: at + 1 < pages.length ? () => { at += 1; store(); show(); } : send, side: at ? { label: "Sebelumnya", act: () => { at -= 1; store(); show(); } } : null });
       };
       keep = store;
       show();
@@ -631,5 +752,5 @@ const createExam = (kit, ctx) => {
   }
 
   const KINDS = { ...NAMES, respons: "Respons singkat", panjang: "Percakapan panjang" };
-  return { practice, simulate, readPractice, readSimulate, structPractice, structSimulate, review, coret, pdf, packPaper, structPaper, KINDS, TYPES };
+  return { core, practice, simulate, readPractice, readSimulate, structPractice, structSimulate, review, ahead, coret, pdf, packPaper, structPaper, KINDS, TYPES };
 };
