@@ -253,7 +253,7 @@ const createPdf = (coret) => {
       para(p, [...rich(d ? d.yes : q.why), ...(mine ? [{ ...small, text: mine, color: RED }] : [])], { width: FULL, lead: 12.8, indent: 24, after: 1.5 }),
       para(p, [{ font: "T", pt: 10.5, text: before, color: BLACK }, ...(right ? [{ font: "TB", pt: 10.5, text: right, color: BLACK }] : []), { font: "T", pt: 10.5, text: tail, color: BLACK }].filter((r) => r.text), { width: FULL, lead: 13, indent: 24 }),
       ...(q.arti ? [para(p, [{ ...small, text: q.arti, color: GREY }], { width: FULL, lead: 12.8, indent: 24 })] : []),
-      ...(k ? [para(p, [{ font: "HB", pt: 9.5, text: "Hitung. ", color: BLACK }, { ...small, text: `${k.rows.map((r, i) => `${ABCD[i]} ${r.v} verb, ${r.c} conjunction (${LANGKAH.verdict(r)})`).join("; ")}.` }], { width: FULL, lead: 12.8, indent: 24 }), para(p, [{ font: "HB", pt: 9.5, text: "Posisi. ", color: BLACK }, ...rich(k.posisi)], { width: FULL, lead: 12.8, indent: 24 })] : []),
+      ...(k ? [para(p, [{ font: "HB", pt: 9.5, text: "Hitung. ", color: BLACK }, { ...small, text: `${k.rows.map((r, i) => `${ABCD[i]} ${r.v} verb, ${r.c} conjunction (${LANGKAH.verdict(r)})`).join("; ")}.` }], { width: FULL, lead: 12.8, indent: 24 }), para(p, [{ font: "HB", pt: 9.5, text: "Posisi. ", color: BLACK }, ...rich(k.inti ? `${k.posisi} ${k.inti}` : k.posisi)], { width: FULL, lead: 12.8, indent: 24 })] : []),
       ...(d && q.cut ? [para(p, [{ ...small, text: "Bagian yang lain sudah benar:", color: GREY }], { width: FULL, lead: 12.8, indent: 24 })] : []),
       ...rest.map(([k, t, why]) => para(p, [{ font: "TB", pt: 10.5, text: `${k}. ${t} `, color: BLACK }, ...rich(why)], { width: FULL, lead: 12.8, indent: 24 }))
     ], 9);

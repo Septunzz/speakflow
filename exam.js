@@ -113,7 +113,7 @@ const createExam = (kit, ctx) => {
     const step = (title, html) => `<li><h3>${title}</h3>${html}</li>`;
     return el("ol", "bh-steps", [
       step("Hitung", `<p>${head} Kolom Conj. menghitung conjunction dan penanda hubungan lain dalam latihan ini. Jumlah verb satu lebih banyak berarti hitungannya cocok. Tetap periksa struktur dan maknanya.</p>${table}${notes.map((t) => `<p>${rich(t)}</p>`).join("")}<p>${end}</p>`),
-      step("Posisi", `<p>${rich(k.posisi)}</p>`),
+      step("Posisi", `<p>${rich(k.posisi)}</p>${k.inti ? `<p>${rich(k.inti)}</p>` : ""}`),
       step("Pola", `${d.clue.length ? `<p class="bh-clue">Petunjuknya: ${d.clue.map((t) => `<mark lang="en">${esc(t)}</mark>`).join(" dan ")}</p>` : ""}<p>${rich(d.yes)}</p>`),
       step("Makna", `<p lang="en">${whole(q)}</p>${d.arti ? `<p>${esc(d.arti)}</p>` : ""}`),
     ].join(""));

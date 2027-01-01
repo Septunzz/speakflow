@@ -734,12 +734,83 @@ const createLearn = (ctx) => {
       ${all.map(bab).join("")}`;
   }
   let topicsOpen = matchMedia("(min-width: 861px)").matches; // di layar lebar langsung terlihat, di HP dibuka sendiri
+  // Catatan belajar dan contoh asli SpeakFlow. Soal dan kunci dibaca di situs penerbit.
+  const practiceA = [
+    ["kt.benda","Subjek berupa frasa benda","Temukan predikat lampau di luar rumpang. Cari kelompok yang dapat menjadi subjek utuh. Bedakan bentuk kegiatan dengan objek langsung dari kata benda yang mempunyai pelengkap of.","Measuring rainfall takes time. The measurement of rainfall takes time."],
+    ["benda.that","Klausa di dalam klausa","Beri kurung pada klausa relatif terlebih dahulu. Kata kerja yang menyatakan arti masih membutuhkan isi. Uji apakah bagian isi sudah mempunyai subjek dan predikat sendiri.","The ground is frozen, which means that the pipes may burst."],
+    ["subjek.lengkap","Induk setelah pembuka","Lewati keterangan waktu di awal. Cari pelaku dan predikat finite secara bersamaan. Jika pilihan menambah kata relatif, pastikan masih tersisa predikat utama.","Before the first frost, farmers harvested the apples."],
+    ["pr.kerja","Pelengkap berupa frasa benda","Setelah linking verb, tentukan benda yang menjelaskan identitas atau fungsi subjek. Cek preposisi yang mengaitkan benda itu dengan informasi sesudahnya.","Accurate timing is a requirement for this experiment."],
+    ["subjek.there","Klausa konsesif dan induk","Tutup seluruh bagian yang dimulai dengan penanda kontras. Bagian yang tersisa harus dapat menyatakan keberadaan sesuatu. Jangan mengandalkan verb yang sudah menjadi milik anak kalimat.","Although the map was old, there was no sign of damage."],
+    ["sifat.subjek","Kata relatif sebagai subjek","Cari benda yang dijelaskan. Jika di dalam bagian penjelas sudah ada tindakan tetapi belum ada pelakunya, penanda relatif dapat mengisi posisi subjek itu.","A seismograph is an instrument that records ground motion."],
+    ["sambung.waktu","Dua subjek, dua tingkat klausa","Pasangkan subjek pertama dengan predikatnya sebelum membuka klausa waktu. Beberapa tindakan di klausa waktu dapat memakai satu subjek bersama.","A bell rings when the sensor detects smoke and sends a signal."],
+    ["aposisi.tengah","Aposisi di antara dua koma","Tutup bagian yang diapit koma. Jika kalimat utama sudah lengkap, coba masukkan frasa benda yang menamai ulang subjek. Hindari menambah predikat mandiri tanpa penghubung.","Lina, the chief technician, checked every connection."],
+    ["sifat.subjek","Acuan penanda relatif","Temukan benda yang benar-benar melakukan tindakan dalam klausa relatif. Periksa jumlahnya. Menambahkan kata ganti setelah penanda relatif yang sudah menjadi subjek bisa menggandakan pelaku.","We removed the particles that block the filter."],
+    ["verb.pasif","Pasif di anak kalimat","Satu predikat di induk belum tentu melengkapi klausa berikutnya. Uji apakah subjek kecil melakukan atau menerima tindakan. Jika menerima, periksa kata bantu yang membawa tense.","This is the lab in which the samples were stored."],
+    ["sambung.setara","Konsekuensi antarklausa","Lepaskan pembuka ringkas. Baca dua bagian yang bisa berdiri sendiri. Uji hubungan akibat, pilihan, dan kontras dengan menuturkan ulang gagasan dalam bahasa Indonesia.","The path was flooded, so the hikers turned back."],
+    ["ar.tunggal","Penentu sebelum kata benda","Cari inti frasa, lewati kata sifat di depannya, lalu periksa tunggal atau jamak. Penentu yang langsung membatasi benda berbeda dari bentuk partitif yang memilih anggota kelompok tertentu.","Some agency must issue the permit. Some of the agencies have already replied."],
+    ["banding.bantu","Perbandingan dan inversi","Kembalikan kata kerja yang diwakili kata bantu dalam perbandingan. Cocokkan tense, bentuk tunggal atau jamak, dan jenis kata bantu dengan predikat yang diwakilinya.","Iron conducts electricity, as does copper."],
+    ["partisip.depanv3","V3 pembuka dan penerima tindakan","Cari subjek sesudah koma. Perluas pembuka menjadi klausa pasif dan pastikan subjek itu dapat menerima tindakan. V3 pembuka tidak menggantikan predikat utama.","Painted last year, the mural still looks new."],
+    ["kt.sesudahbe","Pelengkap sesudah perubahan keadaan","Tentukan keadaan atau identitas baru subjek. Linking verb dapat diikuti kata sifat atau frasa benda. Pastikan pilihan tidak menambahkan klausa mandiri kedua.","The old station became a public library."],
+    ["jm.umum","Kesesuaian artikel dan jumlah","Cari ujung frasa benda yang diawali artikel tak tentu. Lewati kata sifat di tengah. Uji jumlah pada benda inti sebelum mengubah kata jauh di belakangnya.","A reliable estimate requires several observations."],
+    ["partisip.v3","Klausa relatif penuh atau ringkas","Coba dua susunan terpisah. Pada bentuk penuh, pertahankan penanda relatif dan kata bantu. Pada bentuk ringkas pasif, lepaskan keduanya bersama sehingga tersisa V3.","The pier, which was rebuilt in May, reopened. The pier, rebuilt in May, reopened."],
+    ["paralel.daftar","Tiga tindakan dari satu subjek","Lingkari unsur pertama setiap anggota daftar. Bacakan ulang dengan subjek yang sama. Ketika dua unsur berupa predikat finite, unsur terakhir perlu sejajar dalam fungsi dan agreement.","The device measures pressure, stores readings, and sends alerts."],
+    ["jm.angka","Bilangan perkiraan","Bedakan angka pasti dan kelompok perkiraan. Periksa di mana bentuk jamak berada dan apakah diperlukan preposisi sebelum benda yang dihitung.","Two hundred stars appeared. Hundreds of stars appeared."],
+    ["gt.who","Benda atau orang sebagai acuan","Telusuri kembali apa yang sedang dijelaskan. Bedakan penanda relatif untuk manusia dari benda. Periksa juga apakah penanda itu subjek atau objek dalam bagiannya.","The circuit that controls the fan is damaged."],
+    ["kt.benda","Kesejajaran objek","Periksa unsur sebelum dan sesudah penghubung. Cari apakah keduanya dapat sama-sama mengisi posisi objek dari kata kerja yang sama. Bedakan nama keadaan dan kata sifat.","The program encourages curiosity and creativity."],
+    ["pr.kerja","Pasangan verb dan preposisi","Coba baca kata kerja bersama preposisi dan pelengkapnya. Bedakan hubungan komposisi dengan posisi fisik. Pelajari sebagai satu frasa, lalu gunakan pada benda lain.","The committee consists of five members."],
+    ["kt.sifat","Pemodifikasi sebelum benda","Mulailah dari kata benda inti. Tentukan fungsi unsur yang mendahuluinya dan cek apakah penanda tingkat menerangkan kata sifat atau kata benda.","One of the most useful tools is a small clamp."],
+    ["banding.enough","Tingkat dan jarak","Identifikasi kata sifat atau keterangan yang menunjukkan jarak. Bedakan too yang langsung memodifikasi kata sifat dari too much sebelum benda tak terhitung atau much too yang menyatakan penekanan.","The shelf is too high to reach. The bag contains too much sand."],
+    ["partisip.depanv3","Pelaku tersembunyi pada pembuka","Uji dengan pertanyaan siapa yang mendirikan atau menciptakan sesuatu. Bila subjek setelah koma adalah hasil tindakan, pilih bentuk pasif yang sesuai. Tahun membantu makna, tetapi tidak otomatis menuntut V2.","Designed by a local architect, the tower attracts visitors."],
+    ["sifat.subjek","Penanda relatif setelah benda","Tentukan apakah kata benda acuannya sudah tertulis. Bedakan klausa yang menerangkan benda tersebut dari bentuk what yang membawa makna hal yang di dalam dirinya sendiri.","The model that we tested failed. What we tested was a prototype."],
+    ["susun.letak","Posisi kata sifat","Periksa urutan penentu, jumlah, kata sifat dan benda. Uji dengan menghapus informasi setelah frasa itu. Dalam frasa biasa, kata sifat tunggal umumnya berada sebelum benda yang dimodifikasi.","The two teams used three different methods."],
+    ["pr.tanpa","Kata kerja transitif","Baca pasangan kata kerja dan objek tanpa preposisi di antaranya. Kata benda turunan mungkin memerlukan preposisi meskipun kata kerjanya mengambil objek langsung.","The book describes a process. It gives a description of that process."],
+    ["kt.benda","Bentuk kata di dalam daftar","Temukan unsur yang didaftar. Tentukan apakah setiap unsur menamai sesuatu. Jangan hanya mencari akhiran yang seragam karena frasa benda dapat terdiri dari beberapa kata.","The checklist covers safety, accuracy, and ease of use."],
+    ["sv.relatif","Agreement dalam klausa relatif","Abaikan subjek utama untuk sementara. Tentukan kata yang dirujuk subjek relatif, lalu cocokkan jumlahnya dengan verb yang ada di dalam klausa itu.","The guide lists devices that require batteries."],
+    ["kt.benda","Subjek panjang dan satuan ukuran","Cari inti setelah artikel. Coba ganti keseluruhan subjek panjang dengan it. Jika yang dimaksud besaran, cek apakah yang dipakai nama ukuran atau sekadar kata sifat.","The width of the channel determines the flow rate."],
+    ["partisip.akibat","Akibat setelah koma","Periksa apa yang disiapkan atau dihasilkan oleh tindakan utama. Coba sisipkan makna dan dengan demikian. Bila pembuka akibat mengambil objek, periksa bentuk aktif non-finite.","The team widened the outlet, allowing water to escape."],
+    ["jm.oneof","Kelompok pembanding","Pisahkan kelompok yang menjadi acuan dari satu anggota yang dipilih. Frasa di awal dapat merujuk pada banyak anggota walaupun predikat utama mengikuti satu anggota.","Of all the designs, the first is the simplest."],
+    ["subjek.it","Kalimat penekanan","Cari bagian yang diberi fokus. Coba kembalikan urutan biasa lalu gunakan pola penekanan dengan it. Bandingkan dengan there yang memperkenalkan keberadaan.","It was in June that the project began. There was a meeting in June."],
+    ["sambung.lawan","Kontras dan bentuk pelengkap","Tandai isi setelah penghubung. Jika sudah ada subjek dan predikat finite, pilih pengantar klausa. Dengan preposisi, ubah isi menjadi frasa benda atau kegiatan.","Although the test failed, we learned something. Despite the failure, we learned something."],
+    ["ar.tunggal","Benda yang dapat dihitung","Tentukan benda inti yang menerima tindakan, lalu cek artikel, penentu atau jumlahnya. Uji bentuk tunggal yang memiliki penentu dan bentuk jamak untuk rujukan umum.","Scientists proposed a mechanism. Other teams proposed mechanisms."],
+    ["kt.adverb","Keterangan terhadap tindakan","Singkirkan sementara kata yang diselipkan di antara kata bantu dan verb utama. Tentukan apakah yang dibutuhkan penjelas tindakan atau pelengkap keadaan subjek.","The signals do not always agree. The two readings differ significantly."],
+    ["pr.kerja","Penerima manfaat","Identifikasi tindakan, apa yang diperoleh, dan pihak yang memperoleh manfaat. Bedakan hubungan untuk seseorang dari arah pergerakan menuju tempat.","The new rule secured access for all residents."],
+    ["jm.angka","Persentase dan pecahan","Bedakan satuan yang langsung mengikuti angka dengan kata benda yang menamai suatu proporsi. Periksa pula apakah pecahan di depan satuan itu sudah lengkap.","Only two percent of the sample evaporated. A small percentage remained."],
+    ["kt.sifat","Adjective atau adverb setelah verb","Periksa kata sesudah bagian yang digarisbawahi. Jika ada frasa benda sebagai objek, tentukan apakah kata yang diuji langsung menjelaskan benda tersebut. Letak sesudah verb saja belum cukup.","The hall has adequate lighting. The lamps illuminate the hall adequately."]
+  ];
+  const sourceLink = (page, label) => `<a class="link-btn" href="https://www.ets.org/s/toefl-itp/l1v3_ebook/itp-practice-test-level-1-volume-3-ebook.pdf#page=${page}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  function practiceIndex() {
+    const numbers = (first, last) => Array.from({length:last-first+1}, (_,i) => `<button type="button" aria-controls="sfGuideResult" aria-pressed="false" data-guide="${i+first}" aria-label="Pembahasan nomor ${i+first}">${i+first}</button>`).join("");
+    return `<details class="fold sf-guide">
+      <summary>Belajar dengan soal resmi ETS <span>40 nomor</span></summary>
+      <div><p><b lang="en">TOEFL ITP Practice Tests, Level 1, Volume 3</b><br>Practice Test A · Section 2 · 25 menit</p>
+      <p>Kerjakan di PDF resmi terlebih dahulu. Catat jawabanmu, lalu pilih nomor untuk melihat pembahasan dan contoh buatan SpeakFlow. Nomor di bawah mengikuti buku ini, bukan urutan paket SpeakFlow.</p>
+      <p class="sf-ref">${sourceLink(33,"Buka soal di ETS ↗")}${sourceLink(108,"Cocokkan dengan kunci ETS ↗")}</p>
+      <h3 lang="en">Structure</h3><div class="sf-index">${numbers(1,15)}</div>
+      <h3 lang="en">Written Expression</h3><div class="sf-index">${numbers(16,40)}</div>
+      <div id="sfGuideResult" aria-live="polite" aria-atomic="true"><p class="muted">Pilih nomor yang ingin kamu bahas.</p></div></div>
+    </details>`;
+  }
+  function wirePracticeGuide(root) {
+    const output = root.querySelector("#sfGuideResult");
+    on(root, "[data-guide]", button => {
+      const n = Number(button.dataset.guide), [pattern, title, tip, sample] = practiceA[n-1];
+      const step = L.BAB.flatMap(b => b.langkah).find(x => x.pola.includes(pattern));
+      const page = n <= 8 ? 34 : n <= 15 ? 35 : n <= 23 ? 37 : n <= 30 ? 38 : n <= 38 ? 39 : 40;
+      root.querySelectorAll("[data-guide]").forEach(b => b.setAttribute("aria-pressed", String(b===button)));
+      output.innerHTML = `<h3>${n}. ${esc(title)}</h3>
+        <p>${esc(tip)}</p>
+        <p><b>Contoh lain</b></p><p class="sf-example" lang="en">${esc(sample)}</p>
+        <p class="sf-ref">${sourceLink(page, "Lihat soal di ETS ↗")}<button class="link-btn" type="button" data-guide-run="${esc(step.id)}">Latih pola terkait · Bab ${step.bab}, langkah ${step.no}</button></p>`;
+      output.querySelector("button").addEventListener("click", () => jalur(step.id));
+    });
+  }
   function renderStructure() {
     const q = L.quests(learn()).find((x) => x.kind === "structure"), cut = L.salahToday(learn()), real = ITP.REAL;
     const root = page("structure", `<h1>Structure</h1><p class="lead">Setiap hari ada tiga latihan: ${L.DAILY.struct} soal pilihan ganda, 10 soal error analysis, dan satu paket tambahan berisi 50 soal. Untuk mengikuti format TOEFL ITP Level 1, pilih simulasi 40 soal dalam 25 menit. Soal latihan ini disusun oleh SpeakFlow.</p>
       <h2>Latihan hari ini</h2>
       <ul class="rows">${drillRow("struct", q, !q.done, `${L.DAILY.struct} soal harian`)}${markedRow("10 soal error analysis", q.done && !cut.done)}${packRow("struct", { main: q.done && cut.done })}${missRow("struct", "Soal yang pernah salah")}</ul>
       <p class="note under">Materinya dicampur, jadi kamu harus mengenali sendiri apa yang ditanyakan. Pembahasan, kalimat yang benar, dan artinya langsung muncul sesudah menjawab.</p>
+      ${practiceIndex()}
       ${pathPart()}
       ${topicPart()}
       <h2>Cara mengerjakan</h2>
@@ -753,6 +824,7 @@ const createLearn = (ctx) => {
       <p class="note">Soal yang sudah dikerjakan bisa disimpan jadi PDF. Coretanmu tetap ada, dan kunci jawabannya di halaman belakang.</p>
       ${pdfRows(structList(), "Belum ada. Kerjakan beberapa soal dulu, lalu tombol PDF-nya muncul di sini.", "paket")}
       ${ETS}`);
+    wirePracticeGuide(root);
     const box = root.querySelector("#topicAll"); // tetap terbuka sesudah satu latihan selesai
     box.open = topicsOpen;
     box.addEventListener("toggle", () => { topicsOpen = box.open; });

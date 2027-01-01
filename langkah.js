@@ -1,5 +1,6 @@
 /* Empat langkah mengerjakan soal Structure pilihan ganda: hitung, posisi, pola, makna.
-   Datanya tiga kolom terakhir di folder bahas: tanda di luar jawaban | posisi yang ditulis tangan (boleh kosong) | keempat pilihan bertanda, dipisah ~ (yang benar dulu).
+   Datanya empat kolom terakhir di folder bahas: tanda di luar jawaban | posisi yang ditulis tangan (boleh kosong) | keempat pilihan bertanda, dipisah ~ (yang benar dulu).
+   Kolom terakhir: subjek utama^verb utama dari kalimat yang sudah diisi.
    Tanda: ^verb yang membawa waktu, &conjunction yang dihitung, %kata sambung yang tidak dihitung, _ menyambung kata, ... bagian verb yang terpisah,
    &(that) dan &(if) kata yang dihilangkan, &(the_..._the) pasangan the, &, koma pengganti and, &sc titik koma. Diuji di uji/uji-langkah.js. */
 const LANGKAH = (() => {
@@ -132,7 +133,10 @@ const LANGKAH = (() => {
     const utuh = (x) => x.replace(/([a-z']+) \.\.\. ([a-z' ]*[a-z'])/gi, (s, a, b) => { const m = new RegExp(`\\b${a} ((?:\\w+ )?(?:not|never)(?: \\w+)?) ${b}\\b`, "i").exec(q.full.join("")); const t = a + "not " + b; return m ? m[0] : /^can$/i.test(a) && q.full.join("").includes(t) ? t : s; });
     const k = hitung(q, d);
     k.base.v = k.base.v.map(utuh);
-    return { ...k, posisi: utuh(posisi(q, d)) };
+    const [s, v] = (d.inti || "").split("^");
+    const pos = utuh(posisi(q, d)), sebut = (t) => pos.toLowerCase().includes(`*${t.toLowerCase()}*`), baru = [sebut(s || "") ? "" : `subjek utamanya *${s}*`, sebut(v || "") ? "" : `verb utamanya *${v}*`].filter(Boolean); // yang sudah disebut di kalimat Posisi tidak diulang
+    const inti = !v ? "" : s === "(you)" ? `Kalimat ini perintah, jadi subjeknya *you* yang tidak ditulis. Verb utamanya *${v}*.` : baru.length ? `Di kalimat lengkapnya, ${baru.join(" dan ")}.` : "";
+    return { ...k, posisi: pos, inti };
   }
   return { of, verdict };
 })();

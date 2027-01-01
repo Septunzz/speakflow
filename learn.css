@@ -713,6 +713,21 @@ button.mk:hover:not(:disabled) { background: var(--bg-soft); }
 .bh-count tr.ok td:last-child { color: var(--success); }
 .bh-count tr.no td:last-child { color: var(--danger); }
 .bh-count th b { font-weight: 600; }
+.sf-guide > div { margin: 0 0 18px 18px; max-width: 76ch; line-height: 1.55; }
+.sf-guide p { margin: 0 0 10px; }
+.sf-guide h3 { font-size: 1.04rem; margin: 14px 0 6px; }
+.sf-guide .sf-ref { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+.sf-guide .sf-ref a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sf-index { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px; }
+.sf-index button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--border-strong); border-radius: 6px; min-height: 36px; cursor: pointer; }
+.sf-index button:hover, .sf-index button[aria-pressed=true] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.sf-index button[aria-pressed=true] { box-shadow: inset 0 -3px var(--primary); }
+#sfGuideResult { margin-top: 16px; padding: 12px 16px; border-left: 3px solid var(--primary); background: var(--bg); }
+#sfGuideResult > :first-child { margin-top: 0; }
+#sfGuideResult > :last-child { margin-bottom: 0; }
+.sf-guide .sf-example { font-size: 1.07rem; font-style: italic; }
+@media (max-width: 850px) { .sf-index { grid-template-columns: repeat(10, minmax(0,1fr)); } }
+@media (max-width: 520px) { .sf-index { grid-template-columns: repeat(5, minmax(0,1fr)); } }
 .bh-bedah { padding: 12px 16px; background: var(--bg); border-left: 3px solid var(--primary); border-radius: 4px; min-width: 0; }
 .bh-bedah > summary { cursor: pointer; color: var(--primary); font-weight: 600; }
 .bh-bedah > div { display: grid; gap: 6px; line-height: 1.55; }

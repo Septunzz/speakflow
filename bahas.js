@@ -6,7 +6,7 @@ const BAHAS = (() => {
   "use strict";
   const node = typeof module !== "undefined", data = {}, loading = {};
   const P = node ? require("./pola.js") : POLA;
-  const STAMP = {"aposisi": "a2027777", "ar": "3abb3a3f", "banding": "494d7d8d", "bd": "9e7da5aa", "benda": "217157cd", "gt": "9776ddc0", "hb": "e976875b", "inversi": "2684e1c5", "jl": "bea9fde0", "jm": "fcb44735", "kt": "4d09f0d7", "lb": "ce3e628c", "paralel": "eba91bae", "partisip": "9d3e2102", "pl": "62d81b4f", "pr": "9bdd38a7", "s01": "e4d0f2e8", "s02": "6cc092a3", "s03": "f95ed90b", "s04": "7a47cfb9", "s05": "af8bcc20", "s06": "1912e009", "s07": "4f961883", "s08": "d874ccba", "s09": "cda7f5ed", "s10": "833ef6bb", "s11": "f090d98b", "s12": "f373146f", "s13": "cf234c5e", "s14": "18de775d", "s15": "67d83aa2", "s16": "15490e97", "s17": "5d06ed6d", "s18": "7439fd46", "s19": "03e02ebf", "s20": "5390728a", "s21": "f23a300c", "s22": "8624cc76", "s23": "9ae26ed3", "s24": "ab884fae", "s25": "7e41a90a", "s26": "2b430cca", "s27": "7dfbad09", "s28": "866f3dda", "s29": "1762894d", "s30": "bf765ebb", "sambung": "704ad852", "sifat": "69fdc8a0", "subjek": "af68f925", "susun": "7052c929", "sv": "ff611b30", "ti": "ee584433", "toing": "d8c57591", "ur": "448c96aa", "vb": "bbbf5e84", "verb": "b8f49e1e"}; // versi berkas, diisi bangun.py untuk situs web
+  const STAMP = {"aposisi": "178ee61f", "ar": "3abb3a3f", "banding": "b3baa313", "bd": "9e7da5aa", "benda": "d8fcb8fb", "gt": "9776ddc0", "hb": "e976875b", "inversi": "04ec08ae", "jl": "bea9fde0", "jm": "fcb44735", "kt": "4d09f0d7", "lb": "ce3e628c", "paralel": "1ea3f72d", "partisip": "69121746", "pl": "62d81b4f", "pr": "9bdd38a7", "s01": "474cdb56", "s02": "c02b7eb4", "s03": "d24413e4", "s04": "854c3204", "s05": "87799b6c", "s06": "bb15120a", "s07": "be03da02", "s08": "a5bf5f49", "s09": "b4e705cf", "s10": "23b9ac27", "s11": "09decd91", "s12": "37dfd4a8", "s13": "fb7348c7", "s14": "87da267e", "s15": "d0dc3693", "s16": "56cd121b", "s17": "b525d082", "s18": "9e5a8901", "s19": "b5b621e5", "s20": "a485e874", "s21": "f089d1a0", "s22": "e3563a60", "s23": "66c831ea", "s24": "51df4341", "s25": "6cb3fde9", "s26": "bb46f3ee", "s27": "55bd9b73", "s28": "46560073", "s29": "43d6b199", "s30": "ea5f8edb", "sambung": "c9f3acd0", "sifat": "7c7e91de", "subjek": "3800794a", "susun": "062fa90f", "sv": "ff611b30", "ti": "ee584433", "toing": "8ce50e5e", "ur": "448c96aa", "vb": "bbbf5e84", "verb": "6faed086"}; // versi berkas, diisi bangun.py untuk situs web
 
   /** Tanda isi soal. Kalau soalnya berubah, pembahasan lama tidak ditampilkan. */
   function sign(q) {
@@ -15,7 +15,7 @@ const BAHAS = (() => {
     return ((h ^ (h >>> 15)) >>> 0).toString(36).slice(-4).padStart(4, "0");
   }
   function add(text) {
-    text.trim().split("\n").forEach((l) => { const [id, v, pola, clue, frame, yes, a, b, c, arti, mark, pos, opts] = l.split("|"); data[id] = { v, pola, clue, frame, yes, no: [a, b, c], arti, mark, pos, opts }; });
+    text.trim().split("\n").forEach((l) => { const [id, v, pola, clue, frame, yes, a, b, c, arti, mark, pos, opts, inti] = l.split("|"); data[id] = { v, pola, clue, frame, yes, no: [a, b, c], arti, mark, pos, opts, inti }; });
   }
 
   const up = (t) => t.replace(/^(\W*)([a-z])/, (_, a, b) => a + b.toUpperCase());
