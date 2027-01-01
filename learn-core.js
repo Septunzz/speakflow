@@ -12,6 +12,7 @@ const LearnCore = (() => {
   const STRUCT_ = node ? require("./struktur.js") : STRUCT;
   const ITP_ = node ? require("./itp.js") : ITP;
   const BACAAN_ = node ? require("./bacaan.js") : BACAAN;
+  const JALUR_ = node ? require("./jalur.js") : JALUR;
 
   // ---------- Bantuan ----------
   const shuffle = (list, rng = Math.random) => {
@@ -805,10 +806,15 @@ const LearnCore = (() => {
     const all = OF_TOPIC[id] || [], wrong = all.filter(({ q }) => learn.ans[q.id] === 0).sort(lastSeen(learn)), fresh = all.filter(({ q }) => !(q.id in learn.ans));
     const [a, b] = [false, true].map((cut) => fresh.filter(({ q }) => !!q.cut === cut)), mixed = Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter(Boolean);
     const rest = all.filter(({ q }) => learn.ans[q.id] === 1).sort(lastSeen(learn));
-    return [...wrong.slice(0, 4), ...mixed, ...wrong.slice(4), ...rest].slice(0, size).map((x) => x.g);
+    // Sesudah yang pernah salah, soalnya dikelompokkan menurut pola, supaya pola yang sama berturut-turut
+    const first = wrong.slice(0, 4), more = [...mixed, ...wrong.slice(4), ...rest].slice(0, size - first.length);
+    return [...first, ...more.sort((x, y) => URUT[x.q.id] - URUT[y.q.id])].map((x) => x.g);
   }
   /** Soal baru yang menguji hal yang sama, untuk ditanyakan sesudah salah. */
-  const twin = (learn, q, used) => { const x = (OF_TOPIC[topicOf(q.type)] || []).find((y) => y.q.type === q.type && !(y.q.id in learn.ans) && !used.includes(y.q.id)); return x ? x.q : null; };
+  const bedah = id => JALUR_.bedah[JALUR_.bedahId[id]];
+  const sepola = (a, b) => !!JALUR_.polaHarian[a] && JALUR_.polaHarian[a] === JALUR_.polaHarian[b];
+  const pilihUlang = (choices, prev) => choices.find(q => prev && sepola(prev.id, q.id)) || choices[0] || null;
+  const twin = (learn, q, used) => pilihUlang((OF_TOPIC[topicOf(q.type)] || []).map(y => y.q).filter(y => y.type === q.type && !(y.id in learn.ans) && !used.includes(y.id)), q);
 
   // Cari bagian yang salah: sepuluh soal sehari. Jenis yang sering keluar di ujian dan yang masih lemah mendapat lebih banyak.
   const SALAH = { need: 10, weight: { kt: 5, sv: 3, vb: 3, gt: 3, jm: 2, bd: 2, pr: 2, pl: 2, hb: 2, ti: 1, ur: 1, jl: 1, lb: 1, ar: 1 } };
@@ -856,6 +862,57 @@ const LearnCore = (() => {
     learn.tempo += 1;
     return true;
   }
+
+  // ---------- Jalur: belajar Structure per pola ----------
+  // Urutannya tetap: bab, lalu langkah. Satu langkah berisi rumus, satu contoh yang sudah dikerjakan, lalu soal berturut-turut dengan pola yang sama. Ujian bab mencampur polanya.
+  // learn.jalur = { nomor soal: jawaban terakhir di jalur }, learn.bab = { bab: nilai ujian terbaik, dalam persen }.
+  const LULUS = 80, URUT = {}, LANGKAH = {};
+  const BAB = JALUR_.bab.map((b) => ({ ...b, langkah: b.langkah.map((x, i) => {
+    x.qs.forEach((q) => { URUT[q] = Object.keys(URUT).length; });
+    const save = x.qs.length >= 15 ? 2 : x.qs.length >= 8 ? 1 : 0; // disimpan untuk ujian bab, diambil dari yang paling akhir
+    return (LANGKAH[x.id] = { ...x, bab: b.id, no: i + 1, contoh: x.qs[0], latih: x.qs.slice(1, x.qs.length - save), simpan: x.qs.slice(x.qs.length - save) });
+  }) }));
+  const groupOf = (q) => GROUP[q.slice(0, q.lastIndexOf("."))];
+  /** Keadaan satu langkah. Beres: minimal delapan soal dijawab (atau semuanya kalau kurang) dan 80% jawaban terakhirnya benar. */
+  function langkahState(learn, id) {
+    const x = LANGKAH[id], did = x.latih.filter((q) => q in learn.jalur), right = did.filter((q) => learn.jalur[q]).length, need = Math.min(8, x.latih.length);
+    return { ...x, tried: did.length, right, need, state: !did.length ? "baru" : did.length < need ? "jalan" : right >= did.length * 0.8 ? "beres" : "ulang" };
+  }
+  /** Semua bab dengan keadaannya. */
+  const jalur = (learn) => BAB.map((b) => { const list = b.langkah.map((x) => langkahState(learn, x.id)), done = list.filter((x) => x.state === "beres").length, best = b.id in learn.bab ? learn.bab[b.id] : null; return { id: b.id, title: b.title, goal: b.goal, langkah: list, done, best, lulus: best !== null && best >= LULUS }; });
+  /** Yang dikerjakan berikutnya: langkah pertama yang belum beres, atau ujian bab kalau semua langkahnya beres. null kalau semua bab lulus. */
+  function jalurNext(learn) {
+    for (const b of jalur(learn)) {
+      const step = b.langkah.find((x) => x.state !== "beres");
+      if (step) return { bab: b, langkah: step };
+      if (!b.lulus) return { bab: b, langkah: null };
+    }
+    return null;
+  }
+  /** Sepuluh soal satu langkah: tiga yang masih salah, yang belum dijawab menurut urutannya, lalu sisanya. */
+  function langkahSet(learn, id, size = 10) {
+    const all = LANGKAH[id].latih, wrong = all.filter((q) => learn.jalur[q] === 0), fresh = all.filter((q) => !(q in learn.jalur)), seen = (q) => learn.seen[q.slice(0, q.lastIndexOf("."))] || "";
+    return [...wrong.slice(0, 3), ...fresh, ...wrong.slice(3), ...all.filter((q) => learn.jalur[q] === 1).sort((a, b) => seen(a).localeCompare(seen(b)))].slice(0, size).map(groupOf);
+  }
+  /** Ujian bab: sepuluh soal dari semua langkahnya. Didahulukan soal yang disimpan dan belum pernah keluar di jalur. */
+  function babSet(learn, id, size = 10) {
+    const steps = BAB[id - 1].langkah, rank = (q) => (!(q in learn.jalur) ? 0 : learn.jalur[q] ? 2 : 1), seen = (q) => learn.seen[q.slice(0, q.lastIndexOf("."))] || "";
+    const pools = steps.map((x) => [...x.simpan, ...[...x.latih].reverse()].map((q, i) => [q, rank(q) * 100 + (i < x.simpan.length ? 0 : 50)]).sort((a, b) => a[1] - b[1] || (a[1] >= 100 ? seen(a[0]).localeCompare(seen(b[0])) : 0)).map(([q]) => q));
+    const out = [];
+    for (let i = 0; out.length < size && pools.some((p) => p[i]); i++) pools.forEach((p) => { if (p[i] && out.length < size) out.push(p[i]); });
+    return shuffle(out).sort((a, b) => !!groupOf(a).qs[0].cut - !!groupOf(b).qs[0].cut).map(groupOf);
+  }
+  /** Mencatat ujian bab. Mengembalikan persennya. */
+  function babDone(learn, id, answers) {
+    const all = Object.values(answers), pct = Math.round((100 * all.filter(Boolean).length) / (all.length || 1));
+    learn.bab[id] = Math.max(learn.bab[id] || 0, pct);
+    return pct;
+  }
+  /** Soal baru dari langkah yang sama, untuk ditanyakan sesudah salah. */
+  const langkahTwin = (learn, id, used, prev) => pilihUlang(LANGKAH[id].latih.filter(x => !(x in learn.jalur) && !used.includes(x)).map(x => groupOf(x).qs[0]), prev);
+  // Latihan menghitung verb dan conjunction: { nomor kalimat: benar atau salah }
+  const HITUNG = JALUR_.hitung.map((x, n) => ({ ...x, n }));
+  const hitungNext = (learn, size = 8) => [...HITUNG.filter((x) => learn.hitung[x.n] === 0).slice(0, 3), ...HITUNG.filter((x) => !(x.n in learn.hitung)), ...HITUNG.filter((x) => learn.hitung[x.n] === 1)].slice(0, size);
 
   // Mencari subjek dan verb: { nomor kalimat: benar atau salah }
   const INTI = STRUCT_.inti.map((x, n) => ({ ...x, n }));
@@ -946,7 +1003,7 @@ const LearnCore = (() => {
 
   // ---------- Kemajuan ----------
   const blank = () => ({
-    v: 3, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, ans: {}, seen: {}, ulang: {}, awal: {}, lagi: {}, urut: {}, inti: {}, salah: null, tempo: 0, readBack: "", drill: null, mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
+    v: 3, done: {}, stories: {}, exams: {}, words: {}, vocab: {}, basic: {}, vocabDay: null, vocabGoal: 30, toefl: {}, ans: {}, seen: {}, ulang: {}, awal: {}, lagi: {}, urut: {}, inti: {}, jalur: {}, bab: {}, hitung: {}, salah: null, tempo: 0, readBack: "", drill: null, mistakes: [], fixed: {}, days: {}, frozen: [], freezes: 1, best: 0, goal: 100,
     hearts: 5, heartsAt: 0, useHearts: false, sfx: true, claimed: {}, badges: {}, aiStories: [], pairs: {}, totals: { speak: 0, listen: 0, struct: 0, read: 0, perfect: 0, review: 0, sessions: 0 },
     speak: { steps: {}, reports: [], cards: {}, hard: {}, daily: null, sets: {}, lupa: {} }, baca: {}, bacaAt: null, bacaSize: 1, coret: {}, simAt: null, structAt: null, listenAt: null, penuh: null, fullAt: null, tempat: null
   });
@@ -1199,7 +1256,7 @@ const LearnCore = (() => {
     forms, usedForm, v23, clash, isIrregular,
     builder, makeLesson, makeExam, makeReview, makeVerbs, makeVerbTest, makeVocab, makeDictation, makeStoryDrill, makePairs, makeNumbers, numberSays, gradeNumber,
     vocabToday, setVocabGoal, moreVocab, learnVocab, GOALS, basicTheme, learnBasic,
-    TOPIC_IDS, topicOf, MASTER, mastery, nextTopic, trainTopic, twin, salahToday, TEMPO, tempoSet, tempoDone, INTI, intiNext,
+    TOPIC_IDS, topicOf, MASTER, mastery, nextTopic, trainTopic, twin, salahToday, TEMPO, tempoSet, tempoDone, INTI, intiNext, BAB, LANGKAH, LULUS, bedah, sepola, CARA: JALUR_.cara, jalur, jalurNext, langkahState, langkahSet, langkahTwin, babSet, babDone, HITUNG, hitungNext,
     BANK, SKILLS, SETS, GROUP, QCOUNT, qCount, prepGroups, inkSize, itpScore, itpTotal, HALF, halfOf, setStat, saveAnswers, saveTest, PACKS, nextPack, packsDone, packReview, packWrong, packSign, oldSign, packFits, packSame, asSaved, fullPack, fullStart, fullNow, fullDone, fullResult, placeStart, placeNow, placeSave, placeResult, missGroups, missCount, drillToday, moreDrill, kindStats, weekStats, trainKind, DAILY, findWord, askedAt,
     READS, READ_WORDS, LEVELS, readById, readMarks, nextRead, finishRead, readSpeed, keepWord, dropWord,
     blank, withDefaults, mergeLearn, mergeState, toFile, fromFile, dayKey, shift, count, streak, rollStreak, markWord, dueWords, pendingFixes, record, strong,

@@ -1,12 +1,12 @@
 /* Pembahasan lengkap soal Structure: kenapa pilihanmu salah, kenapa kuncinya benar, inti kalimatnya, dan pola materinya (pola.js).
    Datanya di folder bahas, satu berkas per materi soal harian dan satu per paket, dimuat saat dibutuhkan. Satu baris satu soal:
-   id|tanda isi|pola|petunjuk|inti kalimat dengan ___ ({subjek} kalau di depannya masih ada keterangan)|kenapa benar|tiga alasan untuk pilihan lain (urutannya sama dengan di soal)|arti (soal paket)
+   id|tanda isi|pola|petunjuk|inti kalimat dengan ___ ({subjek} kalau di depannya masih ada keterangan)|kenapa benar|tiga alasan untuk pilihan lain (urutannya sama dengan di soal)|arti (soal paket)|tiga kolom untuk langkah.js (soal pilihan ganda)
    Alasan ditulis biasa, atau memakai kerangka ~nama:isi:isi~ tambahan. *kata* = bahasa Inggris, **kata** = tebal. Diuji di uji/uji-bahas.js. */
 const BAHAS = (() => {
   "use strict";
   const node = typeof module !== "undefined", data = {}, loading = {};
   const P = node ? require("./pola.js") : POLA;
-  const STAMP = {"aposisi": "3669bae4", "ar": "3abb3a3f", "banding": "c8222ac6", "bd": "9e7da5aa", "benda": "7c41ac3c", "gt": "9776ddc0", "hb": "e976875b", "inversi": "aca70c81", "jl": "bea9fde0", "jm": "fcb44735", "kt": "4d09f0d7", "lb": "ce3e628c", "paralel": "0ecfd7e2", "partisip": "1066a2b6", "pl": "62d81b4f", "pr": "9bdd38a7", "s01": "1f5e4267", "s02": "d413873a", "s03": "f1a49dfe", "s04": "52e5dbe2", "s05": "7dc0cdf8", "s06": "df65dc0f", "s07": "7e8989b3", "s08": "e196931e", "s09": "f5b9d6a2", "s10": "59003300", "s11": "da55a096", "s12": "233edc29", "s13": "618cd877", "s14": "8e1f3342", "s15": "487206d7", "s16": "e99f6d53", "s17": "009f57e3", "s18": "4aa91365", "s19": "342609d8", "s20": "17aff973", "s21": "a307cf8e", "s22": "79388baf", "s23": "593b7add", "s24": "ee77b1f3", "s25": "b02b2f8d", "s26": "1541cbca", "s27": "8964c3e8", "s28": "75c69dd8", "s29": "323d07b4", "s30": "f894e9d1", "sambung": "5e60264b", "sifat": "5fdb59b9", "subjek": "b9366c1f", "susun": "919bf6bd", "sv": "ff611b30", "ti": "ee584433", "toing": "b50cfa23", "ur": "448c96aa", "vb": "bbbf5e84", "verb": "3e3a3f37"}; // versi berkas, diisi bangun.py untuk situs web
+  const STAMP = {"aposisi": "a2027777", "ar": "3abb3a3f", "banding": "494d7d8d", "bd": "9e7da5aa", "benda": "217157cd", "gt": "9776ddc0", "hb": "e976875b", "inversi": "2684e1c5", "jl": "bea9fde0", "jm": "fcb44735", "kt": "4d09f0d7", "lb": "ce3e628c", "paralel": "eba91bae", "partisip": "9d3e2102", "pl": "62d81b4f", "pr": "9bdd38a7", "s01": "e4d0f2e8", "s02": "6cc092a3", "s03": "f95ed90b", "s04": "7a47cfb9", "s05": "af8bcc20", "s06": "1912e009", "s07": "4f961883", "s08": "d874ccba", "s09": "cda7f5ed", "s10": "833ef6bb", "s11": "f090d98b", "s12": "f373146f", "s13": "cf234c5e", "s14": "18de775d", "s15": "67d83aa2", "s16": "15490e97", "s17": "5d06ed6d", "s18": "7439fd46", "s19": "03e02ebf", "s20": "5390728a", "s21": "f23a300c", "s22": "8624cc76", "s23": "9ae26ed3", "s24": "ab884fae", "s25": "7e41a90a", "s26": "2b430cca", "s27": "7dfbad09", "s28": "866f3dda", "s29": "1762894d", "s30": "bf765ebb", "sambung": "704ad852", "sifat": "69fdc8a0", "subjek": "af68f925", "susun": "7052c929", "sv": "ff611b30", "ti": "ee584433", "toing": "d8c57591", "ur": "448c96aa", "vb": "bbbf5e84", "verb": "b8f49e1e"}; // versi berkas, diisi bangun.py untuk situs web
 
   /** Tanda isi soal. Kalau soalnya berubah, pembahasan lama tidak ditampilkan. */
   function sign(q) {
@@ -15,7 +15,7 @@ const BAHAS = (() => {
     return ((h ^ (h >>> 15)) >>> 0).toString(36).slice(-4).padStart(4, "0");
   }
   function add(text) {
-    text.trim().split("\n").forEach((l) => { const [id, v, pola, clue, frame, yes, a, b, c, arti] = l.split("|"); data[id] = { v, pola, clue, frame, yes, no: [a, b, c], arti }; });
+    text.trim().split("\n").forEach((l) => { const [id, v, pola, clue, frame, yes, a, b, c, arti, mark, pos, opts] = l.split("|"); data[id] = { v, pola, clue, frame, yes, no: [a, b, c], arti, mark, pos, opts }; });
   }
 
   const up = (t) => t.replace(/^(\W*)([a-z])/, (_, a, b) => a + b.toUpperCase());
@@ -291,7 +291,7 @@ const BAHAS = (() => {
     gp: (x, p) => `Sesudah preposisi *${p}*, kata kerja memakai bentuk *-ing*. V1 dan *to* + V1 tidak bisa dipakai di tempat ini.`,
     gv: (x, v) => `Sesudah *${v}*, kata kerja memakai bentuk *-ing*.`,
     gs: (x) => `Nama kegiatan yang menjadi subjek atau objek memakai bentuk *-ing* (gerund).`,
-    t: (x, k) => `Sesudah *${k}* dipakai *to* + V1. Sesudah *to*, kata kerjanya selalu bentuk dasar, tanpa *-s*, *-ed*, atau *-ing*.`,
+    t: (x, k) => `Pada *${k}* di kalimat ini, *to* menandai infinitif sehingga diikuti V1.${k === "helped" ? " Sesudah *helped*, V1 tanpa *to* juga bisa dipakai." : " Bandingkan *be used to working*. Di sana *to* adalah preposisi sehingga kegiatannya berbentuk *-ing*."}`,
     tt: () => "*To* + V1 di sini menyatakan tujuan.",
     m1: (x, m) => (x.o.toLowerCase().split(" ").includes(m) ? `*${up(m)}* kata bantu, dan sesudahnya dipakai V1. Bentuk kata bantu ini sama untuk subjek tunggal dan jamak.` : /^be\b/.test(x.o) ? `Sesudah *${m}* dipakai V1. V1 dari *is*, *are*, dan *was* adalah *be*.` : /^seen\b/.test(x.o) ? `Sesudah *${m}* dipakai *be* (V1), lalu V3: *${x.o}*. Artinya "terlihat", jadi bentuk pasifnya tepat.` : `Sesudah *${m}* dipakai V1, dan *${x.o}* memang V1: tanpa *-s*, *-ed*, atau *-ing*.`),
     h3: (x, h) => (x.o.toLowerCase().split(" ").includes(h) ? `*${up(h)}* di sini kata bantu, dan sesudahnya dipakai V3. Jadi *${h}* tidak berarti "punya".` : `Sesudah *${h}* dipakai V3, dan *${x.o}* memang V3. V1 atau bentuk *-ing* tidak cocok di tempat ini.`),
@@ -309,7 +309,7 @@ const BAHAS = (() => {
     oo: (x, n) => `Kata ganti objek untuk *${n}*${jumlah(x.o)}.${tukar(x.o, OBJEK)}`,
     the: (x, w) => `*The* tepat karena ${w}.`,
     an: (x, n) => `*${up(n)}* benda tunggal yang bisa dihitung, jadi butuh artikel.${x.art ? ` Di sini artikelnya *${x.art}*${x.art === "the" ? ", karena bendanya sudah tertentu" : `, karena bendanya belum tertentu dan kata sesudah artikel dimulai dengan bunyi ${x.art === "an" ? "vokal" : "konsonan"}`}.` : " Tanpa artikel, benda seperti ini tidak bisa berdiri sendiri."}`,
-    c: (x, k) => `*Than* memperkenalkan pembanding sesudah *${k}*. Bentuk "lebih" selalu berpasangan dengan *than*, bukan *that* atau *as*.`,
+    c: (x, k) => `*Than* memperkenalkan pembanding sesudah *${k}*. Di sini dua pihak dibandingkan secara langsung. Gunakan *than* untuk mengantar pihak kedua.`,
     cm: (x, a, b) => `Bentuk perbandingan, karena *${a}* dibandingkan dengan *${b}*. Yang dibandingkan dua pihak, jadi bentuk "paling" tidak cocok.`,
     sp: (x, k) => `Bentuk *paling* (superlatif), karena dibandingkan dengan semua *${k.replace(/^the /, "")}*. Bentuk "lebih" hanya untuk membandingkan dua pihak.`,
     n: (x, w) => `Di sini dibutuhkan kata benda. ${w}`

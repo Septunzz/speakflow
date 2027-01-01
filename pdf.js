@@ -3,7 +3,7 @@
    Bentuk tandanya dari coret.js. Semua ukuran dalam titik (1/72 inci), dan y dihitung dari atas halaman. */
 const createPdf = (coret) => {
   "use strict";
-  const L = typeof LearnCore === "undefined" ? require("./learn-core.js") : LearnCore, whyNot = typeof KENAPA === "undefined" ? require("./kenapa.js") : KENAPA;
+  const L = typeof LearnCore === "undefined" ? require("./learn-core.js") : LearnCore;
   const W = 595.28, H = 841.89, SIDE = 56, TOP = 50, LOW = H - 54, FULL = W - 2 * SIDE;
   const GUT = 26;                  // tempat nomor baris
   const PITCH = 1.45, GAP = 0.45;  // jarak antarbaris dan tambahan antarparagraf, dalam tinggi huruf
@@ -241,10 +241,10 @@ const createPdf = (coret) => {
   const deep = (q) => { const d = typeof BAHAS === "undefined" ? null : BAHAS.of(q); return d && d.pola ? d : null; };
   /** Kunci satu soal structure: hurufnya, alasannya, kalimat yang benar, dan alasan ketiga pilihan atau bagian yang lain. */
   function solved(p, q, no, said, ok) {
-    const d = deep(q), small = { font: "H", pt: 9.5, color: BLACK };
+    const d = deep(q), k = d && typeof LANGKAH !== "undefined" ? LANGKAH.of(q) : null, small = { font: "H", pt: 9.5, color: BLACK };
     // *kata* = bahasa Inggris, ditulis dengan huruf soalnya
     const rich = (t) => (d ? t.replace(/\*\*/g, "*").replace(/___/g, "......").split("*").map((text, i) => (i % 2 ? { font: "T", pt: 10.5, text, color: BLACK } : { ...small, text })).filter((r) => r.text) : [{ ...small, text: t }]);
-    const rest = d ? q.options.map((t, i) => [ABCD[i], t, BAHAS.why(q, i)]).filter((x, i) => i !== q.answer) : whyNot.rest(q);
+    const rest = d ? q.options.map((t, i) => [ABCD[i], t, BAHAS.why(q, i)]).filter((x, i) => i !== q.answer) : [];
     const bold = (text) => ({ font: "TB", pt: 11, text, color: BLACK }), pick = said[q.id];
     const mine = !(q.id in ok) || ok[q.id] ? "" : pick ? ` Waktu itu kamu memilih ${ABCD[q.options.indexOf(pick)]}.` : pick === "" ? " Waktu itu tidak dijawab." : " Waktu itu jawabanmu belum tepat.";
     const [before, right, tail] = q.full;
@@ -253,6 +253,7 @@ const createPdf = (coret) => {
       para(p, [...rich(d ? d.yes : q.why), ...(mine ? [{ ...small, text: mine, color: RED }] : [])], { width: FULL, lead: 12.8, indent: 24, after: 1.5 }),
       para(p, [{ font: "T", pt: 10.5, text: before, color: BLACK }, ...(right ? [{ font: "TB", pt: 10.5, text: right, color: BLACK }] : []), { font: "T", pt: 10.5, text: tail, color: BLACK }].filter((r) => r.text), { width: FULL, lead: 13, indent: 24 }),
       ...(q.arti ? [para(p, [{ ...small, text: q.arti, color: GREY }], { width: FULL, lead: 12.8, indent: 24 })] : []),
+      ...(k ? [para(p, [{ font: "HB", pt: 9.5, text: "Hitung. ", color: BLACK }, { ...small, text: `${k.rows.map((r, i) => `${ABCD[i]} ${r.v} verb, ${r.c} conjunction (${LANGKAH.verdict(r)})`).join("; ")}.` }], { width: FULL, lead: 12.8, indent: 24 }), para(p, [{ font: "HB", pt: 9.5, text: "Posisi. ", color: BLACK }, ...rich(k.posisi)], { width: FULL, lead: 12.8, indent: 24 })] : []),
       ...(d && q.cut ? [para(p, [{ ...small, text: "Bagian yang lain sudah benar:", color: GREY }], { width: FULL, lead: 12.8, indent: 24 })] : []),
       ...rest.map(([k, t, why]) => para(p, [{ font: "TB", pt: 10.5, text: `${k}. ${t} `, color: BLACK }, ...rich(why)], { width: FULL, lead: 12.8, indent: 24 }))
     ], 9);

@@ -304,6 +304,17 @@ button.mk:hover:not(:disabled) { background: var(--bg-soft); }
 .core button.right { background: var(--success-soft); color: var(--success); font-weight: 600; }
 .core button.bad { background: var(--danger-soft); color: var(--danger); }
 .core button.off { color: var(--text-muted); }
+.core button.on { background: var(--primary-soft); color: var(--primary); }
+.core button.link { background: var(--warning-soft); color: var(--text); font-weight: 600; }
+.bab > .rows .row h3 { font-size: 1.02rem; }
+.bh-step { display: grid; gap: 6px; margin-top: 22px; }
+.bh-step .bh-dl { margin: 2px 0 8px; }
+.bh-eg { border-top: 1px solid var(--border); margin-top: 26px; padding-top: 18px; }
+.bh-eg .st-feedback { border: 0; padding: 0; margin: 14px 0 0; }
+.bh-eg .bh { padding-left: 0; }
+.bh-eg :is(.bh-rule, .st-caption small) { display: none; } /* rumusnya sudah ada di atas */
+.rows + .topic-h { margin-left: 0; }
+.bh-i { white-space: nowrap; }
 .lesson { display: grid; gap: 10px; }
 .lesson p { max-width: 62ch; }
 .topic-h { margin: 14px 0 0 18px; font-size: 1rem; color: var(--text-muted); font-weight: 600; }
@@ -687,6 +698,27 @@ button.mk:hover:not(:disabled) { background: var(--bg-soft); }
 .bh .st-full, .bh .tq-not, .bh .tq-more { padding-left: 0; margin-left: 0; }
 .bh .tq-not { margin: 0; }
 .bh .tq-more { margin: 0; }
+.bh-steps { list-style: none; counter-reset: langkah; padding: 0; margin: 6px 0 0; display: grid; gap: 16px; }
+.bh-steps > li { counter-increment: langkah; display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); padding-left: 34px; position: relative; }
+.bh-steps > li::before { content: counter(langkah); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border: 1px solid var(--primary); border-radius: 50%; color: var(--primary); font-size: .9rem; font-weight: 600; line-height: 22px; text-align: center; }
+.bh-steps > li > h3 { font-size: 1.02rem; line-height: 24px; margin: 0; }
+.bh-steps p { margin: 0; }
+.bh-steps p b { font-weight: 600; }
+.bh-count { overflow-x: auto; }
+.bh-count table { border-collapse: collapse; width: 100%; font-size: .97rem; line-height: 1.4; }
+.bh-count :is(th, td) { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--border); font-weight: 400; }
+.bh-count thead th { color: var(--text-muted); font-size: .9rem; }
+.bh-count td { font-variant-numeric: tabular-nums; }
+.bh-count td:last-child { white-space: nowrap; padding-right: 0; }
+.bh-count tr.ok td:last-child { color: var(--success); }
+.bh-count tr.no td:last-child { color: var(--danger); }
+.bh-count th b { font-weight: 600; }
+.bh-bedah { padding: 12px 16px; background: var(--bg); border-left: 3px solid var(--primary); border-radius: 4px; min-width: 0; }
+.bh-bedah > summary { cursor: pointer; color: var(--primary); font-weight: 600; }
+.bh-bedah > div { display: grid; gap: 6px; line-height: 1.55; }
+.bh-bedah h4 { font-size: 1rem; margin: 10px 0 0; }
+.bh-bedah p, .bh-bedah .tq-more { margin: 0; }
+.bh-bedah .tq-more p { margin-top: 6px; }
 .bh-rule { display: grid; gap: 6px; }
 .bh-rule h4 { font-size: 1rem; margin-top: 8px; }
 .bh-r { border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 9px 14px 10px; font-size: 1.06rem; line-height: 1.5; margin-bottom: 4px; }

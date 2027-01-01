@@ -7,15 +7,15 @@ const POLA = (() => {
   const topics = {}, pola = {}, istilah = [];
   let topic = null, p = null;
   String.raw`i: Subject (subjek)|Yang dibicarakan dalam kalimat: siapa atau apa.|**The river** is wide.
-i: Predicate (predikat)|Kata kerja yang membawa waktu dan menyatakan apa yang dilakukan atau keadaan subjek.|The river **flows** to the sea.
+i: Predicate (predikat)|Bagian klausa yang menyatakan tindakan atau keadaan subjek. Pada *The river flows to the sea*, predikat lengkapnya *flows to the sea*.|The river **flows** to the sea.
 i: Object (objek)|Yang dikenai tindakan. Letaknya sesudah verb atau preposisi.|Bees make **honey**.
 i: Phrase (frasa)|Beberapa kata yang menjadi satu kesatuan, tetapi belum punya subjek dan predikat.|**in the old house**
-i: Clause (klausa)|Bagian yang punya subjek dan predikat.|**the bell rings**
-i: Main clause (kalimat utama)|Klausa yang bisa berdiri sendiri. Setiap kalimat harus punya satu.|**We stayed home** because it rained.
-i: Subordinate clause (anak kalimat)|Klausa yang diawali kata seperti *because*, *when*, atau *that*. Tidak bisa berdiri sendiri.|We stayed home **because it rained**.
-i: Finite verb|Verb yang membawa waktu. Hanya ini yang bisa menjadi predikat.|She **writes** letters. They **were** late.
-i: Non-finite verb|Verb yang tidak membawa waktu: *to* + V1, *-ing*, dan V3. Tidak bisa menjadi predikat sendirian.|**to write**, **writing**, **written**
-i: V1, V2, V3|V1 bentuk dasar, V2 bentuk lampau, V3 bentuk sesudah *have* atau *be*.|**write**, **wrote**, **written**
+i: Clause (klausa)|Satuan dengan predikat. Pada klausa non-finite, subjek bisa tersirat.|**the bell rings**
+i: Main clause (kalimat utama)|Klausa yang bisa berdiri sebagai kalimat. Kalimat lengkap dapat memuat satu atau beberapa klausa utama.|**We stayed home** because it rained.
+i: Subordinate clause (anak kalimat)|Klausa yang bergantung pada bagian lain. Tandanya bisa *because*, *when*, atau *that*. Dalam *I know she left*, *that* tersirat.|We stayed home **because it rained**.
+i: Finite verb|Bentuk yang menandai tense atau modalitas pada kelompok verb. Dalam *has been measured*, hanya *has* yang finite. Ubah waktunya menjadi *had been measured*.|She **writes** letters. They **were** late.
+i: Non-finite verb|Bentuk tanpa penanda tense sendiri. Termasuk infinitif dengan atau tanpa *to*, bentuk *-ing*, dan V3. Dalam *can write*, *can* finite dan *write* non-finite.|**to write**, **writing**, **written**
+i: V1, V2, V3|V1 bentuk dasar, V2 bentuk lampau, V3 past participle. V2 dan V3 bisa tampak sama. Bandingkan *they built*, *they have built*, dan *bridges built in May*.|**write**, **wrote**, **written**
 i: Infinitive|V1 dengan *to* atau tanpa *to*. Dengan *to* sesudah *decide*, *want*, *plan*. Tanpa *to* sesudah *can*, *let*, *make*.|They decided **to leave**. Let them **leave**.
 i: Gerund|Bentuk *-ing* yang dipakai sebagai kata benda: bisa menjadi subjek, objek, atau sesudah preposisi.|**Swimming** is healthy. He left without **speaking**.
 i: Present participle|Bentuk *-ing* yang menjelaskan benda, atau dipakai sesudah *be* untuk yang sedang berlangsung.|the **sleeping** child, the child is **sleeping**
@@ -31,7 +31,7 @@ i: Countable, uncountable|Countable bisa dihitung satu per satu, uncountable tid
 i: Adjective (kata sifat)|Menjelaskan kata benda. Letaknya di depan benda atau sesudah *be*.|a **quiet** street, the street is **quiet**
 i: Adverb (kata keterangan)|Menjelaskan verb, kata sifat, atau keterangan lain. Banyak yang berakhiran *-ly*.|It moves **slowly**. It is **extremely** cold.
 i: Pronoun (kata ganti)|Menggantikan kata benda yang sudah disebut.|The birds left because **they** were cold.
-i: Preposition (preposisi)|Kata seperti *in*, *of*, *by*, *during*. Sesudahnya kata benda atau *-ing*, bukan klausa.|**during** the war, **by** working hard
+i: Preposition (preposisi)|Kata seperti *in*, *of*, *by*, *during*. Sering diikuti frasa benda atau *-ing*. Beberapa juga menerima klausa seperti *what happened* dalam *think about what happened*.|**during** the war, **by** working hard
 i: Conjunction (kata sambung)|Menyambung dua bagian. *And*, *but*, *or* menyambung yang setara. *Because*, *although*, *when* mengawali anak kalimat.|**Although** it was late, they stayed.
 i: Conjunctive adverb|Kata penghubung gagasan seperti *however* dan *therefore*. Tidak bisa menyambung dua kalimat hanya dengan koma.|It was late; **however**, they stayed.
 i: Relative clause (anak kalimat sifat)|Anak kalimat yang menjelaskan benda di depannya, diawali *who*, *which*, *that*, *whose*, atau *where*.|the man **who repairs clocks**
@@ -45,8 +45,8 @@ i: Agreement (kesesuaian)|Predikat dan kata ganti mengikuti jumlah bendanya.|The
 tujuan: Menemukan siapa atau apa yang dibicarakan (subjek), lalu kata yang menyatakan kejadiannya (predikat), walaupun keduanya dipisahkan penjelas yang panjang.
 #subjek.predikat|Predikat yang hilang
 r: **subjek** + verb yang membawa waktu (*is, was, has, makes, grew*)
-a: Setiap kalimat harus punya predikat, yaitu kata kerja yang membawa waktu: *is*, *was*, *uses*, *made*, *can hold*. Kata kerja seperti ini disebut *finite verb*.
-a: Bentuk *-ing*, *to* + V1, dan V3 tanpa *be* atau *have* disebut *non-finite*. Ketiganya tidak membawa waktu, jadi tidak bisa menjadi predikat sendirian.
+a: Cari predikat klausa utama. Pada *The tank can hold water*, subjeknya *the tank*, predikatnya *can hold water*. Modal *can* adalah unsur finite, sedangkan *hold* menyatakan tindakannya.
+a: Dalam *has been tested*, hanya *has* yang finite. *Been* dan *tested* tetap non-finite walau ada kata bantu. Infinitif dengan atau tanpa *to* serta bentuk *-ing* juga non-finite. Cari unsur finite lain jika bentuk itu berdiri sendiri di kalimat berita.
 k: Tutup bagian yang diapit koma dan bagian yang diawali *of*, *in*, *with*, atau *that*. Baca subjeknya, lalu tanyakan: "Dia kenapa?" Kalau belum ada jawabannya, yang hilang predikat.
 c: The bridge, a gift from the king, **crosses** the river.|Jembatan itu, hadiah dari raja, melintasi sungai.
 c: The soil in this valley **is** dark and rich.|Tanah di lembah ini gelap dan subur.

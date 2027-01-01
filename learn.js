@@ -161,6 +161,26 @@ const createLearn = (ctx) => {
     const l = learn(), more = L.salahToday(l).done;
     practice("struct", L.salahToday(l, today(), more).left, more ? "Error analysis, soal tambahan" : "Error analysis hari ini", () => (drillDone("struct") ? null : { label: "Lanjut: soal pilihan ganda", act: () => drill("struct") }));
   }
+  // Jalur: belajar Structure per pola, berurutan
+  const stepText = (x) => ({ baru: `${x.qs.length} soal`, jalan: `${x.right} dari ${x.tried} benar, ${x.need - x.tried} soal lagi`, ulang: `${x.right} dari ${x.tried} benar, ulangi yang salah`, beres: `${x.right} dari ${x.tried} benar` }[x.state]);
+  const keep = (answers) => Object.entries(answers).forEach(([q, ok]) => { learn().jalur[q] = ok ? 1 : 0; });
+  /** Tombol berikutnya di akhir satu langkah atau ujian bab. */
+  const onward = (id) => { const nx = L.jalurNext(learn()); return !nx ? null : nx.langkah ? { label: nx.langkah.id === id ? "Soal lagi dengan pola ini" : `Lanjut: bab ${nx.bab.id}, langkah ${nx.langkah.no}`, act: () => jalur(nx.langkah.id) } : { label: `Lanjut: ujian bab ${nx.bab.id}`, act: () => ujian(nx.bab.id) }; };
+  /** Satu langkah: rumus dan contohnya, lalu soal berturut-turut dengan pola yang sama. */
+  function jalur(id) {
+    const x = L.langkahState(learn(), id);
+    practice("struct", L.langkahSet(learn(), id), x.title, () => onward(id), false, { step: x, each: keep, twin: (q, used) => L.langkahTwin(learn(), id, used, q), note: () => { const now = L.langkahState(learn(), id); return now.state === "beres" ? `Langkah ini beres: ${stepText(now)}.` : `${stepText(now)[0].toUpperCase()}${stepText(now).slice(1)}. Langkah ini beres kalau 80% benar.`; } });
+  }
+  /** Ujian bab: sepuluh soal, semua polanya dicampur. */
+  function ujian(id) {
+    let best = 0;
+    practice("struct", L.babSet(learn(), +id), `Ujian bab ${id}`, () => (best >= L.LULUS ? onward("") : { label: "Ulangi ujian bab", act: () => ujian(id) }), false, { each: keep, note: (answers) => { best = L.babDone(learn(), +id, answers); save(); return best >= L.LULUS ? `Lulus bab ${id} dengan ${best}%.` : `Nilainya ${best}%. Lulus kalau ${L.LULUS}% benar. Buka lagi langkah yang polanya masih salah.`; } });
+  }
+  const cara = () => exam.method({ onDrill: hitung });
+  function hitung() {
+    const notes = [];
+    exam.count({ list: L.hitungNext(learn()), onEach: (n, ok) => { learn().hitung[n] = ok ? 1 : 0; addRawXp(1); notes.push(...settle()); }, onFinish: () => ({ notes: [...notes, ...award({}, 10).notes], next: { label: "Delapan kalimat lagi", act: hitung } }) });
+  }
   /** Sepuluh soal dengan batas waktu. Lulus: waktunya dipersingkat. */
   function tempo() {
     const T = L.TEMPO, was = Math.min(learn().tempo, T.seconds.length - 1), sec = T.seconds[was];
@@ -371,7 +391,7 @@ const createLearn = (ctx) => {
   const page = (id, html) => { const p = $(`tab-${id}`); p.innerHTML = html; return p; };
   const wire = (root, map) => on(root, "[data-act]", (b) => { const [k, v] = b.dataset.act.split(":"); map[k](v); });
   const two = (f) => (v) => { const i = v.indexOf("-"); return f(v.slice(0, i), v.slice(i + 1)); };
-  const go = { place, full, materi, topic, marked, tempo, core, verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, train: two(train), file: (k) => (k === "simpan" ? saveFile() : openFile()), talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), book: two(book), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), daily: (more) => speak.daily(more === "lagi"), wrong: () => speak.missed(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
+  const go = { place, full, materi, jalur, ujian, cara, hitung, topic, marked, tempo, core, verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, train: two(train), file: (k) => (k === "simpan" ? saveFile() : openFile()), talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), book: two(book), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), daily: (more) => speak.daily(more === "lagi"), wrong: () => speak.missed(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
 
   const entry = (w) => { const [b, c] = L.v23(w); return `<p class="entry-w" lang="en">${esc(w.en)}</p><p class="entry-f" lang="en">${esc(w.en)}, ${esc(b)}, ${esc(c)}</p><p class="entry-id">${esc(w.id)}</p><p class="entry-x"><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><button class="btn btn-ghost" data-say="${esc(`${w.en}. ${w.ex}`)}">${SPEAKER}Dengar</button>`; };
   const nextDay = () => Math.min(30, [...Array(30)].findIndex((_, i) => !state.campDone.includes(i + 1)) + 1 || 30);
@@ -698,13 +718,29 @@ const createLearn = (ctx) => {
       </ul>
       <details class="fold" id="topicAll"><summary>Semua materi <span>${all.filter((m) => m.state === "kuasai").length} dari ${all.length} dikuasai</span></summary><p class="note">Persennya dihitung dari 20 jawaban terakhir di tiap materi, dan muncul sesudah lima soal. Garis kecil menandai batas dikuasai, 85%.</p>${STRUCT.MATERI.map(([name, ids]) => `<h3 class="topic-h">${name}</h3><ul class="rows pair">${ids.map(line).join("")}</ul>`).join("")}</details>`;
   }
+  /** Jalur per pola: yang berikutnya, cara mengerjakan, lalu semua bab. */
+  function pathPart() {
+    const l = learn(), all = L.jalur(l), nx = L.jalurNext(l), steps = all.flatMap((b) => b.langkah), seen = Object.keys(l.hitung).length, start = !steps.some((x) => x.tried);
+    const now = !nx ? row({ title: "Semua bab sudah lulus", text: "Lanjutkan soal harian dan paket TOEFL supaya tetap lancar.", done: true })
+      : nx.langkah ? row({ title: `Bab ${nx.bab.id}, langkah ${nx.langkah.no}: ${esc(nx.langkah.title)}`, text: `${nx.langkah.state === "baru" ? "Baca rumus dan contoh, lalu kerjakan latihan yang berkaitan" : `${stepText(nx.langkah)[0].toUpperCase()}${stepText(nx.langkah).slice(1)}`}.`, act: `jalur:${nx.langkah.id}`, label: start ? "Mulai" : "Lanjutkan", main: !start || !!seen })
+        : row({ title: `Ujian bab ${nx.bab.id}: ${esc(nx.bab.title)}`, text: `Sepuluh soal, semua pola di bab ini dicampur. Lulus kalau ${L.LULUS}% benar.`, act: `ujian:${nx.bab.id}`, label: "Mulai ujian", main: true });
+    const bab = (b) => `<details class="fold bab" data-bab="${b.id}"${nx && nx.bab.id === b.id ? " open" : ""}><summary>${b.id}. ${esc(b.title)} <span>${b.lulus ? `lulus, ${b.best}%` : `${b.done} dari ${b.langkah.length}`}</span></summary><p class="note">${esc(b.goal)}</p><ul class="rows">${b.langkah.map((x) => row({ title: esc(x.title), text: stepText(x), done: x.state === "beres", act: `jalur:${x.id}`, label: x.state === "baru" ? "Mulai" : "Latih" })).join("")}${row({ title: `Ujian bab ${b.id}`, text: b.best === null ? "Sepuluh soal campuran dari bab ini" : `Nilai terbaik ${b.best}%`, done: b.lulus, act: `ujian:${b.id}`, label: "Mulai" })}</ul></details>`;
+    return `<h2>Belajar per pola, berurutan</h2>
+      <p class="note">${all.length} bab, ${steps.length} langkah. Setiap langkah membahas satu pola atau beberapa pola yang berkaitan. Baca rumus dan contoh, lalu berlatih. Ujian bab mencampur pola dari beberapa langkah.</p>
+      <ul class="rows">${start ? "" : now}
+        ${row({ title: "Hitung, posisi, pola, makna", text: "Empat langkah untuk setiap soal: apa yang dihitung sebagai verb dan conjunction, lalu apa yang dicari.", act: "cara", label: "Baca", main: start && !seen })}
+        ${row({ title: "Latihan menghitung", text: "Ketuk semua verb dan conjunction di satu kalimat, lalu cocokkan jumlahnya.", state: seen ? `${seen} dari ${L.HITUNG.length}` : "", act: "hitung", label: "Kerjakan 8 kalimat" })}${start ? now : ""}</ul>
+      <h3 class="topic-h">Semua bab</h3>
+      ${all.map(bab).join("")}`;
+  }
   let topicsOpen = matchMedia("(min-width: 861px)").matches; // di layar lebar langsung terlihat, di HP dibuka sendiri
   function renderStructure() {
     const q = L.quests(learn()).find((x) => x.kind === "structure"), cut = L.salahToday(learn()), real = ITP.REAL;
-    const root = page("structure", `<h1>Structure</h1><p class="lead">Setiap hari ada tiga latihan: ${L.DAILY.struct} soal pilihan ganda, 10 soal error analysis, dan satu paket TOEFL lengkap berisi 50 soal.</p>
+    const root = page("structure", `<h1>Structure</h1><p class="lead">Setiap hari ada tiga latihan: ${L.DAILY.struct} soal pilihan ganda, 10 soal error analysis, dan satu paket tambahan berisi 50 soal. Untuk mengikuti format TOEFL ITP Level 1, pilih simulasi 40 soal dalam 25 menit. Soal latihan ini disusun oleh SpeakFlow.</p>
       <h2>Latihan hari ini</h2>
       <ul class="rows">${drillRow("struct", q, !q.done, `${L.DAILY.struct} soal harian`)}${markedRow("10 soal error analysis", q.done && !cut.done)}${packRow("struct", { main: q.done && cut.done })}${missRow("struct", "Soal yang pernah salah")}</ul>
       <p class="note under">Materinya dicampur, jadi kamu harus mengenali sendiri apa yang ditanyakan. Pembahasan, kalimat yang benar, dan artinya langsung muncul sesudah menjawab.</p>
+      ${pathPart()}
       ${topicPart()}
       <h2>Cara mengerjakan</h2>
       <details class="fold how"><summary>Cara mengerjakan pilihan ganda <span>${STRUCT.TOPICS.length} materi</span></summary>${tips(STRUCT.TOPICS.map(([, n, , ex, tip]) => [n, ex, tip]))}</details>
