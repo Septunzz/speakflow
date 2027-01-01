@@ -568,6 +568,8 @@ const createPlayer = (ctx) => {
     const typingNow = /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
     if (e.key === "Enter") {
       if (e.repeat) { e.preventDefault(); return; }
+      // Tombol materi dan soal pendek menjalankan aksinya sendiri, bukan tombol Lanjut.
+      if (e.target.closest?.(".bh-try button, .bh-toc button, .bh-loading button, .ct-bar button, .st-caption button, .bh-rule")) return;
       if (e.target.closest && e.target.closest(".pl-top, #plSide, #plMain, .mic, .listen, .pl-card, .st-text, .tx-play, .tr-line, .gl, .rd-text .link-btn, .bc button, .bc-end button, summary, [data-say]")) return;
       if (!$("plMain").disabled) { e.preventDefault(); main && main(); } else if (typingNow) e.preventDefault();
       return;

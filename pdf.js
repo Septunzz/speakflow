@@ -237,17 +237,24 @@ const createPdf = (coret) => {
       pens.forEach((m) => p.stroke(m.d, x, y, pt * 0.12, INK.p[m.c]));
     } };
   }
-  /** Kunci satu soal structure: hurufnya, alasannya, dan kalimat yang benar. */
+  /** Pembahasan lengkap dari bahas.js, kalau berkasnya sudah dimuat. */
+  const deep = (q) => { const d = typeof BAHAS === "undefined" ? null : BAHAS.of(q); return d && d.pola ? d : null; };
+  /** Kunci satu soal structure: hurufnya, alasannya, kalimat yang benar, dan alasan ketiga pilihan atau bagian yang lain. */
   function solved(p, q, no, said, ok) {
-    const small = { font: "H", pt: 9.5, color: BLACK }, bold = (text) => ({ font: "TB", pt: 11, text, color: BLACK }), pick = said[q.id];
+    const d = deep(q), small = { font: "H", pt: 9.5, color: BLACK };
+    // *kata* = bahasa Inggris, ditulis dengan huruf soalnya
+    const rich = (t) => (d ? t.replace(/\*\*/g, "*").replace(/___/g, "......").split("*").map((text, i) => (i % 2 ? { font: "T", pt: 10.5, text, color: BLACK } : { ...small, text })).filter((r) => r.text) : [{ ...small, text: t }]);
+    const rest = d ? q.options.map((t, i) => [ABCD[i], t, BAHAS.why(q, i)]).filter((x, i) => i !== q.answer) : whyNot.rest(q);
+    const bold = (text) => ({ font: "TB", pt: 11, text, color: BLACK }), pick = said[q.id];
     const mine = !(q.id in ok) || ok[q.id] ? "" : pick ? ` Waktu itu kamu memilih ${ABCD[q.options.indexOf(pick)]}.` : pick === "" ? " Waktu itu tidak dijawab." : " Waktu itu jawabanmu belum tepat.";
-    const [before, right, rest] = q.full;
+    const [before, right, tail] = q.full;
     return stack([
       para(p, q.cut ? [bold(`${ABCD[q.answer]}. ${q.right} `), { ...small, text: q.fix ? "diganti " : "harus dihapus" }, ...(q.fix ? [bold(q.fix)] : [])] : [bold(`${ABCD[q.answer]}. ${q.right}`)], { width: FULL, lead: 14, indent: 24, hang: { font: "TB", pt: 11, text: String(no), color: GREY } }),
-      para(p, [{ ...small, text: q.why }, ...(mine ? [{ ...small, text: mine, color: RED }] : [])], { width: FULL, lead: 12.8, indent: 24, after: 1.5 }),
-      para(p, [{ font: "T", pt: 10.5, text: before, color: BLACK }, ...(right ? [{ font: "TB", pt: 10.5, text: right, color: BLACK }] : []), { font: "T", pt: 10.5, text: rest, color: BLACK }].filter((r) => r.text), { width: FULL, lead: 13, indent: 24 }),
+      para(p, [...rich(d ? d.yes : q.why), ...(mine ? [{ ...small, text: mine, color: RED }] : [])], { width: FULL, lead: 12.8, indent: 24, after: 1.5 }),
+      para(p, [{ font: "T", pt: 10.5, text: before, color: BLACK }, ...(right ? [{ font: "TB", pt: 10.5, text: right, color: BLACK }] : []), { font: "T", pt: 10.5, text: tail, color: BLACK }].filter((r) => r.text), { width: FULL, lead: 13, indent: 24 }),
       ...(q.arti ? [para(p, [{ ...small, text: q.arti, color: GREY }], { width: FULL, lead: 12.8, indent: 24 })] : []),
-      ...whyNot.rest(q).map(([k, t, why]) => para(p, [{ font: "TB", pt: 10.5, text: `${k}. ${t} `, color: BLACK }, { ...small, text: why }], { width: FULL, lead: 12.8, indent: 24 }))
+      ...(d && q.cut ? [para(p, [{ ...small, text: "Bagian yang lain sudah benar:", color: GREY }], { width: FULL, lead: 12.8, indent: 24 })] : []),
+      ...rest.map(([k, t, why]) => para(p, [{ font: "TB", pt: 10.5, text: `${k}. ${t} `, color: BLACK }, ...rich(why)], { width: FULL, lead: 12.8, indent: 24 }))
     ], 9);
   }
 
@@ -401,18 +408,20 @@ const createPdf = (coret) => {
     return a.download;
   }
   /** Tombol di halaman hasil. spec: fungsi yang menyiapkan isinya, baru dipanggil saat ditekan. */
+  /** Pembahasan Structure dimuat dulu. Kalau gagal, PDF-nya memakai penjelasan singkat. */
+  const ready = (spec) => (spec.sheets && typeof BAHAS !== "undefined" ? BAHAS.load(spec.sheets.flatMap((x) => x.qs)) : Promise.resolve());
   function button(spec, about) {
     const box = document.createElement("div");
     box.className = "pdf-save";
     box.innerHTML = '<button type="button" class="btn btn-ghost">Simpan PDF</button><p class="pl-note" role="status"></p>';
     const [b, note] = box.children;
     note.textContent = about;
-    b.addEventListener("click", () => {
-      try { note.textContent = `Tersimpan di folder Download: ${save(spec())}`; } catch (e) { console.error(e); note.textContent = "PDF-nya gagal dibuat. Muat ulang halamannya, lalu coba lagi."; }
+    b.addEventListener("click", async () => {
+      try { const s = spec(); await ready(s); note.textContent = `Tersimpan di folder Download: ${save(s)}`; } catch (e) { console.error(e); note.textContent = "PDF-nya gagal dibuat. Muat ulang halamannya, lalu coba lagi."; }
     });
     return box;
   }
-  return { build, save, button, long, nameOf };
+  return { build, ready, save, button, long, nameOf };
 };
 
 if (typeof module !== "undefined") module.exports = createPdf;

@@ -29,7 +29,7 @@ pr|The Lewis and Clark expedition, by then [believed] to be lost forever, return
 bd|In the desert, [where] the air is dry and [there] is little to hold the heat, [the nights] can be as cold [than] the days are hot.|D|as|Pasangan "as cold" adalah "as".
 pl|A park ranger, working alone [for] weeks at a time in some areas, may [guide] visitors, study animals, and [fighting] fires in the [dry] season.|C|fight|Semua mengikuti "may": guide, study, fight.
 hb|The tower, begun in [1173] and not finished until two centuries later, leans [because of] the ground [under] one side [of it] is too soft.|B|because|Diikuti subjek dan verb, jadi "because".
-kt|The [music] who wrote the national [anthem] of two [different] countries, a man also famous as a poet, was [born] in Calcutta.|A|musician|Yang menulis dan lahir adalah orang, jadi "musician".
+kt|The [music] who wrote the national [anthems] of two [different] countries, a man also famous as a poet, was [born] in Calcutta.|A|musician|Yang menulis dan lahir adalah orang, jadi "musician".
 sv|A number of [important] discoveries in medicine, [including] that of the first antibiotic, [was] made [by accident].|C|were|"A number of" berarti sejumlah, jadi jamak.
 ti|After three floods in less than ten [years], the government decided [building] a wall [to protect] the city from [the sea].|B|to build|"Decide" diikuti "to + V1".
 ar|The two [small] moons of [the] Mars, both of them shaped rather like potatoes, were [discovered] in the [summer] of 1877.|B|-|Nama planet seperti Mars tidak memakai "the".

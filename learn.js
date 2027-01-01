@@ -152,8 +152,10 @@ const createLearn = (ctx) => {
     practice("struct", L.trainTopic(learn(), id), topicName(id), () => {
       const now = L.mastery(learn(), id), nx = L.nextTopic(learn());
       return /^(kuasai|hampir)$/.test(now.state) && nx && nx.id !== id ? { label: `Lanjut: ${topicName(nx.id)}`, act: () => topic(nx.id) } : { label: "Sepuluh lagi", act: () => topic(id) };
-    }, false, { about: STRUCT.KONSEP[id], twin: (q, used) => L.twin(learn(), q, used), note: () => `${topicName(id)}: ${topicState(L.mastery(learn(), id))}.` });
+    }, false, { about: STRUCT.KONSEP[id], topic: id, twin: (q, used) => L.twin(learn(), q, used), note: () => `${topicName(id)}: ${topicState(L.mastery(learn(), id))}.` });
   }
+  /** Buku materi: semua materi bisa dibaca tanpa mengerjakan soal dulu. */
+  const materi = () => exam.guide({ topics: STRUCT.MATERI.map(([name, ids]) => [name, ids.map((id) => [id, topicName(id)])]), onTrain: topic });
   /** Sepuluh soal error analysis hari ini. Kalau sudah habis, sepuluh lagi. */
   function marked() {
     const l = learn(), more = L.salahToday(l).done;
@@ -270,7 +272,7 @@ const createLearn = (ctx) => {
       <ul class="rows"><li class="row tall"><div class="row-t"><h3>Tes ${list[0].name} sampai ${list[list.length - 1].name}</h3><p>${skill === "struct" ? "Setiap tes 40 soal: 15 pilihan ganda dan 25 error analysis." : "Setiap tes 50 soal dari lima bacaan."} Bisa dilatih dengan pembahasan langsung, atau disimulasikan ${list[0].minutes} menit.</p></div><div class="sets">${cells}</div></li></ul>`;
   }
   // PDF untuk belajar ulang
-  const savePdf = (spec) => { try { toast(`Tersimpan di folder Download: ${exam.pdf.save(spec)}`); } catch (e) { console.error(e); toast("PDF-nya gagal dibuat. Muat ulang halamannya, lalu coba lagi."); } };
+  const savePdf = async (spec) => { try { await exam.pdf.ready(spec); toast(`Tersimpan di folder Download: ${exam.pdf.save(spec)}`); } catch (e) { console.error(e); toast("PDF-nya gagal dibuat. Muat ulang halamannya, lalu coba lagi."); } };
   const packPdf = (skill, n) => withPack(skill, n, (test) => {
     const r = learn().toefl[test.id], all = L.packReview(learn(), test);
     savePdf(exam.packPaper(test, L.packSame(learn(), test) && all.filter((x) => x.ok).length === r.last ? all : null));
@@ -369,7 +371,7 @@ const createLearn = (ctx) => {
   const page = (id, html) => { const p = $(`tab-${id}`); p.innerHTML = html; return p; };
   const wire = (root, map) => on(root, "[data-act]", (b) => { const [k, v] = b.dataset.act.split(":"); map[k](v); });
   const two = (f) => (v) => { const i = v.indexOf("-"); return f(v.slice(0, i), v.slice(i + 1)); };
-  const go = { place, full, topic, marked, tempo, core, verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, train: two(train), file: (k) => (k === "simpan" ? saveFile() : openFile()), talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), book: two(book), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), daily: (more) => speak.daily(more === "lagi"), wrong: () => speak.missed(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
+  const go = { place, full, materi, topic, marked, tempo, core, verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, train: two(train), file: (k) => (k === "simpan" ? saveFile() : openFile()), talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), book: two(book), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), daily: (more) => speak.daily(more === "lagi"), wrong: () => speak.missed(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
 
   const entry = (w) => { const [b, c] = L.v23(w); return `<p class="entry-w" lang="en">${esc(w.en)}</p><p class="entry-f" lang="en">${esc(w.en)}, ${esc(b)}, ${esc(c)}</p><p class="entry-id">${esc(w.id)}</p><p class="entry-x"><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><button class="btn btn-ghost" data-say="${esc(`${w.en}. ${w.ex}`)}">${SPEAKER}Dengar</button>`; };
   const nextDay = () => Math.min(30, [...Array(30)].findIndex((_, i) => !state.campDone.includes(i + 1)) + 1 || 30);
@@ -453,10 +455,16 @@ const createLearn = (ctx) => {
     const cur = L.map(l, state.campDone).current;
     const fresh = !Object.keys(l.words).length && !Object.keys(l.ans).length;
     const show = v.next[0] || v.list[0];
+    const completed = tasks.length - todo.length;
     const root = page("today", `<div class="two"><div>
       ${state.greeted ? "" : `<form id="hello" class="hello"><h2>Baru pertama ke sini?</h2><p>Setiap hari ada verb baru, 20 soal listening, 20 soal structure, dan 15 soal reading seperti TOEFL, 20 soal speaking, dan paket TOEFL lengkap 50 soal. Gratis dan tanpa daftar. Kemajuanmu disimpan di browser ini saja.</p>
         <label for="helloName">Alex memanggilmu siapa?</label><div class="hello-row"><input id="helloName" class="text-input" maxlength="20" autocomplete="given-name" placeholder="Nama panggilan" /><button class="btn btn-ghost">Simpan</button><button type="button" id="helloSkip" class="link-btn">Lewati</button></div></form>`}
-      <h1>${new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })}</h1>
+      <div class="today-title">
+        <h1>${new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })}</h1>
+        <label class="today-progress">${completed} dari ${tasks.length} tugas selesai
+          <progress value="${completed}" max="${tasks.length}"></progress>
+        </label>
+      </div>
       <p class="lead">${!first ? "Semua tugas hari ini sudah beres. Sisanya bebas, atau istirahat." : fresh ? `Setiap hari ada ${COUNT[tasks.length - 1].toLowerCase()} tugas. Kerjakan dari atas, dan boleh dicicil.` : `${COUNT[todo.length - 1]} tugas lagi untuk hari ini.`}</p>
       <ul class="rows">
         ${q.verb ? row({ title: "Verb", text: v.next.length ? `Berikutnya: ${v.next.map((w) => en(w.en)).join(", ")}` : "Semua verb hari ini sudah dipelajari. Uji semuanya supaya lebih melekat.", state: `${v.learned} dari ${v.list.length}`, done: v.done, act: v.next.length ? "verbs" : "test", label: v.next.length ? `Pelajari ${v.next.length} verb` : "Uji semua", main: first === q.verb }) : ""}
@@ -684,6 +692,7 @@ const createLearn = (ctx) => {
       <p class="note">Penjelasan singkat, lalu sepuluh soal. Kalau salah, langsung ada soal baru tentang hal yang sama. Dikuasai artinya ${L.MASTER.need} dari ${L.MASTER.of} soal baru terakhir benar dan tidak ada yang menunggu diulang.</p>
       <ul class="rows">
         ${nx ? row({ title: `Sekarang: ${esc(topicName(nx.id))}`, text: `${topicState(nx)[0].toUpperCase()}${topicState(nx).slice(1)}. ${nx.rate < 0.7 ? "Ini yang paling sering salah." : "Dipilih menurut urutan dari dasar."}`, act: `topic:${nx.id}`, label: "Latih 10 soal" }) : row({ title: "Semua materi sudah dikuasai", text: "Lanjutkan soal harian dan paket TOEFL supaya tetap lancar.", done: true })}
+        ${row({ title: "Baca materi dulu", text: "Semua materi dijelaskan per pola: aturan, cara mengenali, contoh dengan artinya, dan soal pendek. Ada juga kamus istilah.", state: `${L.TOPIC_IDS.length} materi`, act: "materi", label: "Buka materi" })}
         ${row({ title: "Cari subjek dan verb", text: "Ketuk subjek inti dan verb utama di kalimat yang panjang. Hampir semua soal Structure dimulai dari sini.", state: seen ? `${seen} dari ${L.INTI.length}` : "", act: "core", label: "Kerjakan 10 kalimat" })}
         ${row({ title: "Latihan cepat", text: l.tempo >= T.seconds.length ? "Semua tingkat sudah lulus. Ulangi supaya tetap cepat." : `Sepuluh soal campuran, ${T.seconds[l.tempo]} detik per soal. Kalau ${T.need} benar, waktunya dipersingkat. Di ujian jatahnya 37 detik.`, state: l.tempo ? `${l.tempo} dari ${T.seconds.length} tingkat` : "", done: l.tempo >= T.seconds.length, act: "tempo", label: "Mulai" })}
       </ul>
