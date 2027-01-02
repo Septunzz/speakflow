@@ -1,0 +1,61 @@
+/* Pemilihan bukti dan latihan dikte sesudah menjawab. */
+.bf-tools, .bf-choices, .bf-row, .bf-opt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.bf-tools { font-size: .96rem; }
+.bf-tools [hidden], .bf-dictate [hidden] { display: none; }
+.bf-toggle {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 4px 11px;
+  color: var(--primary);
+  background: var(--bg);
+  font-weight: 600;
+}
+.bf-toggle[aria-pressed=true] { background: var(--primary); color: var(--on-primary); }
+.bf-toggle:hover { border-color: var(--primary); }
+.bf-status { color: var(--text-muted); }
+.rd-text .s[role=button] { cursor: pointer; }
+.rd-text .s[role=button]:hover { background: var(--bg-soft); }
+.rd-text .s[data-picked] {
+  text-decoration: underline var(--primary) solid 2px;
+  text-underline-offset: 4px;
+}
+.rd-text .s[role=button][data-picked] {
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 2px var(--primary-soft);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.bf-opt {
+  gap: 8px;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: .97rem;
+  cursor: pointer;
+}
+.bf-opt input { width: 1rem; height: 1rem; accent-color: var(--primary); }
+.bf-dictate { max-width: 100%; gap: 14px; }
+.bf-row:first-of-type { justify-content: space-between; }
+.bf-row button:disabled { color: var(--text-muted); opacity: .65; }
+.bf-input {
+  width: 100%;
+  resize: vertical;
+  padding: 10px 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 1.15rem;
+}
+.bf-input:read-only { background: var(--bg-soft); }
+.bf-dictate > button { justify-self: start; }
+.bf-result { display: grid; gap: 6px; overflow-wrap: anywhere; }
+.bf-result > p[lang=en] { font-size: 1.16rem; }
+.bf-result > h3 { color: var(--primary); }
+@media (max-width: 860px) {
+  .bf-opt { margin-left: 0; }
+}

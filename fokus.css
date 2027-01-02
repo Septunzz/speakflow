@@ -1,0 +1,16 @@
+/* Tampilan latihan personal. */
+.fk-yakin { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 0; border-top:1px solid var(--border); font-size:.95rem; color:var(--text-muted); }
+.fk-yakin > span { margin-right:6px; }
+.fk-pill { color:var(--text); background:var(--bg); border:1px solid var(--border-strong); border-radius:20px; padding:4px 15px; font-weight:500; }
+.fk-pill:hover { color:var(--primary); background:var(--primary-soft); }
+.fk-pill[aria-pressed="true"] { background:var(--primary); border-color:var(--primary); color:var(--on-primary); }
+.fk-after { color:var(--primary); }
+.fk-info { margin:15px 0 8px; color:var(--text-muted); }
+.fk-plans p { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; padding:9px 0; border-top:1px solid var(--border); }
+.fk-plans span { color:var(--text-muted); font-size:.95rem; }
+#fk-num { display:block; margin:8px 0 18px; }
+.sets .set.fk-held { color:var(--primary); background:var(--primary-soft); border:1px dashed var(--primary); }
+#fk-diagnosis .full-scores { margin-top:16px; }
+#fk-diagnosis .tb { min-width:690px; }
+#fk-diagnosis .tb td:not(:first-child) { font-variant-numeric:tabular-nums; }
+#fk-diagnosis summary { flex-wrap:wrap; }

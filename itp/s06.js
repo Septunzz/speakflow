@@ -37,7 +37,7 @@ jm|Thomas Edison, who was taught at home by his mother, had [little] formal [edu
 vb|If an octopus [loses] an arm while it is escaping from an enemy, a new one will [growing] in its [place] within a few [months].|B|grow|Setelah "will" selalu V1.
 kt|The [height] of Mount Everest, on [which] China and Nepal had long disagreed, was [measured] again in 2020 with the help of [modernly] equipment.|D|modern|Sebelum benda "equipment" dibutuhkan adjektiva.
 ur|Astronomers have [long] wondered [what is] on [the far side] of the Moon, which never faces the Earth, and [how was it] formed.|D|how it was|Di dalam anak kalimat, subjek "it" berada sebelum "was".
-lb|The first [public] library in Philadelphia, from which members could borrow books, [was started] by Benjamin Franklin [and] his [fellow friends].|D|friends|"Fellow" dan "friends" bermakna sama di sini, jadi salah satu berlebih.
+lb|The lending library [in] Philadelphia, [which] Benjamin Franklin and his friends [founded], [it] allowed members to borrow books for use at home.|D|-|Hapus it. The lending library sudah menjadi subjek allowed. Klausa di antara koma hanya menjelaskan perpustakaan itu.
 gt|Doctors have known for centuries [that] the liver, the largest organ inside the body, can repair [it] even when [much] of it has been [damaged].|B|itself|Hati memperbaiki dirinya sendiri, jadi "itself".
 jl|[Many of] the information [in] the old encyclopedia, which was printed more than fifty years ago, [is] now [out of date].|A|Much of|"Information" tidak bisa dihitung, jadi "much".
 pr|The violin and the cello, [although] they differ [greatly] in size and in sound, belong [for] the same family of [instruments].|C|to|"Belong" selalu diikuti "to".

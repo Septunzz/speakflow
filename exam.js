@@ -408,14 +408,19 @@ const createExam = (kit, ctx) => {
     const list = L.prepGroups(groups);
     const total = list.reduce((n, g) => n + g.qs.length, 0);
     const answers = {};
-    let at = 0, done = 0;
+    const dictation = [];
+    let at = 0, done = 0, dictate = false;
     const run = kit.begin({ mode: "toefl", total, saved: true });
     const same = !once && list.every((g) => g.kind === list[0].kind); // kalau jenisnya campur, namanya baru disebut setelah dijawab
 
     const next = () => {
       quiet();
       const g = list[at++];
-      if (!g) return ending({ title, answers, total, onFinish, page: "Listening", extra: byModel(list, answers) });
+      if (!g) {
+        const matched = dictation.filter(r => r.same === r.of && !r.extra).length;
+        const summary = dictation.length ? `<p><b>Dikte</b> · ${matched} dari ${dictation.length} bagian cocok seluruhnya. Hasil dikte terpisah dari nilai Listening.</p>` : "";
+        return ending({ title, answers, total, onFinish, page: "Listening", extra: summary + byModel(list, answers) });
+      }
       preload(g); preload(list[at]);
       const first = done + 1, last = done + g.qs.length;
       kit.progress(done, total, g.qs.length > 1 ? `Soal ${first} sampai ${last} dari ${total}` : `Soal ${first} dari ${total}`);
@@ -424,6 +429,11 @@ const createExam = (kit, ctx) => {
       const again = el("button", "btn btn-ghost", `${SPEAKER}Putar lagi`), slow = el("button", "btn btn-ghost", "Putar pelan"), stop = el("button", "btn btn-ghost", "Berhenti");
       const note = el("span", "pl-note", "");
       bar.append(again, slow, stop, note);
+      const option = el("label", "bf-opt", '<input type="checkbox">Dikte sebelum pembahasan');
+      const enabled = option.querySelector("input");
+      enabled.checked = dictate;
+      enabled.addEventListener("change", () => { dictate = enabled.checked; });
+      bar.append(option);
       let locked = once; // selama belum dijawab, rekamannya tidak bisa diulang
       const go = async (rate) => {
         stop.hidden = locked; again.hidden = slow.hidden = true; note.textContent = locked ? "Dengarkan. Rekaman hanya diputar sekali." : "Rekaman sedang diputar.";
@@ -438,18 +448,28 @@ const createExam = (kit, ctx) => {
       note.setAttribute("role", "status");
       kit.stage(page);
       kit.state("ask", { letters: true, key: (i) => { const open = qs.find((q) => q.value() < 0) || qs[qs.length - 1]; open.choose(i); } });
-      const check = () => {
-        locked = false; quiet(); idle();
-        qs.forEach((q) => { q.tell(); q.reveal(); answers[q.q.id] = q.ok(); });
-        const fixed = qs.length === 1 && qs[0].ok() && wasWrong(qs[0].q);
-        onGroup(Object.fromEntries(qs.map((q) => [q.q.id, q.ok()])));
-        done = last;
+      const reveal = (fixed) => {
+        if (dictate) { quiet(); kit.stage(page); }
+        qs.forEach(q => { q.tell(); q.reveal(); });
         const right = qs.filter((q) => q.ok()).length;
         page.append(...keyBox(g), transcript(g));
-        kit.state("done");
-        kit.progress(done, total, `Soal ${last} dari ${total}`);
         right === qs.length ? kit.sfx.ok() : kit.sfx.no();
         kit.foot({ tone: right === qs.length ? "ok" : "no", msg: `<strong class="pl-head">${qs.length > 1 ? `${right} dari ${qs.length} benar.` : right ? "Benar." : "Belum tepat."}</strong><span>${fixed ? FIXED : "Baca pembahasan dan teksnya sebelum lanjut."}</span>`, label: at < list.length ? "Lanjut" : "Lihat hasil", act: next });
+      };
+      const check = () => {
+        locked = false; quiet(); idle();
+        option.remove();
+        qs.forEach(q => { q.lock(); answers[q.q.id] = q.ok(); });
+        const fixed = qs.length === 1 && qs[0].ok() && wasWrong(qs[0].q);
+        onGroup(Object.fromEntries(qs.map(q => [q.q.id, q.ok()])));
+        done = last;
+        kit.state("done");
+        kit.progress(done, total, `Soal ${last} dari ${total}`);
+        if (!dictate || !g.lines.length) return reveal(fixed);
+        Bukti.dictate({ kit, g, reveal: () => reveal(fixed),
+          replay: (line, slow) => { quiet(); kit.say(line.en, { voice: voiceOf(g, line), rate: slow ? SLOW : RATE }); },
+          record: (id, r) => { dictation.push(r); learn().bukti[id] = { ...r, at: Date.now() }; save(); }
+        });
       };
       kit.foot({ enabled: false, label: "Periksa", act: check, side: { label: "Tidak tahu, lihat jawabannya", act: check } });
       go(RATE);
@@ -459,7 +479,7 @@ const createExam = (kit, ctx) => {
 
   // ---------- Bacaan ----------
   /** Satu bacaan dengan stabilo dan pena. Kata penting bisa ditekan, kecuali yang sedang ditanyakan. sim: tanpa arti, dengan nomor baris seperti di kertas ujian. */
-  function passage(g, { sim = false, fresh = false, onLines = null, head = "" } = {}) { // head: pengganti judul selama soalnya belum selesai, karena judul bisa membocorkan jawaban
+  function passage(g, { sim = false, fresh = false, onLines = null, head = "", evidence = false } = {}) { // head: pengganti judul selama soalnya belum selesai, karena judul bisa membocorkan jawaban
     const box = el("section", "rd-text");
     box.tabIndex = 0;
     box.setAttribute("aria-label", "Bacaan");
@@ -478,11 +498,12 @@ const createExam = (kit, ctx) => {
     const known = new Set();   // arti yang sedang dibuka
     const done = new Set();    // soal yang sudah diperiksa
     let now = null, hits = [], both = false, shown = null, trap = -1, paint = true; // shown: soal yang sedang dibahas, trap: kalimat asal pilihan yang salah
+    let finder = null;
     const sentence = (l, i) => {
       const mark = now && asked[now.id] && asked[now.id].line === i ? asked[now.id] : null;
       const locked = g.qs.filter((q) => q.type === "kata" && !done.has(q.id)).map((q) => asked[q.id]);
       const tint = shown && paint ? KUPAS.marks(g, shown, i) : [];
-      const gloss = spots.filter((s) => s.line === i && !cross(s, mark) && !locked.some((x) => cross(s, x)) && !tint.some((t) => s.from < t.to && t.from < s.to && !(s.from >= t.from && s.to <= t.to)));
+      const gloss = finder?.active ? [] : spots.filter((s) => s.line === i && !cross(s, mark) && !locked.some((x) => cross(s, x)) && !tint.some((t) => s.from < t.to && t.from < s.to && !(s.from >= t.from && s.to <= t.to)));
       const cuts = [...(mark ? [{ ...mark, ask: true }] : []), ...gloss, ...tint.filter((t) => !(mark && t.from < mark.to && mark.from < t.to) && !gloss.some((s) => s.from < t.to && t.from < s.to))].sort((a, b) => a.from - b.from);
       const inTint = (s) => { const t = tint.find((x) => s.from >= x.from && s.to <= x.to); return t ? ` w-${t.c}` : shown && paint && shown.at.includes(i) ? " w-v" : ""; };
       let at = 0, html = "";
@@ -491,7 +512,7 @@ const createExam = (kit, ctx) => {
         html += esc(l.en.slice(at, c.from)) + (c.ask ? `<mark${shown && paint ? ' class="w-v"' : ""}>${text}</mark>` : c.c ? `<mark class="w-${c.c}">${text}</mark>` : `<button class="gl${inTint(c)}" data-k="${k}" aria-expanded="${known.has(k)}">${text}</button>${known.has(k) ? `<em lang="id"> (${esc(c.id)})</em>` : ""}`);
         at = c.to;
       });
-      return `<span class="s${hits.includes(i) ? " hit" : i === trap && paint ? " trap" : ""}" data-s="${i}">${html}${esc(l.en.slice(at))}</span>`;
+      return `<span class="s${hits.includes(i) ? " hit" : i === trap && paint ? " trap" : ""}" data-s="${i}"${finder ? finder.attrs(i) : ""}>${html}${esc(l.en.slice(at))}</span>`;
     };
     let pen = null;
     const draw = () => {
@@ -519,11 +540,13 @@ const createExam = (kit, ctx) => {
     const show = (sel) => { const n = box.querySelector(sel); if (n && box.scrollHeight > box.clientHeight + 4) box.scrollTop += n.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 3; };
     box.addEventListener("click", (e) => { const b = e.target.closest(".gl"); if (!b) return; const k = +b.dataset.k; known.has(k) ? known.delete(k) : known.add(k); draw(); const n = box.querySelector(`.gl[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); });
     draw();
-    pen = coret.attach({ root: inner, key: g.id, fresh, stamp: g.lines.reduce((n, l) => n + l.en.length, 0), onLines: onLines && ((lineOf) => g.qs.forEach((q) => { if (q.spots) return onLines(q, 0, (text) => { const s = q.spots[text]; return [lineOf(s, 0), lineOf(s, g.lines[s].en.length - 1, true)]; }); const a = asked[q.id]; const n = a && lineOf(a.line, a.from); if (n) onLines(q, n); })) });
+    pen = coret.attach({ root: inner, key: g.id, fresh, onTool: k => { if (k) finder?.pause(); }, stamp: g.lines.reduce((n, l) => n + l.en.length, 0), onLines: onLines && ((lineOf) => g.qs.forEach((q) => { if (q.spots) return onLines(q, 0, (text) => { const s = q.spots[text]; return [lineOf(s, 0), lineOf(s, g.lines[s].en.length - 1, true)]; }); const a = asked[q.id]; const n = a && lineOf(a.line, a.from); if (n) onLines(q, n); })) });
+    if (evidence && !sim) finder = Bukti.reading({el, root: body, pen, draw, show, g});
     const left = el("div", "rd-left");
     left.append(pen.bar, pen.hint, box, key);
     return {
       box: left,
+      finder,
       ready: () => pen.refresh(), // dipanggil sesudah bacaannya tampil, karena letak katanya baru bisa diukur saat itu
       ask: (q) => { now = q; hits = []; shown = null; trap = -1; draw(); show("mark"); },
       proof: (q, pick = "") => { done.add(q.id); hits = q.at; const d = KUPAS.of(q), k = q.wrong.indexOf(pick); shown = d ? q : null; trap = d && k >= 0 ? d.traps[k].line : -1; draw(); show(".hit"); }
@@ -538,7 +561,7 @@ const createExam = (kit, ctx) => {
     // Ujian bab yang dicicil ikut menghitung jawaban terdahulu untuk nilai
     // dan nomor soal, tanpa memberi XP atau memanggil onGroup dua kali.
     const prior = Object.keys(previous).length, total = prior + L.qCount(list);
-    const answers = { ...previous }, picks = {}, pace = stopwatch(66);
+    const answers = { ...previous }, picks = {}, pace = stopwatch(66), evidence = [];
     let at = 0, done = prior;
     kit.begin({ mode: "toefl", total, saved: true, wide: true });
     const paper = () => ({ title: `${/hari ini|tambahan/.test(title) ? "Reading TOEFL" : title}, ${pdf.long()}`, about: `${total - prior} soal dari ${list.length} bacaan.`, groups: list, said: picks, ok: answers });
@@ -546,12 +569,16 @@ const createExam = (kit, ctx) => {
 
     const next = () => {
       const g = list[at++];
-      if (!g) return ending({ title, answers, total, onFinish, page: "Reading", paper, pace: prior ? null : pace });
+      if (!g) {
+        const matched = evidence.filter(r => r.same === r.of && r.same === r.picked).length;
+        const extra = evidence.length ? `<p><b>Bukti sesi ini</b> · Pilihan kalimat sama persis dengan acuan pada ${matched} dari ${evidence.length} soal yang ditandai. Hasil ini tidak memengaruhi nilai Reading.</p>` : "";
+        return ending({ title, answers, total, onFinish, page: "Reading", paper, pace: prior ? null : pace, extra });
+      }
       read(g);
     };
     const read = (g) => {
       const page = el("div", "rd");
-      const text = passage(g, { head: list.length > 1 ? `Passage ${at}` : "Passage" });
+      const text = passage(g, { head: list.length > 1 ? `Passage ${at}` : "Passage", evidence: true });
       const side = el("div", "rd-side");
       page.append(text.box, side);
       let i = 0;
@@ -559,6 +586,8 @@ const createExam = (kit, ctx) => {
         const q = question(g.qs[i], { g, no: done + 1, onPick: () => kit.ready(true) });
         document.getElementById("plStage").scrollTop = 0;
         side.replaceChildren(el("p", "pl-note", `${/^utuh|^akademik/.test(g.id) ? NAMES[g.kind] : g.id.startsWith("pf") ? "Parafrase" : g.id.startsWith("jb") ? "Bacaan pendek" : NAMES[g.kind]}${g.field ? ` (${esc(g.field)})` : ""}. Jenis soal: ${TYPES[q.q.type].toLowerCase()}.`), q.box);
+        const picker = text.finder.start(q.q);
+        if (picker) q.box.before(picker);
         if (i) text.ask(q.q);
         kit.progress(done, total, `Soal ${done + 1} dari ${total}`);
         kit.state("ask", { letters: true, key: (n) => q.choose(n) });
@@ -566,6 +595,11 @@ const createExam = (kit, ctx) => {
         const check = () => {
           pace.stop();
           const fixed = q.ok() && wasWrong(q.q);
+          const result = text.finder.finish(q.ok());
+          if (result) {
+            evidence.push(result);
+            (learn().bukti ??= {})[q.q.id] = { ...result, at: Date.now() };
+          }
           q.reveal();
           const proof = KUPAS.of(q.q) ? null : proofBox(g, q.q);
           if (proof) side.append(proof);
@@ -767,7 +801,7 @@ const createExam = (kit, ctx) => {
   }
   /** Satu kalimat per layar. Sesudah dijawab: pembahasan, kalimat yang benar, artinya, dan nama materinya.
       about: penjelasan materi yang ditampilkan dulu. twin: soal baru yang menguji hal yang sama, disisipkan sesudah salah (paling banyak lima). limit: batas detik per soal. step: langkah jalur yang rumusnya ditampilkan dulu. */
-  function structPractice({ groups, title, onGroup, onFinish, about = null, topic = null, step = null, twin = null, limit = 0 }) {
+  function structPractice({ groups, title, onGroup, onFinish, about = null, topic = null, step = null, twin = null, limit = 0, fokus = false }) {
     const list = L.prepGroups(groups).flatMap((g) => g.qs).map((q) => (q.id in learn().ans ? q : dealt(q)));
     const answers = {}, picks = {}, pace = stopwatch(37), desk = coret.desk({ tip: PEN_TIP });
     const paper = () => structPaper(`${/hari ini|tambahan/.test(title) ? "Structure TOEFL" : `Structure, ${title[0].toLowerCase()}${title.slice(1)}`}, ${pdf.long()}`, `${list.length} soal.`, list, picks, answers);
@@ -779,6 +813,31 @@ const createExam = (kit, ctx) => {
       const x = question(q, { no: at + 1, onPick: () => kit.ready(true), pen: true });
       const page = el("div", "tx st"), prompt = el("div", "st-prompt");
       prompt.append(el("h2", "pl-title", q.cut ? "Cari bagian yang salah" : "Lengkapi kalimatnya"), desk.bar, desk.hint, x.box.querySelector(".tq-in"));
+      // Tingkat keyakinan bersifat opsional dan hanya dicatat sebelum kunci dibuka.
+      let confidence = "", choices = null;
+      const track = !limit && L.GROUP[q.id.slice(0, q.id.lastIndexOf("."))]?.qs.some(t => t.id === q.id);
+      if (track) {
+        const l = learn();
+        if (!(q.id in l.terlihat)) {
+          l.terlihat[q.id] = {at:Date.now(), session:fokus ? l.fokus?.started : 0};
+          save();
+        }
+        choices = el("div","fk-yakin",'<span>Seberapa yakin?</span>');
+        choices.setAttribute("role","group");
+        choices.setAttribute("aria-label","Keyakinan sebelum melihat kunci, opsional");
+        for (const [key,label] of Object.entries(Fokus.labels)) {
+          const b = el("button","fk-pill",label);
+          b.type = "button";
+          b.dataset.yakin = key;
+          b.setAttribute("aria-pressed","false");
+          b.addEventListener("click", () => {
+            confidence = confidence === key ? "" : key;
+            for (const opt of choices.querySelectorAll("button")) opt.setAttribute("aria-pressed",String(opt.dataset.yakin===confidence));
+          });
+          choices.append(b);
+        }
+        prompt.append(choices);
+      }
       x.box.append(prompt);
       page.append(x.box);
       desk.clear();
@@ -801,7 +860,20 @@ const createExam = (kit, ctx) => {
         timer = setInterval(tick, 250);
         tick();
       }
+      let checked = false;
       const check = () => {
+        if (checked || !kit.is(run)) return;
+        checked = true;
+        if (track) {
+          const level = x.value() >= 0 ? confidence : "";
+          Fokus.mark(learn(),q.id,x.ok(),level);
+          if (level) {
+            choices.classList.add("fk-after");
+            const explain = x.ok() ? level === "yakin" ? "Coba jelaskan kaidahnya tanpa melihat kunci." : "Benar. Uji lagi pola ini dengan kalimat baru." :
+              level === "yakin" ? "Periksa kembali asumsi yang membuatmu yakin." : "Cari petunjuk yang terlewat di pembahasan.";
+            choices.textContent = Fokus.labels[level] + " · " + explain;
+          } else choices.remove();
+        }
         clearInterval(timer);
         pace.stop();
         const fixed = x.ok() && wasWrong(q);
@@ -924,7 +996,7 @@ const createExam = (kit, ctx) => {
     const slot = full ? slotOf(test, full) : L.HALF.listen, picks = {}, old = unfinished(test, slot);
     let from = 0; // rekaman pertama yang diputar. Kalau dilanjutkan: yang belum dijawab
     const run = kit.begin({ mode: "toefl", total, live: false, note: "Soal yang sudah lewat tersimpan, jadi bisa dilanjutkan nanti." });
-    const page = el("div", "tx", `${partOf(full)}<h2 class="pl-title">${esc(test.title)}</h2><p>${esc(test.about || "50 soal, sekitar 35 menit. Susunannya sama dengan TOEFL ITP Level 1: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.")}</p><ul class="tx-rules">${rule.text.map((x) => `<li>${x}</li>`).join("")}</ul>${old ? `<p>Simulasi ini belum selesai. Sudah sampai <b>soal ${total - old.left} dari ${total}</b>.</p>` : ""}<p class="pl-note">Pakai headset kalau ada, dan pastikan tidak diganggu. Kalau keluar di tengah jalan, simulasinya bisa dilanjutkan dari soal terakhir.</p>`);
+    const page = el("div", "tx", `${partOf(full)}<h2 class="pl-title">${esc(test.title)}</h2><p>${esc(test.about || "50 soal dengan 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat. ETS menyediakan 35 menit. Rekaman web SpeakFlow dengan petunjuk dan waktu menjawab penuh memerlukan sekitar 29–31 menit di luar waktu muat.")}</p><ul class="tx-rules">${rule.text.map((x) => `<li>${x}</li>`).join("")}</ul>${old ? `<p>Simulasi ini belum selesai. Sudah sampai <b>soal ${total - old.left} dari ${total}</b>.</p>` : ""}<p class="pl-note">Pakai headset kalau ada, dan pastikan tidak diganggu. Kalau keluar di tengah jalan, simulasinya bisa dilanjutkan dari soal terakhir.</p>`);
     kit.stage(page);
     kit.progress(0, total, `${total} soal`);
     kit.state("info");
@@ -939,6 +1011,7 @@ const createExam = (kit, ctx) => {
     else kit.foot({ label: "Mulai simulasi", act: begin, side: { label: "Dengar contoh suara", act: () => { quiet(); kit.say("Hello. If you can hear this clearly, you are ready to begin.", { voice: "n", rate: RATE }); } } });
 
     async function session() {
+      if (ITP.where(test.id)) { L.notePackStart(learn(), test.id, !!full); save(); }
       quiet();
       let done = Object.keys(picks).length;
       const sign = L.packSign(test);
@@ -1016,15 +1089,47 @@ const createExam = (kit, ctx) => {
   const code = (q, text) => (text ? String([q.right, ...q.wrong].indexOf(text)) : "-");
   const itpOf = (test) => ITP.where(test.id);
 
-  /** Hasil simulasi dan pembahasannya. again: membuka lagi hasil lama, jadi tidak dicatat. */
-  function report({ test, all, onFinish, again = false }) {
+  const choices = (all) => all.map((x) => code(x.q, x.said)).join("");
+  /** Penyerahan pertama adalah satu-satunya yang mencatat skor, waktu, dan XP. */
+  function submitTest(test, all, onFinish, left) {
+    const kinds = {};
+    all.forEach((x) => { const k = test.skill === "read" || test.skill === "struct" ? x.q.type : x.g.kind; const n = kinds[k] = kinds[k] || [0, 0]; n[0] += x.ok ? 1 : 0; n[1] += 1; });
+    return onFinish(Object.fromEntries(all.map((x) => [x.q.id, x.ok])), { said: choices(all), kinds, ...(test.skill && { v: L.packSign(test) }), ...(Number.isFinite(left) && { left }) });
+  }
+  /** Cocokkan paket, percobaan, dan isi sebelum memasangkan pilihan dengan pembahasan. */
+  function blindSummary(test, all) {
+    const l = learn(), r = l.tinjau?.[test.id], result = l.toefl[test.id];
+    if (!r || !result || r.n !== result.n || r.v !== result.v || !L.packFits(test, r.v) ||
+        r.first !== result.said || r.first !== choices(all) || typeof r.after !== "string" ||
+        r.after.length !== all.length || !/^[-0123]+$/.test(r.after)) return "";
+    const rows = [];
+    let improved = 0, lost = 0;
+    all.forEach(({ q }, i) => {
+      const a = r.first[i], b = r.after[i];
+      if (a === b) return;
+      if (b === "0") improved++;
+      if (a === "0") lost++;
+      const cell = (c) => c === "-" ? "Kosong" : `<span lang="en">${esc([q.right, ...q.wrong][+c])}</span> (${c === "0" ? "benar" : "salah"})`;
+      rows.push(`<tr><td>${i + 1}</td><td>${cell(a)}</td><td>${cell(b)}</td></tr>`);
+    });
+    const second = [...r.after].filter((c) => c === "0").length;
+    const duration = Number.isSafeInteger(r.seconds) && r.seconds >= 0 ? ` dalam ${clock(r.seconds)}` : "";
+    return `<section class="tinjau-hasil">
+      <h3>Tinjauan tanpa kunci</h3>
+      <p>Pertama <b>${result.last} dari ${all.length}</b>${duration}. Setelah ditinjau tanpa batas waktu <b>${second} dari ${all.length}</b>.</p>
+      ${rows.length ? `<p>${improved} menjadi benar, ${lost} berubah dari benar menjadi salah${rows.length > improved + lost ? `, ${rows.length - improved - lost} tetap belum tepat` : ""}.</p>
+        <details class="fold"><summary>Perubahan jawaban <span>${rows.length} soal</span></summary>
+        <table class="tb"><thead><tr><th>No.</th><th>Pertama</th><th>Tinjauan</th></tr></thead><tbody>${rows.join("")}</tbody></table></details>` : "<p>Tidak ada pilihan yang berubah.</p>"}
+      <p class="note under">Skor, progres, dan pembahasan di bawah tetap mengikuti jawaban pertama.</p>
+    </section>`;
+  }
+  /** Hasil simulasi dan pembahasannya. again: hasil lama. submitted: hasil yang dikunci sebelum tinjauan. */
+  function report({ test, all, onFinish, again = false, submitted = null }) {
     const itp = itpOf(test), read = test.skill === "read", struct = test.skill === "struct";
     kit.state("end");
     const total = all.length;
     const right = all.filter((x) => x.ok).length;
-    const kinds = {};
-    all.forEach((x) => { const k = read || struct ? x.q.type : x.g.kind; const n = kinds[k] = kinds[k] || [0, 0]; n[0] += x.ok ? 1 : 0; n[1] += 1; });
-    const out = again ? {} : onFinish(Object.fromEntries(all.map((x) => [x.q.id, x.ok])), { said: all.map((x) => code(x.q, x.said)).join(""), kinds, ...(test.skill && { v: L.packSign(test) }) });
+    const out = again ? {} : submitted || submitTest(test, all, onFinish);
     if (out.later) { // di tengah simulasi penuh: nilainya belum dibuka
       kit.stage(el("div", "pl-end tx", `<h2>${esc(out.later.title)}</h2><p>${esc(out.later.text)}</p>`));
       kit.progress(total, total, "");
@@ -1037,7 +1142,8 @@ const createExam = (kit, ctx) => {
     const wrong = all.filter((x) => !x.ok), good = all.filter((x) => x.ok);
     const view = el("div", "pl-end tx", `<h2>${esc(test.title)}${again ? "" : " selesai"}</h2>
         <p class="pl-score"><b>${right} dari ${total}</b> benar</p>
-        ${s ? `<p>Perkiraan skor ${read ? "reading" : struct ? "structure" : "listening"} ITP: <b>${s.low} sampai ${s.high}</b>, setara level ${s.level}. Skala aslinya 31 sampai ${s.max}. Ini hanya perkiraan, karena ETS memakai tabel yang berbeda untuk setiap paket.</p>` : "<p>iBT yang asli menyesuaikan tingkat kesulitan dengan jawabanmu, jadi di sini hanya jumlah benarnya yang ditampilkan.</p>"}
+        ${s ? `<p>Estimasi SpeakFlow untuk ${read ? "Reading" : struct ? "Structure" : "Listening"} sekitar <b>${s.score}</b> pada skala 31–${s.max}. Nilai ini belum dikalibrasi dengan hasil ujian resmi.</p>` : "<p>iBT yang asli menyesuaikan tingkat kesulitan dengan jawabanmu, jadi di sini hanya jumlah benarnya yang ditampilkan.</p>"}
+        ${itp && (read || struct) ? blindSummary(test, all) : ""}
         <table class="tb"><tbody>${parts.map(([name, m]) => `<tr><td>${name}</td><td>${m.filter((x) => x.ok).length} dari ${m.length}</td></tr>`).join("")}</tbody></table>
         ${struct ? byTopic(all) : ""}
         ${(out.notes || []).map((n) => `<p class="pl-win">${esc(n)}</p>`).join("")}`);
@@ -1106,13 +1212,22 @@ const createExam = (kit, ctx) => {
   function timed({ test, wide, rules, starts, build, onFinish, full = 0 }) {
     const slot = slotOf(test, full);
     test = L.asSaved(test, (learn()[slot] || {}).id === test.id ? learn()[slot].v : null); // yang belum selesai dilanjutkan dengan urutan soal yang sama
-    const old = unfinished(test, slot, starts.map((x) => x.of));
+    const sizes = starts.map((x) => x.of);
+    const old = unfinished(test, slot, sizes) || (test.skill === "struct" && sizes.includes(learn()[slot]?.of) && L.resumeStructure(test, learn()[slot]));
     const run = kit.begin({ mode: "toefl", total: L.QCOUNT(test), live: false, wide, note: "Jawaban dan sisa waktunya disimpan, jadi bisa dilanjutkan nanti.", onClose: () => { if (keep) keep(); } });
     let keep = null;
     const begin = (start, from) => { run.live = true; session(start, from); };
     const startOf = (a) => starts.find((x) => x.of === a.of) || starts[0];
     const page = el("div", "tx one", `${partOf(full)}<h2 class="pl-title">${esc(test.title)}</h2><ul class="tx-rules">${rules.map((x) => `<li>${x}</li>`).join("")}</ul>${old ? `<p>Simulasi ini belum selesai. Sudah terjawab <b>${old.said.replace(/-/g, "").length} dari ${old.said.length}</b>, sisa waktu <b>${clock(old.left)}</b>.</p>` : ""}`);
+    if (old?.updatedNo) page.append(el("p", "pl-note", `Soal nomor ${old.updatedNo} diperbarui. Jawab lagi nomor yang ditandai Ragu ini. Jawaban lain dan sisa waktu tetap tersimpan.`));
     if (starts.length > 1 && old) page.append(el("p", "pl-note", "Kalau mulai dari awal, jawaban yang tadi dihapus."));
+    let blind = null;
+    if (!full && !test.book && itpOf(test)) {
+      const option = el("div", "", '<label><input type="checkbox" id="simTinjau" aria-describedby="simTinjauNote"> <b>Tinjau tanpa kunci setelah simulasi</b></label><p class="pl-note" id="simTinjauNote">Sesudah jawaban pertama terkunci, kamu bisa mencoba lagi tanpa batas waktu. Bandingkan kedua hasilnya sebelum membaca pembahasan. Hanya nilai pertama yang masuk progres.</p>');
+      blind = option.querySelector("input");
+      blind.checked = old?.blind === true;
+      page.append(option);
+    }
     kit.stage(page);
     kit.progress(0, L.QCOUNT(test), old ? "Belum selesai" : `${starts[0].of} soal`);
     kit.state("info");
@@ -1124,15 +1239,30 @@ const createExam = (kit, ctx) => {
       : { label: starts.length > 1 ? starts[0].label : "Mulai simulasi", act: () => begin(starts[0], null), side: starts[1] ? { label: starts[1].label, act: () => begin(starts[1], null) } : null });
 
     function session(start, from) {
+      if (ITP.where(test.id)) { L.notePackStart(learn(), test.id, !!full); save(); }
       const sign = L.packSign(test), total = start.of;
       const until = Date.now() + (from ? from.left : start.seconds) * 1000;
       const left = () => Math.max(0, Math.ceil((until - Date.now()) / 1000));
-      let at = 0, over = false;
+      let at = 0, over = false, reviewState = null;
+      const useBlind = !!blind?.checked;
       const count = () => pages.reduce((n, p) => n + p.qs.filter((q) => q.value() >= 0).length, 0);
       const doubt = new Set(from ? from.ragu || [] : []); // nomor soal yang ditandai ragu, mulai dari 0
       const rest = () => { const empty = total - count(); return [empty ? `${empty} belum dijawab` : "", doubt.size ? `${doubt.size} ragu` : ""].filter(Boolean).join(", "); };
-      const tick = () => { kit.progress(count(), total, `Sisa ${clock(left())}`); const b = document.getElementById("simList"), t = `Daftar soal${rest() ? `: ${rest()}` : ""}`; if (b && b.textContent !== t) b.textContent = t; };
-      const store = () => { if (over) return; learn()[slot] = { id: test.id, v: sign, of: total, said: pages.flatMap((p) => p.qs.map((q) => code(q.q, said(q)))).join(""), left: left(), at, ...(doubt.size && { ragu: [...doubt] }) }; save(); };
+      const tick = () => { kit.progress(count(), total, reviewState ? "Tinjauan tanpa kunci" : `Sisa ${clock(left())}`); const b = document.getElementById("simList"), t = `Daftar soal${rest() ? `: ${rest()}` : ""}`; if (b && b.textContent !== t) b.textContent = t; };
+      const snapshot = () => pages.flatMap((p) => p.qs.map((q) => ({ q: q.q, g: p.g, ok: q.ok(), said: said(q) })));
+      const store = () => {
+        if (reviewState) {
+          const r = learn().tinjau[test.id];
+          if (!r || r.n !== reviewState.n) return;
+          const after = choices(snapshot());
+          if (after === r.after) return;
+          learn().tinjau[test.id] = { ...r, after, at: Date.now() };
+        } else {
+          if (over) return;
+          learn()[slot] = { id: test.id, v: sign, of: total, said: choices(snapshot()), left: left(), at, ...(useBlind && { blind: true }), ...(doubt.size && { ragu: [...doubt] }) };
+        }
+        save();
+      };
       const pages = build({ groups: ITP.asked(test, total), fresh: !from, onPick: () => { tick(); store(); } });
       if (from) {
         const all = pages.flatMap((p) => p.qs);
@@ -1162,13 +1292,43 @@ const createExam = (kit, ctx) => {
           if (first) first.focus({ preventScroll: true });
         }));
       };
+      const finishReview = () => {
+        if (!reviewState || !kit.is(run)) return;
+        const { first, submitted } = reviewState;
+        reviewState = null;
+        document.getElementById("plSheet").classList.add("hidden");
+        report({ test, all: first, submitted });
+      };
       const end = () => {
+        if (over || !kit.is(run)) return;
+        const remaining = Math.floor(left());
         over = true; run.live = false; keep = null;
         learn()[slot] = null;
         document.getElementById("plSheet").classList.add("hidden");
-        report({ test, all: pages.flatMap((p) => p.qs.map((q) => ({ q: q.q, g: p.g, ok: q.ok(), said: said(q) }))), onFinish });
+        const first = snapshot();
+        const submitted = submitTest(test, first, onFinish, remaining);
+        if (!useBlind) return report({ test, all: first, submitted });
+        const l = learn(), n = l.toefl[test.id].n, codes = choices(first);
+        reviewState = { first, submitted, n };
+        const records = l.tinjau || (l.tinjau = {});
+        records[test.id] = { at: Date.now(), n, v: sign, first: codes, after: codes, seconds: Math.max(0, start.seconds - remaining) };
+        save();
+        run.note = "Jawaban pertama dan perubahan terakhir tersimpan. Keluar sekarang akan mengakhiri tinjauan tanpa kunci.";
+        kit.state("info");
+        kit.progress(total, total, "Jawaban terkunci");
+        kit.stage(el("div", "tx one", `<h2 class="pl-title">Tinjauan tanpa kunci</h2>
+          <p>${remaining ? "Jawaban pertama sudah tersimpan." : "Waktu habis. Jawaban pertama sudah tersimpan."} Kamu menjawab ${count()} dari ${total} soal${doubt.size ? ` dan menandai ${doubt.size} soal sebagai ragu` : ""}.</p>
+          <p>Periksa lagi tanpa batas waktu. Kamu boleh mengubah pilihan atau mengisi soal kosong. Skor pertama tetap. Gunakan Daftar soal untuk berpindah nomor.</p>
+          <p class="pl-note">Membuka hasil atau keluar akan mengakhiri tinjauan. Kamu bisa melihat perbandingannya lagi di pembahasan paket.</p>`));
+        kit.foot({ label: "Mulai tinjauan", side: { label: "Langsung lihat hasil", act: finishReview }, act: () => {
+          const focus = flat.find((x, k) => doubt.has(k)) || flat.find((x) => x.q.value() < 0) || flat[0];
+          at = focus.i;
+          show();
+          focus.q.box.scrollIntoView({ block: "center" });
+        } });
       };
       const send = () => {
+        if (reviewState) return kit.sheet("<h3>Buka hasil dan kunci?</h3><p>Setelah kunci terbuka, tinjauan selesai dan kedua hasil dapat dibandingkan.</p>", [["Lanjut meninjau", "btn-primary", () => {}], ["Lihat hasil", "btn-ghost", finishReview]]);
         const empty = total - count();
         if (!empty && !doubt.size) return end();
         kit.sheet(`<h3>Kumpulkan sekarang?</h3><p>${empty ? `Masih ada ${empty} soal yang belum dijawab${doubt.size ? ` dan ${doubt.size} yang kamu tandai ragu` : ""}. Tidak ada nilai minus, jadi sebaiknya semuanya diisi.` : `Semua sudah dijawab, tetapi ada ${doubt.size} soal yang kamu tandai ragu.`}</p>`, [["Lihat daftar soal", "btn-primary", list], ["Kembali", "btn-ghost", () => {}], ["Kumpulkan", "btn-ghost", end]]);
@@ -1178,7 +1338,9 @@ const createExam = (kit, ctx) => {
         kit.stage(p.page);
         if (p.ready) p.ready();
         kit.state("ask", { letters: true, key: (n) => { const open = p.qs.find((q) => q.value() < 0); if (open) { open.choose(n); open.box.scrollIntoView({ block: "nearest" }); } } });
-        kit.foot({ msg: '<button type="button" class="link-btn" id="simList">Daftar soal</button>', label: at + 1 < pages.length ? "Berikutnya" : "Kumpulkan", act: at + 1 < pages.length ? () => { at += 1; store(); show(); } : send, side: at ? { label: "Sebelumnya", act: () => { at -= 1; store(); show(); } } : null });
+        const next = at + 1 < pages.length;
+        kit.foot({ msg: '<button type="button" class="link-btn" id="simList">Daftar soal</button>' + (reviewState && next ? '<button type="button" class="link-btn" id="simTinjauEnd">Lihat hasil</button>' : ""), label: next ? "Berikutnya" : reviewState ? "Lihat hasil" : "Kumpulkan", act: next ? () => { at += 1; store(); show(); } : send, side: at ? { label: "Sebelumnya", act: () => { at -= 1; store(); show(); } } : null });
+        document.getElementById("simTinjauEnd")?.addEventListener("click", send);
         document.getElementById("simList").addEventListener("click", list);
         tick();
       };
@@ -1219,7 +1381,7 @@ const createExam = (kit, ctx) => {
     timed({
       test, onFinish, full,
       starts: full ? [{ label: "Mulai simulasi", of: real.of, seconds: seconds || real.minutes * 60 }] : [{ label: `${all} soal, ${test.minutes} menit`, of: all, seconds: seconds || test.minutes * 60 }, ...(all === real.of ? [] : [{ label: `${real.of} soal, ${real.minutes} menit`, of: real.of, seconds: seconds || real.minutes * 60 }])],
-      rules: [...(full || all === real.of ? [] : [`Paket lengkap: ${all} soal dalam ${test.minutes} menit, terdiri dari 20 pilihan ganda dan 30 error analysis.`]), `Sama persis dengan ujian ITP: ${real.of} soal dalam ${real.minutes} menit, terdiri dari ${real.take.pilih} pilihan ganda dan ${real.take.salah} error analysis.`, "Kamu boleh kembali dan mengubah jawaban sebelum dikumpulkan. Tidak ada nilai minus.", "Stabilo dan pena boleh dipakai. Pembahasan baru muncul setelah selesai."],
+      rules: [...(full || all === real.of ? [] : [`Paket lengkap: ${all} soal dalam ${test.minutes} menit, terdiri dari 20 pilihan ganda dan 30 error analysis.`]), `Mengikuti format ITP Level 1 dengan ${real.of} soal dalam ${real.minutes} menit, terdiri dari ${real.take.pilih} pilihan ganda dan ${real.take.salah} error analysis.`, "Kamu boleh kembali dan mengubah jawaban sebelum dikumpulkan. Tidak ada nilai minus.", "Stabilo dan pena boleh dipakai. Pembahasan baru muncul setelah selesai."],
       build: ({ groups, fresh, onPick }) => {
         const desk = coret.desk({ tip: PEN_TIP });
         let no = 1;

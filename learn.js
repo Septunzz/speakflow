@@ -285,9 +285,20 @@ const createLearn = (ctx) => {
   }
   async function withPack(skill, n, act, slot = null) {
     try {
+      if (slot !== "fullAt" && L.reserved(learn(),n)) return vault();
       const test = await ITP.load(ITP.idOf(skill, n));
-      if (skill !== "read") return act(test);
       const saved = slot ? learn()[slot] : learn().toefl[test.id];
+      if (skill === "struct" && saved && (!slot || (saved.id === test.id && saved.left > 0))) {
+        const prior = L.savedStructure(test, saved.v);
+        if (!slot && prior) return act(prior);
+        if (slot && (!prior || (prior.revised && !L.resumeStructure(test, saved)))) {
+          return sheet(`<h2>Structure paket ${n} sudah berubah</h2><p>Sesi lama belum dapat dicocokkan. Tutup untuk menyimpannya. Mulai ulang akan mengganti jawaban dan waktu yang tersimpan.</p>`,
+            [["Tutup", "btn-primary", () => {}], ["Mulai ulang versi baru", "btn-ghost", () => act(test)]]);
+        }
+        if (!slot && !prior && saved.v) return sheet(`<h2>Structure paket ${n}</h2><p>Nilai terakhir masih tersimpan. Pembahasan untuk versi ini belum tersedia.</p>`,
+          [["Kerjakan ulang versi baru", "btn-ghost", () => startPack(skill, n)]]);
+      }
+      if (skill !== "read") return act(test);
       if (!saved || (slot && (saved.id !== test.id || saved.left <= 0)) || L.packFits(test, saved.v)) return act(test);
       // Jangan memasangkan pilihan lama dengan urutan baru meskipun nomor paket sama.
       const prior = saved.v && L.savedReading(test, saved.v, await oldReadingTexts());
@@ -303,11 +314,11 @@ const createLearn = (ctx) => {
     L.saveTest(learn(), test.id, answers, today(), extra);
     if (skill === "read") { notePack(test); save(); }
     const other = after(skill, (k) => learn().toefl[ITP.idOf(k, n)]), all = L.itpTotal(learn(), n), out = award({}, 60);
-    if (all) out.notes.push(`Ketiga bagian paket ${n} sudah lengkap. Perkiraan skor totalmu sekitar ${all}, dari 310 sampai 677.`);
+    if (all) out.notes.push(`Gabungan hasil terakhir tiap bagian paket ${n} diperkirakan sekitar ${all}. Hasilnya bisa berasal dari beberapa sesi latihan.`);
     return { ...out, next: other ? { label: `Lanjut: ${SKILL[other].name} paket ${n}`, act: () => startPack(other, n) } : null };
   } }), L.HALF[skill]);
   /** Simulasi penuh: ketiga bagian berurutan. Nilai dan pembahasannya baru dibuka sesudah reading. */
-  const FULL = { listen: "50 soal, sekitar 35 menit", struct: "40 soal, 25 menit", read: "50 soal, 55 menit" };
+  const FULL = { listen: "50 soal, sekitar 30 menit di web", struct: "40 soal, 25 menit", read: "50 soal, 55 menit" };
   function full() {
     if (!L.fullNow(learn())) { L.fullStart(learn()); save(); }
     const { n, step, skill } = L.fullNow(learn());
@@ -315,32 +326,63 @@ const createLearn = (ctx) => {
     withPack(skill, n, (test) => exam[SKILL[skill].test]({ test, full: step + 1, onFinish: (answers, extra) => {
       const last = L.saveTest(learn(), test.id, answers, today(), extra), of = Object.keys(answers).length;
       if (skill === "read") notePack(test);
-      L.fullDone(learn(), { last, of });
+      L.fullDone(learn(), { last, of, said: extra?.said, left: extra?.left });
       const out = award({}, 60), then = L.SKILLS[step + 1];
       save();
       return { ...out, later: { stop: !!then, title: `${SKILL[skill].name} selesai`, text: then ? `Berikutnya ${SKILL[then].name}, ${FULL[then]}. Nilai dan pembahasannya dibuka sesudah bagian terakhir, seperti di hari ujian.` : "Ketiga bagian sudah selesai." }, next: then ? { label: `Lanjut ke ${SKILL[then].name}`, act: full } : { label: "Lihat hasil", act: () => { player.kit.close(); fullEnd(n); } } };
     } }), "fullAt");
   }
   function fullEnd(n) {
-    const l = learn(), { parts, total } = L.fullResult(l), line = (k, i) => { const r = parts[i], s = L.itpScore(r.last, k, r.of); return `<tr><td>${SKILL[k].name}</td><td>${r.last} dari ${r.of}</td><td>${s.low} sampai ${s.high}</td></tr>`; };
+    const l = learn(), { parts, total } = L.fullResult(l), line = (k, i) => { const r = parts[i], s = L.itpScore(r.last, k, r.of); return `<tr><td>${SKILL[k].name}</td><td>${r.last} dari ${r.of}</td><td>sekitar ${s.score}</td></tr>`; };
     l.penuh = null; save(); show(shown);
-    sheet(`<h2>Hasil simulasi penuh, paket ${n}</h2><p>Perkiraan skor total sekitar <b>${total}</b>, dari 310 sampai 677.</p><table class="tb"><tbody>${L.SKILLS.map(line).join("")}</tbody></table><p class="note under">Ini perkiraan, karena tabel skor ETS berbeda untuk tiap paket. Hasilnya juga tersimpan di Progres.</p>`,
+    sheet(`<h2>Hasil simulasi penuh, paket ${n}</h2><p><b>${parts.reduce((sum, r) => sum + r.last, 0)} dari ${parts.reduce((sum, r) => sum + r.of, 0)} benar.</b> Perkiraan skor total sekitar <b>${total}</b> pada skala 310–677.</p><table class="tb"><thead><tr><th>Bagian</th><th>Benar</th><th>Estimasi</th></tr></thead><tbody>${L.SKILLS.map(line).join("")}</tbody></table><p class="note under">Lihat riwayat simulasi di Progres. Estimasi SpeakFlow belum dikalibrasi dengan hasil ujian resmi.</p>`,
       L.SKILLS.map((k, i) => [`Pembahasan ${SKILL[k].name}`, i ? "btn-ghost" : "btn-primary", () => withPack(k, n, (test) => exam.review({ test, all: L.packReview(learn(), test) }))]));
+  }
+  function vaultRow() {
+    const l=learn(), ids=L.PACKS.filter(n => L.reserved(l,n));
+    return row({title:"Paket cadangan ujian",text:ids.length ? "Khusus simulasi penuh. Paket "+ids.join(", ")+" tidak muncul dalam latihan per bagian." :
+      "Simpan hingga tiga paket yang belum dilatih untuk mengukur kemampuanmu nanti.", act:"vault",label:ids.length ? "Kelola" : "Sisihkan"});
+  }
+  function vault() {
+    const l=learn(), locked=L.PACKS.filter(n => L.reserved(l,n));
+    const started=l.penuh?.reserved && l.penuh.step < 3;
+    const free=L.PACKS.filter(n=>n!==l.penuh?.n && L.untouched(l,n));
+    const room=Math.min(free.length,started?2:3);
+    const change = n => {
+      L.reservePacks(learn(), n); save(); show(shown);
+      toast(n ? "Paket cadangan disimpan untuk simulasi penuh." : "Cadangan yang belum dimulai dibuka untuk latihan.");
+    };
+    const buttons=Array.from({length:room},(_,i) => [`Sisihkan ${i+1} paket`, i ? "btn-ghost" : "btn-primary", () => change(i+1)]);
+    if (locked.some(n => n!==l.penuh?.n)) buttons.push(["Lepas cadangan","btn-ghost",()=>change(0)]);
+    sheet(`<h2>Paket cadangan ujian</h2>
+      <p>${locked.length ? "Dicadangkan saat ini · "+locked.join(", ")+". " : ""}${started ? "Paket "+l.penuh.n+" tetap terkunci sampai simulasi selesai." : ""}</p>
+      <p>${room ? "Pilih jumlah yang ingin disimpan. Diambil dari nomor terbesar yang belum tercatat pernah dibuka. Simulasi penuh otomatis memakai cadangan lebih dulu." : "Tidak ada paket baru yang bisa disisihkan saat ini."}</p>
+      <p class="note">Riwayat di profil ini menjadi acuan. Paparan di luar aplikasi atau pada riwayat yang hilang tidak dapat diketahui.</p>`,buttons);
   }
   function fullRow() {
     const p = L.fullNow(learn()), at = learn().fullAt, half = p && p.skill && at && at.left > 0 && at.id === ITP.idOf(p.skill, p.n);
-    return row({ title: "Simulasi penuh", text: !p ? `Listening, structure 40 soal, dan reading berurutan, 115 menit seperti di hari ujian. Nilai totalnya keluar di akhir. Cukup seminggu sekali.` : p.skill ? `Paket ${p.n}, bagian ${p.step + 1} dari 3: ${SKILL[p.skill].name}, ${half ? "belum selesai" : FULL[p.skill]}.` : `Paket ${p.n} sudah selesai ketiganya.`,
+    const first = L.PACKS.find(k => L.reserved(learn(),k));
+    return row({ title: "Simulasi penuh", text: !p ? `${first ? "Mulai paket cadangan "+first+". " : ""}140 soal berurutan. Listening 50 soal, Structure 40 soal, lalu Reading 50 soal. Acuan TOEFL ITP Level 1 adalah 115 menit. Di SpeakFlow, durasi Listening mengikuti rekaman dan waktu menjawab.` : p.skill ? `Paket ${p.n}, bagian ${p.step + 1} dari 3: ${SKILL[p.skill].name}, ${half ? "belum selesai" : FULL[p.skill]}.` : `Paket ${p.n} sudah selesai ketiganya.`,
       state: p ? `${p.step} dari 3` : "", act: "full", label: !p ? "Mulai" : p.skill ? "Lanjutkan" : "Lihat hasil" });
   }
-  const againPack = (skill, n) => withPack(skill, n, (test) => practice(skill, L.packWrong(learn(), test), `Paket ${n}, soal yang salah`, () => null));
+  const againPack = (skill, n) => withPack(skill, n, (test) => {
+    const groups = L.packWrong(learn(), test);
+    if (test.revised) {
+      const current = ITP.tests[test.id].groups.flatMap(g => g.qs).find(q => q.id === test.revised);
+      if (current) groups.forEach(g => { g.qs = g.qs.map(q => q.id === current.id ? current : q); });
+    }
+    return practice(skill, groups, `Paket ${n}, soal yang salah`, () => null);
+  });
   /** Paket yang sudah dikerjakan bisa dibahas lagi, diulang yang salah saja, atau diulang semuanya. */
   function pack(skill, no) {
-    const n = +no, r = learn().toefl[ITP.idOf(skill, n)];
+    const n = +no;
+    if (!L.PACKS.includes(n) || L.reserved(learn(),n)) return vault();
+    const r = learn().toefl[ITP.idOf(skill, n)];
     if (!r || (halfPack(skill) || {}).n === n) return startPack(skill, n);
     withPack(skill, n, (test) => {
       const s = L.itpScore(r.last, skill, r.of), all = L.packReview(learn(), test), bad = all.filter((x) => !x.ok).length; const todo = L.qCount(L.packWrong(learn(), test)); // yang sudah dibetulkan tidak ditawarkan lagi
       const same = L.packSame(learn(), test), sure = same && bad === r.of - r.last; // hasil yang sangat lama tidak menyimpan jawaban tiap soal
-      sheet(`<h2>${packName(skill, n)}</h2><p>Terakhir <b>${r.last} dari ${r.of}</b> benar, perkiraan skor ${s.low} sampai ${s.high}.${r.n > 1 ? ` Sudah ${r.n} kali dikerjakan, terbaik ${r.best} dari ${r.bestOf || r.of}.` : ""}${sure && bad && bad > todo ? ` ${bad - todo} dari ${bad} soal yang salah sudah kamu betulkan.` : ""}</p>${same ? "" : "<p>Soal paket ini sudah diperbarui sejak kamu mengerjakannya, jadi pembahasan yang lama tidak bisa dibuka lagi.</p>"}`, [
+      sheet(`<h2>${packName(skill, n)}</h2><p>Terakhir <b>${r.last} dari ${r.of}</b> benar. Estimasi SpeakFlow sekitar ${s.score}.${r.n > 1 ? ` Sudah ${r.n} kali dikerjakan, terbaik ${r.best} dari ${r.bestOf || r.of}.` : ""}${sure && bad && bad > todo ? ` ${bad - todo} dari ${bad} soal yang salah sudah kamu betulkan.` : ""}</p>${same ? "" : "<p>Soal paket ini sudah diperbarui sejak kamu mengerjakannya, jadi pembahasan yang lama tidak bisa dibuka lagi.</p>"}`, [
         ...(sure ? [["Lihat pembahasan", "btn-primary", () => exam.review({ test, all })]] : []),
         ...(sure && todo ? [[`Latih ${todo} soal yang salah`, "btn-ghost", () => againPack(skill, n)]] : []),
         ...(skill !== "listen" ? [["Simpan PDF dengan coretanmu", "btn-ghost", () => packPdf(skill, n)]] : []),
@@ -495,7 +537,7 @@ const createLearn = (ctx) => {
   const page = (id, html) => { const p = $(`tab-${id}`); p.innerHTML = html; return p; };
   const wire = (root, map) => on(root, "[data-act]", (b) => { const [k, v] = b.dataset.act.split(":"); map[k](v); });
   const two = (f) => (v) => { const i = v.indexOf("-"); return f(v.slice(0, i), v.slice(i + 1)); };
-  const go = { bab: two(babOpen), focusRead, para, kosa, place, full, materi, jalur, ujian, cara, hitung, topic, marked, tempo, core, verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, train: two(train), file: (k) => (k === "simpan" ? saveFile() : openFile()), talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), book: two(book), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), daily: (more) => speak.daily(more === "lagi"), wrong: () => speak.missed(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
+  const go = { fokus: focusStart, vault, target: scoreTarget, bedahLatih: () => BedahLatih.open({kit:player.kit,learn,save}), bab: two(babOpen), focusRead, para, kosa, place, full, materi, jalur, ujian, cara, hitung, topic, marked, tempo, core, verbs, test: verbTest, review: () => review(), drill, set: two(openSet), sim: two(simulate), tab: goTab, missed, train: two(train), file: (k) => (k === "simpan" ? saveFile() : openFile()), talk: (n) => talkDay(+n), step: (id) => speak.open(id), read: (id) => baca.open(id), pack: two(pack), book: two(book), pdf, hard: () => speak.hard(), deposit: () => speak.deposit(), daily: (more) => speak.daily(more === "lagi"), wrong: () => speak.missed(), basic: () => { const n = L.map(learn(), state.campDone).current; if (n) openNode(n); } };
 
   const entry = (w) => { const [b, c] = L.v23(w); return `<p class="entry-w" lang="en">${esc(w.en)}</p><p class="entry-f" lang="en">${esc(w.en)}, ${esc(b)}, ${esc(c)}</p><p class="entry-id">${esc(w.id)}</p><p class="entry-x"><span lang="en">${esc(w.ex)}</span><br>${esc(w.exId)}</p><button class="btn btn-ghost" data-say="${esc(`${w.en}. ${w.ex}`)}">${SPEAKER}Dengar</button>`; };
   const nextDay = () => Math.min(30, [...Array(30)].findIndex((_, i) => !state.campDone.includes(i + 1)) + 1 || 30);
@@ -552,20 +594,23 @@ const createLearn = (ctx) => {
   // ---------- 30 paket ITP ----------
   const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
   const halfPack = (skill) => { const a = learn()[L.HALF[skill]], w = a && a.left > 0 && ITP.where(a.id); return w && w.skill === skill ? { n: w.n, left: a.left } : null; };
-  const PACK_ABOUT = { listen: "50 soal, sekitar 25 menit: 30 percakapan pendek, 2 percakapan panjang, dan 3 kuliah singkat.", struct: "50 soal, 31 menit: 20 pilihan ganda dan 30 error analysis. Ada stabilo dan pena.", read: "50 soal, 55 menit, dari lima bacaan. Ada nomor baris, stabilo, dan pena." };
+  const PACK_ABOUT = { listen: "50 soal dalam 30 percakapan pendek, 2 percakapan panjang dan 3 kuliah singkat. Sekitar 30 menit di web dengan petunjuk lengkap.", struct: "50 soal, 31 menit: 20 pilihan ganda dan 30 error analysis. Ada stabilo dan pena.", read: "50 soal, 55 menit, dari lima bacaan. Ada nomor baris, stabilo, dan pena." };
   /** Paket 50 soal untuk hari ini: yang belum selesai, atau yang berikutnya. */
   function packRow(skill, { title = "TOEFL lengkap, 50 soal", main = false } = {}) {
     const l = learn(), half = halfPack(skill), n = half ? half.n : L.nextPack(l, skill), id = (k) => ITP.idOf(skill, k);
     if (skill === "read" && !half && L.packsDone(l, skill) === L.PACKS.length) {
       return row({ title, text: `Semua ${L.PACKS.length} paket Reading sudah dikerjakan. Pilih paket untuk melihat hasil atau berlatih ulang.`, done: true, act: `pack:read-${n}`, label: `Buka hasil paket ${n}` });
     }
-    const did = half ? null : L.PACKS.filter((k) => (l.toefl[id(k)] || {}).at === today()).pop(), r = did && l.toefl[id(did)];
+    if (!half && l.toefl[id(n)] && L.PACKS.some(k => L.reserved(l,k))) {
+      return row({title,text:"Semua paket di luar cadangan sudah dilatih. Pilih hasil untuk melihat pembahasan atau mulai simulasi penuh.",done:true,act:`pack:${skill}-${n}`,label:`Hasil paket ${n}`});
+    }
+    const did = half ? null : L.PACKS.filter((k) => !L.reserved(l,k) && (l.toefl[id(k)] || {}).at === today()).pop(), r = did && l.toefl[id(did)];
     return row({ title, text: half ? `Paket ${n} belum selesai. ${skill === "listen" ? `Sudah sampai soal ${50 - half.left} dari 50.` : `Sisa waktunya ${clock(half.left)}.`}` : did ? `Paket ${did} selesai hari ini. Besok lanjut ke paket ${n}, atau kerjakan sekarang kalau masih kuat.` : `Paket ${n}. ${PACK_ABOUT[skill]}`,
       state: r ? `${r.last} dari ${r.of}` : "", done: !!r, act: `pack:${skill}-${n}`, label: half ? "Lanjutkan" : did ? `Mulai paket ${n}` : l.toefl[id(n)] ? "Buka" : "Kerjakan 50 soal", main: main && !did });
   }
   function packGrid(skill) {
     const l = learn(), half = halfPack(skill), n = half ? half.n : L.nextPack(l, skill), done = L.packsDone(l, skill);
-    const cells = L.PACKS.map((k) => { const r = l.toefl[ITP.idOf(skill, k)]; return `<button class="set${k === n ? " next" : ""}" data-act="pack:${skill}-${k}" aria-label="Paket ${k}, ${half && half.n === k ? "belum selesai" : r ? `terakhir benar ${r.last} dari ${r.of}` : "belum dikerjakan"}"><b>${k}</b><span>${half && half.n === k ? (skill === "listen" ? `sisa ${half.left}` : clock(half.left)) : r ? `${r.last}/${r.of}` : "baru"}</span></button>`; }).join("");
+    const cells = L.PACKS.map((k) => { if (L.reserved(l,k)) return `<button class="set fk-held" data-act="vault" aria-label="Paket ${k}, cadangan simulasi penuh"><b>${k}</b><span>ujian</span></button>`; const r = l.toefl[ITP.idOf(skill, k)]; return `<button class="set${k === n ? " next" : ""}" data-act="pack:${skill}-${k}" aria-label="Paket ${k}, ${half && half.n === k ? "belum selesai" : r ? `terakhir benar ${r.last} dari ${r.of}` : "belum dikerjakan"}"><b>${k}</b><span>${half && half.n === k ? (skill === "listen" ? `sisa ${half.left}` : clock(half.left)) : r ? `${r.last}/${r.of}` : "baru"}</span></button>`; }).join("");
     return `<ul class="rows"><li class="row tall"><div class="row-t"><h3>${done ? `${done} dari ${L.PACKS.length} paket selesai` : `Paket 1 sampai ${L.PACKS.length}`}</h3><p>Boleh pilih yang mana saja. Paket yang sudah dikerjakan bisa dibuka lagi untuk melihat pembahasannya.</p></div><div class="sets">${cells}</div></li></ul>`;
   }
   const simRows = (skill) => L.BANK[skill].tests.map((t) => { const r = learn().toefl[t.id]; return row({ title: esc(t.title), text: esc(t.about), state: r ? `${r.last} dari ${r.of}` : "", act: `sim:${skill}-${t.id}`, label: r ? "Ulangi" : "Mulai" }); }).join("");
@@ -624,8 +669,8 @@ const createLearn = (ctx) => {
         ${row({ title: `Kelas ${talkNow ? talkNow.day : day}`, text: talkNow ? partTitle(talkNow) : `Ngobrol dengan Alex: ${esc(CAMP_DAYS[day - 1].t)}`, act: talkNow ? partAct(talkNow) : `talk:${day}`, label: talkNow && talkNow.part !== "alex" ? "Mulai" : "Ngobrol", main: !first })}
       </ul>
       <h2>TOEFL lengkap hari ini</h2>
-      <p class="note">Satu paket berisi 50 soal dengan waktu, seperti di ujian aslinya. Satu bagian sehari sudah bagus. Kalau mau mencoba suasana ujian, kerjakan simulasi penuh.</p>
-      <ul class="rows">${fullRow()}${L.SKILLS.map((k) => packRow(k, { title: SKILL[k].name })).join("")}</ul>
+      <p class="note">Pilih satu bagian untuk berlatih atau mulai simulasi penuh dengan 50 soal Listening, 40 Structure dan 50 Reading.</p>
+      <ul class="rows">${fullRow()}${vaultRow()}${L.SKILLS.map((k) => packRow(k, { title: SKILL[k].name })).join("")}</ul>
       <h2>Bacaan hari ini</h2>
       <p class="note">${readToday()}</p>
       <ul class="rows">${readRow(L.nextRead(l), { next: true })}</ul>
@@ -928,12 +973,54 @@ const createLearn = (ctx) => {
       output.querySelector("button").addEventListener("click", () => jalur(step.id));
     });
   }
+  function focusStart() {
+    const l = learn(), status = Fokus.overview(l);
+    const launch = n => {
+      const groups = Fokus.start(learn(),n);
+      if (!groups.length) return toast("Belum ada soal baru di luar latihan terjadwal.");
+      save();
+      practice("struct",groups,"Latihan terarah",() => null,false,{fokus:true});
+    };
+    if (status.todo) return launch();
+    if (!status.available) return sheet("<h2>Soal baru habis</h2><p>Soal terjadwal tetap tersedia di Latihan hari ini. Kamu juga bisa memilih sendiri materi untuk latihan ulang.</p>");
+    const sizes = [10,20,50].filter((n,i,a) => !i || a[i-1] < status.available);
+    const box = sheet('<h2>Latihan terarah</h2><p>Pilih panjang sesi. Setiap jawaban disimpan dan sesi bisa dilanjutkan kapan saja.</p>',sizes.map((size,i) =>
+      [Math.min(size,status.available)+" soal", i ? "btn-ghost":"btn-primary", () => launch(size)]));
+    const parts = el("div","fk-plans");
+    for (const n of sizes) {
+      const a = Fokus.plan(l,n).list, counts = ["fokus","ulang","campur"].map(k=>a.filter(x=>x.kind===k).length);
+      parts.append(el("p","",`<b>${a.length} soal</b> <span>${counts[0]} terarah · ${counts[1]} penguatan · ${counts[2]} campuran</span>`));
+    }
+    box.insertBefore(parts,box.lastChild);
+    box.insertBefore(el("p","note","Soal campuran mengisi jatah saat belum ada cukup data kelemahan atau pola yang jatuh tempo. Soal lama tidak disisipkan."),box.lastChild);
+  }
+  function personalRows() {
+    const l = learn(), {done,total,active} = BedahLatih.status(l);
+    const status = Fokus.overview(l);
+    const focus = status.topics.map(id=>esc(topicName(id).toLowerCase())).join(", ");
+    const text = status.todo ? "Lanjutkan soal yang tersisa. Jawaban yang sudah masuk tidak akan diulang." :
+      !status.available ? "Semua soal sudah pernah muncul atau disiapkan untuk sesi lain." :
+      focus ? `Fokus pada ${focus}. Penguatan memakai contoh baru untuk pola lama.` :
+      "Mulai dengan soal campuran untuk mengenali materi yang perlu dilatih.";
+    const diagnostic = status.stats.filter(s=>s.of).map(s=>`<tr><td>${esc(topicName(s.id))}</td><td>${s.ok}/${s.of}</td><td>${s.rate === null ? "Perlu "+(5-s.of)+" soal" : Math.round(100*s.rate)+"%"}</td><td>${s.sureMiss}</td><td>${s.guess}</td><td>${["Dasar","Menengah","Lanjutan"][s.band]}</td></tr>`).join("");
+    return `<h2>Latihan personal</h2><ul class="rows">
+      ${row({ title: "Bedah kalimat dan soal kembar", text:"Bandingkan dua soal yang mirip, tandai fungsi tiap frasa dan perbaiki pilihan yang keliru.", state:`${done}/${total} pasang`, act:"bedahLatih", label:active ? "Lanjutkan" : done === total ? "Latih ulang" : "Mulai" })}
+      ${row({title:"Latihan terarah",text,state:status.todo ? status.todo+" tersisa" : status.available ? "Hingga "+status.available+" soal" : "", act:status.available?"fokus":"",label:status.todo?"Lanjutkan":"Pilih sesi"})}
+    </ul>
+    <details class="fold" id="fk-diagnosis"><summary>Diagnosis per materi <span>${status.due} pola jatuh tempo</span></summary>
+    <p class="note">Dihitung dari jawaban pertama pada maksimal 20 soal harian terakhir per materi. Pilihan Yakin, Ragu dan Menebak bersifat opsional.</p>
+    ${diagnostic ? `<div class="full-scores"><table class="tb"><thead><tr><th>Materi</th><th>Benar</th><th>Akurasi</th><th>Yakin tapi salah</th><th>Benar tapi ragu</th><th>Kalimat berikutnya</th></tr></thead><tbody>${diagnostic}</tbody></table></div>` : '<p class="fk-info">Jawab soal latihan Structure untuk melihat materimu di sini. Akurasi muncul mulai lima soal per materi.</p>'}
+    <p class="note under">Penguatan memakai kalimat baru untuk pola yang salah atau belum meyakinkan. Jeda bertambah dari 2 ke 4, 7, lalu 14 hari bila berhasil. Jika variasi habis, pola itu menunggu soal baru.</p>
+    <p class="note under">Kalimat dipilih menurut panjang dan jumlah penanda klausa. Delapan benar dari sepuluh jawaban terakhir menaikkan tingkat. Dua kelompok sepuluh berturut-turut mencapai tingkat lanjutan. Ini perkiraan beban membaca.</p></details>`;
+  }
+
   function renderStructure() {
     const q = L.quests(learn()).find((x) => x.kind === "structure"), cut = L.salahToday(learn()), real = ITP.REAL;
     const root = page("structure", `<h1>Structure</h1><p class="lead">Setiap hari ada tiga latihan: ${L.DAILY.struct} soal pilihan ganda, 10 soal error analysis, dan satu paket tambahan berisi 50 soal. Untuk mengikuti format TOEFL ITP Level 1, pilih simulasi 40 soal dalam 25 menit. Soal latihan ini disusun oleh SpeakFlow.</p>
       <h2>Latihan hari ini</h2>
       <ul class="rows">${drillRow("struct", q, !q.done, `${L.DAILY.struct} soal harian`)}${markedRow("10 soal error analysis", q.done && !cut.done)}${packRow("struct", { main: q.done && cut.done })}${missRow("struct", "Soal yang pernah salah")}</ul>
       <p class="note under">Materinya dicampur, jadi kamu harus mengenali sendiri apa yang ditanyakan. Pembahasan, kalimat yang benar, dan artinya langsung muncul sesudah menjawab.</p>
+      ${personalRows()}
       ${practiceIndex()}
       ${pathPart()}
       ${topicPart()}
@@ -1242,8 +1329,59 @@ const createLearn = (ctx) => {
     show(shown);
     sheet(`<h2>Hasil tes penempatan</h2><table class="tb"><tbody>${parts.map((p) => `<tr><td>${SKILL[p.skill].name}</td><td>${p.ok} dari ${p.of}</td><td>${say(p)}</td></tr>`).join("")}</tbody></table>
       ${weak.length ? `<p>Mulai dari <b>${SKILL[weak[0].skill].name}</b>. Yang perlu dipelajari lagi:</p><ul class="tx-rules">${weak.map((p) => `<li>${SKILL[p.skill].name}: ${p.miss.slice(0, 4).map((id) => esc(kindName(p.skill, id))).join(", ")}${p.miss.length > 4 ? `, dan ${p.miss.length - 4} lagi` : ""}.</li>`).join("")}</ul>` : "<p>Semuanya benar. Langsung kerjakan paket TOEFL lengkap.</p>"}
-      <p class="note under">Tes pendek hanya memberi gambaran awal. Soal yang salah tadi otomatis keluar lagi di latihan harian.</p>`,
+      <p class="note under">Tes pendek memberi gambaran awal. Untuk Reading, ulangi soal yang keliru lewat menu “Soal yang pernah salah”.</p>`,
       [...(weak.length ? [[`Latih ${SKILL[weak[0].skill].name}: ${esc(kindName(weak[0].skill, weak[0].miss[0]))}`, "btn-primary", () => (weak[0].skill === "struct" ? topic(weak[0].miss[0]) : train(weak[0].skill, weak[0].miss[0]))]] : []), ["Ulangi tes dengan soal baru", "btn-ghost", () => place("baru")]]);
+  }
+  /** Hasil satu percobaan utuh tetap sama setelah salah satu bagian dilatih lagi. */
+  function scoreTarget() {
+    let input;
+    const update = n => { learn().targetITP = n; save(); show(shown); };
+    const box=sheet(`<h2>Target pribadi</h2><form id="fk-goal"><label for="fk-num">Skor yang dituju, 310 sampai 677</label>
+      <input class="text-input" id="fk-num" type="number" min="310" max="677" required value="${learn().targetITP || ""}" placeholder="Misalnya 500">
+      <button class="btn btn-primary" type="submit">Simpan target</button></form>`,
+      learn().targetITP ? [["Hapus target", "btn-ghost", () => update(null)]] : []);
+    input=box.querySelector("#fk-num");
+    box.querySelector("form").addEventListener("submit", e => {
+      e.preventDefault();
+      if (input.reportValidity()) { closeSheet(); update(input.valueAsNumber); }
+    });
+    input.focus();
+  }
+  function readinessPanel(l) {
+    const {scores,median,hit,details}=Fokus.readiness(l), goal=l.targetITP;
+    const forecast=median ? `Estimasi latihan ${median}. Rentang hasil ${Math.min(...scores)}–${Math.max(...scores)}.` :
+      `Selesaikan ${3-scores.length} simulasi penuh lagi dengan paket baru untuk melihat estimasi.`;
+    const text=goal ? (scores.length ? `Target ${goal} tercapai ${hit} dari ${scores.length} kali.` : `Targetmu ${goal}.`) :
+      "Pasang target pribadi untuk memantau konsistensi.";
+    const hints = details.flatMap((p,i) => {
+      const facts = [];
+      if (p.blank !== null) facts.push(p.blank+" kosong");
+      if (p.left !== null) facts.push(p.left ? "sisa "+clock(p.left) : "waktu habis");
+      return facts.length ? [SKILL[L.SKILLS[i]].name+" · "+facts.join(", ")] : [];
+    });
+    const advice = details.some(p => p.blank > 0 && p.left === 0) ? "Latih pembagian waktu di bagian yang masih kosong." :
+      median && goal ? (hit===3 ? "Konsisten mencapai target latihan pada ketiga paket." : "Target belum tercapai secara konsisten. Tinjau bagian yang paling sering salah.") : "";
+    return `<h2>Kesiapan ujian</h2><ul class="rows">${row({title:forecast, text:[text,advice].filter(Boolean).join(" "),act:"target", label:goal?"Ubah target":"Atur target"})}</ul>
+    ${hints.length ? `<p class="fk-info"><b>Paket baru terakhir</b> · ${hints.join(" &nbsp; / &nbsp; ")}</p>` : ""}
+    <p class="note under">Estimasi memakai nilai tengah dari tiga simulasi penuh terakhir pada paket yang belum dilatih. Ulangan dan tinjauan tanpa kunci tidak dihitung. Hasil ini belum dikalibrasi dengan skor resmi.</p>`;
+  }
+  function fullHistoryPanel(l) {
+    const heading = "<h2>Riwayat simulasi penuh</h2>";
+    if (!l.fullLog.length) return heading + '<p class="note">Selesaikan 140 soal lewat Simulasi penuh di Hari ini. Setiap percobaan disimpan terpisah mulai versi ini.</p>';
+    const { count, prev, last, change } = L.fullTrend(l);
+    const delta = (n) => n > 0 ? `+${n}` : String(n);
+    const info = change
+      ? `Perubahan jumlah jawaban benar dari paket ${prev.n} ke paket ${last.n} pada percobaan pertama. ${L.SKILLS.map((k, i) => `<b>${SKILL[k].name} ${delta(change[i])}</b>`).join(" · ")}`
+      : count ? "Selesaikan satu paket baru lagi untuk membandingkan jawaban benar tiap bagian." : "Perbandingan tersedia setelah dua paket baru selesai.";
+    const rows = [...l.fullLog].reverse().map((r) => {
+      const date = new Date(r.at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+      const status = r.fresh === true ? "Baru" : r.fresh === false ? "Pernah dilatih" : "Riwayat lama";
+      return `<tr><td>${date}<br><span class="muted">Paket ${r.n} · ${status}</span></td>${r.parts.map((p) => `<td>${p.last}/${p.of}</td>`).join("")}<td>${L.fullResult(l, r).total}</td></tr>`;
+    });
+    const table = (data) => `<div class="full-scores"><table class="tb"><thead><tr><th>Tanggal</th><th>Listening</th><th>Structure</th><th>Reading</th><th>Estimasi</th></tr></thead><tbody>${data.join("")}</tbody></table></div>`;
+    return `${heading}<p class="note">${info}</p>${table(rows.slice(0, 5))}
+      ${rows.length > 5 ? `<details class="fold"><summary>${rows.length - 5} simulasi sebelumnya</summary>${table(rows.slice(5))}</details>` : ""}
+      <p class="note under">Setiap baris mencatat satu simulasi 140 soal. Perbandingan memakai dua paket baru terakhir. Kesulitan tiap paket bisa berbeda. Estimasi SpeakFlow belum dikalibrasi dengan hasil ujian resmi.</p>`;
   }
   function renderProgress() {
     const l = learn();
@@ -1262,6 +1400,8 @@ const createLearn = (ctx) => {
     const weak = Object.values(kinds).filter((x) => x.n >= 3).sort((a, b) => a.ok / a.n - b.ok / b.n);
     const root = page("progress", `<h1>Progres</h1>
       ${advicePart()}
+      ${fullHistoryPanel(l)}
+      ${readinessPanel(l)}
       <h2>Tujuh hari terakhir</h2>
       <table class="tb week"><thead><tr><th>Hari</th><th>Verb</th><th>Listening</th><th>Structure</th><th>Reading</th><th>Bacaan</th><th>Speaking</th></tr></thead><tbody>${days.map((k, i) => { const d = l.days[k] || {}; return `<tr><td>${i ? nm(k).toLocaleDateString("id-ID", { weekday: "short", day: "numeric" }) : "Hari ini"}</td><td>${cell(d.vocab)}</td><td>${cell(d.listen)}</td><td>${cell(d.struct)}</td><td>${cell(d.read)}</td><td>${cell(d.baca)}</td><td>${cell(d.voice)}</td></tr>`; }).join("")}</tbody></table>
       <p class="note under">Listening, structure, dan reading: soal yang benar. Bacaan: bacaan santai yang selesai. Speaking: kalimat yang diucapkan.</p>
@@ -1273,7 +1413,7 @@ const createLearn = (ctx) => {
       <h2>Rapor speaking</h2>
       ${reports.length ? `<table class="tb sp-hist"><thead><tr><th>Latihan</th><th>Ucapan</th><th>Lancar</th><th>Kata</th><th>Isi</th><th>Grammar</th><th>Rata-rata</th></tr></thead><tbody>${reports.map((r) => `<tr><td>${esc(r.title)}<br><span class="muted">${nm(r.date).toLocaleDateString("id-ID", { day: "numeric", month: "short" })}</span></td>${["ucap", "lancar", "kata", "isi", "grammar"].map((k) => { const x = r.list.find((y) => y.key === k); return `<td>${x && x.score ? x.score : '<span class="nil">0</span>'}</td>`; }).join("")}<td>${num(r.avg)}</td></tr>`).join("")}</tbody></table><p class="note under">Nilai 1 sampai 5, perkiraan aplikasi. Angka 0 berarti tidak dinilai.</p>` : '<p class="muted">Muncul setelah latihan bicara di Tahap 3 sampai 6.</p>'}
       <h2>Simulasi TOEFL</h2>
-      ${tests.length ? `<table class="tb"><thead><tr><th>Paket</th><th>Terakhir</th><th>Terbaik</th><th>Perkiraan skor</th></tr></thead><tbody>${tests.slice(0, 15).map((t) => { const r = t.r; const s = t.skill ? L.itpScore(r.last, t.skill, r.of) : null; return `<tr><td>${esc(t.title)}</td><td>${r.last} dari ${r.of}</td><td>${r.best} dari ${r.bestOf || r.of}</td><td>${s ? `${s.low} sampai ${s.high}` : "tidak dihitung"}</td></tr>`; }).join("")}</tbody></table>${tests.length > 15 ? '<p class="note under">Lima belas simulasi terakhir. Sisanya ada di halaman Listening, Structure, dan Reading.</p>' : ""}${totals.length ? `<h3>Skor total per paket</h3><table class="tb"><tbody>${totals.map(([n, x]) => `<tr><td>Paket ${n}</td><td>sekitar ${x}</td></tr>`).join("")}</tbody></table><p class="note under">Muncul kalau ketiga bagian satu paket sudah dikerjakan. Skala ITP 310 sampai 677. Ini perkiraan, bukan hitungan resmi ETS.</p>` : ""}` : '<p class="muted">Belum ada simulasi. Mulai dari halaman Listening, Structure, atau Reading setelah beberapa hari latihan.</p>'}
+      ${tests.length ? `<table class="tb"><thead><tr><th>Paket</th><th>Terakhir</th><th>Terbaik</th><th>Perkiraan skor</th></tr></thead><tbody>${tests.slice(0, 15).map((t) => { const r = t.r; const s = t.skill ? L.itpScore(r.last, t.skill, r.of) : null; return `<tr><td>${esc(t.title)}</td><td>${r.last} dari ${r.of}</td><td>${r.best} dari ${r.bestOf || r.of}</td><td>${s ? `sekitar ${s.score}` : "tidak dihitung"}</td></tr>`; }).join("")}</tbody></table>${tests.length > 15 ? '<p class="note under">Lima belas simulasi terakhir. Sisanya ada di halaman Listening, Structure, dan Reading.</p>' : ""}${totals.length ? `<h3>Gabungan latihan per paket</h3><table class="tb"><tbody>${totals.map(([n, x]) => `<tr><td>Paket ${n}</td><td>sekitar ${x}</td></tr>`).join("")}</tbody></table><p class="note under">Menggabungkan hasil terakhir tiap bagian, termasuk latihan Structure 50 soal. Angka ini bisa berubah saat kamu mengulang satu bagian. Hasil simulasi penuh tetap tersimpan terpisah.</p>` : ""}` : '<p class="muted">Belum ada simulasi. Mulai dari halaman Listening, Structure, atau Reading setelah beberapa hari latihan.</p>'}
       <h2>Pencapaian</h2>
       <table class="tb"><tbody>${L.badges(l).map((b) => `<tr><td>${esc(b.name)}</td><td>${b.value} ${b.unit}</td><td class="muted">${b.tier === b.max ? "semua target tercapai" : `target berikutnya ${b.next}`}</td></tr>`).join("")}</tbody></table>
       <h2>Cadangan kemajuan</h2>

@@ -106,6 +106,9 @@ h2 + .fold { border-top: 1px solid var(--border); margin-top: 14px; }
 /* Tabel */
 .tb { width: 100%; border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
 .tb th { text-align: left; font-weight: 400; color: var(--text-muted); }
+.full-scores { max-width: 100%; overflow-x: auto; }
+.full-scores td:not(:first-child), .full-scores th:not(:first-child) { text-align: right; }
+.full-scores td:first-child { white-space: nowrap; }
 .tb th, .tb td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--border); vertical-align: baseline; }
 .nil { color: var(--border-strong); }
 

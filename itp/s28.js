@@ -27,7 +27,7 @@ jm|There are two main [reason], according to the [oldest] records, why the city 
 gt|The cuckoo, a gray bird better known [for] its voice than for its looks, never builds a nest of [their] own but uses [those] of other [birds].|B|its|Menunjuk "the cuckoo", tunggal.
 pr|The [invention] of the airplane, even [more than] that of the train, [changed] the way in which people think [of about] distance.|D|about|Cukup satu preposisi: "think about".
 bd|A mile, the unit still used on American roads, is [longer] than a kilometer, [but] a nautical mile is [the longer] of the [three].|C|the longest|Yang dibandingkan tiga satuan, jadi superlatif.
-pl|The company, started in a [small] garage by two friends [from] school, makes chairs, tables, and [it also makes] beds from [recycled] wood.|C|-|Deretnya benda: chairs, tables, and beds.
+pl|The company, started in a [small] garage by two friends [from] school, sells furniture, including chairs, tables, and [it also makes] beds made from [recycled] wood.|C|-|Sesudah including, daftarnya terdiri dari tiga benda. Hapus it also makes agar beds sejajar dengan chairs dan tables.
 hb|The Anasazi, builders of whole villages [beneath] the edges of the canyons, left [their] cliff homes around 1300, [so] no one knows exactly [why].|C|but|Maknanya bertentangan, jadi "but".
 kt|Yellow fever was [especial] dangerous in the [hot], wet cities of the South, where it was [carried] from person [to] person by mosquitoes.|A|especially|Menjelaskan adjektiva "dangerous", jadi adverb.
 sv|The invention [of] new machines, from the steel plow to the modern tractor, [have] made [farm work] much [less] difficult.|B|has|Subjeknya "the invention", tunggal.

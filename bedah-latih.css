@@ -1,0 +1,26 @@
+/* Bedah kalimat dan soal kembar. */
+.bl { display: grid; gap: 15px; align-content: start; padding-bottom: 12px; }
+.bl .pl-note { max-width: 70ch; }
+.bl-kicker { color: var(--primary); font-weight: 600; font-size: .95rem; }
+.bl-sentence, .bl-word { font-size: 1.34rem; line-height: 1.65; margin: 6px 0; }
+.bl-word { color: var(--primary); font-weight: 600; }
+.bl .bl-answer { display: grid; gap: 7px; border-top: 1px solid var(--border); padding-top: 14px; }
+.bl-example { font-size: 1.1rem; line-height: 1.65; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+.bl-example b { color: var(--primary); font-weight: 600; }
+.bl-yes { color: var(--success); }
+.bl-no { color: var(--danger); }
+.bl-more summary { color: var(--primary); cursor: pointer; }
+.bl-more p { margin-top: 12px; }
+.bl-parts { display: flex; flex-wrap: wrap; gap: 7px; align-items: stretch; margin-block: 3px; }
+.bl-piece { padding: 8px 12px; text-align: left; background: var(--bg); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.bl-piece [lang="en"] { font-size: 1.15rem; }
+.bl-piece small { display: block; font-size: .84rem; line-height: 1.35; color: var(--text-muted); margin-top: 4px; }
+.bl-piece.bl-correct small { color: var(--success); }
+.bl-piece.bl-corrected small { color: var(--warning); }
+.bl-piece:hover { border-color: var(--border-strong); }
+.bl-piece[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.bl-label { font-size: 1.1rem; font-weight: 600; }
+.bl .bl-choices .pl-opt { font-size: 1.05rem; padding-block: 12px; }
+.bl .bl-grid { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 16px; }
+.bl .bl-grid .pl-opt { font-size: 1rem; border-bottom: 0; }
+@media (max-width: 640px) { .bl .bl-grid { grid-template-columns: 1fr; } }
