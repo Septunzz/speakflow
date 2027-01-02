@@ -3,7 +3,7 @@ r: `
 # Biologi | Learning to Sing
 > A young sparrow is not born with a knowledge of its song.|Burung gereja muda tidak lahir dengan mengetahui nyanyiannya.
 + Like a human child, it is obliged to learn, and the manner in which it does so is surprisingly similar to the manner in which children learn to speak.|Seperti anak manusia, ia harus belajar, dan caranya ternyata mirip dengan cara anak-anak belajar bicara.
-> During the initial weeks of life, the bird only listens: it hears the adults in the vicinity and stores their songs in its memory.|Pada minggu-minggu pertama hidupnya, burung itu hanya mendengarkan: ia mendengar burung dewasa di sekitarnya dan menyimpan nyanyian mereka di ingatannya.
+> During the initial weeks of life, the bird only listens, storing in its memory the songs of the adults in the vicinity.|Pada minggu-minggu pertama hidupnya, burung itu hanya mendengarkan dan menyimpan di ingatannya nyanyian burung dewasa di sekitarnya.
 + Several months later it begins to practice, producing soft, shapeless sounds that scientists compare to the babbling of a baby.|Beberapa bulan kemudian ia mulai berlatih, mengeluarkan bunyi lirih tak berbentuk yang oleh para ilmuwan dibandingkan dengan celoteh bayi.
 + Little by little it matches these sounds to the song it remembers, until one spring morning the performance is perfect and never varies again.|Sedikit demi sedikit ia mencocokkan bunyi ini dengan nyanyian yang diingatnya, sampai suatu pagi musim semi penampilannya sempurna dan tidak berubah lagi.
 > In the 1960s Peter Marler investigated what happens when this process is disrupted.|Pada tahun 1960-an, Peter Marler mempelajari apa yang terjadi kalau proses ini terganggu.
@@ -29,76 +29,115 @@ r: `
 ~ rudimentary = sangat sederhana
 ~ peculiar = aneh
 ~ imitate = meniru
-? tujuan | Why does the author mention the babbling of a baby?
-@ 4
-= To compare the practice of birds with that of children
-- To explain why adult birds take care of their young
-- To show that birds are louder than human beings
-- To describe a sound that frightens young sparrows
-! Bunyi latihan burung muda mirip celoteh bayi yang belajar bicara.
+$ 9 | Birds, those | developed + did not | *That heard a recording* menerangkan *Birds*, dan *that heard it only later* menerangkan *those*. Jadi *heard* bukan verb utama. *Whereas* mempertentangkan dua kelompok. Sesudah *did not*, kata *develop normally* dihilangkan karena sudah jelas.
 ? rinci | What does a sparrow do in the first weeks of its life?
 @ 3
 = It remembers the songs that it hears.
 - It sings softly to the birds around it.
 - It moves away from the older birds.
 - It chooses a song of a different species.
-! Ia hanya mendengar dan menyimpan nyanyian dewasa di ingatan.
+! *The bird only listens, storing in its memory the songs of the adults.* *Storing in its memory* sama dengan mengingat. Bernyanyi baru dimulai beberapa bulan kemudian.
+& storing in its memory the songs of the adults => remembers the songs that it hears
+% WR.4 Bunyi pelan baru keluar *several months later*, saat ia mulai berlatih.
+% OPP.3 Burung muda mendengarkan burung dewasa di dekatnya, jadi tidak menjauh.
+% OPP.10 Nyanyian jenis lain justru tidak diperhatikan oleh burung muda.
+? tujuan | Why does the author mention the babbling of a baby?
+@ 4
+= To compare the practice of birds with that of children
+- To explain why adult birds take care of their young
+- To show that birds are louder than human beings
+- To describe a sound that frightens young sparrows
+! Burung muda berlatih dengan *soft, shapeless sounds that scientists compare to the babbling of a baby*. Kata *compare* menunjukkan tujuannya: latihan burung disamakan dengan bayi yang belajar bicara.
+& compare to the babbling of a baby => compare the practice of birds with that of children
+% NS Perawatan anak oleh burung dewasa tidak dibahas.
+% OPP.4 Bunyinya disebut *soft*, jadi pelan. Kerasnya tidak dibandingkan dengan manusia.
+% NS Rasa takut burung muda terhadap bunyi tertentu tidak disebut.
 ? kata | The word "matches" in the passage is closest in meaning to
 @ 5
 = makes similar
 - adds
 - gives up
 - plays again
-! "Matches ... to" berarti mencocokkan supaya sama.
+! Burung itu *matches these sounds to the song it remembers, until ... the performance is perfect*. Bunyi latihannya dibuat makin mirip dengan nyanyian di ingatan, jadi *makes similar*.
+% TK Menambah bunyi tidak membuatnya sempurna seperti contohnya.
+% TK Menyerah berlawanan dengan latihan yang berakhir sempurna.
+% AL *Match* juga berarti pertandingan, tetapi di sini verb dengan pola *matches ... to*.
 ? rinci | What happened to sparrows that grew up without hearing other birds?
-@ 7, 8
+@ 7,8
 = Their songs were not normal.
 - They never sang at all as adults.
 - They learned to sing more quickly.
 - Their songs attracted many wild birds.
-! Mereka bernyanyi, tetapi hasilnya sederhana dan aneh.
+! Burung yang dibesarkan sendirian tetap bernyanyi, *but the result was so rudimentary and peculiar that wild sparrows ignored it*. *Peculiar* berarti aneh, jadi nyanyiannya tidak normal.
+& rudimentary and peculiar => not normal
+% OPP.8 *As adults they sang*, jadi mereka tetap bernyanyi.
+% NS Kecepatan belajarnya tidak dibandingkan dengan burung lain.
+% OPP.8 Burung liar mengabaikan nyanyian itu, jadi tidak tertarik.
 ? rujuk | The word "it" in the phrase "ignored it" in the passage refers to
 @ 8
 = the unusual song
 - the recording
 - the room
 - the other species
-! Yang tidak diacuhkan burung liar adalah nyanyian yang aneh itu.
-? simpul | What can be concluded from Marler's work with recordings?
-@ 9
-= There is a limited time for learning the song.
-- Recordings are better teachers than adult birds.
-- Sparrows can learn a new song at any age.
-- Birds prefer silence during their first two months.
-! Hanya yang mendengar pada dua bulan pertama yang belajar normal.
+! *The result was so rudimentary and peculiar that wild sparrows ignored it.* *It* menunjuk subjek klausa sebelumnya, *the result*, yaitu nyanyian aneh dari burung yang terpisah.
+& the result was so rudimentary and peculiar => the unusual song
+% WR.9 Rekaman baru disebut di kalimat berikutnya dan tidak diabaikan siapa pun.
+% WR.7 Ruangan adalah tempat burung percobaan. Burung liar tidak ada di sana.
+% WR.10 Jenis burung lain baru muncul dua kalimat kemudian.
 ? kata | The word "rudimentary" in the passage is closest in meaning to
 @ 8
 = basic
 - beautiful
 - powerful
 - repetitive
-! "Rudimentary" berarti sangat sederhana, belum berkembang.
-? kata | The word "imitate" in the passage is closest in meaning to
-@ 11
-= copy
-- avoid
-- protect
-- attract
-! "Imitate" berarti meniru.
+! Burung itu tumbuh tanpa contoh, lalu nyanyiannya *rudimentary and peculiar* sampai diabaikan. Tanpa guru, yang keluar hanya bentuk paling sederhana, jadi *rudimentary* = *basic*.
+% OPP Nyanyian yang indah tidak akan diabaikan burung liar.
+% TK Kuat atau kerasnya suara tidak dibahas di kalimat ini.
+% TK Berulang-ulang tidak ditunjukkan. Yang kurang adalah contoh untuk ditiru.
+? simpul | What can be concluded from Marler's work with recordings?
+@ 9
+= There is a limited time for learning the song.
+- Recordings are better teachers than adult birds.
+- Sparrows can learn a new song at any age.
+- Birds prefer silence during their first two months.
+! Yang mendengar rekaman *during the first two months developed normally*, yang mendengarnya sesudah itu tidak. Bahannya sama, waktunya berbeda. Jadi ada batas waktu untuk belajar.
+& during the first two months => a limited time
+% UI.9 Rekaman dan burung dewasa tidak dibandingkan sebagai guru.
+% OPP.9 Kalau bisa pada umur berapa pun, kelompok kedua juga akan normal.
+% HT.9 Dua bulan pertama adalah waktu belajar. Kesunyian tidak disebut disukai burung.
+? kata | The word "determine" in the passage is closest in meaning to
+@ 12
+= identify
+- alter
+- conceal
+- choose
+! *An experienced listener can determine where a bird was raised with his eyes closed.* Pendengar itu mengenali daerah asal burung hanya dari nyanyiannya, jadi *determine* = *identify*.
+% TK Tempat burung dibesarkan sudah terjadi, jadi pendengar tidak bisa mengubahnya.
+% OPP Menyembunyikan asal burung berlawanan dengan mengetahuinya dari nyanyian.
+% AL *Determine* bisa berarti menentukan, tetapi pendengar tidak memilih tempat burung itu dibesarkan.
 ? simpul | What does the passage imply about an expert who hears a sparrow near San Francisco?
 @ 12
 = The expert can guess the bird's place of birth.
 - The expert must see the bird in order to name it.
 - The expert can teach the bird another dialect.
 - The expert knows exactly how old the bird is.
-! Dengan mata tertutup pun ia tahu di mana burung itu dibesarkan.
+! Pendengar berpengalaman bisa menentukan *where a bird was raised with his eyes closed*. Dialek tiap tempat berbeda, jadi dari nyanyiannya saja asal burung bisa ditebak.
+& where a bird was raised => the bird's place of birth
+% OPP.12 *With his eyes closed* berarti ia tidak perlu melihat burungnya.
+% NS Mengajari burung dialek lain tidak disebut di bacaan.
+% NS Yang ditebak adalah tempatnya. Umur burung tidak disebut.
 ? rinci | What did research on canaries show?
 @ 16
 = Adult brains can produce new nerve cells.
 - Adult birds forget their songs in autumn.
 - The songs of canaries are entirely inherited.
 - Canaries learn from sparrows that live nearby.
-! Sel saraf baru terbentuk di otak kenari dewasa, berlawanan dengan keyakinan lama.
+! Sel saraf baru *are formed in their brains in the process*, dan itu membantah anggapan *an adult brain could never replace its cells*. Jadi otak dewasa bisa membuat sel baru.
+& new nerve cells are formed in their brains => Adult brains can produce new nerve cells
+% HT.15 Di musim gugur yang mengecil adalah kelompok sel otaknya. Lupa nyanyian tidak disebut.
+% OPP.16 Kenari menambah unsur baru setiap tahun, jadi tidak semuanya warisan.
+% WR.16 Burung gereja disebut hanya sebagai pembanding, tidak sebagai guru kenari.
+
 # Sejarah Amerika | The Book by the Kitchen Door
 > In colonial America, a family that possessed only two books usually owned a Bible and an almanac.|Di Amerika masa kolonial, keluarga yang hanya punya dua buku biasanya punya Alkitab dan sebuah almanak.
 + The almanac was a slender, inexpensive booklet published annually, and it often hung from a string beside the kitchen door.|Almanak adalah buku kecil tipis dan murah yang dicetak setahun sekali, dan sering digantung dengan tali di samping pintu dapur.
@@ -129,84 +168,111 @@ r: `
 ~ fictitious = rekaan
 ~ concise = ringkas
 ~ acknowledged = mengakui
+$ 15 | an almanac, its publishers | was + used | *Because the postal service was slow and books were expensive* memuat dua sebab. *That reached many remote farms* menerangkan *the only printed matter*. Klausa utamanya dua: almanak adalah satu-satunya bacaan, dan penerbitnya memakainya.
 ? ide | What does the passage mainly discuss?
-@ 2, 3, 8
+@ 2,3,8
 = A kind of book that was common in the colonies
 - The private life of Benjamin Franklin and his wife
 - The way in which weather was predicted in the past
-- The religious books read by early American farmers
-! Bacaan membahas almanak: isinya, pemakaiannya, dan contoh yang terkenal.
-? kata | The word "slender" in the passage is closest in meaning to
-@ 2
-= thin
-- colorful
-- well known
-- old-fashioned
-! "Slender" berarti tipis.
+- The stories and jokes told by early American farmers
+! Paragraf 1 menjelaskan apa itu almanak, paragraf 2 dan 3 isinya, paragraf 4 dan 5 contoh terkenal, paragraf 6 pengaruhnya. Semua tentang satu jenis buku di masa kolonial.
+& The almanac was a slender, inexpensive booklet => A kind of book
+% TN.8 Franklin hanya contoh penerbit. Istri yang cerewet adalah milik tokoh rekaan.
+% TN.5 Ramalan cuaca hanya satu bagian dari isi almanak.
+% TN.6 Lelucon hanya pengisi ruang kosong di antara tanggal.
 ? simpul | What does the author suggest about the weather forecasts?
 @ 5
 = Most readers doubted them.
 - They were usually correct.
 - They were printed as jokes.
 - Farmers wrote them by hand.
-! Mungkin hanya sedikit yang mempercayainya sepenuhnya.
+! Penulis berkata *few readers can have trusted these forecasts completely*. *Few* berarti hampir tidak ada. Kalau sedikit yang percaya penuh, kebanyakan pembaca meragukannya.
+& few readers can have trusted these forecasts completely => Most readers doubted them
+% OPP.5 Ramalan setahun sebelumnya justru sulit dipercaya.
+% HT.6 Lelucon ada di ruang kosong antartanggal, terpisah dari ramalan cuaca.
+% WR.7 Yang ditulis tangan oleh petani adalah catatan mereka sendiri.
 ? kecuali | All of the following could be found between the dates of an almanac EXCEPT
 @ 6
 = maps of the colonies
 - funny stories
 - advice about illness
 - instructions for cooking
-! Peta tidak disebut.
+! Kalimat 6 menyebut resep, obat batuk, jadwal pekan raya, dan lelucon di ruang kosong antartanggal. Peta tidak ada dalam daftar itu.
+% D.6 Disebut: *jokes*, yaitu cerita lucu.
+% D.6 Disebut: *remedies for coughs*, yaitu obat batuk.
+% D.6 Disebut: *recipes*, yaitu resep masakan.
 ? hubung | Why are the farmers' notes useful to historians?
 @ 7
 = They record events of everyday life.
 - They show how paper was made at that time.
 - They contain corrections of printing errors.
 - They explain the opinions of political leaders.
-! Isinya kapan sapi dibeli, ladang ditanami, atau anak lahir.
+! Catatan itu *indicate when a cow was purchased, a field was planted, or a child was born*. Semuanya kejadian biasa dalam kehidupan keluarga petani, dan itulah yang dicari sejarawan.
+& when a cow was purchased, a field was planted, or a child was born => events of everyday life
+% NS Cara membuat kertas tidak disebut di bacaan ini.
+% UI.7 Petani menambah catatan sendiri, tidak membetulkan salah cetak.
+% WR.16 Pendapat politik dicetak penerbit, tidak ditulis petani di pinggirnya.
+? rujuk | The word "them" in the phrase "most of them" in the passage refers to
+@ 10,11,12
+= sentences
+- visitors
+- colonies
+- older books
+! Kalimat 10 menyebut *advice in concise, memorable sentences*. Kalimat 11 memulai dengan *Many of them*, lalu kalimat 12 *most of them*. Semua menunjuk kalimat-kalimat nasihat itu.
+& concise, memorable sentences => sentences
+% HT.11 Tamu hanya muncul di dalam kutipan contohnya.
+% WR.13 Koloni baru disebut di paragraf berikutnya, sebagai tempat bukunya dijual.
+% WR.12 Buku lama adalah tempat asal pinjamannya, tidak yang dipinjam.
 ? kata | The word "merely" in the passage is closest in meaning to
 @ 12
 = simply
 - secretly
 - never
 - proudly
-! "Merely" berarti sekadar.
-? rujuk | The word "them" in the phrase "most of them" in the passage refers to
-@ 10, 11, 12
-= sentences
-- visitors
-- colonies
-- older books
-! Yang dipinjam dari buku lama adalah kalimat-kalimat nasihatnya.
+! Franklin mengakui ia *had borrowed most of them from older books and merely polished the wording*. Pekerjaannya kecil, hanya merapikan kata-kata, jadi *merely* = *simply*.
+% OPP Ia mengakuinya terang-terangan (*acknowledged*), jadi tidak rahasia.
+% TK Ia memang memperbaiki kata-katanya, jadi tidak mungkin berarti tidak pernah.
+% TK Ia merendah dengan mengaku meminjam, tidak membanggakannya.
 ? rinci | What does the passage say about the success of Poor Richard?
 @ 13
 = It allowed Franklin to stop working early.
-- It was read by one person in ten.
+- It encouraged other writers to copy him.
 - It was sold mainly in Europe.
 - It continued for a hundred years.
-! Franklin cukup kaya untuk pensiun pada umur empat puluh dua.
+! Buku itu *made its author sufficiently wealthy to retire at forty-two*. *Retire* berarti berhenti bekerja, dan empat puluh dua tahun tergolong muda untuk itu.
+& sufficiently wealthy to retire at forty-two => stop working early
+% NS Penulis lain yang meniru Franklin tidak disebut di bacaan.
+% OPP.13 Bukunya terjual di koloni Amerika, satu untuk tiap seratus orang.
+% HT.13 Seratus adalah jumlah orang per buku, tidak jumlah tahun.
 ? kata | The word "circulate" in the passage is closest in meaning to
 @ 15
 = spread
 - collect
 - oppose
 - discuss
-! "Circulate" berarti menyebarkan.
+! Pos lambat dan buku mahal, jadi almanak satu-satunya cetakan yang sampai ke ladang terpencil. Penerbit memakainya *to circulate opinions*, artinya menyebarkan pendapat: *spread*.
+% TK Mengumpulkan pendapat butuh jawaban dari pembaca, dan itu tidak disebut.
+% TK Pendapatnya dicetak supaya dibaca, tidak untuk ditentang.
+% TK Membahas butuh dua pihak. Almanak hanya menyampaikan satu arah.
 ? letak | Where in the passage does the author mention a political use of almanacs?
 @ 16
 = 16
 - 3
 - 7
 - 10
-! "Arguments against British taxes" dicetak di samping tabel pasang surut: itu pemakaian politiknya.
+! Pemakaian politik terlihat pada *arguments against British taxes* yang dicetak di samping tabel pasang surut, sebelum Revolusi. Itu ada di kalimat 16.
+% ML.3 Kalimat ini tentang kalender sebagai bagian terpenting.
+% ML.7 Kalimat ini tentang catatan pribadi para petani.
+% ML.10 Kalimat ini tentang nasihat dari Poor Richard.
+
 # Astronomi | Spots on the Sun
 > For centuries European scholars maintained that the Sun was a perfect, unchanging sphere of fire.|Selama berabad-abad para sarjana Eropa mengajarkan bahwa Matahari adalah bola api yang sempurna dan tidak berubah.
 + Around 1610 Galileo and several others, using the newly invented telescope, noticed dark marks moving gradually across its face.|Sekitar tahun 1610, Galileo dan beberapa orang lain, dengan teleskop yang baru ditemukan, melihat tanda-tanda gelap yang bergerak perlahan di permukaannya.
 + Chinese observers had recorded such spots, visible at sunrise or through thin clouds, more than a thousand years earlier.|Para pengamat Tiongkok sudah mencatat bintik seperti itu, yang terlihat saat matahari terbit atau lewat awan tipis, lebih dari seribu tahun sebelumnya.
-> A sunspot is dark only by comparison: its temperature is about 3,500 degrees Celsius, while that of the surrounding surface is about 5,500.|Bintik matahari gelap hanya kalau dibandingkan: suhunya sekitar 3.500 derajat Celsius, sedangkan permukaan di sekitarnya sekitar 5.500.
+> A sunspot is dark only by comparison, since its temperature is about 3,500 degrees Celsius, while that of the surrounding surface is about 5,500.|Bintik matahari gelap hanya kalau dibandingkan, karena suhunya sekitar 3.500 derajat Celsius, sedangkan permukaan di sekitarnya sekitar 5.500.
 + If a large spot could be extracted and placed in the night sky, it would shine more brilliantly than the full moon.|Kalau sebuah bintik besar bisa dipotong dan ditaruh di langit malam, ia akan bersinar lebih terang daripada bulan purnama.
 + Many exceed the Earth in diameter.|Banyak yang lebih besar daripada Bumi.
-> The cause is magnetism: in certain places intense magnetic fields penetrate the surface and hold back the hot gas that would normally rise from below, so these areas cool.|Penyebabnya adalah kemagnetan: di tempat tertentu medan magnet yang kuat menembus permukaan dan menahan gas panas yang biasanya naik dari bawah, sehingga daerah itu mendingin.
+> The cause is magnetism. In certain places intense magnetic fields penetrate the surface and hold back the hot gas that would normally rise from below, so these areas cool.|Penyebabnya adalah kemagnetan. Di tempat tertentu medan magnet yang kuat menembus permukaan dan menahan gas panas yang biasanya naik dari bawah, sehingga daerah itu mendingin.
 + The number of spots rises and falls in a cycle of about eleven years, a pattern discovered by Heinrich Schwabe, a German pharmacist who had watched the Sun every clear day for seventeen years in the hope of finding a new planet.|Jumlah bintik naik turun dalam siklus sekitar sebelas tahun, pola yang ditemukan oleh Heinrich Schwabe, apoteker Jerman yang mengamati Matahari setiap hari cerah selama tujuh belas tahun dengan harapan menemukan planet baru.
 > When spots are numerous, the Sun is also more turbulent.|Saat bintiknya banyak, Matahari juga lebih ganas.
 + Tremendous explosions near them propel electrically charged particles into space.|Ledakan besar di dekatnya melemparkan partikel bermuatan listrik ke antariksa.
@@ -228,81 +294,142 @@ r: `
 ~ turbulent = bergejolak
 ~ propel = melontarkan
 ~ disabled = melumpuhkan
+$ 14 | The most frequently cited piece of evidence | is | Subjeknya panjang, tetapi kata intinya *piece*. *Cited* di sini menerangkan *piece* dan tidak menjadi verb. Dua bagian *when sunspots almost vanished* dan *when northern Europe experienced* menerangkan *the period*.
 ? ide | What does the passage mainly explain?
-@ 4, 7, 9
+@ 4,7,10
 = What sunspots are and how they affect us
 - How Galileo invented the first telescope
 - Why the Sun will slowly become cooler
 - How electricity is produced in Canada
-! Bacaan menjelaskan bintik matahari, penyebabnya, dan dampaknya ke Bumi.
+! Paragraf 2 menjelaskan bintik matahari, paragraf 3 penyebab dan siklusnya, paragraf 4 akibatnya di Bumi, paragraf 5 dugaan pengaruh cuaca. Jadi bacaan menjelaskan apa bintik itu dan dampaknya pada kita.
+& The cause is magnetism => What sunspots are
+& Tremendous explosions near them => how they affect us
+% UI.2 Galileo memakai teleskop yang baru ditemukan. Ia tidak disebut sebagai penemunya.
+% UI.7 Yang mendingin hanya daerah bintiknya, tidak seluruh Matahari.
+% TN.12 Kanada hanya contoh tempat yang terkena badai matahari.
 ? tujuan | Why does the author mention the full moon?
 @ 5
 = To show that sunspots are actually bright
 - To explain when sunspots can best be seen
 - To compare the size of the moon with the Earth
 - To describe the light needed by early observers
-! Bintik itu sebenarnya lebih terang daripada bulan purnama.
+! Bintik itu tampak gelap, tetapi kalau dipindahkan ke langit malam *it would shine more brilliantly than the full moon*. Perbandingan itu membuktikan bahwa bintik sebenarnya terang.
+& shine more brilliantly than the full moon => sunspots are actually bright
+% WR.3 Waktu yang baik untuk melihatnya, saat matahari terbit, ada di paragraf lain.
+% UI.6 Ukuran Bumi disebut, tetapi dibandingkan dengan bintik, tidak dengan bulan.
+% NS Cahaya untuk para pengamat zaman dulu tidak dibahas.
 ? kata | The phrase "hold back" in the passage is closest in meaning to
 @ 7
 = stop
 - heat
 - divide
 - attract
-! "Hold back the hot gas" berarti menahannya.
+! Medan magnet *hold back the hot gas that would normally rise*, lalu daerah itu mendingin. Gasnya tidak sampai ke permukaan, jadi ditahan: *stop*.
+% OPP Kalau dipanaskan, daerahnya tidak akan mendingin.
+% TK Membagi gas tidak menjelaskan kenapa permukaannya dingin.
+% OPP Menarik gas ke permukaan malah membuatnya panas.
+? hubung | Why are sunspots cooler than the surface around them?
+@ 7
+= Magnetic fields keep hot gas from rising.
+- Particles carry their heat away into space.
+- They lie deeper than the rest of the surface.
+- Explosions near them use up their energy.
+! Medan magnet *hold back the hot gas that would normally rise from below, so these areas cool*. Kata *so* menandai akibatnya: gas panas tidak sampai ke permukaan, lalu daerah itu mendingin.
+& hold back the hot gas that would normally rise => keep hot gas from rising
+% WR.10 Partikel memang terlempar ke angkasa, tetapi tidak disebut membawa pergi panas bintik.
+% NS Kedalaman bintik dibanding permukaan lain tidak disebut.
+% CE.10 Ledakan terjadi di dekat bintik dan tidak disebut sebagai sebab dinginnya.
 ? rinci | What was Heinrich Schwabe trying to do when he found the pattern?
 @ 8
 = Discover a planet
 - Cure an eye disease
-- Predict the weather
+- Predict changes in the weather
 - Improve the telescope
-! Ia berharap menemukan planet baru.
-? kata | The word "numerous" in the passage is closest in meaning to
-@ 9
-= many
-- large
-- active
-- distant
-! "Numerous" berarti banyak.
+! Schwabe mengamati Matahari tujuh belas tahun *in the hope of finding a new planet*. Bagian *in the hope of* menunjukkan tujuannya. Siklus sebelas tahun ditemukan tanpa sengaja.
+& finding a new planet => Discover a planet
+% HT.8 Ia ahli obat (*pharmacist*), tetapi penyakit mata tidak disebut.
+% WR.13 Hubungan dengan cuaca diteliti orang lain, di paragraf terakhir.
+% NS Memperbaiki teleskop tidak disebut sebagai tujuannya.
 ? kata | The word "turbulent" in the passage is closest in meaning to
 @ 9
 = violently active
 - slightly larger
 - unusually bright
 - easily visible
-! "Turbulent" berarti bergejolak.
+! Kalimat berikutnya menjelaskan maksudnya: *Tremendous explosions near them propel electrically charged particles into space*. Matahari yang penuh ledakan berarti bergejolak: *violently active*.
+% TK Ukuran Matahari tidak disebut berubah karena bintik.
+% TK Yang dijelaskan sesudahnya adalah ledakan, tidak terang atau redupnya.
+% TK Mudah dilihat tidak ada hubungannya dengan ledakan besar.
 ? rujuk | The word "these" in the phrase "If these reach" in the passage refers to
-@ 10, 11
+@ 10,11
 = particles
 - spots
 - explosions
 - satellites
-! Yang bisa mencapai Bumi adalah partikel bermuatan listrik.
-? kecuali | All of the following are mentioned as effects of solar storms EXCEPT
-@ 11, 12
-= changes in the tides
-- colorful lights in the sky
-- problems with radio signals
-- the loss of electric power
-! Perubahan pasang surut tidak disebut.
+! *Propel electrically charged particles into space. If these reach the Earth ...* Yang dilempar ke angkasa dan bisa sampai ke Bumi adalah partikelnya.
+& electrically charged particles => particles
+% WR.9 Bintik tetap berada di permukaan Matahari, jadi tidak bisa mencapai Bumi.
+% WR.10 Ledakan terjadi di dekat bintik. Yang terlempar adalah partikelnya.
+% WR.11 Satelit baru disebut sesudah *these*, sebagai benda yang rusak.
 ? rinci | What happened in Quebec in 1989?
 @ 12
 = The electricity stopped very suddenly.
 - Six million people watched the northern lights.
 - A satellite fell in the center of the city.
 - Scientists predicted a storm two minutes early.
-! Sistem listriknya mati dalam waktu kurang dari dua menit.
+! Badai itu *disabled the electrical system of Quebec, Canada, in less than two minutes*. *Disabled* berarti membuat tidak berfungsi, dan kurang dari dua menit berarti mendadak.
+& disabled the electrical system of Quebec, Canada, in less than two minutes => The electricity stopped very suddenly
+% HT.12 Enam juta adalah jumlah orang yang gelap gulita, tidak yang menonton cahaya.
+% UI.11 Satelit memang bisa rusak, tetapi tidak disebut jatuh di kota.
+% HT.12 Dua menit adalah waktu sampai listrik padam. Ramalan tidak disebut.
+? kecuali | All of the following are mentioned as effects of solar storms EXCEPT
+@ 11,12
+= changes in the tides
+- colorful lights in the sky
+- problems with radio signals
+- the loss of electric power
+! Kalimat 11 menyebut cahaya utara dan gangguan radio, kalimat 12 listrik yang padam di Quebec. Pasang surut air laut tidak disebut di bacaan ini.
+% D.11 Disebut: *spectacular northern lights*.
+% D.11 Disebut: *interrupt radio signals*.
+% D.12 Disebut: *disabled the electrical system of Quebec*.
+? kata | The word "severe" in the passage is closest in meaning to
+@ 14
+= harsh
+- brief
+- late
+- dry
+! Musim dingin yang *unusually severe* dibahas sebagai bukti turunnya suhu, dan kalimat berikutnya memakai kata *the cold*. Musim dingin yang berat adalah *harsh*.
+% TK Singkat berarti dinginnya cepat hilang, jadi tidak menarik untuk dijadikan bukti.
+% TK Datangnya terlambat tidak menunjukkan suhu yang turun.
+% TK Kering tidak berkaitan dengan *the cold* di kalimat berikutnya.
 ? simpul | What does the author imply about the severe winters between 1645 and 1715?
 @ 15
 = They may have had causes other than the Sun.
 - They were caused by the heat of the sunspots.
 - They were less severe than people believed.
 - They made it impossible to observe the Sun.
-! Dinginnya mulai sebelum bintik hilang, dan ada letusan gunung api: mungkin penyebabnya bukan Matahari.
+! Penulis memberi dua keberatan: *the cold had begun before the spots disappeared*, dan ada letusan gunung api besar yang juga menurunkan suhu. Jadi penyebabnya mungkin hal lain.
+& large volcanic eruptions, which also lower temperatures => causes other than the Sun
+% OPP.14 Musim dingin itu terjadi ketika bintik hampir tidak ada.
+% OPP.14 Bacaan menyebutnya *unusually severe winters*, jadi memang berat.
+% NS Pengamatan Matahari yang terhalang tidak disebut.
+? rinci | What do satellite measurements show about the energy received from the Sun?
+@ 16
+= It changes very little during a cycle.
+- It has fallen steadily since 1978.
+- It is greatest when no spots can be seen.
+- It explains the recent changes in climate.
+! Energi itu *varies by only about a tenth of one percent in the course of a cycle*. *Only* dan sepersepuluh persen menunjukkan perubahannya sangat kecil.
+& varies by only about a tenth of one percent => changes very little
+% HT.16 Tahun 1978 adalah awal pengukuran, tidak awal penurunan energi.
+% NS Hubungan antara energi terbesar dan tidak adanya bintik tidak disebut.
+% OPP.16 Kebanyakan ahli menganggapnya *too small to account for the changes in climate*.
+
 # Seni | The Gift to Be Simple
 > The Shakers were a religious community that migrated from England to America in 1774.|Kaum Shaker adalah kelompok keagamaan yang datang dari Inggris ke Amerika pada tahun 1774.
 + They lived in separate villages, shared all property, treated men and women as equals, and renounced marriage.|Mereka tinggal di desa sendiri, memiliki semua harta bersama, memperlakukan laki-laki dan perempuan setara, dan tidak menikah.
 + Few people today could describe their doctrines, but almost everyone recognizes their chairs.|Sekarang hanya sedikit orang yang bisa menjelaskan kepercayaan mereka, tetapi hampir semua orang mengenali kursi mereka.
-> For the Shakers, labor was a form of prayer: their founder, Ann Lee, had instructed them to perform each task as if they had a thousand years to live and as if they would die tomorrow.|Bagi kaum Shaker, bekerja adalah bentuk doa: pendiri mereka, Ann Lee, menyuruh mereka mengerjakan setiap tugas seolah akan hidup seribu tahun dan seolah akan mati besok.
+> For the Shakers, labor was a form of prayer. Their founder, Ann Lee, had instructed them to perform each task as if they had a thousand years to live and as if they would die tomorrow.|Bagi kaum Shaker, bekerja adalah bentuk doa. Pendiri mereka, Ann Lee, menyuruh mereka mengerjakan setiap tugas seolah akan hidup seribu tahun dan seolah akan mati besok.
 + An object, they believed, should be functional, honest, and well made, and anything added exclusively for beauty was a waste of time.|Menurut mereka, sebuah benda harus berguna, jujur, dan dibuat dengan baik, dan apa pun yang ditambahkan hanya demi keindahan adalah buang-buang waktu.
 > The result was furniture without elaborate carving or gold, but with perfect proportions.|Hasilnya adalah perabot tanpa ukiran atau emas, tetapi dengan ukuran yang serasi.
 + Chairs were so light that they could be suspended from wooden pegs along the wall while the floor was swept.|Kursinya begitu ringan sehingga bisa digantung di pasak kayu di sepanjang dinding saat lantai disapu.
@@ -329,76 +456,94 @@ r: `
 ~ accumulate = menumpuk
 ~ innovations = penemuan baru
 ~ diminishing = menyusut
+$ 16 | Objects, collectors | change + compete | *That were made to be shared ... and sold for a few dollars* menerangkan *Objects*, jadi *were made* dan *sold* bukan verb utama. Verb utamanya *change* (*change hands* berarti berpindah pemilik). *Designed by people* menerangkan *chairs*.
 ? kecuali | All of the following are mentioned as customs of the Shakers EXCEPT
 @ 2
 = They avoided the use of machines.
 - They owned everything together.
 - They gave women the same rights as men.
 - They did not have wives or husbands.
-! Mereka justru menerima mesin yang menghemat tenaga.
+! Kalimat 2 menyebut harta bersama, kesetaraan, dan tidak menikah. Menghindari mesin tidak ada di sana. Kalimat 9 malah berkata *The Shakers also welcomed machinery that saved labor*.
+% D.2 Disebut: *shared all property*, semua milik bersama.
+% D.2 Disebut: *treated men and women as equals*.
+% D.2 Disebut: *renounced marriage*, tidak menikah.
 ? tujuan | Why does the author mention Ann Lee's advice?
 @ 4
 = To explain the Shakers' attitude toward work
 - To show that the Shakers were afraid of death
 - To describe how long Shaker furniture lasts
 - To give an example of a Shaker prayer
-! Nasihat itu menjelaskan mengapa mereka bekerja begitu teliti.
-? rinci | What did the Shakers think about decoration?
-@ 5
-= It was unnecessary.
-- It should be made of gold.
-- It was allowed only on chairs.
-- It should be done by women.
-! Yang ditambahkan hanya demi keindahan dianggap buang waktu.
+! Kalimat sebelumnya berkata *labor was a form of prayer*. Nasihat Ann Lee agar tiap tugas dikerjakan seolah hidup seribu tahun memperjelas sikap itu: bekerja dengan sungguh-sungguh.
+& labor was a form of prayer => the Shakers' attitude toward work
+% HT.4 Mati besok adalah perumpamaan supaya bekerja sebaik mungkin, tidak rasa takut.
+% HT.4 Seribu tahun berbicara tentang cara bekerja, tidak umur perabotnya.
+% HT.4 Bekerja dianggap sebagai doa. Isi doanya sendiri tidak diberikan.
 ? kata | The word "elaborate" in the passage is closest in meaning to
 @ 6
 = complicated
 - expensive
 - old-fashioned
 - careless
-! "Elaborate" berarti rumit.
-? kata | The word "accumulate" in the passage is closest in meaning to
-@ 8
-= collect
-- hide
-- settle down
-- blow away
-! "Accumulate" untuk debu berarti menumpuk.
+! Perabotnya *without elaborate carving or gold, but with perfect proportions*. Kaum Shaker menolak hiasan, jadi yang tidak ada adalah ukiran yang rumit: *complicated*.
+% TK Emas memang mahal, tetapi *elaborate* menerangkan ukirannya.
+% TK Gaya kuno atau baru tidak dibicarakan di kalimat ini.
+% OPP Ukiran yang asal-asalan tidak akan dibandingkan dengan emas.
 ? hubung | Why did the number of Shakers become smaller?
 @ 11
 = They did not have children.
 - Many of them moved to Denmark.
 - They could not sell enough furniture.
 - Other people did not like their beliefs.
-! Kelompok tanpa anak bergantung pada anggota baru.
+! Komunitasnya menyusut *because a group without children must depend on new members*. Mereka *renounced marriage*, jadi tidak punya anak yang meneruskan kelompok itu.
+& a group without children => They did not have children
+% WR.14 Denmark adalah negeri para perancang yang mempelajari kursinya.
+% OPP.10 Mereka justru menjual kursi ke luar dan mencetak katalog.
+% NS Orang lain yang tidak menyukai ajarannya tidak disebut sebagai sebab.
 ? kata | The word "diminishing" in the passage is closest in meaning to
 @ 11
 = getting smaller
 - moving away
 - becoming poorer
 - growing older
-! "Diminishing" berarti menyusut.
+! Kalimat berikutnya memberi angkanya: dari empat ribu orang, *their number declined to a handful*. Jadi *diminishing* = *getting smaller*.
+% TK Kelompoknya tidak pindah. Yang berkurang adalah jumlah orangnya.
+% TK Uang mereka tidak dibahas, dan kursinya malah laku dijual.
+% TK Anggotanya mungkin menua, tetapi petunjuknya adalah angka yang turun.
+? simpul | What does the author mean by "Their ideas have done better than their villages"?
+@ 12,13,14
+= Their style is still alive, but the group has almost disappeared.
+- Their villages were poorly built, but their chairs were strong.
+- Their beliefs are better known than their furniture is today.
+- Their houses were sold in order to pay for new designs.
+! Anggotanya tinggal *a handful a century later*, sedangkan gayanya *entered homes around the world*. Gagasan mereka bertahan, desanya hampir tidak ada lagi.
+& declined to a handful a century later => the group has almost disappeared
+& the plain, unpretentious style entered homes around the world => Their style is still alive
+% UI.13 Kekuatan bangunan desa tidak dibahas. *Done better* berbicara tentang nasibnya.
+% OPP.3 Ajarannya justru jarang dikenal, sedangkan kursinya dikenal hampir semua orang.
+% NS Rumah yang dijual untuk membiayai rancangan baru tidak disebut.
 ? rujuk | The word "them" in the phrase "through them" in the passage refers to
 @ 14
 = designers
 - chairs
 - villages
 - homes
-! Lewat para perancang Denmark gaya itu menyebar.
-? simpul | What does the author mean by "Their ideas have done better than their villages"?
-@ 12, 13, 14
-= Their style is still alive, but the group has almost disappeared.
-- Their villages were poorly built, but their chairs were strong.
-- Their beliefs are better known than their furniture is today.
-- Their houses were sold in order to pay for new designs.
-! Komunitasnya tinggal segelintir, tetapi gayanya masuk ke rumah di seluruh dunia.
+! *Designers in Denmark studied Shaker chairs in the 1920s, and through them* gaya sederhana itu masuk ke rumah di seluruh dunia. Yang mempelajari dan menyebarkannya adalah para perancang.
+& Designers in Denmark studied Shaker chairs => designers
+% HT.14 Kursi adalah yang dipelajari. Subjek yang bertindak adalah perancangnya.
+% WR.13 Desa ada di kalimat sebelumnya dan justru hampir hilang.
+% WR.14 Rumah adalah tujuan gaya itu, disebut sesudah *them*.
 ? rinci | What has recent analysis of Shaker furniture revealed?
 @ 17
 = It was often painted in bright colors.
 - It was made mainly for rich collectors.
 - It was once decorated with gold and carving.
 - It was not produced by the Shakers themselves.
-! "The Shakers were fond of bright yellow, red, and blue paint": perabotnya sering dicat cerah.
+! Penelitian permukaan menunjukkan *the Shakers were fond of bright yellow, red, and blue paint*. Kurator salah menggambarkannya dengan ruang serba putih.
+& fond of bright yellow, red, and blue paint => often painted in bright colors
+% WR.16 Kolektor kaya baru membelinya sekarang. Dulu dijual beberapa dolar.
+% OPP.6 Perabotnya justru tanpa emas dan ukiran rumit.
+% NS Keraguan tentang pembuatnya tidak disebut di bacaan.
+
 # Kedokteran | The Power of an Empty Pill
 > A patient with a headache swallows a white pill and feels considerably better within half an hour.|Seorang pasien sakit kepala minum pil putih dan merasa lebih baik dalam setengah jam.
 + That is unremarkable, unless the pill contained nothing but sugar.|Itu tidak mengherankan, kecuali kalau pilnya hanya berisi gula.
@@ -409,13 +554,13 @@ r: `
 > The effect is genuine and is not simply imagined by the patient.|Efeknya nyata dan bukan sekadar khayalan pasien.
 + When people anticipate relief, the brain can release its own painkillers.|Saat orang mengharapkan rasa lega, otak bisa melepaskan pereda sakitnya sendiri.
 + Scientists demonstrated this by giving volunteers a second drug that blocks those natural substances; the placebo then ceased to work.|Para ilmuwan membuktikannya dengan memberi sukarelawan obat kedua yang menghalangi zat alami itu; plasebonya pun berhenti bekerja.
-> Details matter in unexpected ways: two pills are more effective than one, large pills more effective than small ones, and an injection more effective than either.|Rincian kecil berpengaruh dengan cara yang tak terduga: dua pil bekerja lebih baik daripada satu, pil besar lebih baik daripada yang kecil, dan suntikan lebih baik daripada keduanya.
+> Details matter in unexpected ways. Two pills are more effective than one, large pills more effective than small ones, and an injection more effective than either.|Rincian kecil berpengaruh dengan cara yang tak terduga. Dua pil bekerja lebih baik daripada satu, pil besar lebih baik daripada yang kecil, dan suntikan lebih baik daripada keduanya.
 + In one study, volunteers who were informed that a pill was expensive experienced less pain than those who were told that it was cheap.|Dalam satu penelitian, sukarelawan yang diberi tahu bahwa pilnya mahal merasakan sakit lebih sedikit daripada yang diberi tahu bahwa pilnya murah.
 > There are limits to what belief alone can accomplish, however.|Namun, ada batas untuk apa yang bisa dilakukan keyakinan saja.
 + A placebo may alleviate pain, anxiety, or sleeplessness, but it cannot destroy bacteria, shrink a tumor, or mend a broken bone.|Plasebo bisa meringankan rasa sakit, kecemasan, atau sulit tidur, tetapi tidak bisa membunuh bakteri, mengecilkan tumor, atau menyambung tulang patah.
 > The discovery places physicians in a difficult position.|Penemuan ini menempatkan para dokter pada posisi yang sulit.
 + If a harmless pill can reduce suffering, it may seem cruel to withhold it, yet prescribing it has traditionally required the doctor to deceive the patient, and modern medical ethics forbids deception.|Kalau pil yang tidak berbahaya bisa mengurangi penderitaan, menahannya terasa kejam, tetapi meresepkannya biasanya menuntut dokter menipu pasien, dan etika kedokteran modern melarang penipuan.
-+ Several recent experiments suggest a possible way out: patients with chronic back pain or digestive complaints who were openly informed that their capsules contained no medicine nevertheless reported greater improvement than patients who received no treatment.|Beberapa percobaan terbaru menunjukkan kemungkinan jalan keluar: pasien dengan nyeri punggung menahun atau keluhan pencernaan yang diberi tahu terus terang bahwa kapsulnya tidak mengandung obat tetap melaporkan perbaikan yang lebih besar daripada pasien yang tidak diobati.
++ Several recent experiments suggest a possible way out, for patients with chronic back pain or digestive complaints who were openly informed that their capsules contained no medicine nevertheless reported greater improvement than patients who received no treatment.|Beberapa percobaan terbaru menunjukkan kemungkinan jalan keluar, sebab pasien dengan nyeri punggung menahun atau keluhan pencernaan yang diberi tahu terus terang bahwa kapsulnya tidak mengandung obat tetap melaporkan perbaikan yang lebih besar daripada pasien yang tidak diobati.
 + The studies were small, and since the participants were aware of what they were taking, their reports may have been influenced by a wish to please the researchers, but the findings have revived interest in how much the manner, confidence, and attention of a physician contribute to recovery.|Penelitiannya kecil, dan karena pesertanya tahu apa yang mereka minum, laporan mereka mungkin dipengaruhi keinginan menyenangkan peneliti, tetapi temuan itu membangkitkan lagi minat pada seberapa besar sikap, keyakinan, dan perhatian dokter membantu kesembuhan.
 ~ pill = pil
 ~ expectations = harapan
@@ -429,75 +574,123 @@ r: `
 ~ genuine = sungguhan
 ~ alleviate = meringankan
 ~ anxiety = kecemasan
+$ 9 | Scientists, the placebo | demonstrated + ceased | Titik koma memisahkan dua klausa utama. *By giving volunteers a second drug* menerangkan caranya. *That blocks those natural substances* menerangkan *a second drug*, jadi *blocks* bukan verb utama.
 ? ide | What does the passage mainly discuss?
-@ 3, 7, 12
+@ 3,7,12
 = The effects of medicines that contain no real drug
 - The dangers of taking too many pills for headaches
 - The discovery of a natural painkiller in the brain
 - The treatment of soldiers in the Second World War
-! Bacaan membahas plasebo: apa itu, mengapa bekerja, dan batasnya.
+! Paragraf 2 memberi nama dan sejarah plasebo, paragraf 3 dan 4 cara kerjanya, paragraf 5 batasnya, paragraf 6 masalah etiknya. Plasebo adalah obat tanpa zat aktif, jadi pokoknya pengaruh obat seperti itu.
+& A medicine without any active ingredient => medicines that contain no real drug
+% UI.1 Sakit kepala hanya contoh pembuka. Bahaya minum banyak pil tidak dibahas.
+% TN.8 Pereda nyeri dari otak hanya menjelaskan kenapa plasebo bekerja.
+% TN.5 Perang hanya latar saat Beecher tertarik pada plasebo.
 ? rinci | What did Henry Beecher recommend?
 @ 6
 = Testing each new drug against a placebo
 - Giving placebos to all wounded soldiers
 - Making the taste of medicine more pleasant
 - Stopping the use of placebos in hospitals
-! Obat baru harus dibandingkan dengan plasebo.
+! Beecher berpendapat *new medicines should always be compared with a placebo*. Membandingkan obat baru dengan plasebo berarti mengujinya terhadap plasebo.
+& new medicines should always be compared with a placebo => Testing each new drug against a placebo
+% HT.5 Perang dan rasa nyeri memang disebut, tetapi ia tidak menyuruh memberi plasebo kepada semua prajurit.
+% AL *Placebo* berasal dari kata yang berarti menyenangkan, tetapi rasa obat tidak dibahas.
+% OPP.6 Ia justru menjadikan plasebo bagian tetap dari pengujian.
 ? kata | The word "release" in the passage is closest in meaning to
 @ 8
 = let out
 - take in
 - slow down
 - make use of
-! "Release" berarti melepaskan.
+! Saat orang berharap sembuh, *the brain can release its own painkillers*. Zat itu milik otak sendiri dan dikeluarkan untuk mengurangi nyeri, jadi *release* = *let out*.
+% OPP Zatnya berasal dari dalam otak, jadi tidak diambil dari luar.
+% TK Memperlambat pereda nyeri tidak akan membuat pasien merasa lebih baik.
+% TK Memakai terjadi sesudah zatnya dikeluarkan. Kata ini menyatakan pengeluarannya.
 ? hubung | How did scientists prove that the effect is real?
 @ 9
 = They blocked the brain's own painkillers.
 - They gave volunteers a larger placebo.
 - They asked volunteers to describe their pain.
 - They compared soldiers with other patients.
-! Saat zat alaminya dihalangi, plasebo berhenti bekerja.
+! Ilmuwan memberi *a second drug that blocks those natural substances; the placebo then ceased to work*. Kalau zat alaminya dihalangi lalu plasebo berhenti bekerja, berarti pengaruhnya memang nyata di tubuh.
+& blocks those natural substances => blocked the brain's own painkillers
+% WR.10 Ukuran pil dibahas di paragraf lain dan tidak membuktikan hal ini.
+% UI.9 Yang diberikan adalah obat kedua. Meminta cerita tentang nyeri tidak disebut.
+% NS Membandingkan prajurit dengan pasien lain tidak disebut.
 ? rinci | According to the passage, which of these works best?
 @ 10
 = An injection
 - One small pill
 - Two small pills
 - One large pill
-! Suntikan lebih baik daripada pil.
+! *An injection more effective than either.* *Either* menunjuk dua hal sebelumnya, yaitu banyaknya pil dan besarnya pil. Jadi suntikan mengalahkan semuanya.
+& an injection more effective than either => An injection
+% OPP.10 Pil kecil dan hanya satu adalah yang paling lemah di daftar ini.
+% BB.10 Dua lebih baik daripada satu, tetapi suntikan masih di atasnya.
+% BB.10 Besar lebih baik daripada kecil, tetapi suntikan masih di atasnya.
 ? rujuk | The word "those" in the phrase "than those who" in the passage refers to
 @ 11
 = volunteers
 - pills
 - studies
 - details
-! Yang dibandingkan adalah dua kelompok sukarelawan.
+! *Volunteers who were informed that a pill was expensive experienced less pain than those who were told that it was cheap.* *Those* menggantikan kata benda jamak yang dibandingkan, yaitu *volunteers*.
+& volunteers who were informed => volunteers
+% WR.11 Pil tidak merasakan nyeri dan tidak bisa diberi tahu sesuatu.
+% WR.11 Penelitiannya hanya satu, sedangkan *those* menunjuk kata jamak.
+% WR.10 Rincian ada di kalimat sebelumnya dan tidak bisa diberi tahu harga.
 ? simpul | What can be inferred from the study about expensive pills?
 @ 11
 = What people believe about a medicine affects how it works.
 - Expensive medicines contain stronger substances than cheap ones.
 - People prefer to pay less when they are in pain.
 - Volunteers were not told the truth about their illness.
-! Pilnya sama, tetapi keyakinan bahwa pilnya mahal mengurangi rasa sakit.
-? kecuali | According to the passage, a placebo may help with all of the following EXCEPT
-@ 13
-= a broken arm
-- pain in the head
-- trouble falling asleep
-- a feeling of worry
-! Plasebo tidak bisa menyambung tulang patah.
+! Pilnya sama-sama plasebo, yang berbeda hanya kabar tentang harganya. Kelompok yang mengira pilnya mahal *experienced less pain*. Jadi anggapan orang mengubah hasil obat.
+& informed that a pill was expensive => What people believe about a medicine
+% UI.11 Pilnya tanpa zat aktif, jadi tidak ada zat yang lebih kuat.
+% NS Keinginan membayar lebih murah tidak diuji di penelitian ini.
+% HT.11 Yang tidak jujur adalah kabar harga pil. Penyakit sukarelawan tidak disebut.
 ? kata | The word "alleviate" in the passage is closest in meaning to
 @ 13
 = reduce
 - cause
 - explain
 - measure
-! "Alleviate" berarti meringankan.
+! Plasebo *may alleviate pain, anxiety, or sleeplessness, but it cannot* menyembuhkan tulang patah. Sebelum *but* ada hal yang bisa dibantu plasebo, yaitu mengurangi keluhan: *reduce*.
+% OPP Obat yang menyebabkan nyeri tidak akan disebut sebagai kemampuan.
+% TK Menjelaskan keluhan adalah tugas dokter, tidak tugas pil.
+% TK Pil tidak bisa mengukur rasa cemas.
+? kecuali | According to the passage, a placebo may help with all of the following EXCEPT
+@ 13
+= a broken arm
+- pain in the head
+- trouble falling asleep
+- a feeling of worry
+! Batas plasebo ada di belakang kata *cannot*: *destroy bacteria, shrink a tumor, or mend a broken bone*. Lengan patah termasuk tulang patah, jadi plasebo tidak bisa membantu.
+% D.13 Disebut: *may alleviate pain*, meringankan nyeri.
+% D.13 Disebut: *sleeplessness*, yaitu sulit tidur.
+% D.13 Disebut: *anxiety*, yaitu rasa cemas.
 ? kata | The word "withhold" in the passage is closest in meaning to
 @ 15
 = refuse to give
 - continue to study
 - advise against
 - pay for
-! Kalau pilnya bisa menolong, "withhold it" (tidak memberikannya) terasa kejam.
+! Kalau pil tak berbahaya bisa mengurangi derita, *it may seem cruel to withhold it*. Yang terasa kejam adalah tidak memberikannya: *refuse to give*.
+% TK Meneliti terus tidak bisa disebut kejam terhadap pasien.
+% TK Menyarankan jangan dipakai lebih ringan artinya daripada menahan obatnya.
+% TK Membayar obat untuk pasien justru perbuatan baik.
+? rinci | What did the recent experiments with back pain show?
+@ 16
+= A placebo may help even when patients know what it is.
+- Patients improve most when they receive no treatment.
+- Capsules work better than injections for chronic pain.
+- Patients can usually guess whether a pill is real.
+! Pasien *openly informed that their capsules contained no medicine* tetap melaporkan perbaikan lebih besar. Kata *nevertheless* menandai hasil yang tidak disangka: tahu isinya pun masih menolong.
+& openly informed that their capsules contained no medicine => know what it is
+% OPP.16 Pasien tanpa pengobatan justru lebih sedikit membaik.
+% WR.10 Suntikan disebut di paragraf lain dan malah lebih manjur daripada pil.
+% HT.16 Pasien diberi tahu langsung, jadi tidak perlu menebak.
 `
 });

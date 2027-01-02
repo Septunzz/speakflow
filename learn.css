@@ -113,8 +113,8 @@ h2 + .fold { border-top: 1px solid var(--border); margin-top: 14px; }
 .ln-sheet, .pl-sheet { position: fixed; inset: 0; z-index: 90; background: rgba(15, 20, 30, 0.45); display: grid; place-items: center; padding: 16px; }
 .pl-sheet { z-index: 230; }
 .ln-sheet-in, .pl-sheet-in { background: var(--bg); border-radius: var(--radius); padding: 24px; width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; display: grid; gap: 12px; position: relative; }
-.ln-x { justify-self: end; margin-bottom: -34px; }
-.ln-sheet-in h3 { padding-right: 70px; }
+.ln-x { justify-self: end; margin-bottom: -34px; position: relative; z-index: 1; }
+.ln-sheet-in > .ln-x + :is(h2, h3), .ln-sheet-in h3 { padding-right: 70px; }
 .ln-sheet-row, .pl-sheet-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .guide { display: grid; gap: 16px; }
 .guide h4 { font-weight: 600; }
@@ -774,3 +774,53 @@ button.mk:hover:not(:disabled) { background: var(--bg-soft); }
   .st-feedback .bh > .st-full { padding: 14px 16px; border-radius: var(--radius); background: var(--bg-soft); }
   .st-feedback .bh-rule > h3 { color: var(--primary); }
 }
+
+/* ---------- Pembahasan bertahap Reading (kupas.js) ---------- */
+:root { --w-p: #ead9fb; --w-k: #d3e4fd; --w-v: #ffeaa0; --w-x: #fbdcd8; }
+[data-theme="dark"] { --w-p: #4a3468; --w-k: #23426f; --w-v: #5a4a10; --w-x: #5a2b26; }
+mark[class^="w-"], .rd-text mark[class^="w-"], .gl.w-p, .gl.w-k, .gl.w-v { color: var(--text); font-weight: inherit; border-radius: 3px; box-shadow: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.w-p { background: var(--w-p) !important; }
+.w-k { background: var(--w-k) !important; }
+.w-v { background: var(--w-v) !important; }
+.w-b { background: var(--success-soft) !important; }
+.w-x { background: var(--w-x) !important; }
+.s.trap { background: var(--w-x); box-shadow: 0 0 0 3px var(--w-x); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.rd-key { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+.rd-key:empty { display: none; }
+.w-key { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; color: var(--text-muted); font-size: .94rem; line-height: 1.5; }
+.w-key span { white-space: nowrap; }
+.w-key mark { padding: 0 5px; font-size: .86em; }
+.kp { padding-left: 0; }
+.kp-en { font-size: 1.08rem; line-height: 1.55; }
+.kp-en .muted { font-size: .94rem; }
+.kp-tag { display: inline-block; font-size: .9rem; color: var(--text-muted); font-weight: 400; }
+.bh-you .kp-tag { color: var(--danger); font-weight: 600; margin-bottom: 2px; }
+.kp-src { margin-top: 6px; color: var(--text-muted); font-size: .97rem; line-height: 1.5; }
+.kp .tq-not li { display: block; }
+.kp .tq-not span b:first-child { margin-right: 4px; }
+.kp-pair { border-collapse: collapse; width: 100%; line-height: 1.45; }
+.kp-pair :is(th, td) { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--border); width: 50%; }
+.kp-pair th { font-weight: 400; color: var(--text-muted); font-size: .92rem; }
+.in-s { color: var(--primary); font-weight: 600; }
+.in-v { color: var(--danger); font-weight: 600; }
+.in-s sub, .in-v sub { font-size: .68em; margin-left: 2px; }
+
+/* Jalur Reading: materi bab, bank kosakata */
+.bb { display: grid; gap: 12px; }
+.bb > h3 { margin-top: 16px; font-size: 1.08rem; }
+.bb-li { padding-left: 22px; display: grid; gap: 7px; }
+.bb-eg { display: grid; gap: 3px; border-left: 3px solid var(--border); padding: 2px 0 2px 14px; }
+.bb-tb { overflow-x: auto; }
+.bb-tb .tb { margin-top: 2px; }
+.bb-tb th, .bb-tb td { min-width: 104px; }
+.ks { display: grid; gap: 14px; }
+.ks-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ks-h .btn { min-height: 44px; margin-left: auto; }
+.ks-s { font-size: 1.1rem; line-height: 1.65; }
+.ks-s mark { background: var(--warning-soft); color: var(--text); padding: 1px 4px; border-radius: 3px; }
+.ks-l { list-style: none; padding: 0; margin: 0 0 14px 18px; }
+.ks-l li { padding: 12px 0; border-bottom: 1px solid var(--border); display: grid; gap: 2px; }
+.ks-l li:last-child { border-bottom: 0; }
+.ks-b { background: none; border: 0; color: var(--primary); min-width: 44px; min-height: 44px; margin: -10px 0 -10px -12px; cursor: pointer; vertical-align: middle; }
+.ks-b svg { width: 18px; height: 18px; }
+@media (max-width: 860px) { .ks-l { margin-left: 0; } .ks-h .btn { margin-left: 0; } }

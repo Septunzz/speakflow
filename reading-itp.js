@@ -10,7 +10,7 @@
 > The purpose of the dam is security.|Tujuan bendungan itu adalah keamanan.
 + Beavers are slow and clumsy on land, where wolves and bears can easily capture them, but they are excellent swimmers; the deep pond behind the dam surrounds their home, called a lodge, whose entrances are all submerged.|Berang-berang lambat dan kikuk di darat, tempat serigala dan beruang mudah menangkapnya, tetapi mereka perenang yang hebat; kolam dalam di belakang bendungan mengelilingi rumahnya, yang disebut pondok, dan semua pintu masuknya ada di bawah air.
 + In winter, when the surface freezes, the animals can still swim out below the ice to reach branches they stored on the bottom in autumn.|Pada musim dingin, saat permukaannya membeku, mereka tetap bisa berenang keluar di bawah es untuk mengambil dahan yang mereka simpan di dasar pada musim gugur.
-> A beaver pond benefits numerous other species: ducks nest beside it, frogs deposit their eggs in it, and fish shelter there during dry summers.|Kolam berang-berang menguntungkan banyak spesies lain: bebek bersarang di sampingnya, katak meletakkan telurnya di dalamnya, dan ikan berlindung di sana selama musim panas yang kering.
+> A beaver pond benefits numerous other species, since ducks nest beside it, frogs deposit their eggs in it, and fish shelter there during dry summers.|Kolam berang-berang menguntungkan banyak spesies lain, sebab bebek bersarang di sampingnya, katak meletakkan telurnya di dalamnya, dan ikan berlindung di sana selama musim panas yang kering.
 + The pond also slows the stream, so that soil transported by the water settles instead of washing away.|Kolam itu juga memperlambat aliran sungai, sehingga tanah yang terbawa air mengendap, bukan hanyut.
 + Eventually the pond fills with this fertile soil, the beavers move on, and a green meadow takes its place.|Akhirnya kolam itu penuh dengan tanah subur ini, berang-berangnya pindah, dan padang rumput hijau menggantikannya.
 > For centuries, however, people valued beavers mainly for their thick fur, which was manufactured into hats; by 1900 the animals had nearly vanished from much of North America.|Namun, selama berabad-abad orang menghargai berang-berang terutama karena bulunya yang tebal, yang dibuat menjadi topi; menjelang tahun 1900, hewan ini hampir lenyap dari sebagian besar Amerika Utara.
@@ -32,7 +32,7 @@
 ~ fertile = subur
 ~ arid = kering
 ? ide | What is the passage mainly about?
-@ 1, 6, 10
+@ 1,6,10
 = How beavers affect the places where they live
 - Why beavers are difficult to catch on land
 - The history of the fur trade in North America
@@ -46,7 +46,7 @@
 - careful
 ! "Clumsy" berarti kikuk. Petunjuknya: di darat mereka lambat dan mudah ditangkap.
 ? hubung | Why do beavers build dams?
-@ 3, 4
+@ 3,4
 = To make deep water that protects them
 - To trap fish for the winter
 - To keep their home warm
@@ -59,7 +59,7 @@
 - They walk to the nearest forest at night.
 - They eat the mud that covers the dam.
 ! Dahan yang disimpan di dasar kolam sejak musim gugur diambil lewat bawah es.
-? rujuk | The word "it" in the passage refers to
+? rujuk | The word "it" in the phrase "nest beside it" in the passage refers to
 @ 6
 = the pond
 - the lodge
@@ -67,7 +67,7 @@
 - the stream
 ! Kalimat sebelumnya membicarakan "a beaver pond". Bebek bersarang di samping kolam itu.
 ? kecuali | All of the following are mentioned as benefits of beaver ponds EXCEPT
-@ 6, 7
+@ 6,7
 = They give wolves a place to drink.
 - They provide a place for fish in dry weather.
 - They give frogs a place to lay eggs.
@@ -113,7 +113,7 @@
 + Under the Romans, glass became so inexpensive that it was found in ordinary kitchens, and a few prosperous families even placed thick, greenish panes of it in their windows.|Di bawah bangsa Romawi, kaca menjadi begitu murah sehingga ada di dapur-dapur biasa, dan beberapa keluarga kaya bahkan memasang lembaran kaca tebal kehijauan di jendela mereka.
 > Transparent glass was more difficult to achieve, since tiny amounts of iron in sand give glass a green color.|Kaca bening lebih sulit dibuat, karena sedikit saja zat besi dalam pasir memberi warna hijau pada kaca.
 + In the fifteenth century, glassmakers on the island of Murano, near Venice, solved the problem by selecting exceptionally pure materials.|Pada abad kelima belas, para pembuat kaca di pulau Murano, dekat Venesia, memecahkan masalah itu dengan memilih bahan yang sangat murni.
-+ Their success had consequences far beyond the dinner table: without transparent glass there would have been no useful eyeglasses, telescopes, or microscopes, and scientists could not have observed either distant planets or living cells.|Keberhasilan mereka punya akibat yang jauh melampaui meja makan: tanpa kaca bening tidak akan ada kacamata, teleskop, atau mikroskop yang berguna, dan para ilmuwan tidak akan bisa melihat planet yang jauh maupun sel hidup.
++ Their success had consequences far beyond the dinner table, because without transparent glass there would have been no useful eyeglasses, telescopes, or microscopes, and scientists could not have observed either distant planets or living cells.|Keberhasilan mereka punya akibat yang jauh melampaui meja makan, karena tanpa kaca bening tidak akan ada kacamata, teleskop, atau mikroskop yang berguna, dan para ilmuwan tidak akan bisa melihat planet yang jauh maupun sel hidup.
 > The manufacture of large, perfectly flat sheets remained difficult until the 1950s, when the English engineer Alastair Pilkington had the idea of pouring melted glass onto a bath of liquid tin.|Pembuatan lembaran besar yang benar-benar rata tetap sulit sampai tahun 1950-an, ketika insinyur Inggris Alastair Pilkington mendapat gagasan menuangkan kaca leleh ke atas kolam timah cair.
 + Because the two do not mix and the surface of the metal is completely level, the glass spreads over it evenly and hardens without needing to be polished.|Karena keduanya tidak bercampur dan permukaan logam itu benar-benar datar, kaca menyebar merata di atasnya dan mengeras tanpa perlu dipoles.
 + It took seven years and a fortune to perfect the process, but nearly all the windows in modern cities are now produced in this way.|Perlu tujuh tahun dan biaya sangat besar untuk menyempurnakan proses itu, tetapi hampir semua jendela di kota modern kini dibuat dengan cara ini.
@@ -131,7 +131,7 @@
 ~ prosperous = makmur
 ~ transparent = bening
 ? ide | What does the passage mainly discuss?
-@ 1, 2, 6, 8
+@ 1,2,6,8
 = How the making of glass developed over time
 - Why glass was important to the Romans
 - The differences between obsidian and modern glass
@@ -203,14 +203,14 @@
 `);
   R.set(`
 # Ilmu bumi | How Glaciers Shape the Land
-> A glacier begins with snow that does not melt: in high mountains and near the poles, each winter adds a new layer, and the weight of the upper layers gradually compresses the lower ones into solid ice.|Gletser berawal dari salju yang tidak meleleh: di pegunungan tinggi dan di dekat kutub, setiap musim dingin menambah lapisan baru, dan berat lapisan atas perlahan memampatkan lapisan bawah menjadi es padat.
+> A glacier begins with snow that does not melt. In high mountains and near the poles, each winter adds a new layer, and the weight of the upper layers gradually compresses the lower ones into solid ice.|Gletser berawal dari salju yang tidak meleleh. Di pegunungan tinggi dan di dekat kutub, setiap musim dingin menambah lapisan baru, dan berat lapisan atas perlahan memampatkan lapisan bawah menjadi es padat.
 + When the ice becomes about thirty meters thick, it starts to move downhill under its own weight.|Saat esnya mencapai ketebalan sekitar tiga puluh meter, ia mulai bergerak menuruni lereng karena beratnya sendiri.
 > The motion is usually too slow to be perceived; most glaciers advance less than a meter a day, yet they are among the most powerful forces on the surface of the Earth.|Gerakannya biasanya terlalu lambat untuk disadari; kebanyakan gletser maju kurang dari satu meter sehari, tetapi mereka termasuk kekuatan terbesar di permukaan Bumi.
 + As the ice slides, it acquires rocks of every size, from fine powder to boulders as large as houses, and these frozen stones act like sandpaper, scratching and polishing the ground beneath them.|Ketika esnya meluncur, ia membawa serta batu segala ukuran, dari bubuk halus sampai bongkah sebesar rumah, dan batu-batu beku ini bekerja seperti amplas, menggores dan menghaluskan tanah di bawahnya.
 > The results remain visible long after the ice has gone.|Hasilnya bisa dilihat lama setelah esnya hilang.
 + A river usually cuts a narrow valley in the shape of a V, whereas a glacier, which occupies the entire valley, widens it into the shape of a U.|Sungai biasanya memotong lembah sempit berbentuk V, sedangkan gletser, yang mengisi seluruh lembah, melebarkannya menjadi bentuk U.
 + Where such valleys reached the coast and were subsequently flooded by the sea, they became the steep inlets known as fjords, for which Norway is famous.|Di tempat lembah seperti itu mencapai pantai dan kemudian digenangi laut, lembahnya menjadi teluk curam yang dikenal sebagai fyord, yang membuat Norwegia terkenal.
-> Glaciers also leave things behind: when the ice melts, it deposits its load of rock in long ridges called moraines.|Gletser juga meninggalkan sesuatu: saat esnya mencair, ia menjatuhkan muatan batunya dalam bentuk punggungan panjang yang disebut morena.
+> Glaciers also leave things behind, for when the ice melts, it deposits its load of rock in long ridges called moraines.|Gletser juga meninggalkan sesuatu, sebab saat esnya mencair, ia menjatuhkan muatan batunya dalam bentuk punggungan panjang yang disebut morena.
 + Long Island, in New York, consists largely of material that glaciers deposited approximately twenty thousand years ago.|Long Island, di New York, sebagian besar terdiri atas bahan yang diendapkan gletser sekitar dua puluh ribu tahun lalu.
 + The Great Lakes, too, owe their existence to the ice, which excavated their basins and then filled them with melted water.|Danau-Danau Besar pun ada berkat es, yang menggali cekungannya lalu mengisinya dengan air lelehan.
 > The idea that ice had once covered much of the northern continents was at first considered absurd.|Gagasan bahwa es pernah menutupi sebagian besar benua utara mula-mula dianggap tidak masuk akal.
@@ -230,7 +230,7 @@
 ~ subsequently = kemudian
 ~ excavated = menggali
 ? ide | What is the main topic of the passage?
-@ 3, 5, 8
+@ 3,5,8
 = The effects of moving ice on the landscape
 - The best places to see glaciers today
 - The reasons that glaciers are melting
@@ -264,7 +264,7 @@
 - To suggest a good way of polishing stones by hand
 - To show that glaciers carry fine sand
 ! Batu di dalam es menggores tanah seperti amplas. Itu perbandingan supaya mudah dibayangkan.
-? rujuk | The word "it" in the passage refers to
+? rujuk | The word "it" in the phrase "widens it" in the passage refers to
 @ 6
 = the valley
 - the river
@@ -279,7 +279,7 @@
 - track
 ! "Load" berarti muatan atau beban yang dibawa.
 ? kecuali | All of the following are described as results of glaciers EXCEPT
-@ 6, 8, 10
+@ 6,8,10
 = valleys in the shape of a V
 - the basins of the Great Lakes
 - ridges of rock
@@ -305,7 +305,7 @@
 > In 1934 the American architect Frank Lloyd Wright visited a portion of forest in Pennsylvania owned by Edgar Kaufmann, who directed a large department store in Pittsburgh and wanted a weekend residence with a view of his favorite waterfall.|Pada 1934 arsitek Amerika Frank Lloyd Wright mengunjungi sebidang hutan di Pennsylvania milik Edgar Kaufmann, yang memimpin toko serba ada besar di Pittsburgh dan menginginkan rumah akhir pekan yang menghadap air terjun kesukaannya.
 > For months Wright produced nothing.|Selama berbulan-bulan Wright tidak menghasilkan apa-apa.
 + According to a celebrated story, Kaufmann then telephoned to announce that he was on his way to see the plans, and Wright calmly sat down and drew the entire house in about two hours.|Menurut cerita yang terkenal, Kaufmann lalu menelepon untuk mengatakan bahwa ia sedang dalam perjalanan melihat gambarnya, dan Wright dengan tenang duduk lalu menggambar seluruh rumah itu dalam waktu sekitar dua jam.
-+ The drawings astonished his client: instead of facing the waterfall, the house stood directly on top of it, for Wright, as he explained, wanted the family to live with the falls, not merely look at them.|Gambarnya mengejutkan kliennya: rumah itu tidak menghadap air terjun, melainkan berdiri tepat di atasnya, sebab Wright, seperti yang ia jelaskan, ingin keluarga itu hidup bersama air terjun, bukan sekadar memandanginya.
++ The drawings astonished his client. Instead of facing the waterfall, the house stood directly on top of it, for Wright, as he explained, wanted the family to live with the falls, not merely look at them.|Gambarnya mengejutkan kliennya. Rumah itu tidak menghadap air terjun, melainkan berdiri tepat di atasnya, sebab Wright, seperti yang ia jelaskan, ingin keluarga itu hidup bersama air terjun, bukan sekadar memandanginya.
 > Fallingwater, as the house was named, appears to grow out of the rock.|Fallingwater, begitu rumah itu dinamai, seolah tumbuh dari batunya.
 + Its walls are constructed of stone taken from the site, and a boulder on which the Kaufmanns used to sit rises through the living room floor beside the fireplace.|Dindingnya terbuat dari batu yang diambil dari lokasi itu, dan bongkahan batu tempat keluarga Kaufmann dulu biasa duduk menyembul dari lantai ruang tamu di samping perapian.
 + Wide concrete terraces extend over the stream with no visible support at their outer ends.|Teras beton yang lebar menjorok di atas sungai tanpa penyangga yang terlihat di ujung luarnya.
@@ -330,7 +330,7 @@
 ~ gradually = perlahan
 ~ reinforce = memperkuat
 ? ide | What is the passage mainly about?
-@ 4, 5, 8
+@ 4,5,8
 = The design and history of an unusual house
 - The life of Frank Lloyd Wright
 - The dangers of building near rivers
@@ -344,7 +344,7 @@
 - A house built entirely of wood
 ! Ia menginginkan rumah dengan pemandangan ke air terjun.
 ? tujuan | Why does the author mention the telephone call?
-@ 2, 3
+@ 2,3
 = To show how quickly Wright finally drew the plans
 - To explain why Kaufmann almost chose another architect
 - To prove that Wright was a careful planner
@@ -357,7 +357,7 @@
 - The plans were not finished.
 - The cost was much higher than he had expected.
 ! Rumahnya berdiri di atas air terjun, bukan menghadapnya.
-? rujuk | The word "them" in the passage refers to
+? rujuk | The word "them" in the phrase "look at them" in the passage refers to
 @ 4
 = the falls
 - the drawings
@@ -402,10 +402,10 @@
 `);
   R.set(`
 # Biologi | The Bird That Leads People to Honey
-> In parts of Africa, people searching for wild honey sometimes have an unexpected partner: a small brown bird called the greater honeyguide, which knows where bees have constructed their nests and is willing to share the information.|Di beberapa bagian Afrika, orang yang mencari madu liar kadang punya rekan yang tak terduga: burung cokelat kecil bernama pemandu madu besar, yang tahu di mana lebah membuat sarangnya dan mau membagi informasi itu.
-> The bird has an excellent reason to do so: it loves to eat beeswax, which few other animals can digest, but it is incapable of opening a nest by itself without being stung.|Burung itu punya alasan yang bagus: ia suka makan lilin lebah, yang hanya bisa dicerna sedikit hewan lain, tetapi ia tidak bisa membuka sarang sendirian tanpa disengat.
+> In parts of Africa, people searching for wild honey sometimes have an unexpected partner, a small brown bird called the greater honeyguide, which knows where bees have constructed their nests and is willing to share the information.|Di beberapa bagian Afrika, orang yang mencari madu liar kadang punya rekan yang tak terduga, yaitu burung cokelat kecil bernama pemandu madu besar, yang tahu di mana lebah membuat sarangnya dan mau membagi informasi itu.
+> The bird has an excellent reason to do so, for it loves to eat beeswax, which few other animals can digest, but it is incapable of opening a nest by itself without being stung.|Burung itu punya alasan yang bagus, sebab ia suka makan lilin lebah, yang hanya bisa dicerna sedikit hewan lain, tetapi ia tidak bisa membuka sarang sendirian tanpa disengat.
 + People, on the other hand, possess smoke to calm the bees and axes to cut the tree, but they frequently fail to find a nest concealed high among the leaves.|Sebaliknya, manusia punya asap untuk menenangkan lebah dan kapak untuk memotong pohon, tetapi sering gagal menemukan sarang yang tersembunyi tinggi di antara daun.
-> The search begins with a call: the bird approaches a person, produces a distinctive chattering sound, and flies a short distance to another tree, waiting for the person to follow.|Pencarian dimulai dengan panggilan: burung itu mendekati orang, mengeluarkan bunyi berceloteh yang khas, dan terbang sebentar ke pohon lain, menunggu orang itu mengikutinya.
+> The search begins with a call. The bird approaches a person, produces a distinctive chattering sound, and flies a short distance to another tree, waiting for the person to follow.|Pencarian dimulai dengan panggilan. Burung itu mendekati orang, mengeluarkan bunyi berceloteh yang khas, dan terbang sebentar ke pohon lain, menunggu orang itu mengikutinya.
 + This is repeated until they reach the nest.|Ini diulang sampai mereka tiba di sarangnya.
 + After the hunters have extracted the honey, they leave pieces of wax on the ground as a reward.|Setelah para pemburu mengambil madunya, mereka meninggalkan potongan lilin di tanah sebagai hadiah.
 > Communication operates in both directions.|Komunikasinya berjalan dua arah.
@@ -416,7 +416,7 @@
 > The helpful guide has a darker side, however.|Namun, pemandu yang suka menolong ini punya sisi gelap.
 + It never builds a nest of its own but lays its eggs in the burrows of other birds, and the chick, which hatches blind and naked, is equipped with a sharp hook at the end of its beak, with which it kills the young of its hosts in the darkness.|Burung ini tidak pernah membuat sarang sendiri, tetapi bertelur di lubang sarang burung lain, dan anaknya, yang menetas dalam keadaan buta dan tanpa bulu, dilengkapi kait tajam di ujung paruhnya, yang dipakainya membunuh anak-anak burung tuan rumah dalam kegelapan.
 + How a creature raised by strangers comes to understand human calls has long puzzled biologists.|Bagaimana makhluk yang dibesarkan burung asing bisa memahami panggilan manusia sudah lama membingungkan para ahli biologi.
-+ An experiment published in 2023 provided part of the answer: birds in Tanzania and in Mozambique responded far more readily to the signals of their local hunters than to those used in the other country, which suggests that the meaning of the calls is learned rather than inherited.|Percobaan yang terbit pada 2023 memberi sebagian jawabannya: burung di Tanzania dan di Mozambik jauh lebih cepat menanggapi isyarat pemburu setempat daripada isyarat yang dipakai di negara lain itu, yang menunjukkan bahwa arti panggilan itu dipelajari, bukan diwariskan.
++ An experiment published in 2023 provided part of the answer, for birds in Tanzania and in Mozambique responded far more readily to the signals of their local hunters than to those used in the other country, which suggests that the meaning of the calls is learned rather than inherited.|Percobaan yang terbit pada 2023 memberi sebagian jawabannya, sebab burung di Tanzania dan di Mozambik jauh lebih cepat menanggapi isyarat pemburu setempat daripada isyarat yang dipakai di negara lain itu, yang menunjukkan bahwa arti panggilan itu dipelajari, bukan diwariskan.
 ~ beeswax = lilin lebah
 ~ digest = mencerna
 ~ stung = disengat
@@ -430,7 +430,7 @@
 ~ probability = kemungkinan
 ~ exceptional = luar biasa, jarang
 ? ide | What does the passage mainly discuss?
-@ 1, 10
+@ 1,10
 = A partnership between a wild bird and people
 - The ways in which bees protect their nests
 - The dangers of collecting wild honey in Africa
@@ -451,13 +451,13 @@
 - Leaves
 ! "It loves to eat beeswax." Madunya untuk manusia.
 ? hubung | Why does the bird need the help of people?
-@ 2, 3
+@ 2,3
 = It could be stung if it opened a nest alone.
 - It cannot find the nests in the trees without them.
 - It is unable to fly very high.
 - It is afraid of larger birds.
 ! Burungnya bisa menemukan sarang, tetapi akan disengat kalau membukanya sendiri.
-? rujuk | The word "they" in the passage refers to
+? rujuk | The word "they" in the phrase "but they frequently fail" in the passage refers to
 @ 3
 = people
 - bees
@@ -503,14 +503,14 @@
   R.set(`
 # Sejarah | The Coffeehouses of London
 > When the first coffeehouse opened in London in 1652, few of its customers had ever tasted the dark, bitter beverage, but within fifty years, the city had hundreds of such places.|Ketika kedai kopi pertama dibuka di London pada 1652, sedikit pelanggannya yang pernah mencicipi minuman gelap dan pahit itu, tetapi dalam lima puluh tahun kota itu punya ratusan tempat seperti itu.
-> Part of the attraction was the price: for a single penny, a man could purchase a cup of coffee, sit by a warm fire, read the latest newspapers, and participate in any conversation in the room, and for this reason coffeehouses were nicknamed "penny universities."|Sebagian daya tariknya adalah harganya: dengan satu penny saja, orang bisa membeli secangkir kopi, duduk di dekat api yang hangat, membaca koran terbaru, dan ikut dalam percakapan apa pun di ruangan itu, dan karena itulah kedai kopi dijuluki "universitas satu penny".
+> Part of the attraction was the price, for with a single penny a man could purchase a cup of coffee, sit by a warm fire, read the latest newspapers, and participate in any conversation in the room, and this is why coffeehouses were nicknamed "penny universities."|Sebagian daya tariknya adalah harganya, sebab dengan satu penny saja orang bisa membeli secangkir kopi, duduk di dekat api yang hangat, membaca koran terbaru, dan ikut dalam percakapan apa pun di ruangan itu, dan itulah sebabnya kedai kopi dijuluki "universitas satu penny".
 + In theory, a shopkeeper could sit beside a lord, since seats were occupied in the order in which guests arrived.|Secara teori, seorang pemilik toko bisa duduk di samping bangsawan, karena kursi diisi menurut urutan kedatangan tamu.
 + Women, however, were generally not among the customers, although many of the shops were managed by them.|Namun, perempuan umumnya tidak termasuk pelanggannya, walaupun banyak kedai dikelola oleh mereka.
 > Before long, each house attracted its own category of guest.|Tidak lama kemudian, tiap kedai menarik jenis tamunya sendiri.
 + Writers assembled at Will's, scientists at the Grecian, and merchants who bought and sold shares at Jonathan's, which later developed into the London Stock Exchange.|Para penulis berkumpul di Will's, ilmuwan di Grecian, dan pedagang yang berjual beli saham di Jonathan's, yang kemudian tumbuh menjadi Bursa Efek London.
 + Sailors and ship owners met at an establishment kept by Edward Lloyd.|Para pelaut dan pemilik kapal bertemu di kedai milik Edward Lloyd.
 + There they exchanged news of storms and lost cargoes and arranged to share the risks of long voyages; out of these meetings emerged Lloyd's of London, still one of the best-known names in insurance.|Di sana mereka bertukar kabar tentang badai dan muatan yang hilang serta mengatur pembagian risiko pelayaran panjang; dari pertemuan inilah lahir Lloyd's of London, yang sampai kini termasuk nama paling terkenal di bidang asuransi.
-> The government was less enthusiastic: in 1675 King Charles II, fearing that people were criticizing him over their cups, ordered all coffeehouses to close.|Pemerintah kurang antusias: pada tahun 1675, Raja Charles II, yang takut orang-orang mengkritiknya sambil minum kopi, memerintahkan semua kedai kopi ditutup.
+> The government was less enthusiastic. In 1675 King Charles II, fearing that people were criticizing him over their cups, ordered all coffeehouses to close.|Pemerintah kurang antusias. Pada tahun 1675 Raja Charles II, yang takut orang-orang mengkritiknya sambil minum kopi, memerintahkan semua kedai kopi ditutup.
 + The public was so indignant that the order was withdrawn within days.|Masyarakat begitu marah sehingga perintah itu ditarik kembali dalam beberapa hari.
 > Historians have disagreed about how open these places really were.|Para sejarawan berbeda pendapat tentang seberapa terbuka tempat-tempat ini sebenarnya.
 + Some have described them as the birthplace of public opinion, where for the first time private citizens discussed affairs of state as equals, while others point out that a penny was a considerable sum for a laborer and that many houses came to be controlled by small circles who did not welcome strangers.|Sebagian menggambarkannya sebagai tempat lahir pendapat umum, tempat warga biasa untuk pertama kalinya membahas urusan negara sebagai orang yang setara, sedangkan yang lain menunjukkan bahwa satu penny cukup besar bagi buruh dan bahwa banyak rumah kopi akhirnya dikuasai lingkaran kecil yang tidak menyambut orang asing.
@@ -529,7 +529,7 @@
 ~ emerged = lahir
 ~ indignant = marah karena merasa diperlakukan tidak adil
 ? ide | What is the main idea of the passage?
-@ 1, 2, 8
+@ 1,2,8
 = Coffeehouses became important centers of London life.
 - Coffee was more popular than tea in London.
 - London coffeehouses were mainly visited by the very rich.
@@ -556,7 +556,7 @@
 - Guests had to pay more in order to sit near the fire.
 - Seats had to be reserved in advance.
 ! Kursi diisi menurut urutan datang, jadi pemilik toko bisa duduk di samping bangsawan.
-? rujuk | The word "them" in the passage refers to
+? rujuk | The word "them" in the phrase "managed by them" in the passage refers to
 @ 4
 = women
 - customers
@@ -571,7 +571,7 @@
 - obedient
 ! "So indignant that the order was withdrawn": rakyat begitu marah sampai perintahnya dicabut.
 ? tujuan | Why does the author mention Edward Lloyd?
-@ 7, 8
+@ 7,8
 = To show how a coffeehouse led to a famous business
 - To identify the owner of the first coffeehouse
 - To give an example of a man who opposed the king
@@ -601,8 +601,8 @@
 `);
   R.set(`
 # Biologi | A Plant That Can Count
-> In the wet, sandy ground of North and South Carolina grows a small plant that has reversed the usual order of nature: it eats insects, and Charles Darwin considered this plant, the Venus flytrap, one of the most wonderful in the world.|Di tanah basah berpasir di Carolina Utara dan Selatan tumbuh tanaman kecil yang membalik urutan alam yang biasa: ia memakan serangga, dan Charles Darwin menganggap tanaman ini, perangkap lalat Venus, salah satu yang paling menakjubkan di dunia.
-> The plant has a compelling reason for its strange diet: the soil in which it lives contains very little nitrogen, which every plant requires, and insects are rich in it.|Tanaman ini punya alasan bagus untuk makanannya yang aneh: tanah tempat hidupnya mengandung sangat sedikit nitrogen, yang dibutuhkan setiap tanaman, dan serangga kaya akan nitrogen.
+> In the wet, sandy ground of North and South Carolina grows a small plant that has reversed the usual order of nature by eating insects, and Charles Darwin considered this plant, the Venus flytrap, one of the most wonderful in the world.|Di tanah basah berpasir di Carolina Utara dan Selatan tumbuh tanaman kecil yang membalik urutan alam yang biasa dengan memakan serangga, dan Charles Darwin menganggap tanaman ini, perangkap lalat Venus, salah satu yang paling menakjubkan di dunia.
+> The plant has a compelling reason for its strange diet, since the soil in which it lives contains very little nitrogen, which every plant requires, and insects are rich in it.|Tanaman ini punya alasan kuat untuk makanannya yang aneh, sebab tanah tempat hidupnya mengandung sangat sedikit nitrogen, yang dibutuhkan setiap tanaman, dan serangga kaya akan nitrogen.
 > Each leaf terminates in a trap with two red halves that smell faintly of fruit, and on the inner side of each half stand three stiff hairs.|Setiap daun berujung pada perangkap dengan dua belahan merah yang berbau samar seperti buah, dan di sisi dalam tiap belahan berdiri tiga rambut kaku.
 + If something touches one of them, nothing happens; but if a second touch follows within approximately twenty seconds, the trap closes in a tenth of a second.|Kalau sesuatu menyentuh salah satunya, tidak terjadi apa-apa; tetapi kalau sentuhan kedua menyusul dalam waktu sekitar dua puluh detik, perangkapnya menutup dalam sepersepuluh detik.
 + In this way the plant does not squander its strength on a drop of rain or a falling leaf.|Dengan cara ini tanaman tidak membuang tenaga untuk setetes hujan atau daun jatuh.
@@ -613,7 +613,7 @@
 + Visitors who tickle it with a finger for amusement are therefore slowly starving the plant.|Karena itu pengunjung yang menggelitiknya dengan jari untuk iseng sebenarnya perlahan membuatnya kelaparan.
 > The movement itself is a remarkable piece of engineering, for a plant has no muscles.|Gerakannya sendiri adalah rekayasa yang luar biasa, sebab tumbuhan tidak punya otot.
 + Each half of the open trap is bent slightly outward, like the lid of a jar that has been pressed, and the touch sends an electrical signal that causes water to shift between the cells, whereupon the whole surface suddenly snaps into the opposite curve.|Tiap belahan perangkap yang terbuka melengkung sedikit ke luar, seperti tutup stoples yang ditekan, dan sentuhan itu mengirim sinyal listrik yang membuat air berpindah antarsel, lalu seluruh permukaannya tiba-tiba membalik ke lengkung sebaliknya.
-+ The plant also avoids eating the insects that serve it: its white flowers stand on a stalk far above the traps, and a study of its visitors found hardly any of the pollinating bees and beetles among the victims below.|Tumbuhan ini juga menghindari memakan serangga yang berjasa baginya: bunga putihnya berdiri di tangkai jauh di atas perangkap, dan penelitian atas pengunjungnya hampir tidak menemukan lebah dan kumbang penyerbuk di antara korban di bawahnya.
++ The plant also avoids eating the insects that serve it, for its white flowers stand on a stalk far above the traps, and a study of its visitors found hardly any of the pollinating bees and beetles among the victims below.|Tumbuhan ini juga menghindari memakan serangga yang berjasa baginya, sebab bunga putihnya berdiri di tangkai jauh di atas perangkap, dan penelitian atas pengunjungnya hampir tidak menemukan lebah dan kumbang penyerbuk di antara korban di bawahnya.
 + Collectors have been a greater danger to it than hunger, and digging it up in the wild has been treated as a serious crime in North Carolina since 2014.|Para kolektor lebih berbahaya baginya daripada kelaparan, dan menggalinya di alam liar diperlakukan sebagai kejahatan berat di North Carolina sejak 2014.
 ~ reversed = membalik
 ~ trap = perangkap
@@ -628,7 +628,7 @@
 ~ secrete = mengeluarkan cairan
 ~ accomplish = melakukan
 ? ide | What does the passage mainly describe?
-@ 1, 4, 7
+@ 1,4,7
 = How an unusual plant catches its food
 - Why plants need nitrogen to stay alive
 - How insects damage plants in wet soil
@@ -663,7 +663,7 @@
 - The rain can clean the hairs.
 ! Tenaga tidak terbuang untuk hujan atau daun jatuh.
 ? rujuk | The word "one" in the phrase "A larger one struggles" in the passage refers to
-@ 6, 7
+@ 6,7
 = an insect
 - a trap
 - a tooth
@@ -702,14 +702,14 @@
 # Sejarah ilmu | The Man Who Named the Clouds
 > Until the beginning of the nineteenth century people assumed that clouds were too changeable to be described; a sailor might speak of "mares' tails" and a farmer of "wool," but no two countries employed the same words.|Sampai awal abad kesembilan belas orang menganggap awan terlalu mudah berubah untuk dilukiskan; pelaut mungkin menyebut "ekor kuda" dan petani menyebut "wol", tetapi tidak ada dua negara yang memakai kata yang sama.
 > Luke Howard, a chemist in London who had contemplated the sky through the window during most of his school years, read a paper one evening in December 1802 to a small club of friends who met to discuss science.|Luke Howard, ahli kimia di London yang memandangi langit lewat jendela selama sebagian besar masa sekolahnya, membacakan sebuah makalah pada suatu malam di bulan Desember 1802 kepada kelompok kecil teman-temannya yang berkumpul untuk membahas ilmu.
-+ Clouds, he maintained, have only three fundamental forms: he called them cirrus, a curl of hair; cumulus, a heap; and stratus, a layer.|Awan, katanya, hanya punya tiga bentuk dasar: ia menyebutnya cirrus, ikal rambut; cumulus, tumpukan; dan stratus, lapisan.
++ Clouds, he maintained, have only three fundamental forms, which he called cirrus, a curl of hair; cumulus, a heap; and stratus, a layer.|Awan, katanya, hanya punya tiga bentuk dasar, yang ia sebut cirrus, ikal rambut; cumulus, tumpukan; dan stratus, lapisan.
 + A cloud that brings rain he named nimbus.|Awan yang membawa hujan ia namai nimbus.
 > The choice of Latin was judicious, since scholars in every country could read it; wiser still was the idea that the names could be joined.|Pilihan bahasa Latin itu bijak, karena para cendekiawan di setiap negara bisa membacanya; lebih bijak lagi gagasan bahwa namanya bisa digabung.
 + When heaps spread into a layer, for example, they become stratocumulus.|Saat tumpukan menyebar menjadi lapisan, misalnya, namanya menjadi stratocumulus.
 + In this way a few words could describe a sky that is perpetually in motion.|Dengan begitu beberapa kata bisa menggambarkan langit yang tidak pernah diam.
 > The paper was printed, and Howard, a shy man, was astonished to find himself famous.|Makalah itu dicetak, dan Howard, seorang pemalu, tercengang mendapati dirinya terkenal.
 + The poet Goethe composed verses in his honor, and the painter Constable covered sheet after sheet with studies of the sky.|Penyair Goethe menulis sajak untuk menghormatinya, dan pelukis Constable memenuhi lembar demi lembar dengan sketsa langit.
-> More was gained than a set of names: once observers everywhere employed the same words, their reports could be compared, and it became evident that clouds follow rules and that they tell what the weather will do next.|Yang didapat lebih dari sekadar kumpulan nama: begitu para pengamat di mana-mana memakai kata yang sama, laporan mereka bisa dibandingkan, dan menjadi jelas bahwa awan mengikuti aturan dan bahwa awan memberi tahu apa yang akan dilakukan cuaca berikutnya.
+> More was gained than a set of names. Once observers everywhere employed the same words, their reports could be compared, and it became evident that clouds follow rules and that they tell what the weather will do next.|Yang didapat lebih dari sekadar kumpulan nama. Begitu para pengamat di mana-mana memakai kata yang sama, laporan mereka bisa dibandingkan, dan menjadi jelas bahwa awan mengikuti aturan dan bahwa awan memberi tahu apa yang akan dilakukan cuaca berikutnya.
 + Weather offices still use Howard's system today, with ten chief kinds.|Kantor cuaca masih memakai sistem Howard sampai sekarang, dengan sepuluh jenis utama.
 > The system has nevertheless had to be extended.|Meskipun begitu, sistem ini harus diperluas.
 + The international atlas of clouds, first published in 1896 so that observers might compare what they saw with standard pictures, has been revised several times, most recently in 2017, when a rough, wavelike form that had been photographed by amateurs all over the world was officially given the name asperitas.|Atlas awan internasional, yang pertama terbit pada 1896 supaya para pengamat bisa membandingkan yang mereka lihat dengan gambar baku, sudah beberapa kali diperbarui, terakhir pada 2017, ketika bentuk kasar seperti ombak yang dipotret para penggemar di seluruh dunia resmi diberi nama asperitas.
@@ -728,7 +728,7 @@
 ~ composed = menggubah
 ~ evident = jelas
 ? ide | What is the passage mainly about?
-@ 3, 10
+@ 3,10
 = The origin of the names we use for clouds
 - The way in which rain is formed in clouds
 - The poems that were written about the sky
@@ -741,12 +741,12 @@
 - The words for them were all in Latin.
 - They could not be seen from the city.
 ! Awan dianggap terlalu berubah-ubah.
-? kata | The word "fundamental" in the passage is closest in meaning to
+? kata | The word "maintained" in the passage is closest in meaning to
 @ 3
-= basic
-- strange
-- beautiful
-- low
+= asserted
+- preserved
+- organized
+- repaired
 ! "Fundamental" berarti mendasar, utama.
 ? rinci | What does the name "cumulus" refer to?
 @ 3
@@ -763,7 +763,7 @@
 - It was easier to print than English.
 ! Cendekiawan di setiap negara bisa membacanya.
 ? tujuan | Why does the author mention stratocumulus?
-@ 5, 6
+@ 5,6
 = To show how two names could be combined
 - To describe the most beautiful kind of cloud
 - To give an example of a word that has been lost
@@ -802,11 +802,11 @@
 # Bahasa | The Stone with Three Voices
 > For fourteen hundred years nobody alive could read the writing of ancient Egypt, and travelers who admired the birds, eyes, and snakes on the temple walls were convinced that each picture represented a secret idea.|Selama seribu empat ratus tahun tidak ada orang hidup yang bisa membaca tulisan Mesir kuno, dan para pengelana yang mengagumi burung, mata, dan ular di dinding kuil yakin bahwa setiap gambar melambangkan gagasan rahasia.
 > In July 1799 French soldiers who were repairing a fort near the town of Rosetta extracted a dark, broken stone from an old wall.|Pada Juli 1799 tentara Prancis yang memperbaiki benteng di dekat kota Rosetta mencabut batu gelap yang pecah dari sebuah tembok tua.
-+ It bore the same message three times: in the sacred picture signs, in a rapid Egyptian handwriting, and in Greek.|Batu itu memuat pesan yang sama tiga kali: dalam tanda gambar suci, dalam tulisan tangan Mesir yang cepat, dan dalam bahasa Yunani.
++ It bore the same message three times, in the sacred picture signs, in a rapid Egyptian handwriting, and in Greek.|Batu itu memuat pesan yang sama tiga kali, yaitu dalam tanda gambar suci, dalam tulisan tangan Mesir yang cepat, dan dalam bahasa Yunani.
 + Since scholars could read Greek, they anticipated understanding the rest within a few weeks; it required more than twenty years.|Karena para ahli bisa membaca Yunani, mereka mengira akan memahami sisanya dalam beberapa minggu; butuh lebih dari dua puluh tahun.
 > The English scientist Thomas Young made the first step when he demonstrated that the signs inside certain ovals spelled the name of a king, Ptolemy, by their sounds; but he assumed that this was true only of foreign names.|Ilmuwan Inggris Thomas Young membuat langkah pertama ketika ia membuktikan bahwa tanda-tanda di dalam oval tertentu mengeja nama seorang raja, Ptolemeus, menurut bunyinya; tetapi ia mengira ini hanya berlaku untuk nama asing.
 > Jean-Francois Champollion, the son of an impoverished bookseller, had prepared for the task since he was a boy by mastering a dozen languages, among them Coptic, the last form of Egyptian, which was still used in churches.|Jean-Francois Champollion, putra penjual buku yang miskin, sudah mempersiapkan diri untuk tugas itu sejak kecil dengan menguasai selusin bahasa, di antaranya bahasa Koptik, bentuk terakhir bahasa Mesir, yang masih dipakai di gereja.
-+ In September 1822 he perceived in one oval a sun, which is "ra" in Coptic, and after it the signs for "m" and "s": Ramses, an Egyptian king.|Pada September 1822 ia melihat di satu lonjongan gambar matahari, yang dalam bahasa Koptik "ra", dan sesudahnya tanda untuk "m" dan "s": Ramses, raja Mesir.
++ In September 1822 he perceived in one oval a sun, which is "ra" in Coptic, and after it the signs for "m" and "s," and so he could read the name of Ramses, an Egyptian king.|Pada September 1822 ia melihat di satu lonjongan gambar matahari, yang dalam bahasa Koptik "ra", dan sesudahnya tanda untuk "m" dan "s", sehingga ia bisa membaca nama Ramses, raja Mesir.
 + The pictures were simultaneously letters and ideas.|Gambar-gambar itu huruf dan gagasan sekaligus.
 + He ran to his brother's office, cried, "I've got it!" and fainted.|Ia berlari ke kantor kakaknya, berseru, "Aku berhasil!" lalu pingsan.
 > The message itself is tedious, a list of the good deeds of a king and of taxes that need not be paid.|Pesannya sendiri membosankan, daftar jasa seorang raja dan pajak yang tidak perlu dibayar.
@@ -828,7 +828,7 @@
 ~ simultaneously = sekaligus
 ~ tedious = membosankan
 ? ide | What does the passage mainly discuss?
-@ 1, 3, 8
+@ 1,3,8
 = How an ancient writing was understood again
 - How a temple in Egypt was repaired by soldiers
 - How the Greek language spread through Egypt
@@ -842,7 +842,7 @@
 - They tried to read the signs as if they were Greek.
 ! Mereka mengira setiap gambar adalah gagasan rahasia.
 ? hubung | Why was the stone so useful?
-@ 3, 4
+@ 3,4
 = One of its texts could already be read.
 - It was the largest stone in Egypt.
 - It had been kept in a dry temple.
@@ -863,7 +863,7 @@
 - Coptic was related to ancient Greek.
 ! Tanda di dalam lonjongan mengeja nama Ptolemy.
 ? hubung | Why was Coptic important for Champollion's work?
-@ 6, 7
+@ 6,7
 = It had come from the language of the ancient Egyptians.
 - It was the language in which the stone was written.
 - It was spoken by the soldiers who had found the stone.
@@ -901,8 +901,8 @@
   R.set(`
 # Musik | The Sound of New Orleans
 > Jazz has no birthday and no single father, but it does have a birthplace.|Jazz tidak punya tanggal lahir dan tidak punya satu bapak, tetapi punya tempat lahir.
-+ Around 1900 New Orleans was unlike any other city in the United States: French opera, Spanish dances, African drums, church songs, and the blues of the cotton fields could be heard within a few streets of one another.|Sekitar 1900 New Orleans tidak seperti kota lain mana pun di Amerika Serikat: opera Prancis, tarian Spanyol, genderang Afrika, lagu gereja, dan blues dari ladang kapas bisa terdengar dalam jarak beberapa jalan saja.
-> Music accompanied everything: a brass band played when a shop opened, when a club had a picnic, and above all when someone was buried.|Musik dipakai untuk segala hal: grup musik tiup bermain saat toko dibuka, saat perkumpulan bertamasya, dan terutama saat seseorang dimakamkan.
++ Around 1900 New Orleans was unlike any other city in the United States, for French opera, Spanish dances, African drums, church songs, and the blues of the cotton fields could be heard within a few streets of one another.|Sekitar 1900 New Orleans tidak seperti kota lain mana pun di Amerika Serikat, sebab opera Prancis, tarian Spanyol, genderang Afrika, lagu gereja, dan blues dari ladang kapas bisa terdengar dalam jarak beberapa jalan saja.
+> Music accompanied everything. A brass band played when a shop opened, when a club had a picnic, and above all when someone was buried.|Musik mengiringi segala hal. Grup musik tiup bermain saat toko dibuka, saat perkumpulan bertamasya, dan terutama saat seseorang dimakamkan.
 + On the way to the cemetery it played slowly and mournfully, but on the way back it broke into a rapid, joyful tune, and people danced behind it, for the dead had been released from their troubles.|Dalam perjalanan ke pemakaman band itu bermain pelan dan sedih, tetapi dalam perjalanan pulang ia beralih ke lagu yang cepat dan gembira, dan orang menari di belakangnya, sebab yang meninggal sudah terbebas dari kesusahannya.
 > Many players could not read notes; they learned a melody by ear and then modified it as they went along, each listening to what the others were doing, and this playing without a plan, called improvisation, is the essence of jazz.|Banyak pemain tidak bisa membaca not; mereka mempelajari melodi lewat pendengaran lalu mengubahnya sambil bermain, masing-masing mendengarkan apa yang dilakukan yang lain, dan permainan tanpa rencana ini, yang disebut improvisasi, adalah inti jazz.
 + The cornet carried the tune, the clarinet danced around it, and the trombone slid along below.|Kornet membawakan lagunya, klarinet menari di sekelilingnya, dan trombon meluncur di bawahnya.
@@ -927,7 +927,7 @@
 ~ virtually = hampir
 ~ migrating = berpindah
 ? ide | What is the main topic of the passage?
-@ 1, 2, 5
+@ 1,2,5
 = The beginnings of a kind of music
 - The life of a famous cornet player
 - The customs at funerals in America
@@ -948,7 +948,7 @@
 - The way back was much shorter than the way there.
 ! Yang mati sudah terbebas dari kesusahan.
 ? rujuk | The word "it" in the phrase "danced behind it" in the passage refers to
-@ 3, 4
+@ 3,4
 = the band
 - the cemetery
 - the tune
@@ -969,7 +969,7 @@
 - The drum
 ! "The cornet carried the tune."
 ? simpul | What can be inferred about our knowledge of Buddy Bolden?
-@ 7, 8
+@ 7,8
 = It comes from the stories of others.
 - It comes from his own letters.
 - It comes from an old recording.
@@ -1002,7 +1002,7 @@
 > On Sunday, April 14, 1935, the sky over Kansas was clear for the first time in weeks, and families went out for a picnic.|Pada hari Minggu, 14 April 1935, langit di atas Kansas cerah untuk pertama kali dalam beberapa minggu, dan keluarga-keluarga keluar bertamasya.
 + In the afternoon birds began to fly south in enormous numbers; behind them advanced a black wall two thousand feet high, a storm not of rain but of earth.|Sore harinya burung mulai terbang ke selatan dalam jumlah luar biasa besar; di belakangnya bergerak maju dinding hitam setinggi dua ribu kaki, badai yang bukan hujan melainkan tanah.
 + People could not perceive their own hands, and some were convinced that the world was ending.|Orang tidak bisa melihat tangannya sendiri, dan sebagian mengira dunia sedang kiamat.
-> The catastrophe had been prepared by human beings: for thousands of years the southern plains had been covered with short grass, whose roots retained the soil and the little water that fell.|Bencana itu disiapkan oleh manusia sendiri: selama ribuan tahun dataran selatan tertutup rumput pendek, yang akarnya menahan tanah dan sedikit air yang jatuh.
+> The catastrophe had been prepared by human beings. For thousands of years the southern plains had been covered with short grass, whose roots retained the soil and the little water that fell.|Bencana itu disiapkan oleh manusia sendiri. Selama ribuan tahun dataran selatan tertutup rumput pendek, yang akarnya menahan tanah dan sedikit air yang jatuh.
 + During the First World War the price of wheat was high, and farmers with new tractors plowed up millions of acres.|Selama Perang Dunia Pertama harga gandum tinggi, dan petani dengan traktor baru membajak jutaan ekar.
 + Then the price declined, the fields were abandoned, and in 1931 the rain ceased, so that there was nothing to keep the soil in its place.|Lalu harganya turun, ladang ditinggalkan, dan pada 1931 hujan berhenti, sehingga tidak ada yang menahan tanah di tempatnya.
 > The dust penetrated every crack; mothers hung wet sheets over the windows and turned the plates upside down until the meal was served.|Debunya menembus setiap celah; para ibu menggantung seprai basah di jendela dan membalikkan piring sampai makanan dihidangkan.
@@ -1027,9 +1027,9 @@
 ~ compensated = dibayar
 ~ considerably = jauh
 ? ide | What does the passage mainly discuss?
-@ 2, 4, 6
+@ 2,5,8
 = The causes and effects of great dust storms
-- The best season for a picnic in Kansas
+- The daily work of cattle farmers in Kansas
 - The price of wheat during a long war
 - The journey of poor families to California
 ! Bacaan membahas badai debu 1930-an.
@@ -1090,7 +1090,7 @@
 - secret plan
 ! "Catastrophe" berarti bencana besar.
 ? simpul | What does the author mean by "a treasure that cannot be spent twice"?
-@ 13, 14, 15
+@ 13,14,15
 = The water stored below the ground
 - The money given to Bennett in Washington
 - The grass that once covered the plains
@@ -1103,10 +1103,10 @@
 + He covered the eyes of some bats, and they flew just as well, but when their ears were sealed with wax, they collided with everything in their way.|Ia menutup mata beberapa kelelawar, dan mereka terbang sama baiknya, tetapi ketika telinganya disumbat lilin, mereka menabrak segala sesuatu di jalannya.
 + Did bats see with their ears? Other scientists ridiculed the suggestion.|Apakah kelelawar melihat dengan telinganya? Ilmuwan lain menertawakan gagasan itu.
 > The answer came in 1938, when a young student at Harvard, Donald Griffin, transported a cage of bats to a physicist who had constructed a machine that could detect sounds too high for the human ear.|Jawabannya datang pada tahun 1938, saat mahasiswa muda di Harvard, Donald Griffin, membawa sekandang kelelawar kepada fisikawan yang membuat mesin pendeteksi bunyi yang terlalu tinggi bagi telinga manusia.
-+ The silent animals turned out to be shouting: a bat emits short cries, listens to the echoes, and learns from them where a thing is, how large it is, and whether it is moving.|Hewan yang tampak diam itu ternyata berteriak-teriak: kelelawar mengeluarkan teriakan pendek, menyimak gemanya, dan mengetahui darinya di mana suatu benda, seberapa besar, dan apakah bergerak.
++ The silent animals turned out to be shouting. A bat emits short cries, listens to the echoes, and learns from them where a thing is, how large it is, and whether it is moving.|Hewan yang tampak diam itu ternyata berteriak-teriak. Kelelawar mengeluarkan teriakan pendek, menyimak gemanya, dan mengetahui darinya di mana suatu benda, seberapa besar, dan apakah bergerak.
 + As it approaches an insect, the cries follow each other at an increasing rate, up to two hundred in a second.|Saat mendekati serangga, teriakannya makin lama makin rapat, sampai dua ratus dalam sedetik.
 > The cries are so intense that the bat would be deafened by its own voice if a minute muscle in its ear did not shut off the hearing at each cry and open it again in time for the echo.|Jeritannya begitu keras sehingga kelelawar akan tuli oleh suaranya sendiri kalau otot sangat kecil di telinganya tidak mematikan pendengaran pada tiap jeritan dan membukanya lagi tepat waktu untuk gemanya.
-> Some of the hunted have learned to listen: certain moths hear the bat approaching and drop to the ground, and one species clicks back so rapidly that the hunter is confused.|Sebagian mangsanya belajar mendengarkan: ngengat tertentu mendengar kelelawar mendekat lalu menjatuhkan diri ke tanah, dan satu jenis membalas dengan bunyi klik begitu cepat sampai pemburunya bingung.
+> Some of the hunted have learned to listen. Certain moths hear the bat approaching and drop to the ground, and one species clicks back so rapidly that the hunter is confused.|Sebagian mangsanya belajar mendengarkan. Ngengat tertentu mendengar kelelawar mendekat lalu menjatuhkan diri ke tanah, dan satu jenis membalas dengan bunyi klik begitu cepat sampai pemburunya bingung.
 > Bats are neither blind nor eager to fly into anyone's hair.|Kelelawar tidak buta dan tidak pula ingin terbang ke rambut siapa pun.
 + A single one may consume a thousand insects in an hour, and farmers who lose their bats soon have to purchase more poison.|Seekor saja bisa makan seribu serangga dalam sejam, dan petani yang kehilangan kelelawarnya segera harus membeli lebih banyak racun.
 > The value of these services has become apparent through their loss.|Nilai jasa ini justru terlihat setelah hilang.
@@ -1126,7 +1126,7 @@
 ~ intense = sangat kuat
 ~ minute = sangat kecil
 ? ide | What does the passage mainly explain?
-@ 3, 5
+@ 3,5
 = How bats find their way in the dark
 - Why owls hunt only during the night
 - How scientists protect rare animals
@@ -1154,7 +1154,7 @@
 - copy
 ! "Detect" berarti mendeteksi, menangkap.
 ? hubung | Why had nobody heard the cries of the bats before?
-@ 4, 5
+@ 4,5
 = They are too high for people to hear.
 - They are much too soft and too short.
 - Bats cry only when they are in a cage.
@@ -1198,19 +1198,19 @@
 `);
   R.set(`
 # Sejarah Amerika | The Day of Two Noons
-> Until 1883 noon was the moment when the sun stood highest over one's own town, so that when it was twelve o'clock in Chicago, it was 12:07 in Indianapolis and 11:50 in St. Louis.|Sampai 1883 tengah hari adalah saat matahari berada paling tinggi di atas kota masing-masing, sehingga ketika di Chicago pukul dua belas, di Indianapolis pukul 12.07 dan di St. Louis pukul 11.50.
+> Until 1883 noon was the moment when the sun stood highest over one's own town, so that when it was twelve o'clock in Chicago, it was seven minutes past twelve in Indianapolis and ten minutes to twelve in St. Louis.|Sampai 1883 tengah hari adalah saat matahari berada paling tinggi di atas kota masing-masing, sehingga ketika di Chicago pukul dua belas, di Indianapolis pukul dua belas lewat tujuh menit dan di St. Louis pukul dua belas kurang sepuluh menit.
 + As long as people traveled on horseback, nobody objected.|Selama orang bepergian dengan kuda, tidak ada yang keberatan.
-> The railroads altered that: each company operated its trains by the clock of its home city, so that there were approximately fifty railroad times in the country, and the station in Pittsburgh had six clocks on the wall, each showing something different.|Kereta api mengubah itu: setiap perusahaan menjalankan keretanya menurut jam kota asalnya, sehingga ada sekitar lima puluh waktu kereta di negeri itu, dan stasiun di Pittsburgh punya enam jam di dinding, masing-masing menunjukkan waktu yang berbeda.
+> The railroads altered that, for each company operated its trains by the clock of its home city, so that there were approximately fifty railroad times in the country, and the station in Pittsburgh had six clocks on the wall, each showing something different.|Kereta api mengubah itu, sebab setiap perusahaan menjalankan keretanya menurut jam kota asalnya, sehingga ada sekitar lima puluh waktu kereta di negeri itu, dan stasiun di Pittsburgh punya enam jam di dinding, masing-masing menunjukkan waktu yang berbeda.
 + Travelers missed their connections, and occasionally two trains met on a single track.|Penumpang ketinggalan kereta sambungannya, dan sesekali dua kereta bertemu di satu rel.
 > A schoolteacher named Charles Dowd had long advocated a remedy, and in 1883 the companies at last accepted a plan of four zones, each exactly one hour from the next.|Seorang guru bernama Charles Dowd sudah lama mengusulkan obatnya, dan pada tahun 1883 perusahaan-perusahaan itu akhirnya menerima rencana empat zona, masing-masing berselisih tepat satu jam dari yang berikutnya.
 + The change was made on Sunday, November 18, when clocks in the eastern part of each zone were stopped at noon and started again a few minutes later, so that the day had two noons.|Perubahannya dilakukan pada hari Minggu, 18 November, ketika jam di bagian timur setiap zona dihentikan pada tengah hari dan dijalankan lagi beberapa menit kemudian, sehingga hari itu punya dua tengah hari.
-> Not everybody complied: the mayor of Bangor, in Maine, declared that no railroad could change the laws of God, and a newspaper complained that the sun would now be asked to rise by a timetable.|Tidak semua orang patuh: wali kota Bangor, di Maine, berkata bahwa tidak ada kereta api yang bisa mengubah hukum Tuhan, dan sebuah koran mengeluh bahwa matahari kini akan disuruh terbit menurut jadwal.
+> Not everybody complied. The mayor of Bangor, in Maine, declared that no railroad could change the laws of God, and a newspaper complained that the sun would now be asked to rise by a timetable.|Tidak semua orang patuh. Wali kota Bangor, di Maine, menyatakan bahwa tidak ada kereta api yang bisa mengubah hukum Tuhan, dan sebuah koran mengeluh bahwa matahari kini akan disuruh terbit menurut jadwal.
 + Congress itself did not make the zones a law until 1918.|Kongres sendiri baru menjadikan zona itu undang-undang pada tahun 1918.
-> By then no one could imagine anything else, for a business had accomplished what no government had dared to do: it had told a whole continent what time it was.|Saat itu tidak ada lagi yang bisa membayangkan cara lain, sebab sebuah usaha telah melakukan apa yang tidak berani dilakukan pemerintah mana pun: ia memberi tahu seluruh benua pukul berapa sekarang.
+> By then no one could imagine anything else. A business had accomplished what no government had dared to do, for it had told a whole continent what time it was.|Saat itu tidak ada lagi yang bisa membayangkan cara lain. Sebuah usaha telah melakukan apa yang tidak berani dilakukan pemerintah mana pun, sebab ia memberi tahu seluruh benua pukul berapa sekarang.
 > The example of the railroads was soon followed on a larger scale.|Contoh perusahaan kereta api segera diikuti dalam skala lebih besar.
 + In October 1884 delegates from twenty-five nations met in Washington to select a line from which the time of the whole world might be counted, and they chose the one that passes through the observatory at Greenwich, in England, chiefly because most of the world's ships already carried maps based upon it.|Pada Oktober 1884 utusan dari dua puluh lima negara bertemu di Washington untuk memilih garis yang menjadi dasar perhitungan waktu seluruh dunia, dan mereka memilih garis yang melewati observatorium Greenwich di Inggris, terutama karena sebagian besar kapal dunia sudah membawa peta yang memakainya.
 + France, which had favored Paris, abstained from the vote and did not officially adopt the system until 1911.|Prancis, yang menghendaki Paris, tidak memberikan suara dan baru resmi memakai sistem itu pada 1911.
-+ The boundaries of the zones have never been determined by the sun alone: China, which extends over five of them, uses a single time, and several countries have shifted theirs in order to share the business hours of a neighbor.|Batas zona tidak pernah ditentukan oleh matahari saja: Cina, yang membentang di lima zona, memakai satu waktu, dan beberapa negara menggeser zonanya supaya jam kerjanya sama dengan negara tetangga.
++ The boundaries of the zones have never been determined by the sun alone, for China, which extends over five of them, uses a single time, and several countries have shifted theirs in order to share the business hours of a neighbor.|Batas zona tidak pernah ditentukan oleh matahari saja, sebab Cina, yang membentang di lima zona, memakai satu waktu, dan beberapa negara menggeser zonanya supaya jam kerjanya sama dengan negara tetangga.
 ~ connections = kereta sambungan
 ~ track = rel
 ~ zones = zona
@@ -1224,7 +1224,7 @@
 ~ complied = menurut
 ~ accomplished = berhasil melakukan
 ? ide | What is the main topic of the passage?
-@ 1, 5, 9
+@ 1,5,9
 = How a common system of time was introduced
 - How clocks were made in the last century
 - How the railroads were built in the West
@@ -1255,8 +1255,8 @@
 @ 4
 = Trains sometimes ran toward each other.
 - Stations became too crowded to enter.
-- Travelers jumped off the moving trains.
-- Clocks fell from the walls of stations.
+- Drivers fell asleep during the long delays.
+- Trains had to stand in the stations for days.
 ! Dua kereta bertemu di satu rel.
 ? rinci | What happened in some places on November 18, 1883?
 @ 6
@@ -1297,12 +1297,12 @@
   R.set(`
 # Ilmu bumi | Old Faithful and Its Relatives
 > A geyser is a hot spring with a narrow throat.|Geiser adalah mata air panas dengan leher sempit.
-+ There are only about a thousand of them on the Earth, and half are in Yellowstone National Park, because three conditions must be fulfilled together: an abundance of water, hot rock not far below, and a pipe sufficiently strong not to burst.|Hanya ada sekitar seribu di Bumi, dan separuhnya di Taman Nasional Yellowstone, karena tiga hal harus bertemu: banyak air, batuan panas yang tidak jauh di bawah, dan pipa yang cukup kuat supaya tidak pecah.
++ There are only about a thousand of them on the Earth, and half are in Yellowstone National Park, because three conditions must be fulfilled together, namely an abundance of water, hot rock not far below, and a pipe sufficiently strong not to burst.|Hanya ada sekitar seribu di Bumi, dan separuhnya di Taman Nasional Yellowstone, karena tiga syarat harus terpenuhi bersama, yaitu air yang melimpah, batuan panas yang tidak jauh di bawah, dan pipa yang cukup kuat supaya tidak pecah.
 > In an open pot, water boils at one hundred degrees, but at the bottom of a long, narrow pipe the weight of the water above prevents this, and it can grow much hotter and still remain liquid.|Di panci terbuka air mendidih pada seratus derajat, tetapi di dasar pipa yang panjang dan sempit berat air di atasnya mencegah hal ini, dan air itu bisa menjadi jauh lebih panas dan tetap cair.
 + Eventually a few bubbles push some water out at the top; the weight diminishes, and in an instant the water below is converted into steam, which requires more than a thousand times as much room, and everything shoots into the air.|Akhirnya beberapa gelembung mendorong sebagian air keluar di puncak; beratnya berkurang, dan dalam sekejap air di bawah berubah menjadi uap, yang butuh ruang lebih dari seribu kali lipat, dan semuanya menyembur ke udara.
 > Then the pipe fills again, and the performance begins from the start.|Lalu pipanya terisi lagi, dan permainannya dimulai dari awal.
 + The most celebrated geyser, Old Faithful, throws up its water to a height of about forty meters every hour and a half or so.|Geiser yang paling terkenal, Old Faithful, menyemburkan airnya setinggi sekitar empat puluh meter kira-kira setiap satu setengah jam.
-+ It is not the largest, only the most punctual, and even that is changing: in the nineteenth century the interval was about an hour, but earthquakes have moved the cracks through which it is fed.|Ia bukan yang terbesar, hanya yang paling tepat waktu, dan itu pun berubah: pada abad kesembilan belas jedanya sekitar sejam, tetapi gempa menggeser retakan yang mengalirkan airnya.
++ It is not the largest, only the most punctual, and even that is changing, for in the nineteenth century the interval was about an hour, but earthquakes have moved the cracks through which it is fed.|Ia bukan yang terbesar, hanya yang paling tepat waktu, dan itu pun berubah, sebab pada abad kesembilan belas jedanya sekitar sejam, tetapi gempa menggeser retakan yang mengalirkan airnya.
 > Early visitors washed their clothes in it; the hot water returned the cotton clean and tore the wool to pieces, while others threw in trees and stones to see them fly, and several geysers were obstructed forever.|Pengunjung zaman dulu mencuci pakaian di sana; air panasnya mengembalikan kain katun dalam keadaan bersih dan mengoyak-ngoyak kain wol, sedangkan yang lain melemparkan pohon dan batu untuk melihatnya terbang, dan beberapa geiser tersumbat selamanya.
 + Elsewhere geysers have died because their heat was exploited for power stations.|Di tempat lain geiser mati karena panasnya dipakai untuk pembangkit listrik.
 + What took thousands of years to build can be stopped in an afternoon.|Yang butuh ribuan tahun untuk terbentuk bisa dihentikan dalam satu sore.
@@ -1323,7 +1323,7 @@
 ~ obstructed = tersumbat
 ~ exploited = dimanfaatkan
 ? ide | What does the passage mainly discuss?
-@ 1, 3, 10
+@ 3,4,10
 = How geysers work and what can stop them
 - How visitors should behave in a national park
 - How power stations use the heat of the Earth
@@ -1400,7 +1400,7 @@
 > She was the daughter of a prosperous banker in Pennsylvania, who had declared that he would almost rather see her dead than a painter.|Ia putri bankir kaya di Pennsylvania, yang pernah berkata hampir lebih suka melihatnya mati daripada menjadi pelukis.
 + In Philadelphia women students were prohibited from drawing living models, and so she went to Europe and instructed herself by copying old pictures in the museums.|Di Philadelphia mahasiswi tidak boleh menggambar dari model hidup, maka ia pergi ke Eropa dan belajar sendiri dengan menyalin lukisan lama di museum.
 > Degas invited her to exhibit her work with a group of painters whom the newspapers ridiculed, the Impressionists; she was the only American among them, and like them she employed light colors and quick strokes, but she could not sit alone in a café and paint the crowd, as the men did.|Degas mengundangnya memamerkan karyanya bersama kelompok pelukis yang ditertawakan koran, kaum Impresionis; ia satu-satunya orang Amerika di antara mereka, dan seperti mereka ia memakai warna terang dan sapuan cepat, tetapi ia tidak bisa duduk sendirian di kafe dan melukis keramaian, seperti yang dilakukan kaum pria.
-+ She painted what was accessible to her: women reading, pouring tea, or sitting in a box at the opera.|Ia melukis apa yang bisa dilihatnya: perempuan membaca, menuang teh, atau duduk di balkon opera.
++ She painted what was accessible to her, such as women reading, pouring tea, or sitting in a box at the opera.|Ia melukis apa yang bisa dijangkaunya, seperti perempuan membaca, menuang teh, atau duduk di balkon opera.
 > Above all she painted mothers with children, who are not saints or angels; a tired child is washed, a baby pulls at a dress, and the mother looks not at us but at what her hands are doing.|Di atas segalanya ia melukis ibu dan anak, yang bukan orang suci atau malaikat; seorang anak yang lelah dimandikan, seorang bayi menarik gaun, dan ibunya tidak memandang kita melainkan apa yang dikerjakan tangannya.
 + Cassatt herself never married.|Cassatt sendiri tidak pernah menikah.
 > Her other work can be observed in American museums, though it does not bear her name.|Pekerjaannya yang lain bisa dilihat di museum Amerika, walaupun tidak memuat namanya.
@@ -1422,7 +1422,7 @@
 ~ accessible = bisa dijangkau
 ~ recommendation = saran
 ? ide | What does the passage mainly discuss?
-@ 2, 5, 7
+@ 2,5,7
 = The life and art of a woman painter
 - The opening of a museum in Pennsylvania
 - The friendship between two rich families
@@ -1440,7 +1440,7 @@
 = She could not study properly at home.
 - She had been invited there by Degas.
 - She wanted to buy pictures for friends.
-- She was looking for her family's bank.
+- She hoped to join a group of women artists.
 ! Mahasiswi tidak boleh menggambar dari model hidup.
 ? kata | The word "strokes" in the passage refers to movements of
 @ 5
@@ -1450,7 +1450,7 @@
 - a crowd
 ! "Quick strokes" berarti sapuan kuas yang cepat.
 ? simpul | Why did Cassatt paint mostly scenes from the life of women?
-@ 5, 6
+@ 5,6
 = She was not free to go everywhere.
 - She did not like the company of men.
 - She was asked to do so by dealers.
@@ -1485,7 +1485,7 @@
 - attractive
 ! "Accessible to her" berarti bisa dijangkau olehnya.
 ? hubung | What influenced the color prints that Cassatt made after 1890?
-@ 11, 12
+@ 11,12
 = An exhibition of Japanese art
 - The loss of her eyesight
 - The advice of her wealthy friends
@@ -1499,10 +1499,10 @@
 + Before the telegraph was completed, the news agency of Paul Reuter transmitted the prices of the stock market between two cities by pigeon, and the birds were faster than the train.|Sebelum telegraf selesai, kantor berita Paul Reuter membawa harga pasar saham antara dua kota dengan merpati, dan burungnya lebih cepat daripada kereta.
 + In the First World War a hen called Cher Ami is reported to have saved nearly two hundred American soldiers by delivering a message, although she had been shot through the breast and had lost a leg.|Dalam Perang Dunia Pertama seekor betina bernama Cher Ami konon menyelamatkan hampir dua ratus tentara Amerika dengan membawa pesan, walaupun dadanya tertembus peluru dan ia kehilangan satu kaki.
 > How do they determine the way?|Bagaimana mereka tahu jalannya?
-+ They have more than one method: on clear days they use the sun as a compass, and they compensate for its movement by a clock inside the body.|Mereka punya lebih dari satu jawaban: pada hari cerah mereka memakai matahari sebagai kompas, dan memperhitungkan geraknya dengan jam di dalam tubuh.
++ They have more than one method. On clear days they use the sun as a compass, and they compensate for its movement by a clock inside the body.|Mereka punya lebih dari satu cara. Pada hari cerah mereka memakai matahari sebagai kompas, dan memperhitungkan geraknya dengan jam di dalam tubuh.
 + If they are confined for a week in a room where the lights go on six hours late, they fly off in the wrong direction.|Kalau dikurung seminggu di ruangan yang lampunya dinyalakan enam jam terlambat, mereka terbang ke arah yang salah.
 + Under clouds they perceive the magnetism of the Earth; a small magnet attached to the head confuses them then, but not in sunshine, and smell is of assistance as well.|Di bawah awan mereka merasakan magnet Bumi; magnet kecil yang dipasang di kepala membingungkan mereka saat itu, tetapi tidak ketika matahari bersinar, dan penciuman juga membantu.
-> Near home they do as we do: birds followed by satellite have been observed to fly along a highway and to turn off at the appropriate exit.|Di dekat rumah mereka berbuat seperti kita: burung yang diikuti lewat satelit terlihat terbang menyusuri jalan raya dan berbelok di pintu keluar yang tepat.
+> Near home they do as we do, for birds followed by satellite have been observed to fly along a highway and to turn off at the appropriate exit.|Di dekat rumah mereka berbuat seperti kita, sebab burung yang diikuti lewat satelit terlihat terbang menyusuri jalan raya dan berbelok di pintu keluar yang tepat.
 > Yet a compass is of no use without a map, and how a bird in an unfamiliar place knows whether home lies north or south of it is still disputed.|Namun kompas tidak berguna tanpa peta, dan bagaimana burung di tempat asing tahu apakah rumahnya di utara atau selatannya masih diperdebatkan.
 > Even the compass is less well understood than it once appeared.|Bahkan kompasnya tidak sejelas yang dulu dikira.
 + In 2004 researchers reported that cells containing iron had been found in the upper beak and proposed that these served as tiny magnetic needles, but when the work was repeated with more powerful microscopes, the cells turned out to belong to the defenses of the body and to have nothing to do with navigation.|Pada 2004 para peneliti melaporkan bahwa sel yang mengandung besi ditemukan di paruh atas dan menduga sel ini berfungsi sebagai jarum magnet kecil, tetapi ketika penelitian itu diulang dengan mikroskop yang lebih kuat, sel itu ternyata bagian dari pertahanan tubuh dan tidak ada hubungannya dengan penentuan arah.
@@ -1521,7 +1521,7 @@
 ~ disputed = diperdebatkan
 ~ appropriate = tepat
 ? ide | What does the passage mainly discuss?
-@ 1, 5, 10
+@ 1,5,10
 = The ability of a bird to find its home
 - The use of animals by armies in wartime
 - The speed of messages before the telegraph
@@ -1549,7 +1549,7 @@
 - To describe the best kind of pigeon for races
 ! Contoh jasa merpati dalam perang.
 ? hubung | Why did some pigeons fly in the wrong direction?
-@ 6, 7
+@ 6,7
 = Their inner clock had been changed.
 - They had been kept without any food.
 - Their home had been moved away.
@@ -1598,7 +1598,7 @@
 > In 1794 he described his own eyes, to which grass and blood appeared much alike, to a learned society in Manchester, the first scientific report on color blindness.|Pada 1794 ia menggambarkan matanya sendiri, yang melihat rumput dan darah hampir serupa, kepada sebuah perkumpulan ilmiah di Manchester, laporan ilmiah pertama tentang buta warna.
 + He supposed that the liquid in his eyes must be blue and requested that they be examined after his death.|Ia menduga cairan di matanya pasti biru dan meminta matanya diperiksa sesudah ia meninggal.
 + It was as clear as water.|Cairannya sejernih air.
-> The actual cause lies in the back of the eye: there most of us possess three kinds of cells for color, which respond best to red, green, and blue light, and the brain compares their messages.|Penyebab sebenarnya ada di bagian belakang mata: di sana kebanyakan kita punya tiga jenis sel warna, yang paling peka terhadap cahaya merah, hijau, dan biru, dan otak membandingkan pesannya.
+> The actual cause lies in the back of the eye. There most of us possess three kinds of cells for color, which respond best to red, green, and blue light, and the brain compares their messages.|Penyebab sebenarnya ada di bagian belakang mata. Di sana kebanyakan kita punya tiga jenis sel warna, yang paling peka terhadap cahaya merah, hijau, dan biru, dan otak membandingkan pesannya.
 + If one kind is absent or defective, certain colors cannot be told apart, and in 1995 a fragment of Dalton's eye, which had been preserved in a jar for a century and a half, was tested, and the cells for green were found to be missing.|Kalau satu jenis tidak ada atau cacat, warna tertentu tidak bisa dibedakan, dan pada 1995 sepotong kecil mata Dalton, yang disimpan dalam stoples selama satu setengah abad, diuji, dan sel untuk hijau ternyata tidak ada.
 > The plan for these cells is carried on the X chromosome, of which a woman has two, so that one can compensate for a fault in the other, whereas a man has only one.|Rancangan sel-sel ini dibawa pada kromosom X, yang dimiliki dua buah oleh perempuan, sehingga yang satu bisa menutupi cacat pada yang lain, sedangkan laki-laki hanya punya satu.
 + That is why approximately one man in twelve is affected, but only one woman in two hundred.|Itu sebabnya sekitar satu dari dua belas lelaki terkena, tetapi hanya satu dari dua ratus perempuan.
@@ -1620,14 +1620,14 @@
 ~ fragment = potongan kecil
 ~ preserved = disimpan
 ? ide | What does the passage mainly discuss?
-@ 3, 6, 9
+@ 3,6,9
 = The discovery and cause of color blindness
 - The clothes worn by Quakers in England
 - The modern idea of the atom in chemistry
 - The laws about dress at the royal court
 ! Bacaan membahas buta warna lewat kisah Dalton.
 ? tujuan | Why does the author tell the story of the stockings?
-@ 1, 2
+@ 1,2
 = To show how Dalton saw colors
 - To show how kind Dalton was
 - To show how rich Dalton's family was
@@ -1641,7 +1641,7 @@
 - They could be cured by a doctor.
 ! Ia menduga cairan matanya biru.
 ? rujuk | The word "It" in the phrase "It was as clear as water" in the passage refers to
-@ 4, 5
+@ 4,5
 = the liquid
 - the grass
 - the report
@@ -1662,7 +1662,7 @@
 - Dalton had not really been color-blind.
 ! Sel untuk hijau tidak ada.
 ? hubung | Why are fewer women than men color-blind?
-@ 8, 9
+@ 8,9
 = A second chromosome can correct a mistake.
 - Women have more color cells than men do.
 - Women learn the names of colors earlier.
@@ -1676,7 +1676,7 @@
 - ancient
 ! "Defective" berarti cacat, tidak bekerja dengan baik.
 ? simpul | What can be inferred about Quakers of that time?
-@ 1, 10
+@ 1,10
 = They avoided bright colors.
 - They did not study science.
 - They were often color-blind.
@@ -1693,11 +1693,11 @@
   R.set(`
 # Sejarah ilmu | The Story of Nothing
 > The Romans built an empire without a sign for nothing; their numbers, such as XXIV, were suitable for writing on stone but dreadful for multiplying, and merchants performed their calculations with pebbles on a board.|Orang Romawi membangun kekaisaran tanpa tanda untuk ketiadaan; angka mereka, seperti XXIV, cocok untuk ditulis di batu tetapi payah untuk perkalian, dan para pedagang menghitung dengan kerikil di atas papan.
-> The difficulty is one of place: in 27 the 2 signifies twenty, and in 207 it signifies two hundred, but only because something stands between it and the 7.|Kesulitannya soal tempat: pada 27 angka 2 berarti dua puluh, dan pada 207 ia berarti dua ratus, tetapi hanya karena ada sesuatu yang berdiri di antaranya dan angka 7.
+> The difficulty is one of place, for in 27 the 2 signifies twenty, and in 207 it signifies two hundred, but only because something stands between it and the 7.|Kesulitannya soal tempat, sebab pada 27 angka 2 berarti dua puluh, dan pada 207 ia berarti dua ratus, tetapi hanya karena ada sesuatu yang berdiri di antaranya dan angka 7.
 + The Babylonians, who first counted by places, simply left a gap, and the reader had to guess; subsequently they put two small marks there.|Bangsa Babilonia, yang pertama berhitung dengan nilai tempat, hanya mengosongkan celah, dan pembacanya harus menebak; belakangan mereka menaruh dua tanda kecil di situ.
 + The Maya of Central America, quite independently, drew a shell.|Bangsa Maya di Amerika Tengah, sama sekali terpisah, menggambar kerang.
 > All these were signs for an empty place, not numbers.|Semua ini tanda untuk tempat kosong, bukan bilangan.
-+ The decisive step was taken in India: in the year 628 the astronomer Brahmagupta formulated rules for zero as for any other number: a number subtracted from itself is zero, and zero added to a number leaves it unchanged.|Langkah besarnya diambil di India: pada tahun 628 astronom Brahmagupta menuliskan aturan untuk nol seperti untuk bilangan lain: bilangan yang dikurangi dirinya sendiri adalah nol, dan nol yang ditambahkan ke suatu bilangan tidak mengubahnya.
++ The decisive step was taken in India, where in the year 628 the astronomer Brahmagupta formulated rules for zero as for any other number. A number subtracted from itself is zero, and zero added to a number leaves it unchanged.|Langkah yang menentukan diambil di India, tempat astronom Brahmagupta pada tahun 628 merumuskan aturan untuk nol seperti untuk bilangan lain mana pun. Bilangan yang dikurangi dirinya sendiri adalah nol, dan nol yang ditambahkan ke suatu bilangan tidak mengubahnya.
 + Only division defeated him, and it has no answer still.|Hanya pembagian yang mengalahkannya, dan sampai sekarang pun tidak ada jawabannya.
 > The Arabs transmitted the ten signs to the west, together with the word sifr, "empty," from which we have both "zero" and "cipher," but Europe did not trust them.|Orang Arab meneruskan sepuluh tanda itu ke barat, bersama kata sifr, "kosong", yang menjadi asal kata "zero" dan "cipher", tetapi Eropa tidak memercayainya.
 + In 1299 the bankers of Florence were forbidden to use them in their books, because a 0 could so easily be converted into a 6 or a 9.|Pada tahun 1299 para bankir Florence dilarang memakainya dalam pembukuan, karena angka 0 begitu mudah diubah menjadi 6 atau 9.
@@ -1720,7 +1720,7 @@
 ~ transmitted = meneruskan
 ~ efficient = hemat waktu dan tenaga
 ? ide | What is the main topic of the passage?
-@ 2, 6
+@ 2,6
 = The development of the idea of zero
 - The numbers that were used by Romans
 - The first bankers in the city of Florence
@@ -1755,7 +1755,7 @@
 - in a careless way
 ! "Independently" berarti terpisah, tanpa pengaruh yang lain.
 ? simpul | What was new about Brahmagupta's work?
-@ 5, 6
+@ 5,6
 = He treated zero as a real number.
 - He invented the word that we use for zero.
 - He used zero only to mark an empty place.
@@ -1792,14 +1792,14 @@
 `);
   R.set(`
 # Sejarah Amerika | The Last Spike
-> Before 1869 a traveler from New York to California could choose among three evils: six months in a wagon, six months in a ship around Cape Horn, or a shorter route through the fever swamps of Panama.|Sebelum 1869 orang yang pergi dari New York ke California bisa memilih satu dari tiga keburukan: enam bulan naik gerobak, enam bulan naik kapal mengitari Tanjung Horn, atau jalan lebih pendek melalui rawa demam di Panama.
-> In 1862 Congress resolved to unite the two coasts by rail: one company, the Union Pacific, would build west from Nebraska; another, the Central Pacific, would build east from Sacramento.|Pada tahun 1862 Kongres memutuskan menghubungkan kedua pantai dengan rel: satu perusahaan, Union Pacific, akan membangun ke barat dari Nebraska; yang lain, Central Pacific, akan membangun ke timur dari Sacramento.
+> Before 1869 a traveler from New York to California could choose among three evils, namely six months in a wagon, six months in a ship around Cape Horn, or a shorter route through the fever swamps of Panama.|Sebelum 1869 orang yang pergi dari New York ke California bisa memilih di antara tiga keburukan, yaitu enam bulan naik gerobak, enam bulan naik kapal mengitari Tanjung Horn, atau jalan lebih pendek melalui rawa demam di Panama.
+> In 1862 Congress resolved to unite the two coasts by rail. One company, the Union Pacific, would build west from Nebraska, and another, the Central Pacific, would build east from Sacramento.|Pada tahun 1862 Kongres memutuskan menghubungkan kedua pantai dengan rel. Satu perusahaan, Union Pacific, akan membangun ke barat dari Nebraska, dan yang lain, Central Pacific, akan membangun ke timur dari Sacramento.
 + Each was compensated in land and loans for every mile, and so the work became a race.|Masing-masing dibayar dengan tanah dan pinjaman untuk setiap mil, sehingga pekerjaan itu menjadi perlombaan.
 > The two halves were not equal, for while the Union Pacific crossed the open plains, often laying several miles in a day, its rival encountered greater obstacles.|Kedua bagian itu tidak setara, sebab sementara Union Pacific melintasi dataran terbuka, sering memasang beberapa mil dalam sehari, saingannya menghadapi rintangan yang lebih besar.
 + The Central Pacific met a wall of granite, the Sierra Nevada, almost immediately.|Central Pacific hampir langsung bertemu tembok granit, Sierra Nevada.
 + Few white men would perform such work for long, and the company recruited Chinese laborers, ultimately more than ten thousand.|Sedikit orang kulit putih mau lama mengerjakan pekerjaan seperti itu, dan perusahaan mempekerjakan buruh Tionghoa, akhirnya lebih dari sepuluh ribu orang.
 + With hammers and black powder they cut fifteen tunnels, in some places no more than a foot a day, and they endured two winters under the snow.|Dengan palu dan mesiu mereka menggali lima belas terowongan, di beberapa tempat tidak lebih dari satu kaki sehari, dan mereka melewati dua musim dingin di bawah salju.
-> On May 10, 1869, the lines met at Promontory, Utah, where a gold spike was put into the last tie, and a telegraph operator transmitted a single word to the entire nation: "Done."|Pada 10 Mei 1869 kedua jalur bertemu di Promontory, Utah, tempat sebuah paku emas dimasukkan ke bantalan terakhir, dan seorang operator telegraf mengirim satu kata ke seluruh negeri: "Selesai."
+> On May 10, 1869, the lines met at Promontory, Utah, where a gold spike was put into the last tie, and a telegraph operator transmitted to the entire nation the single word "Done."|Pada 10 Mei 1869 kedua jalur bertemu di Promontory, Utah, tempat sebuah paku emas dimasukkan ke bantalan terakhir, dan seorang operator telegraf mengirim ke seluruh negeri satu kata, "Selesai."
 + In the celebrated photograph of that day hardly a Chinese face can be seen.|Dalam foto terkenal dari hari itu hampir tidak terlihat satu pun wajah Tionghoa.
 > The journey now required a week.|Perjalanannya sekarang memakan seminggu.
 + For the peoples of the plains, whose land had been given away and whose bison were soon shot from the windows of the trains, it was the beginning of the end.|Bagi bangsa-bangsa di dataran, yang tanahnya dibagi-bagikan dan yang bisonnya segera ditembaki dari jendela kereta, itulah awal dari akhir.
@@ -1820,7 +1820,7 @@
 ~ endured = bertahan melewati
 ~ transmitted = mengirim
 ? ide | What does the passage mainly discuss?
-@ 2, 8
+@ 2,8
 = The building of a railroad across a continent
 - The best way to travel to New York by sea
 - The discovery of gold in the state of Utah
@@ -1841,7 +1841,7 @@
 - Wide and open plains
 ! Tembok granit Sierra Nevada.
 ? rujuk | The word "they" in the phrase "they cut fifteen tunnels" in the passage refers to
-@ 6, 7
+@ 6,7
 = the Chinese laborers
 - the two companies
 - the hammers
@@ -1899,7 +1899,7 @@
 > Together they can withstand what neither could bear alone.|Bersama-sama mereka tahan terhadap apa yang tidak sanggup ditanggung sendirian.
 + A lichen can dry out until it breaks like old bread, wait for months, and resume its work a few minutes after rain.|Lumut kerak bisa mengering sampai patah seperti roti lama, menunggu berbulan-bulan, dan mulai bekerja lagi beberapa menit sesudah hujan.
 + In 2005 some were transported into space and left outside for two weeks; they came home alive.|Pada tahun 2005 beberapa dibawa ke antariksa dan dibiarkan di luar selama dua minggu; mereka pulang dalam keadaan hidup.
-> They pay for this endurance with slowness: many grow less than a millimeter in a year, and by measuring them one can determine how long ago a glacier deposited a stone.|Mereka membayar kekuatan ini dengan kelambatan: banyak yang tumbuh kurang dari satu milimeter setahun, dan dengan mengukurnya orang bisa tahu berapa lama yang lalu gletser meninggalkan sebuah batu.
+> They pay for this endurance with slowness, for many grow less than a millimeter in a year, and by measuring them one can determine how long ago a glacier deposited a stone.|Mereka membayar kekuatan ini dengan kelambatan, sebab banyak yang tumbuh kurang dari satu milimeter setahun, dan dengan mengukurnya orang bisa menentukan berapa lama yang lalu gletser meninggalkan sebuah batu.
 > One thing they cannot tolerate is contaminated air, since they have no roots and absorb everything from the wind, and in the last century they vanished from the trees of large cities.|Satu hal yang tidak bisa mereka tahan adalah udara tercemar, sebab mereka tidak punya akar dan menyerap segalanya dari angin, dan pada abad yang lalu mereka lenyap dari pohon-pohon di kota besar.
 + Where the air has been cleaned, a gray or yellow spot on a park bench is a sign of good news.|Di tempat yang udaranya sudah bersih, bercak kelabu atau kuning di bangku taman adalah tanda kabar baik.
 > The textbook account of two partners has recently had to be corrected.|Penjelasan buku pelajaran tentang dua mitra belakangan ini harus diperbaiki.
@@ -1919,7 +1919,7 @@
 ~ endurance = ketahanan
 ~ contaminated = tercemar
 ? ide | What is the passage mainly about?
-@ 1, 5
+@ 1,5
 = A living partnership and its qualities
 - The discovery of life near the South Pole
 - The naming of plants by Swiss scientists
@@ -1968,7 +1968,7 @@
 - understand
 ! "Bear" berarti menanggung, tahan.
 ? simpul | What does a lichen on a park bench indicate?
-@ 9, 10
+@ 9,10
 = The air is fairly clean.
 - The bench is made of old wood.
 - The park needs more trees.
@@ -1996,8 +1996,8 @@
 > Wealth came, from steel, and when he sold his mills in 1901 he was perhaps the richest man on Earth.|Kekayaan pun datang, dari baja, dan ketika ia menjual pabrik-pabriknya pada 1901, ia mungkin orang terkaya di Bumi.
 + "The man who dies rich," he had written, "dies disgraced."|"Orang yang mati dalam keadaan kaya," tulisnya dulu, "mati dalam kehinaan."
 > He financed more than twenty-five hundred library buildings around the world, nearly seventeen hundred of them in the United States.|Ia membiayai lebih dari dua ribu lima ratus gedung perpustakaan di seluruh dunia, hampir seribu tujuh ratus di antaranya di Amerika Serikat.
-+ The gift had a condition: the town had to provide the land and guarantee a tenth of the cost every year for books and staff, for Carnegie did not wish to support people who would not support themselves.|Hadiahnya bersyarat: kotanya harus menyediakan tanah dan menjanjikan sepersepuluh biayanya setiap tahun untuk buku dan pegawai, karena Carnegie tidak ingin menyokong orang yang tidak mau menyokong dirinya sendiri.
-> The buildings transformed the way in which people read: in older libraries a clerk fetched the book from behind a counter.|Gedung-gedung itu mengubah cara orang membaca: di perpustakaan lama seorang pegawai mengambilkan bukunya dari balik meja.
++ The gift had a condition, for the town had to provide the land and guarantee a tenth of the cost every year for books and staff, since Carnegie did not wish to support people who would not support themselves.|Hadiahnya bersyarat, sebab kotanya harus menyediakan tanah dan menjamin sepersepuluh biayanya setiap tahun untuk buku dan pegawai, karena Carnegie tidak ingin menyokong orang yang tidak mau menyokong dirinya sendiri.
+> The buildings transformed the way in which people read, for in older libraries a clerk fetched the book from behind a counter.|Gedung-gedung itu mengubah cara orang membaca, sebab di perpustakaan lama seorang pegawai mengambilkan bukunya dari balik meja.
 + In many of Carnegie's the shelves were accessible to everyone, there was a room for children, and one librarian at a desk in the middle could supervise everything.|Di banyak perpustakaan Carnegie raknya terbuka, ada ruang untuk anak-anak, dan satu pustakawan di meja tengah bisa melihat semuanya.
 > Not every town accepted, for the steelworkers had not forgotten that in 1892, when they had gone on strike at Homestead, armed guards had been sent against them, and that they worked twelve hours a day.|Tidak setiap kota menerima, sebab para pekerja baja belum lupa bahwa pada 1892, ketika mereka mogok di Homestead, penjaga bersenjata dikirim melawan mereka, dan bahwa mereka bekerja dua belas jam sehari.
 + "What good is a book," one of them inquired, "to a man who has no time to read it?"|"Apa gunanya buku," tanya salah seorang, "bagi orang yang tidak punya waktu membacanya?"
@@ -2018,7 +2018,7 @@
 ~ supervise = mengawasi
 ~ inquired = bertanya
 ? ide | What does the passage mainly discuss?
-@ 2, 5, 7
+@ 2,5,7
 = A rich man's gift of libraries to towns
 - The life of children in a cotton mill
 - The production of steel in Pennsylvania
@@ -2060,7 +2060,7 @@
 - the states
 ! Gedung perpustakaannya.
 ? hubung | How were many of Carnegie's libraries different from older ones?
-@ 7, 8
+@ 7,8
 = Readers could take books from the shelves themselves.
 - Readers had to pay for each book.
 - They were open only at night.
@@ -2074,7 +2074,7 @@
 - put away
 ! "Supervise everything" berarti mengawasi semuanya dari satu meja.
 ? simpul | Why did some workers not welcome the libraries?
-@ 9, 10
+@ 9,10
 = They thought that Carnegie had treated workers badly.
 - They believed that the books were too difficult for them.
 - They preferred to buy their books with their own money.
@@ -2098,7 +2098,7 @@
 + When sun, moon, and Earth stand in one line, the tides are highest; when they form a corner, they are lowest.|Saat matahari, bulan, dan Bumi berdiri segaris, pasangnya paling tinggi; saat membentuk sudut, paling rendah.
 > In the open ocean the hill is hardly half a meter; the configuration of the coast does the rest.|Di samudra terbuka bukitnya hampir tidak sampai setengah meter; bentuk pantai mengerjakan sisanya.
 + In the Bay of Fundy, in Canada, which contracts like a funnel, the water rises sixteen meters, and fishing boats that floated at noon stand on the mud by evening.|Di Teluk Fundy, di Kanada, yang makin menyempit seperti corong, airnya naik enam belas meter, dan perahu nelayan yang terapung pada tengah hari berdiri di lumpur menjelang malam.
-> All this movement has a price: the rubbing of the water slows the Earth, and the day grows longer by about two thousandths of a second in a century.|Semua gerakan ini ada harganya: gesekan airnya memperlambat Bumi, dan hari menjadi lebih panjang sekitar dua per seribu detik dalam seabad.
+> All this movement has a price, since the rubbing of the water slows the Earth, and the day grows longer by about two thousandths of a second in a century.|Semua gerakan ini ada harganya, sebab gesekan airnya memperlambat Bumi, dan hari menjadi lebih panjang sekitar dua per seribu detik dalam seabad.
 + Certain corals, which add a thin line every day, indicate that four hundred million years ago a year had about four hundred days.|Karang tertentu, yang menambah satu garis tipis setiap hari, menunjukkan bahwa empat ratus juta tahun yang lalu setahun punya sekitar empat ratus hari.
 > The ability to forecast the tides has occasionally been of military importance.|Kemampuan meramalkan pasang kadang penting secara militer.
 + Before the landing in Normandy in 1944 the Allies needed a morning when low water would expose the obstacles that the enemy had placed on the beaches, and the times were calculated in secret near Liverpool with two machines of brass wheels and pulleys, each wheel representing one of the motions of the sun or moon.|Sebelum pendaratan di Normandia pada 1944, Sekutu memerlukan pagi hari ketika air surut memperlihatkan rintangan yang dipasang musuh di pantai, dan waktunya dihitung secara rahasia di dekat Liverpool dengan dua mesin berisi roda kuningan dan katrol, yang tiap rodanya mewakili satu gerakan matahari atau bulan.
@@ -2117,7 +2117,7 @@
 ~ configuration = bentuk, susunan
 ~ contracts = menyempit
 ? ide | What is the main topic of the passage?
-@ 1, 2, 6
+@ 1,2,6
 = The causes and effects of the tides
 - The dangers of fishing in Canada
 - The discoveries of Isaac Newton
@@ -2131,7 +2131,7 @@
 - The Earth turns more slowly there.
 ! Airnya tertinggal karena tarikannya paling lemah.
 ? rujuk | The word "them" in the phrase "under both of them" in the passage refers to
-@ 2, 3, 4
+@ 2,3,4
 = the hills of water
 - the sun and the moon
 - the sides of the moon
@@ -2159,7 +2159,7 @@
 - turned
 ! "Drawn up" berarti tertarik naik.
 ? tujuan | Why does the author mention the Bay of Fundy?
-@ 7, 8
+@ 7,8
 = To show how the coast can increase a tide
 - To show where the tides were first measured
 - To give an example of a very quiet harbor
@@ -2189,11 +2189,11 @@
 `);
   R.set(`
 # Sastra | A Spring Evening in Harlem
-> In March 1924 a hundred and ten people sat down to dinner in a club in New York at the invitation of the sociologist Charles Johnson, and the seating was his secret art: beside each young Black writer he had placed a white editor or publisher.|Pada Maret 1924 seratus sepuluh orang duduk makan malam di sebuah klub di New York atas undangan sosiolog Charles Johnson, dan pengaturan tempat duduknya adalah seni rahasianya: di samping setiap penulis muda kulit hitam ia menempatkan editor atau penerbit kulit putih.
+> In March 1924 a hundred and ten people sat down to dinner in a club in New York at the invitation of the sociologist Charles Johnson, whose secret art was the seating, for beside each young Black writer he had placed a white editor or publisher.|Pada Maret 1924 seratus sepuluh orang duduk makan malam di sebuah klub di New York atas undangan sosiolog Charles Johnson, yang seni rahasianya adalah pengaturan tempat duduk, sebab di samping setiap penulis muda kulit hitam ia menempatkan editor atau penerbit kulit putih.
 + By midnight poems had been recited, hands had been shaken, and a movement had a beginning.|Menjelang tengah malam sajak sudah dibacakan, tangan sudah berjabatan, dan sebuah gerakan punya permulaan.
-> The writers came from everywhere, for Harlem was where one went: in a few streets north of Central Park resided doctors, waiters, musicians, and students from the South and from the islands of the Caribbean.|Para penulis datang dari mana-mana, sebab Harlem-lah tujuan orang: di beberapa jalan di utara Central Park tinggal dokter, pelayan, pemusik, dan mahasiswa dari Selatan dan dari kepulauan Karibia.
+> The writers came from everywhere, for Harlem was where one went. In a few streets north of Central Park resided doctors, waiters, musicians, and students from the South and from the islands of the Caribbean.|Para penulis datang dari mana-mana, sebab Harlem-lah tujuan orang. Di beberapa jalan di utara Central Park tinggal dokter, pelayan, pemusik, dan mahasiswa dari Selatan dan dari kepulauan Karibia.
 + Langston Hughes, twenty years old, came up the steps of the subway, he recalled, took a deep breath, and felt happy.|Langston Hughes, berumur dua puluh tahun, menaiki tangga kereta bawah tanah, kenangnya, menarik napas dalam-dalam, dan merasa bahagia.
-> They did not agree on what to write: the older leaders wanted books that would portray educated, refined people and so win respect.|Mereka tidak sepakat tentang apa yang harus ditulis: para pemimpin yang lebih tua menginginkan buku yang menampilkan orang terpelajar dan sopan sehingga memenangkan rasa hormat.
+> They did not agree on what to write. The older leaders wanted books that would portray educated, refined people and so win respect.|Mereka tidak sepakat tentang apa yang harus ditulis. Para pemimpin yang lebih tua menginginkan buku yang menampilkan orang terpelajar dan halus budi sehingga memenangkan rasa hormat.
 + Hughes incorporated the rhythm of the blues into his verse and wrote about cooks, elevator boys, and rent parties.|Hughes memasukkan irama blues ke dalam sajaknya dan menulis tentang juru masak, penjaga lift, dan pesta patungan sewa.
 + Zora Neale Hurston collected the tall stories that were narrated on the porch of a store in her Florida village, and she recorded them in the language in which she had heard them.|Zora Neale Hurston mengumpulkan cerita bualan yang dituturkan di beranda toko di desanya di Florida, dan menuliskannya dalam bahasa saat ia mendengarnya.
 > The money ended with the crash of 1929, and many of the books went out of print; Hurston died in poverty in 1960 and was buried without a stone.|Uangnya habis bersama kejatuhan ekonomi 1929, dan banyak bukunya tidak dicetak lagi; Hurston meninggal dalam kemiskinan pada 1960 dan dimakamkan tanpa batu nisan.
@@ -2216,7 +2216,7 @@
 ~ refined = halus budi
 ~ incorporated = memasukkan
 ? ide | What does the passage mainly discuss?
-@ 2, 3, 5
+@ 2,3,5
 = A group of Black writers and their work
 - The history of a famous club in New York
 - The journey of students to the Caribbean
@@ -2258,7 +2258,7 @@
 - The leaders grew too old.
 ! Kejatuhan bursa 1929.
 ? rujuk | The word "one" in the phrase "set one up" in the passage refers to
-@ 8, 9
+@ 8,9
 = a stone
 - a name
 - a store
@@ -2279,7 +2279,7 @@
 - a letter
 ! "Verse" berarti sajak.
 ? hubung | Why did Hughes probably end his relationship with the wealthy widow?
-@ 12, 13
+@ 12,13
 = She wanted to control what he wrote.
 - She refused to support Hurston as well.
 - She had lost her money in the crash.
@@ -2290,11 +2290,11 @@
 # Biologi | The Butterfly's Long Journey
 > Every autumn a butterfly that weighs half a gram departs from Canada for a mountain in Mexico, which it has never seen.|Setiap musim gugur kupu-kupu seberat setengah gram berangkat dari Kanada menuju gunung di Meksiko, yang belum pernah dilihatnya.
 > For more than a century nobody could determine where the monarchs went.|Selama lebih dari seabad tidak ada yang tahu ke mana kupu-kupu raja itu pergi.
-+ Fred Urquhart, a zoologist in Toronto, began in the 1930s to search for a mark that would adhere to a wing, and after numerous failures he found one: a tiny paper label with a number and the words "Send to Zoology University Toronto."|Fred Urquhart, ahli hewan di Toronto, mulai pada tahun 1930-an mencari tanda yang mau menempel di sayap, dan sesudah banyak kegagalan ia menemukannya: label kertas mungil berisi nomor dan tulisan "Kirim ke Zoologi Universitas Toronto".
++ Fred Urquhart, a zoologist in Toronto, began in the 1930s to search for a mark that would adhere to a wing, and after numerous failures he found one, a tiny paper label with a number and the words "Send to Zoology University Toronto."|Fred Urquhart, ahli hewan di Toronto, mulai pada tahun 1930-an mencari tanda yang mau menempel di sayap, dan sesudah banyak kegagalan ia menemukannya, yaitu label kertas mungil berisi nomor dan tulisan "Kirim ke Zoologi Universitas Toronto".
 + Thousands of volunteers attached labels, and the finds led south, to Texas, and there stopped.|Ribuan relawan menempelkan label, dan temuannya mengarah ke selatan, ke Texas, lalu berhenti di situ.
-> In January 1975 two of his assistants climbed a mountain west of Mexico City; at three thousand meters the fir trees appeared to be covered with dead leaves, and then the sun emerged, and the leaves opened: millions upon millions of orange wings.|Pada Januari 1975 dua pembantunya mendaki gunung di sebelah barat Mexico City; pada ketinggian tiga ribu meter pohon cemaranya tampak tertutup daun mati, lalu matahari muncul, dan daun-daun itu terbuka: berjuta-juta sayap jingga.
+> In January 1975 two of his assistants climbed a mountain west of Mexico City; at three thousand meters the fir trees appeared to be covered with dead leaves, and then the sun emerged, and the leaves opened into millions upon millions of orange wings.|Pada Januari 1975 dua pembantunya mendaki gunung di sebelah barat Mexico City; pada ketinggian tiga ribu meter pohon cemaranya tampak tertutup daun mati, lalu matahari muncul, dan daun-daun itu terbuka menjadi berjuta-juta sayap jingga.
 + Urquhart went to observe it a year later, and while he sat resting, a branch broke under the weight and fell in front of him, and on it was a butterfly with a white label from Minnesota.|Urquhart datang melihatnya setahun kemudian, dan saat ia duduk beristirahat, sebuah dahan patah karena beratnya dan jatuh di depannya, dan di situ ada kupu-kupu berlabel putih dari Minnesota.
-> None of these travelers will see Canada again: in March they fly to Texas, deposit their eggs on milkweed, and die.|Tidak satu pun pengelana ini akan melihat Kanada lagi: pada bulan Maret mereka terbang ke Texas, bertelur di tanaman milkweed, dan mati.
+> None of these travelers will see Canada again, for in March they fly to Texas, deposit their eggs on milkweed, and die.|Tidak satu pun pengelana ini akan melihat Kanada lagi, sebab pada bulan Maret mereka terbang ke Texas, bertelur di tanaman milkweed, dan mati.
 + Their children survive only a few weeks and migrate farther north, and so do theirs, but the great-grandchildren, born as the days grow short, live for eight months and accomplish the entire journey back.|Anak-anaknya hidup hanya beberapa minggu dan berpindah lebih jauh ke utara, begitu pula anak-anak mereka, tetapi cicitnya, yang lahir ketika hari mulai pendek, hidup delapan bulan dan menempuh seluruh perjalanan pulang.
 > The route is not learned but inherited, although where milkweed is eliminated from the farms and firs are cut on the mountains, there are fewer each year to inherit it.|Rutenya tidak dipelajari melainkan diwariskan, walaupun di tempat milkweed dibasmi dari ladang dan cemara ditebang di gunung, setiap tahun makin sedikit yang mewarisinya.
 > How so small a brain can hold such a map is only partly understood.|Bagaimana otak sekecil itu bisa menyimpan peta seperti itu baru sebagian dipahami.
@@ -2314,7 +2314,7 @@
 ~ accomplish = menyelesaikan
 ~ eliminated = dibasmi
 ? ide | What does the passage mainly describe?
-@ 1, 2, 8
+@ 1,2,8
 = The yearly journey of a kind of butterfly
 - The work of volunteers in a Mexican forest
 - The many different kinds of milkweed plants
@@ -2377,7 +2377,7 @@
 - questions without answers
 ! "Failures" berarti kegagalan.
 ? hubung | Why did some monarchs in the experiment fly in the wrong direction?
-@ 12, 13
+@ 12,13
 = Their antennae were kept from the light.
 - Their wings were too heavy with paint.
 - They had never been to Mexico before.
@@ -2388,12 +2388,12 @@
 # Teknologi | The Stone That Heals Itself
 > The largest dome of plain concrete in the world, that of the Pantheon in Rome, is nineteen hundred years old and is supported by no steel; modern concrete, which is full of steel, is frequently in difficulty after fifty.|Kubah beton polos terbesar di dunia, yaitu kubah Pantheon di Roma, berumur seribu sembilan ratus tahun dan tidak ditopang baja; beton modern, yang penuh baja, sering bermasalah setelah lima puluh tahun.
 > What did the Romans know?|Apa yang diketahui bangsa Romawi?
-+ Their builders were excellent judges of weight: at the foot of the dome they incorporated heavy stone, higher up broken brick, and near the top pumice, a rock so full of air that it floats.|Para pembangunnya pandai menimbang berat: di kaki kubah mereka mencampurkan batu berat, lebih ke atas pecahan bata, dan dekat puncak batu apung, batu yang begitu penuh udara sampai bisa terapung.
++ Their builders were excellent judges of weight, for at the foot of the dome they incorporated heavy stone, higher up broken brick, and near the top pumice, a rock so full of air that it floats.|Para pembangunnya pandai menimbang berat, sebab di kaki kubah mereka mencampurkan batu berat, lebih ke atas pecahan bata, dan dekat puncak batu apung, batu yang begitu penuh udara sampai bisa terapung.
 + In the middle they left a circular hole, nine meters wide, through which the sun and the rain enter.|Di tengahnya mereka menyisakan lubang bundar selebar sembilan meter, tempat matahari dan hujan masuk.
 > The rest is chemistry, for they burned limestone and combined it with ash from the volcanoes near Naples.|Sisanya soal kimia, sebab mereka membakar batu kapur dan mencampurnya dengan abu gunung api di dekat Napoli.
 + Such concrete hardens even under water, and in the walls of their harbors the sea has not eroded it but has made it stronger, since new crystals have grown in the gaps.|Beton seperti itu mengeras bahkan di bawah air, dan pada tembok pelabuhannya laut tidak menggerogotinya melainkan membuatnya lebih kuat, karena kristal baru tumbuh di celahnya.
 > Small white lumps are visible in the mixture everywhere, and for a long time these were taken for signs of negligent work.|Gumpalan putih kecil terlihat di mana-mana dalam campurannya, dan lama sekali gumpalan ini dianggap tanda pekerjaan yang ceroboh.
-+ In 2023 a team of engineers proposed a different interpretation: when a crack opens and water penetrates, the lumps, which are lime, dissolve, and the lime fills the crack again.|Pada 2023 satu tim insinyur mengajukan penafsiran lain: ketika retakan terbuka dan air masuk, gumpalan itu, yang berupa kapur, larut, dan kapurnya mengisi retakan itu lagi.
++ In 2023 a team of engineers proposed a different interpretation. When a crack opens and water penetrates, the lumps, which are lime, dissolve, and the lime fills the crack again.|Pada 2023 satu tim insinyur mengajukan penafsiran lain. Ketika retakan terbuka dan air masuk, gumpalan itu, yang berupa kapur, larut, dan kapurnya mengisi retakan itu lagi.
 + In their experiments a gap of half a millimeter closed within two weeks.|Dalam percobaan mereka celah setengah milimeter menutup dalam dua minggu.
 > The manufacture of cement today releases more carbon dioxide than all the airplanes in the sky, and a wall that endures ten times as long would have to be constructed only once.|Pembuatan semen sekarang melepaskan lebih banyak karbon dioksida daripada semua pesawat di langit, dan tembok yang bertahan sepuluh kali lebih lama hanya perlu dibangun sekali.
 > Admiration for the ancients should not be carried too far.|Kekaguman pada orang kuno tidak perlu berlebihan.
@@ -2413,7 +2413,7 @@
 ~ penetrates = merembes masuk
 ~ endures = bertahan
 ? ide | What is the main topic of the passage?
-@ 1, 2, 6
+@ 1,2,6
 = Why Roman concrete has lasted so long
 - Why the Romans did not build with steel
 - How the Pantheon was used by the Romans
@@ -2511,7 +2511,7 @@
 ~ converted = diubah
 ~ identical = sama persis
 ? ide | What does the passage mainly discuss?
-@ 3, 4, 6
+@ 1,4,6
 = What comets are and how they were understood
 - Why church bells were rung in the Middle Ages
 - How Mark Twain became interested in the stars
@@ -2574,7 +2574,7 @@
 - sudden end
 ! "A remnant of the time when the planets were formed" berarti sisa dari masa itu.
 ? simpul | Why is the discovery of glycine considered important?
-@ 12, 13
+@ 12,13
 = It suggests that comets may have helped life begin.
 - It proves that there are living things on comets.
 - It explains why the surface of a comet is so black.
@@ -2610,27 +2610,27 @@
 ~ inquired = bertanya
 ~ perplexed = bingung
 ? ide | What is the passage mainly about?
-@ 1, 2, 10
+@ 1,2,10
 = A poet whose work became known after her death
 - A critic who helped young writers to publish
 - A town that was famous for its bread and cakes
 - A family that collected rare books of poetry
 ! Bacaan membahas Emily Dickinson.
 ? simpul | What can be inferred about Dickinson's sister?
-@ 1, 2
+@ 1,2
 = She was surprised by what she found.
 - She had written some of the poems.
 - She had sewn the little books herself.
 - She did not like the poems at all.
 ! Hanya sepuluh yang pernah dicetak; di laci ada 1.800.
 ? tujuan | Why does the author mention the cakes in the basket?
-@ 3
+@ 3,4
 = To give an example of her unusual habits
 - To show that she earned money by baking
 - To explain why children were afraid of her
 - To suggest that she ate very little
 ! Contoh kebiasaannya yang tidak biasa.
-? kata | The phrase "isolated" in the passage is closest in meaning to
+? kata | The word "isolated" in the passage is closest in meaning to
 @ 5
 = separated
 - hurt
@@ -2690,7 +2690,7 @@
 + She had placed bags over young birches and firs and had supplied each with a different kind of marked carbon.|Ia menyungkup pohon birch dan cemara muda dengan kantong dan memberi masing-masing karbon bertanda yang berbeda.
 + After several days she detected carbon from the birch in the fir; the more the fir stood in the shade, the more it had received.|Sesudah beberapa hari ia menemukan karbon dari birch di dalam cemara; makin teduh tempat cemara itu, makin banyak yang diterimanya.
 > Newspapers wrote of a "wood wide web" in which mother trees nourish their children and warn their neighbors.|Koran menulis tentang "jaringan hutan" tempat pohon induk memberi makan anaknya dan memperingatkan tetangganya.
-+ Here many botanists recommend patience: that carbon moves is certain, but how much of it passes through the threads and how much through the soil, and whether it benefits the smaller tree at all, has been measured in only a few forests.|Di sini banyak ahli botani menganjurkan kesabaran: bahwa karbon berpindah itu pasti, tetapi berapa banyak yang lewat benang jamur dan berapa banyak yang lewat tanah, dan apakah itu menguntungkan pohon yang lebih kecil, baru diukur di beberapa hutan saja.
++ Here many botanists recommend patience, for although it is certain that carbon moves, how much of it passes through the threads and how much through the soil, and whether it benefits the smaller tree at all, has been measured in only a few forests.|Di sini banyak ahli botani menganjurkan kesabaran, sebab meskipun pasti bahwa karbon berpindah, berapa banyak yang lewat benang jamur dan berapa banyak yang lewat tanah, dan apakah itu menguntungkan pohon yang lebih kecil, baru diukur di beberapa hutan saja.
 + A beautiful story, they maintain, must be tested twice.|Cerita yang indah, kata mereka, harus diuji dua kali.
 > Their caution appears to be justified.|Kehati-hatian mereka tampaknya beralasan.
 + In 2023 three researchers who had themselves spent years on the subject examined the evidence for the most popular claims and concluded that the threads had seldom been shown to connect mature trees in the field, that no study there had proved that parents favor their own seedlings, and that scientific articles increasingly cited earlier work as support for things that it had not demonstrated.|Pada 2023 tiga peneliti yang bertahun-tahun mendalami bidang ini memeriksa bukti untuk pernyataan yang paling populer dan menyimpulkan bahwa benang itu jarang terbukti menghubungkan pohon dewasa di lapangan, bahwa tidak ada penelitian di sana yang membuktikan induk mengutamakan bibitnya sendiri, dan bahwa artikel ilmiah makin sering mengutip karya terdahulu untuk mendukung hal yang tidak dibuktikan karya itu.
@@ -2709,7 +2709,7 @@
 ~ nourish = memberi makan
 ~ benefits = menguntungkan
 ? ide | What does the passage mainly discuss?
-@ 2, 5, 9
+@ 2,5,9
 = The connection between trees and fungi
 - The best mushrooms to collect in a forest
 - The work of loggers in the west of Canada
@@ -2737,7 +2737,7 @@
 - Phosphorus
 ! "The tree pays in sugar."
 ? hubung | Why can the fungus reach things that a root cannot?
-@ 1, 3
+@ 1,3
 = It is much thinner.
 - It is much stronger.
 - It lives much longer.
@@ -2758,7 +2758,7 @@
 - Loggers had damaged the roots of the young trees.
 ! Karbon dari birch ditemukan di cemara.
 ? simpul | What is the attitude of many botanists toward the newspaper stories?
-@ 9, 10
+@ 9,10
 = They are cautious about them.
 - They are completely against them.
 - They are proud of having written them.
@@ -2793,11 +2793,11 @@
 + He died a month later.|Ia meninggal sebulan kemudian.
 > Florey transported the mold to America, where a superior variety was found on a melon in a market in Peoria, Illinois.|Florey membawa kapang itu ke Amerika, tempat jenis yang lebih baik ditemukan pada melon di pasar Peoria, Illinois.
 + By the summer of 1944 there was a sufficient supply for every wounded soldier of the Allies.|Menjelang musim panas 1944 obatnya cukup untuk setiap tentara Sekutu yang terluka.
-> When Fleming received the Nobel Prize with Florey and Chain, he issued a warning: whoever takes too little teaches the germs to resist.|Saat Fleming menerima Hadiah Nobel bersama Florey dan Chain, ia memberi peringatan: siapa yang minum terlalu sedikit mengajari kumannya untuk melawan.
+> When Fleming received the Nobel Prize with Florey and Chain, he issued a warning that whoever takes too little teaches the germs to resist.|Saat Fleming menerima Hadiah Nobel bersama Florey dan Chain, ia memberi peringatan bahwa siapa yang minum terlalu sedikit mengajari kumannya untuk melawan.
 > The warning was justified sooner than anyone had expected.|Peringatan itu terbukti lebih cepat daripada yang diduga siapa pun.
 + Bacteria multiply so rapidly that a few individuals which happen to survive a treatment can replace an entire population within days, and by the end of the 1940s some hospitals already reported that more than half of the infections of one common kind no longer responded to the drug.|Bakteri berkembang biak begitu cepat sehingga beberapa yang kebetulan selamat dari pengobatan bisa menggantikan seluruh populasi dalam hitungan hari, dan pada akhir 1940-an beberapa rumah sakit sudah melaporkan bahwa lebih dari separuh infeksi jenis tertentu yang umum tidak lagi mempan diobati.
 + New antibiotics restored the advantage for several decades, but few have been introduced since the 1980s.|Antibiotik baru memulihkan keunggulan itu selama beberapa puluh tahun, tetapi sejak 1980-an hanya sedikit yang diperkenalkan.
-+ The reason is partly economic: a medicine that is taken for a week, and that doctors are urged to prescribe as rarely as possible, earns far less than one that a patient must swallow every day for the rest of his life.|Alasannya sebagian ekonomis: obat yang diminum selama seminggu, dan yang dianjurkan agar sesedikit mungkin diresepkan dokter, menghasilkan jauh lebih sedikit uang daripada obat yang harus ditelan pasien setiap hari seumur hidup.
++ The reason is partly economic, for a medicine that is taken for a week, and that doctors are urged to prescribe as rarely as possible, earns far less than one that a patient must swallow every day for the rest of his life.|Alasannya sebagian ekonomis, sebab obat yang diminum selama seminggu, dan yang dianjurkan agar sesedikit mungkin diresepkan dokter, menghasilkan jauh lebih sedikit uang daripada obat yang harus ditelan pasien setiap hari seumur hidup.
 ~ untidy = berantakan
 ~ mold = kapang
 ~ germs = kuman
@@ -2811,7 +2811,7 @@
 ~ scarce = langka
 ~ exhausted = habis
 ? ide | What is the main topic of the passage?
-@ 5, 7, 12
+@ 5,7,12
 = How a great medicine was found and developed
 - How doctors treated wounded soldiers in 1914
 - How the Nobel Prize was given for the first time
@@ -2839,13 +2839,13 @@
 - He did not think that germs were dangerous.
 ! Tidak bisa dimurnikan atau disimpan lama.
 ? hubung | Why did the policeman die?
-@ 9, 10
+@ 9,10
 = There was not enough of the drug.
 - The drug had made his fever rise.
 - The doctors had chosen the wrong mold.
 - He had refused to take any more of it.
 ! Pada hari kelima obatnya habis.
-? kata | The phrase "discard" in the passage is closest in meaning to
+? kata | The word "discard" in the passage is closest in meaning to
 @ 3
 = throw away
 - write about
@@ -2874,7 +2874,7 @@
 - very strong
 ! "The drug was so scarce": obatnya sangat sedikit sampai harus diambil kembali dari air seni.
 ? hubung | Why have few new antibiotics been introduced since the 1980s?
-@ 16, 17
+@ 16,17
 = They bring little profit to their makers.
 - The old ones still cure every infection.
 - Patients refuse to take them for a week.
@@ -2884,15 +2884,15 @@
   R.set(`
 # Ilmu bumi | The Man Who Moved the Continents
 > At Christmas in 1910 Alfred Wegener, a German weather scientist, was examining a friend's new atlas when he observed, as he wrote to the woman whom he later married, that the coast of Brazil fits the coast of Africa as if they had once been joined.|Pada hari Natal 1910 Alfred Wegener, ilmuwan cuaca dari Jerman, sedang mengamati atlas baru milik temannya ketika ia memperhatikan, seperti yang ditulisnya kepada perempuan yang kelak dinikahinya, bahwa pantai Brasil cocok dengan pantai Afrika seolah-olah keduanya pernah menyatu.
-> Others had perceived this before him, but Wegener proceeded to accumulate proofs: the same small reptile, which could not have swum an ocean, lay in the rocks of both sides.|Orang lain sudah melihat ini sebelum dia, tetapi Wegener lalu mengumpulkan bukti: reptil kecil yang sama, yang tidak mungkin berenang menyeberangi samudra, terdapat dalam batuan di kedua sisi.
+> Others had perceived this before him, but Wegener proceeded to accumulate proofs. The same small reptile, which could not have swum an ocean, lay in the rocks of both sides.|Orang lain sudah melihat ini sebelum dia, tetapi Wegener lalu mengumpulkan bukti. Reptil kecil yang sama, yang tidak mungkin berenang menyeberangi samudra, terdapat dalam batuan di kedua sisi.
 + Mountains that terminated abruptly at the shore of one land continued in the other.|Pegunungan yang terputus di pantai daratan yang satu berlanjut di daratan yang lain.
 + There was coal, formed from warm forests, in the ice of Spitsbergen, and there were scratches of glaciers in the heat of India.|Ada batu bara, yang terbentuk dari hutan hangat, di es Spitsbergen, dan ada goresan gletser di panasnya India.
 + It was, he said, like matching the torn pieces of a newspaper by the lines of print.|Ini, katanya, seperti mencocokkan sobekan koran menurut baris cetakannya.
 > His book of 1915 was met with hostility.|Bukunya tahun 1915 disambut dengan kemarahan.
 + "If we are to believe this," said an American geologist, "we must forget everything we have learned in the last seventy years."|"Kalau kita harus percaya ini," kata seorang geolog Amerika, "kita harus melupakan semua yang kita pelajari dalam tujuh puluh tahun terakhir."
-+ The critics possessed one legitimate argument: Wegener could not specify what force was strong enough to propel a continent.|Para pengkritik punya satu alasan bagus: Wegener tidak bisa mengatakan gaya apa yang cukup kuat untuk mendorong sebuah benua.
++ The critics possessed one legitimate argument, which was that Wegener could not specify what force was strong enough to propel a continent.|Para pengkritik punya satu alasan yang sah, yaitu bahwa Wegener tidak bisa menyebutkan gaya apa yang cukup kuat untuk mendorong sebuah benua.
 > In November 1930, when he had just turned fifty, he set out by dog sled from a station in the middle of Greenland, to which he had transported supplies, and never reached the coast.|Pada November 1930, ketika baru berusia lima puluh tahun, ia berangkat dengan kereta anjing dari sebuah pos di tengah Greenland, tempat ia mengantarkan perbekalan, dan tidak pernah sampai ke pantai.
-> The missing force was discovered on the floor of the sea: in the 1960s ships established that new rock rises along a crack in the middle of the Atlantic and spreads to both sides, about as fast as a fingernail grows.|Gaya yang hilang itu ditemukan di dasar laut: pada tahun 1960-an kapal-kapal menemukan bahwa batuan baru naik di sepanjang retakan di tengah Atlantik dan menyebar ke kedua sisi, kira-kira secepat kuku tumbuh.
+> The missing force was discovered on the floor of the sea, where in the 1960s ships established that new rock rises along a crack in the middle of the Atlantic and spreads to both sides, about as fast as a fingernail grows.|Gaya yang hilang itu ditemukan di dasar laut, tempat kapal-kapal pada tahun 1960-an memastikan bahwa batuan baru naik di sepanjang retakan di tengah Atlantik dan menyebar ke kedua sisi, kira-kira secepat kuku tumbuh.
 + Europe and America are farther apart this evening than they were this morning.|Eropa dan Amerika lebih berjauhan malam ini daripada tadi pagi.
 > The person who first saw that crack had also met with disbelief.|Orang yang pertama melihat celah itu juga tidak dipercaya.
 + Marie Tharp, who was not permitted to sail on the research ships because she was a woman, turned thousands of their measurements into drawings of the ocean floor, and in 1952 she noticed a deep valley running along the top of the underwater mountains; her partner, Bruce Heezen, dismissed the observation as "girl talk."|Marie Tharp, yang tidak boleh ikut berlayar dengan kapal penelitian karena ia perempuan, mengubah ribuan hasil pengukuran kapal itu menjadi gambar dasar laut, dan pada 1952 ia melihat lembah dalam yang membentang di puncak pegunungan bawah laut; rekannya, Bruce Heezen, menepis pengamatan itu sebagai "obrolan perempuan".
@@ -2911,7 +2911,7 @@
 ~ legitimate = sah
 ~ propel = mendorong
 ? ide | What does the passage mainly discuss?
-@ 1, 6, 10
+@ 1,6,10
 = A theory that was accepted only much later
 - A journey that led to the middle of Greenland
 - A map that contained a number of mistakes
@@ -2932,7 +2932,7 @@
 - It was still alive on both of the continents.
 ! Reptil yang sama ada di kedua sisi samudra.
 ? kecuali | All of the following are mentioned as evidence EXCEPT
-@ 2, 3, 4
+@ 2,3,4
 = similar languages
 - fossils of an animal
 - lines of mountains

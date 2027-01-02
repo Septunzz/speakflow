@@ -286,7 +286,7 @@ const createPdf = (coret) => {
       no += g.qs.length;
       p.put(stack([
         para(p, [{ font: "H", pt: 9.5, text: `${groups.length > 1 ? `Bacaan ${i + 1} dari ${groups.length}. ` : ""}${first < no - 1 ? `Soal ${first} sampai ${no - 1}` : `Soal ${first}`}`, color: GREY }], { width: FULL, lead: 13, after: 3 }),
-        para(p, [{ font: "TB", pt: 15, text: g.title, color: BLACK }], { width: FULL, lead: 19, indent: 0 })
+        para(p, [{ font: "TB", pt: 15, text: `Passage ${i + 1}`, color: BLACK }], { width: FULL, lead: 19, indent: 0 }) // judulnya baru ada di kunci jawaban, karena bisa membocorkan gagasan utamanya
       ], 8));
       const lineOf = passage(p, { lines: g.lines, marks: coret.saved(g.id, stampOf(g.lines)) });
       const spot = (s) => [lineOf(s, 0), lineOf(s, g.lines[s].en.length - 1)];
@@ -317,10 +317,11 @@ const createPdf = (coret) => {
           const at = [...q.at].sort((a, b) => a - b).map(spot).reduce((all, [a, b]) => { const last = all[all.length - 1]; if (last && a <= last[1] + 1) last[1] = Math.max(last[1], b); else all.push([a, b]); return all; }, []), small = { font: "H", pt: 9.5, color: BLACK };
           const proof = at.length ? ` Buktinya di baris ${at.map(([a, b]) => (a === b ? a : `${a} sampai ${b}`)).reduce((all, x, i) => `${all}${i + 1 < at.length ? "," : i > 1 ? ", dan" : " dan"} ${x}`)}.` : "";
           const pick = said[q.id], bad = q.id in ok && !ok[q.id];
-          const mine = !bad ? "" : pick ? ` Waktu itu kamu memilih ${ABCD[q.options.indexOf(pick)]}.` : pick === "" ? " Waktu itu tidak dijawab." : " Waktu itu jawabanmu belum tepat.";
+          const deep = (typeof KUPAS !== "undefined" && KUPAS.of(q)) || null, trap = deep && pick ? deep.traps[q.wrong.indexOf(pick)] : null; // pembahasan lengkap kalau sudah dimuat
+          const mine = !bad ? "" : pick ? ` Waktu itu kamu memilih ${ABCD[q.options.indexOf(pick)]}.${trap ? ` ${trap.why.replace(/\*/g, "")}` : ""}` : pick === "" ? " Waktu itu tidak dijawab." : " Waktu itu jawabanmu belum tepat.";
           const item = stack([
             para(p, [{ font: "TB", pt: 11, text: `${ABCD[q.answer]}. `, color: BLACK }, { font: "TB", pt: 11, text: option(q, q.right), color: BLACK }], { width: FULL, lead: 14, indent: 24, hang: { font: "TB", pt: 11, text: String(first + k), color: GREY } }),
-            para(p, [{ ...small, text: q.why }, { ...small, text: proof, color: GREY }, ...(mine ? [{ ...small, text: mine, color: RED }] : [])], { width: FULL, lead: 12.8, indent: 24 })
+            para(p, [{ ...small, text: (deep || q).why.replace(/\*/g, "") }, { ...small, text: proof, color: GREY }, ...(mine ? [{ ...small, text: mine, color: RED }] : [])], { width: FULL, lead: 12.8, indent: 24 })
           ], 8);
           p.put(k ? item : stack([{ ...name, after: 7 }, item], 8));
         });

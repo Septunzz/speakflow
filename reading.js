@@ -4,7 +4,11 @@
             > Kalimat.|Artinya.                       paragraf baru
             + Kalimat.|Artinya.                       kalimat lanjutan di paragraf yang sama
             ~ kata = arti                             kata penting, bisa ditekan di bacaan
+            $ nomor | subjek | verb | uraian          bedah satu kalimat panjang
             ? jenis | Pertanyaan                      lalu "@ nomor kalimat bukti", "= benar", tiga "- pengecoh", "! pembahasan"
+            & frasa bacaan => frasa jawaban           padanan makna
+            % KODE.9 alasan                           kenapa pengecoh ke-1, 2, 3 salah. KODE: jenis jebakan di kupas.js, 9: kalimat asalnya
+   Padanan dan alasan soal harian ada di folder bahas-baca dan baru dimuat saat bacaannya dibuka. Semuanya ditulis di baca-draf, lalu dipasang dengan node baca-draf/pasang.js.
    Jenis letak ("Where in the passage ..."): benar dan pengecohnya berupa nomor kalimat. Di simulasi tampil sebagai nomor baris, di tempat lain sebagai awal kalimatnya. */
 const READING = (() => {
   "use strict";
@@ -20,15 +24,35 @@ const READING = (() => {
       if (c === ">" || c === "+") { const [en, idn] = rest.split("|"); g.lines.push({ en, id: idn, start: c === ">" }); return; }
       if (c === "~") { const [en, idn] = rest.split(" = "); g.words.push({ en, id: idn }); return; }
       if (c === "?") { const at = rest.indexOf(" | "); q = { id: `${g.id}.${g.qs.length}`, type: rest.slice(0, at), q: rest.slice(at + 3), at: [], right: "", wrong: [], why: "" }; g.qs.push(q); return; }
+      if (c === "$") { g.core = core(rest); return; }
+      if (c === "&") { const [a, b] = rest.split(" => "); q.pairs = [...(q.pairs || []), [a, b]]; return; }
+      if (c === "%") { q.traps = [...(q.traps || []), trap(rest)]; return; }
       if (c === "@") q.at = rest.split(",").map((x) => +x - 1);
       else if (c === "=") q.right = rest; else if (c === "-") q.wrong.push(rest); else if (c === "!") q.why = rest;
     });
-    groups.forEach((x) => x.qs.filter((y) => y.type === "letak").forEach((y) => {
+    groups.forEach((x) => x.qs.filter((y) => /^(letak|topik)$/.test(y.type)).forEach((y) => {
       y.spots = {};
       const head = (n) => { const w = x.lines[n - 1].en.split(" "), text = `"${w.slice(0, 6).join(" ").replace(/[,;:.]$/, "")}${w.length > 6 ? " ..." : ""}"`; y.spots[text] = n - 1; return text; };
       y.right = head(+y.right); y.wrong = y.wrong.map((n) => head(+n));
     }));
     return groups;
+  }
+  const core = (t) => { const [at, s, v, text] = t.split(" | "); return { at: +at - 1, s: s.split(", "), v: v.split(/ \+ |, /), text }; };
+  const trap = (t) => { const [, code, line, why] = /^([A-Z]+)(?:\.(\d+))? (.+)$/.exec(t); return { code, line: line ? +line - 1 : -1, why }; };
+  /** Pembahasan soal harian: { "utuh1.0": teks }. Baris "? nomor tanda" membuka satu soal. tanda: isi soalnya, supaya pembahasan lama tidak dipasang ke soal yang sudah diubah. */
+  const more = {};
+  function notes(all) {
+    Object.entries(all).forEach(([id, text]) => {
+      const out = more[id] = { core: null, qs: {} }; let q = null;
+      text.trim().split("\n").forEach((l) => {
+        const c = l[0], rest = l.slice(1).trim();
+        if (c === "$") out.core = core(rest);
+        else if (c === "?") { const [n, sign] = rest.split(" "); q = out.qs[`${id}.${n}`] = { sign, pairs: [], traps: [] }; }
+        else if (c === "!") q.why = rest;
+        else if (c === "&") q.pairs.push(rest.split(" => "));
+        else if (c === "%") q.traps.push(trap(rest));
+      });
+    });
   }
   const part = (id, title, about) => parts.push({ id, title, about, sets: [] });
   const set = (text) => { const p = parts[parts.length - 1]; const id = `${p.id}${p.sets.length + 1}`; p.sets.push({ id, groups: parse(id, p.id, text) }); };
@@ -40,9 +64,9 @@ const READING = (() => {
 > Camels inhabit some of the most arid places on Earth.|Unta hidup di beberapa tempat paling kering di Bumi.
 + Many people are convinced that a camel stores water in its hump, but this assumption is mistaken, for the hump is made of fat.|Banyak orang yakin bahwa unta menyimpan air di punuknya, tetapi anggapan ini keliru, sebab punuk terbuat dari lemak.
 + When food is scarce, the camel converts this fat into energy, and the hump gradually becomes smaller.|Saat makanan sulit ditemukan, unta memakai lemak ini sebagai energi, dan punuknya mengecil.
-> Camels conserve water in other ways: they perspire very little, even when the weather is extremely hot.|Unta menghemat air dengan cara lain: mereka sangat sedikit berkeringat, bahkan ketika cuacanya sangat panas.
+> Camels conserve water in other ways, for they perspire very little, even when the weather is extremely hot.|Unta menghemat air dengan cara lain, sebab mereka sangat sedikit berkeringat, bahkan ketika cuacanya sangat panas.
 + They can also lose a considerable quantity of water without becoming ill, and when they finally encounter a source, they may drink more than 100 liters in approximately fifteen minutes.|Mereka juga bisa kehilangan banyak air tanpa menjadi sakit, dan ketika akhirnya menemukan sumbernya, mereka bisa minum lebih dari 100 liter dalam sekitar lima belas menit.
-> The rest of the camel's body is equally adapted to the desert: its eyes are protected by two rows of long lashes, and its nose can close when the wind blows sand.|Bagian tubuh unta yang lain juga cocok dengan gurun: matanya dilindungi dua baris bulu mata panjang, dan hidungnya bisa menutup ketika angin meniup pasir.
+> The rest of the camel's body is equally adapted to the desert, for its eyes are protected by two rows of long lashes, and its nose can close when the wind blows sand.|Bagian tubuh unta yang lain juga cocok dengan gurun, sebab matanya dilindungi dua baris bulu mata panjang, dan hidungnya bisa menutup ketika angin meniup pasir.
 + Its feet are wide and soft, which prevents it from sinking into the ground.|Kakinya lebar dan lunak, jadi ia tidak terbenam ke tanah.
 + At night the camel permits its body to become cool, and during the day it warms up gradually.|Pada malam hari unta membiarkan tubuhnya menjadi dingin, dan pada siang hari tubuhnya menghangat perlahan.
 + In the same heat a horse would be in danger after two or three days without water, whereas a camel can walk for more than a week and still transport a person or a heavy load.|Dalam panas yang sama seekor kuda akan terancam setelah dua atau tiga hari tanpa air, sedangkan unta bisa berjalan lebih dari seminggu dan tetap mengangkut orang atau beban berat.
@@ -57,7 +81,7 @@ const READING = (() => {
 ~ conserve = menghemat
 ~ perspire = berkeringat
 ? ide | What is the passage mainly about?
-@ 1, 4
+@ 2,4,6
 = How camels survive in dry places.
 - Why people keep camels as farm animals.
 - The kinds of food that camels like to eat.
@@ -77,7 +101,7 @@ const READING = (() => {
 - fresh
 - dry
 ! "When food is scarce" berarti ketika makanan sulit didapat.
-? rujuk | The word "they" in the phrase "they may drink" refers to
+? rujuk | The word "they" in the phrase "they may drink" in the passage refers to
 @ 5
 = camels
 - liters
@@ -100,7 +124,7 @@ const READING = (() => {
 + The sun heats the water, and a portion of it rises into the air, but the salt is left behind.|Matahari memanaskan air, dan sebagian naik ke udara, tetapi garamnya tertinggal.
 + This process has continued for millions of years, and consequently the sea has become far saltier than any river.|Proses ini telah berlangsung jutaan tahun, sehingga laut menjadi jauh lebih asin daripada sungai mana pun.
 > Additional salt originates from the ocean floor, where in certain places sea water descends through cracks in the rock, becomes very hot, and emerges again with minerals in it.|Garam tambahan berasal dari dasar laut, tempat air laut di titik-titik tertentu turun lewat celah batuan, menjadi sangat panas, dan keluar lagi dengan membawa mineral.
-> Not every sea is equally salty: the Baltic Sea, which receives water from numerous rivers and abundant rain, contains little salt.|Tidak semua laut sama asinnya: Laut Baltik, yang menerima air dari banyak sungai dan hujan yang melimpah, mengandung sedikit garam.
+> Not every sea is equally salty, for the Baltic Sea, which receives water from numerous rivers and abundant rain, contains little salt.|Tidak semua laut sama asinnya, sebab Laut Baltik, yang menerima air dari banyak sungai dan hujan yang melimpah, mengandung sedikit garam.
 + The Dead Sea, which is actually a lake, has no outlet, and since the water evaporates rapidly in the hot, dry air, the salt becomes increasingly concentrated.|Laut Mati, yang sebenarnya danau, tidak punya jalan keluar, dan karena airnya cepat menguap di udara yang panas dan kering, garamnya makin pekat.
 + Today it is almost ten times as salty as the ocean, and people float on it without effort.|Sekarang asinnya hampir sepuluh kali samudra, dan orang mengapung di atasnya tanpa berusaha.
 ~ fresh water = air tawar
@@ -114,7 +138,7 @@ const READING = (() => {
 ~ abundant = melimpah
 ~ evaporates = menguap
 ? ide | What question does the passage answer?
-@ 1
+@ 1,2,6
 = Where the salt in the sea comes from.
 - How people take salt from the sea.
 - Why sea water is dangerous to drink.
@@ -134,7 +158,7 @@ const READING = (() => {
 - dangerous
 - different
 ! "Minute amounts" berarti jumlah yang sangat kecil. Paragraf 2 mengulanginya: "the concentration of salt is extremely low".
-? rujuk | The word "it" in "a portion of it rises into the air" refers to
+? rujuk | The word "it" in the phrase "a portion of it" in the passage refers to
 @ 4
 = the water
 - the sun
@@ -151,12 +175,12 @@ const READING = (() => {
 `);
   set(`
 # Sejarah | The Invention of Paper
-> Before the invention of paper, people wrote on a variety of materials: the Egyptians employed a plant called papyrus, and the Chinese wrote on bamboo and silk.|Sebelum kertas ditemukan, orang menulis di berbagai bahan: orang Mesir memakai tumbuhan bernama papirus, dan orang Cina menulis di atas bambu dan sutra.
+> Before the invention of paper, people wrote on a variety of materials. The Egyptians employed a plant called papyrus, and the Chinese wrote on bamboo and silk.|Sebelum kertas ditemukan, orang menulis di berbagai bahan. Orang Mesir memakai tumbuhan bernama papirus, dan orang Cina menulis di atas bambu dan sutra.
 + Bamboo was heavy, and silk was expensive.|Bambu berat, dan sutra mahal.
 > Around the year 105, a Chinese official named Cai Lun presented a superior method of manufacturing paper, which required only inexpensive materials such as tree bark, old cloth, and fishing nets.|Sekitar tahun 105 seorang pejabat Cina bernama Cai Lun memperkenalkan cara membuat kertas yang lebih baik, yang hanya butuh bahan murah seperti kulit pohon, kain tua, dan jaring ikan.
 + Workers combined them with water, spread the mixture on a screen, and allowed it to dry.|Para pekerja mencampurnya dengan air, meratakan campuran itu di atas saringan, lalu membiarkannya kering.
 + The new paper was light and easily transported, yet more than a thousand years passed before this skill reached most of Europe.|Kertas baru itu ringan dan mudah dibawa, tetapi lebih dari seribu tahun berlalu sebelum keterampilan ini sampai ke sebagian besar Eropa.
-> The secret advanced slowly along the trade routes to the west: in the eighth century, paper was manufactured in Samarkand, and shortly afterward in Baghdad, where an entire street was occupied by shops for paper and books.|Rahasianya bergerak pelan ke barat lewat jalur dagang: pada abad kedelapan kertas dibuat di Samarkand, dan tak lama kemudian di Baghdad, tempat satu jalan penuh diisi toko kertas dan buku.
+> The secret advanced slowly along the trade routes to the west. In the eighth century paper was manufactured in Samarkand, and shortly afterward in Baghdad, where an entire street was occupied by shops for paper and books.|Rahasianya bergerak pelan ke barat lewat jalur dagang. Pada abad kedelapan kertas dibuat di Samarkand, dan tak lama kemudian di Baghdad, tempat satu jalan penuh diisi toko kertas dan buku.
 + The first paper mills in Spain and Italy utilized water power and old linen clothes.|Pabrik kertas pertama di Spanyol dan Italia memakai tenaga air dan pakaian linen bekas.
 + Some rulers distrusted the new material, and one emperor ordered that important documents must be written on animal skin.|Beberapa penguasa tidak percaya pada bahan baru itu, dan seorang kaisar memerintahkan dokumen penting harus ditulis di kulit hewan.
 + Paper ultimately prevailed because it was cheap, although wood became the customary material only in the nineteenth century, when there were insufficient old clothes for all the newspapers.|Kertas akhirnya menang karena murah, walaupun kayu baru menjadi bahan yang biasa pada abad kesembilan belas, ketika kain bekas tidak cukup untuk semua koran.
@@ -173,7 +197,7 @@ const READING = (() => {
 ~ prevailed = menang
 ~ customary = biasa
 ? ide | What is the main topic of the passage?
-@ 3
+@ 2,3,5
 = How a better writing material was developed.
 - The life of a famous Chinese writer.
 - Why the Egyptians stopped using papyrus.
@@ -194,10 +218,10 @@ const READING = (() => {
 - fishing nets
 ! Soal EXCEPT mencari yang TIDAK disebut. Bambu adalah bahan tulis lama, bukan bahan kertas baru di bacaan ini.
 ? rujuk | The word "them" in the passage refers to
-@ 3, 4
+@ 3,4
 = the cheap materials
 - the workers
-- the fishermen
+- the bamboo and the silk
 - the screens
 ! Yang dicampur dengan air adalah bahan-bahan murah di kalimat sebelumnya.
 ? simpul | What does the passage suggest about Europe?
@@ -205,7 +229,7 @@ const READING = (() => {
 = It learned to make this paper long after China did.
 - It invented paper at the same time as China.
 - It used only bamboo for writing.
-- It sold cheap paper to China for a thousand years.
+- It kept the skill secret from the East.
 ! "More than a thousand years ... to reach most of Europe" berarti Eropa jauh terlambat dibanding Tiongkok.
 `);
   set(`
@@ -232,7 +256,7 @@ const READING = (() => {
 ~ imitate = meniru
 ~ detects = menemukan
 ? ide | What would be the best title for the passage?
-@ 1, 3
+@ 1,3,6
 = The Unusual Body and Mind of the Octopus
 - How to Take Care of an Octopus
 - Dangerous Animals That Live in the Deep Sea
@@ -240,7 +264,7 @@ const READING = (() => {
 ! Paragraf 1 tentang tubuhnya, paragraf 2 tentang cara berpikirnya. Judul yang baik mencakup keduanya. Darah biru hanya satu rincian.
 ? hubung | Why can a large octopus go through a small hole?
 @ 2
-= It has no bones.
+= There is no skeleton to stop it.
 - It has eight long arms.
 - It has three hearts.
 - It can make the hole larger with its arms.
@@ -272,7 +296,7 @@ const READING = (() => {
 > An observer on the Earth always sees the same side of the Moon, because the Moon turns once in the same time that it travels once around the Earth.|Orang yang mengamati dari Bumi selalu melihat sisi Bulan yang sama, karena Bulan berputar sekali dalam waktu yang sama dengan waktu tempuhnya sekali mengelilingi Bumi.
 + Both movements require about twenty-seven days.|Keduanya memakan waktu sekitar dua puluh tujuh hari.
 > For most of history, nobody knew what the other side looked like, until in 1959 a Soviet spacecraft obtained the first photographs of it.|Sepanjang sebagian besar sejarah tidak ada yang tahu seperti apa sisi yang lain, sampai pada 1959 sebuah pesawat antariksa Soviet mendapatkan foto-foto pertamanya.
-+ The pictures astonished everyone: the side we see has extensive dark areas, whereas the far side has very few of them and considerably more craters.|Foto-foto itu mengejutkan semua orang: sisi yang kita lihat punya daerah gelap yang luas, sedangkan sisi jauh hanya punya sedikit dan kawahnya jauh lebih banyak.
++ The pictures astonished everyone, for while the side we see has extensive dark areas, the far side has very few of them and considerably more craters.|Foto-foto itu mengejutkan semua orang, sebab sementara sisi yang kita lihat punya daerah gelap yang luas, sisi jauh hanya punya sedikit dan kawahnya jauh lebih banyak.
 + It is sometimes called the "dark side," but this name is misleading, because it receives as much sunlight as the near side.|Sebagian orang menyebutnya "sisi gelap", tetapi nama itu salah, karena sisi itu menerima sinar matahari sama banyaknya dengan sisi dekat.
 > The Moon did not always behave in this manner; in the distant past, it rotated faster.|Bulan tidak selalu berperilaku seperti ini; di masa yang sangat lampau ia berputar lebih cepat.
 + The Earth's gravity gradually diminished its speed until the two movements were equal, and numerous other moons in the solar system likewise present only one face to their planets.|Gravitasi Bumi perlahan mengurangi kecepatannya sampai kedua gerakan itu sama, dan banyak bulan lain di tata surya juga hanya memperlihatkan satu sisi kepada planetnya.
@@ -291,9 +315,9 @@ const READING = (() => {
 ~ transmit = mengirim
 ~ interference = gangguan
 ? rinci | How long does the Moon take to go around the Earth?
-@ 1, 2
+@ 1,2
 = About twenty-seven days
-- About one night
+- About seven days
 - About one year
 - About fifty-nine days
 ! "Both movements require about twenty-seven days." Kedua gerakan itu butuh waktu yang sama.
@@ -302,9 +326,9 @@ const READING = (() => {
 = Its turning and its trip around the Earth take equal time.
 - It does not turn at all.
 - Its other side is always dark.
-- The Earth moves faster than the Moon does every night.
+- The Earth's shadow covers its other side.
 ! "Turns once in the same time that it travels once around the Earth." Jebakannya "does not turn": Bulan tetap berputar.
-? rujuk | The word "it" in "the first photographs of it" refers to
+? rujuk | The word "it" in the phrase "the first photographs of it" in the passage refers to
 @ 3
 = the other side of the Moon
 - the Soviet spacecraft
@@ -312,7 +336,7 @@ const READING = (() => {
 - history
 ! Yang difoto adalah hal yang belum diketahui orang di awal kalimat yang sama: sisi lain Bulan.
 ? kecuali | Which of the following is NOT true about the far side?
-@ 4, 5
+@ 4,5
 = It never gets sunlight.
 - It has many craters.
 - It has few dark areas.
@@ -333,7 +357,7 @@ const READING = (() => {
 > Dutch traders introduced tea to Europe in the early 1600s.|Pedagang Belanda membawa teh ke Eropa pada awal 1600-an.
 + Initially only prosperous families could afford it, and some of them kept their tea in a locked box so that servants could not take it.|Mulanya hanya keluarga kaya yang sanggup membelinya, dan sebagian menyimpan tehnya dalam kotak terkunci supaya pelayan tidak bisa mengambilnya.
 + As trade expanded, the price declined, and by the 1800s ordinary workers in Britain consumed tea every day; today, India and China cultivate more of it than any other countries.|Ketika perdagangan meluas, harganya turun, dan pada 1800-an pekerja biasa di Inggris minum teh setiap hari; sekarang India dan Cina menanam lebih banyak teh daripada negara lain mana pun.
-> Tea also influenced history: in 1773, people in Boston, indignant about a tax on tea, threw more than three hundred boxes of it into the harbor one night.|Teh juga memengaruhi sejarah: pada 1773 orang-orang di Boston, yang marah karena pajak teh, suatu malam membuang lebih dari tiga ratus kotak teh ke pelabuhan.
+> Tea also influenced history, for in 1773 people in Boston, indignant about a tax on tea, threw more than three hundred boxes of it into the harbor one night.|Teh juga memengaruhi sejarah, sebab pada 1773 orang-orang di Boston, yang marah karena pajak teh, suatu malam membuang lebih dari tiga ratus kotak teh ke pelabuhan.
 + This event contributed to the outbreak of the American Revolution.|Peristiwa ini ikut memicu Revolusi Amerika.
 + In the nineteenth century, rapid ships raced from China to London, because the first tea of the year commanded the highest price.|Pada abad kesembilan belas kapal-kapal cepat berlomba dari Tiongkok ke London, karena teh pertama tahun itu menghasilkan uang paling banyak.
 > The tea bag originated almost by accident around 1908, when an American merchant distributed small samples of tea in silk bags, and his customers immersed the entire bag in hot water.|Teh celup muncul hampir karena kebetulan sekitar 1908, ketika seorang pedagang Amerika membagikan contoh teh dalam kantong sutra kecil, dan pelanggannya mencelupkan seluruh kantongnya ke air panas.
@@ -350,7 +374,7 @@ const READING = (() => {
 ~ originated = bermula
 ~ immersed = mencelupkan
 ? ide | What does the passage mainly discuss?
-@ 1, 3
+@ 2,4,6
 = The history of tea as a drink
 - The best way to prepare tea
 - The health problems that tea can cause
@@ -372,7 +396,7 @@ const READING = (() => {
 ! Hanya orang kaya yang mampu membeli, dan pelayan mungkin mengambilnya. Artinya teh saat itu berharga.
 ? kata | The word "immersed" in the passage is closest in meaning to
 @ 9
-= placed
+= dipped
 - found
 - sold
 - wrapped
@@ -422,7 +446,7 @@ const READING = (() => {
 - How volcanoes are formed
 - How the temple was discovered
 ! Gambarnya "show daily life in ancient Java". Pilihan lain tidak disebut.
-? kata | The phrase "dismantled" in the passage is closest in meaning to
+? kata | The word "dismantled" in the passage is closest in meaning to
 @ 5
 = separated into pieces
 - painted again
@@ -439,7 +463,7 @@ const READING = (() => {
 ? simpul | What can be inferred about the temple before modern times?
 @ 4
 = Few people saw it for a long time.
-- It was used as a school.
+- The kings returned to it every year.
 - It was destroyed and built again.
 - It had no pictures on its walls.
 ! "Concealed beneath trees and volcanic ash" selama berabad-abad, jadi hampir tidak ada yang melihatnya.
@@ -451,10 +475,10 @@ const READING = (() => {
 > In one type of experiment, two groups learn the same list of words, after which one group sleeps, and the other stays awake for an equal number of hours.|Dalam satu jenis percobaan, dua kelompok menghafal daftar kata yang sama, lalu satu kelompok tidur, dan yang lain tetap terjaga selama jumlah jam yang sama.
 + When both groups are tested, the people who slept usually recall more.|Saat kedua kelompok diuji, orang yang tidur biasanya mengingat lebih banyak.
 + Sleep also prepares the brain to acquire new information, so that an exhausted student learns less the following day.|Tidur juga menyiapkan otak untuk informasi baru, jadi mahasiswa yang lelah belajar lebih sedikit keesokan harinya.
-> Not all sleep is identical: during the night, the brain passes through several stages repeatedly, and each cycle requires approximately ninety minutes.|Tidak semua tidur itu sama: sepanjang malam otak melewati beberapa tahap berulang-ulang, dan setiap putaran butuh sekitar sembilan puluh menit.
+> Not all sleep is identical, for during the night the brain passes through several stages repeatedly, and each cycle requires approximately ninety minutes.|Tidak semua tidur itu sama, sebab sepanjang malam otak melewati beberapa tahap berulang-ulang, dan setiap putaran butuh sekitar sembilan puluh menit.
 + Deep sleep occurs predominantly in the first half of the night and appears to assist with facts, such as names and dates.|Tidur dalam terutama datang di paruh pertama malam dan tampaknya membantu fakta, seperti nama dan tanggal.
 + The dreaming stage becomes longer toward the morning and may assist with skills and emotions, so that a person who sleeps for only four hours sacrifices a large part of it.|Tahap bermimpi menjadi lebih panjang menjelang pagi dan mungkin membantu keterampilan dan perasaan, sehingga orang yang tidur hanya empat jam mengorbankan sebagian besar tahap itu.
-+ Brief sleep is beneficial, too: in some studies, people who slept for twenty minutes after lunch made fewer mistakes.|Tidur singkat juga berguna: dalam beberapa penelitian, orang yang tidur dua puluh menit sesudah makan siang membuat lebih sedikit kesalahan.
++ Brief sleep is beneficial, too, for in some studies people who slept for twenty minutes after lunch made fewer mistakes.|Tidur singkat juga berguna, sebab dalam beberapa penelitian orang yang tidur dua puluh menit sesudah makan siang membuat lebih sedikit kesalahan.
 ~ stay awake = tetap terjaga
 ~ suggest = menunjukkan, mengisyaratkan
 ~ experiment = percobaan
@@ -467,7 +491,7 @@ const READING = (() => {
 ~ predominantly = sebagian besar
 ~ beneficial = berguna
 ? ide | What is the main idea of the passage?
-@ 1, 2
+@ 2,4,5
 = Sleep helps people remember and learn.
 - Exams should be given in the afternoon.
 - Students need more time to study words.
@@ -488,24 +512,24 @@ const READING = (() => {
 - They study for a different number of hours before the test.
 ! Daftar katanya sama dan jumlah jamnya sama. Bedanya hanya tidur atau tidak.
 ? tujuan | Why does the author describe an experiment?
-@ 3, 4
+@ 3,4
 = To support the claim that sleep improves memory
 - To explain how to write a good list of words
 - To show that tests are often unfair
 - To suggest that students should sleep during class
 ! Percobaannya adalah bukti untuk pernyataan di paragraf 1. Soal "why does the author" menanyakan fungsi, bukan isi.
 ? simpul | What would the author probably tell a student before an exam?
-@ 1, 5
+@ 1,5
 = Study earlier and get a good night's sleep.
 - Study until morning and sleep after the exam.
 - Learn only short lists of words.
-- Ask to take the exam in a group.
+- Sleep only four hours and review at dawn.
 ! Begadang disebut "a poor strategy", jadi sarannya belajar lebih awal lalu tidur cukup.
 `);
   set(`
 # Ekonomi | Before Money
 > In the distant past people did not use money but exchanged one commodity for another, for example, rice for salt.|Pada masa yang sangat lampau orang tidak memakai uang melainkan menukar satu barang dengan barang lain, misalnya beras dengan garam.
-+ This system, called barter, had a fundamental weakness: a person who had rice and wanted salt had to find someone who had salt and wanted rice at the same moment.|Sistem ini, yang disebut barter, punya kelemahan mendasar: orang yang punya beras dan menginginkan garam harus menemukan orang yang punya garam dan menginginkan beras pada saat yang sama.
++ This system, called barter, had a fundamental weakness, for a person who had rice and wanted salt had to find someone who had salt and wanted rice at the same moment.|Sistem ini, yang disebut barter, punya kelemahan mendasar, sebab orang yang punya beras dan menginginkan garam harus menemukan orang yang punya garam dan menginginkan beras pada saat yang sama.
 > To overcome this difficulty, societies adopted objects that everyone accepted, and in parts of Africa and Asia small shells called cowries circulated for hundreds of years.|Untuk mengatasi kesulitan ini, masyarakat memakai benda yang diterima semua orang, dan di beberapa bagian Afrika dan Asia cangkang kecil bernama kauri beredar selama ratusan tahun.
 + They were light, durable, and difficult to copy.|Kerang itu ringan, kuat, dan sulit ditiru.
 + Metal coins appeared subsequently, and paper money was first used in China approximately a thousand years ago.|Koin logam muncul kemudian, dan uang kertas pertama kali dipakai di Tiongkok sekitar seribu tahun lalu.
@@ -526,7 +550,7 @@ const READING = (() => {
 ~ revolutionary = sama sekali baru
 ~ skeptical = tidak percaya
 ? rinci | What is barter?
-@ 1, 2
+@ 1,2
 = Exchanging goods without money
 - Selling goods at a low price
 - Collecting shells from the sea
@@ -539,8 +563,8 @@ const READING = (() => {
 - Goods became old before people could trade them.
 - People did not know the names of the goods.
 ! Kamu harus menemukan orang yang punya barangmu dan sekaligus ingin barangmu.
-? rujuk | The word "They" in "They were light, durable" refers to
-@ 3, 4
+? rujuk | The word "They" in the phrase "They were light" in the passage refers to
+@ 3,4
 = cowries
 - coins
 - people
@@ -554,7 +578,7 @@ const READING = (() => {
 - harmless
 ! "A fundamental weakness" berarti kelemahan yang mendasar.
 ? hubung | In what order did these forms of money appear in the passage?
-@ 3, 5
+@ 3,5
 = Shells, metal coins, paper money
 - Metal coins, shells, paper money
 - Paper money, shells, metal coins
@@ -565,13 +589,13 @@ const READING = (() => {
 # Geografi | Cold Deserts
 > When people hear the word "desert," they generally imagine hot sand and a brilliant sun.|Saat mendengar kata "gurun", orang biasanya membayangkan pasir panas dan matahari terik.
 + In fact, a desert is any place that receives very little rain or snow, regardless of its temperature.|Sebenarnya gurun adalah tempat mana pun yang menerima sangat sedikit hujan atau salju, tanpa memandang suhunya.
-> The most extensive desert on Earth is Antarctica: the greater part of it is covered with ice, but new snow is rare in the center of the continent.|Gurun paling luas di Bumi adalah Antarktika: sebagian besarnya tertutup es, tetapi salju baru jarang turun di tengah benua itu.
+> The most extensive desert on Earth is Antarctica, for although the greater part of it is covered with ice, new snow is rare in the center of the continent.|Gurun paling luas di Bumi adalah Antarktika, sebab meskipun sebagian besarnya tertutup es, salju baru jarang turun di tengah benua itu.
 + The Gobi Desert in Asia, where the temperature in winter can descend to forty degrees below zero, is another example.|Gurun Gobi di Asia, yang suhunya pada musim dingin bisa turun sampai empat puluh derajat di bawah nol, adalah contoh lain.
-> Existence in cold deserts is difficult, but not impossible: some plants grow close to the ground, where the wind is weaker, and many animals are protected by dense fur.|Hidup di gurun dingin itu sulit, tetapi tidak mustahil: sebagian tumbuhan tumbuh dekat tanah, tempat anginnya lebih lemah, dan banyak hewan dilindungi bulu yang lebat.
+> Existence in cold deserts is difficult, but not impossible. Some plants grow close to the ground, where the wind is weaker, and many animals are protected by dense fur.|Hidup di gurun dingin itu sulit, tetapi tidak mustahil. Sebagian tumbuhan tumbuh dekat tanah, tempat anginnya lebih lemah, dan banyak hewan dilindungi bulu yang lebat.
 > The largest animal that remains on the land of Antarctica throughout the year is an insect without wings, less than one centimeter long.|Hewan terbesar yang tinggal di daratan Antarktika sepanjang tahun adalah serangga tak bersayap yang panjangnya kurang dari satu sentimeter.
 + In the Gobi, wild camels consume snow when they cannot locate water.|Di Gobi, unta liar memakan salju saat tidak menemukan air.
 + The region is also inhabited by people, for many families in Mongolia migrate with their sheep and horses several times a year, and their round tents can be dismantled in about an hour.|Wilayah itu juga dihuni manusia, sebab banyak keluarga di Mongolia berpindah bersama domba dan kudanya beberapa kali setahun, dan tenda bundar mereka bisa dibongkar dalam sekitar satu jam.
-+ The dry ground also preserves ancient secrets: in 1923, American explorers in the Gobi discovered a nest of eggs that dinosaurs had deposited there millions of years before.|Tanah yang kering juga menyimpan rahasia kuno: pada 1923 penjelajah Amerika di Gobi menemukan sarang berisi telur yang ditinggalkan dinosaurus di sana jutaan tahun sebelumnya.
++ The dry ground also preserves ancient secrets, for in 1923 American explorers in the Gobi discovered a nest of eggs that dinosaurs had deposited there millions of years before.|Tanah yang kering juga menyimpan rahasia kuno, sebab pada 1923 penjelajah Amerika di Gobi menemukan sarang berisi telur yang ditinggalkan dinosaurus di sana jutaan tahun sebelumnya.
 ~ imagine = membayangkan
 ~ rare = jarang
 ~ fur = bulu hewan
@@ -591,7 +615,7 @@ const READING = (() => {
 - Animals cannot live in very dry places.
 ! "Any place that receives very little rain or snow, regardless of its temperature." Yang menentukan adalah kering, bukan panas.
 ? rinci | Why is Antarctica called a desert?
-@ 2, 3
+@ 2,3
 = It gets very little new snow.
 - It has a lot of sand under the ice.
 - It is the coldest continent on Earth.
@@ -629,7 +653,7 @@ const READING = (() => {
 > Not all trees follow this strategy, however, for pines and firs retain their needles through the winter.|Namun tidak semua pohon memakai siasat ini, sebab pinus dan cemara mempertahankan jarumnya sepanjang musim dingin.
 + A needle has a small surface and a coating of wax, so that it loses very little water, and snow slides off it easily.|Daun jarum punya permukaan kecil dan lapisan lilin, jadi hanya kehilangan sangat sedikit air, dan salju mudah meluncur darinya.
 + In parts of Africa and Asia, trees shed their leaves in the hot, dry months instead, also to conserve water.|Di sebagian Afrika dan Asia, pohon justru menggugurkan daun pada bulan-bulan panas dan kering, juga untuk menghemat air.
-> The fallen leaves are not wasted: worms, insects, and fungi decompose them, and within a year or two the materials are back in the soil, where the roots of the same tree can absorb them again.|Daun yang gugur tidak terbuang: cacing, serangga, dan jamur menguraikannya, dan dalam setahun atau dua tahun bahannya kembali ke tanah, tempat akar pohon yang sama bisa menyerapnya lagi.
+> The fallen leaves are not wasted, for worms, insects, and fungi decompose them, and within a year or two the materials are back in the soil, where the roots of the same tree can absorb them again.|Daun yang gugur tidak terbuang, sebab cacing, serangga, dan jamur menguraikannya, dan dalam setahun atau dua tahun bahannya kembali ke tanah, tempat akar pohon yang sama bisa menyerapnya lagi.
 ~ survive = bertahan hidup
 ~ frozen = beku
 ~ replace = mengganti
@@ -643,7 +667,7 @@ const READING = (() => {
 ~ shed = menggugurkan
 ~ decompose = menguraikan
 ? ide | What does the passage mainly explain?
-@ 1
+@ 1,3
 = Why losing leaves helps trees live through winter
 - How trees produce new leaves in spring
 - Why some trees become sick in autumn
@@ -651,17 +675,17 @@ const READING = (() => {
 ! "A method of surviving the winter": menggugurkan daun adalah cara bertahan di musim dingin.
 ? hubung | According to the passage, why can't trees replace lost water in winter?
 @ 3
-= The ground is frozen.
+= Their roots cannot draw it from frozen soil.
 - The leaves have fallen.
 - There is less sunlight during the day.
-- The wind dries the roots.
+- The winter wind dries all of the water in the roots.
 ! "The ground is frequently frozen, so that the roots cannot replace that water." Tanah beku, jadi akar tidak bisa mengambil air.
 ? rinci | What happens to the yellow colors in the leaves?
 @ 5
 = They can be seen when the green is gone.
 - They turn into food for the roots.
 - They are washed away by rain.
-- They appear only on pines.
+- They appear only on pines and firs in winter.
 ! Kuningnya "concealed all summer" dan baru terlihat setelah hijaunya hilang.
 ? kata | The word "retain" in the passage is closest in meaning to
 @ 6
@@ -686,7 +710,7 @@ const READING = (() => {
 + He manufactured small metal letters that could be arranged, covered with ink, pressed onto paper, and then used again for a different page.|Dia membuat huruf-huruf logam kecil yang bisa disusun, diolesi tinta, ditekan ke kertas, lalu dipakai lagi untuk halaman lain.
 > The effect was immense, and within fifty years printers had produced millions of books.|Dampaknya luar biasa besar, dan dalam lima puluh tahun para pencetak sudah menghasilkan jutaan buku.
 + Prices declined, more people learned to read, and scientists in different countries could study exactly the same text.|Harganya turun, lebih banyak orang belajar membaca, dan ilmuwan di berbagai negara bisa mempelajari teks yang persis sama.
-> Not everyone was pleased: men who copied books by hand feared for their employment, and some rulers soon demanded to examine every text before it was printed.|Tidak semua orang senang: orang yang menyalin buku dengan tangan takut kehilangan pekerjaan, dan beberapa penguasa segera menuntut memeriksa setiap naskah sebelum dicetak.
+> Not everyone was pleased, for men who copied books by hand feared for their employment, and some rulers soon demanded to examine every text before it was printed.|Tidak semua orang senang, sebab orang yang menyalin buku dengan tangan takut kehilangan pekerjaan, dan beberapa penguasa segera menuntut memeriksa setiap naskah sebelum dicetak.
 + Gutenberg himself did not become wealthy; he had borrowed a considerable sum from a businessman, Johann Fust, and when he could not repay it in time, he lost his machines and many of his Bibles in court.|Gutenberg sendiri tidak menjadi kaya; ia meminjam uang dalam jumlah besar dari seorang pengusaha, Johann Fust, dan ketika ia tidak bisa mengembalikannya tepat waktu, ia kehilangan mesin dan banyak Alkitabnya di pengadilan.
 + Fewer than fifty of those Bibles are known today, and they are among the most expensive books in the world, although they were once cheaper than any copy made by hand.|Kurang dari lima puluh Alkitab itu yang diketahui masih ada sekarang, dan semuanya termasuk buku termahal di dunia, walaupun dulu lebih murah daripada salinan tangan mana pun.
 ~ copy = menyalin
@@ -701,14 +725,14 @@ const READING = (() => {
 ~ considerable = cukup besar
 ~ repay = membayar kembali
 ? ide | What is the passage mainly about?
-@ 3, 5
+@ 1,3,5
 = A technology that changed how books were made
 - The religious beliefs of Johannes Gutenberg
 - How metal was produced in Germany
 - Why churches in Europe collected so many rare books
 ! Paragraf 1 keadaan sebelumnya, paragraf 2 penemuannya, paragraf 3 dampaknya. Intinya teknologi cetak.
 ? hubung | Why were books rare before 1450?
-@ 1, 2
+@ 1,2
 = Copying them took a very long time.
 - Few people knew how to make paper.
 - Churches did not allow them to be sold.
@@ -719,7 +743,7 @@ const READING = (() => {
 = They could be used many times.
 - They were cheaper than wooden ones.
 - They did not need any ink.
-- They were made from old church bells.
+- They had to be made new for each page.
 ! "Then used again for a different page." Harga hurufnya tidak dibahas.
 ? kata | The word "immense" in the passage is closest in meaning to
 @ 5
@@ -729,7 +753,7 @@ const READING = (() => {
 - dangerous
 ! Kalimatnya menyebut jutaan buku, jadi dampaknya sangat besar.
 ? kecuali | Which of the following is NOT mentioned as a result of printing?
-@ 5, 6
+@ 5,6
 = Books became smaller.
 - Books became cheaper.
 - More people could read.
@@ -738,7 +762,7 @@ const READING = (() => {
 `);
   set(`
 # Teknik | The Strength of an Arch
-> For thousands of years, builders confronted a simple problem: how to span an open space with stone.|Selama ribuan tahun, para pembangun menghadapi masalah sederhana: bagaimana menyeberangi ruang terbuka dengan batu.
+> For thousands of years, builders confronted the simple problem of how to span an open space with stone.|Selama ribuan tahun, para pembangun menghadapi masalah sederhana, yaitu bagaimana membentangkan batu di atas ruang terbuka.
 + A long flat piece of stone fractures easily in the middle, because stone is strong when it is pressed but weak when it is pulled.|Batu datar yang panjang mudah patah di tengah, karena batu kuat saat ditekan tetapi lemah saat ditarik.
 > The arch provides a solution, for in it the stones push against each other, and the weight above travels along the curve down to the ground.|Lengkungan memberi jalan keluar, sebab di dalamnya batu-batu saling mendorong, dan beban di atasnya mengalir sepanjang lengkung sampai ke tanah.
 + Every stone is pressed, and none is pulled.|Setiap batu ditekan, dan tidak ada yang ditarik.
@@ -761,7 +785,7 @@ const READING = (() => {
 ~ rotated = diputar
 ? hubung | Why does a long flat stone break in the middle?
 @ 2
-= It is weak when it is pulled.
+= Stone does not resist pulling well.
 - It is too heavy to be lifted.
 - It becomes soft in the rain.
 - It is pressed equally from both of its sides.
@@ -802,10 +826,10 @@ const READING = (() => {
 > Mangroves are valuable for several reasons, the first of which is that their roots diminish the force of waves, which protects villages during storms.|Bakau berharga karena beberapa alasan, yang pertama adalah akarnya mengurangi kekuatan ombak, yang melindungi desa saat badai.
 + Second, young fish find shelter among the roots, where larger fish cannot easily follow, and third, the mud under the trees retains large quantities of carbon that would otherwise warm the planet.|Kedua, ikan muda berlindung di antara akarnya, tempat ikan besar sulit mengikuti, dan ketiga, lumpur di bawah pohonnya menyimpan banyak karbon yang kalau tidak akan menghangatkan planet ini.
 > Despite these benefits, many mangrove forests have been eliminated to make space for shrimp farms, although in some places local people are now planting the trees again.|Meskipun bermanfaat, banyak hutan bakau dihabiskan untuk memberi tempat bagi tambak udang, walaupun di beberapa tempat warga kini menanam pohonnya lagi.
-> The trees themselves are well equipped for a new start: some species exclude most of the salt at their roots, while others transport it to their leaves, where it is visible as small white crystals.|Pohonnya sendiri siap untuk memulai lagi: sebagian jenis menahan sebagian besar garam di akarnya, sedangkan yang lain mengirimnya ke daun, tempat garam itu terlihat sebagai kristal putih kecil.
+> The trees themselves are well equipped for a new start, for while some species exclude most of the salt at their roots, others transport it to their leaves, where it is visible as small white crystals.|Pohonnya sendiri siap untuk memulai lagi, sebab sementara sebagian jenis menahan sebagian besar garam di akarnya, yang lain mengirimnya ke daun, tempat garam itu terlihat sebagai kristal putih kecil.
 + Their seeds begin to grow while they are still on the tree, and when they fall, they float for days or weeks until they reach soft mud and establish themselves.|Bijinya mulai tumbuh ketika masih di pohon, dan ketika jatuh, biji itu mengapung berhari-hari atau berminggu-minggu sampai mencapai lumpur lunak dan berakar di sana.
 + In this way a forest can migrate to a new coast.|Dengan cara ini hutan bisa berpindah ke pantai baru.
-+ The villagers have an excellent reason to preserve the trees: crabs live between the roots, and bees produce honey from the flowers.|Penduduk desa punya alasan bagus untuk merawat pohonnya: kepiting hidup di sela akarnya, dan lebah membuat madu dari bunganya.
++ The villagers have an excellent reason to preserve the trees, since crabs live between the roots, and bees produce honey from the flowers.|Penduduk desa punya alasan bagus untuk merawat pohonnya, sebab kepiting hidup di sela akarnya, dan lebah membuat madu dari bunganya.
 ~ coast = pantai
 ~ wave = ombak
 ~ mud = lumpur
@@ -818,7 +842,7 @@ const READING = (() => {
 ~ establish = menetap
 ~ migrate = berpindah
 ? ide | What is the main purpose of the passage?
-@ 3
+@ 3,4
 = To explain why mangroves are important
 - To teach readers how to plant a mangrove
 - To compare Indonesia with other countries
@@ -826,7 +850,7 @@ const READING = (() => {
 ! "Mangroves are valuable for several reasons" lalu alasannya disebut satu per satu.
 ? hubung | How do mangroves protect villages?
 @ 3
-= Their roots make waves slower.
+= Their roots make waves weaker.
 - Their leaves stop heavy rain.
 - Their mud keeps the houses warm.
 - Their roots keep large fish away from the houses.
@@ -834,7 +858,7 @@ const READING = (() => {
 ? rinci | Why do young fish stay among the roots?
 @ 4
 = Bigger fish cannot reach them easily.
-- The water there is less salty.
+- The water among the roots is much less salty.
 - Shrimp farmers feed them there.
 - The mud there is rich in carbon.
 ! "Where larger fish cannot easily follow." Sisanya mencampur rincian dari kalimat lain.
@@ -846,7 +870,7 @@ const READING = (() => {
 - divided
 ! "Many mangrove forests have been eliminated" berarti banyak hutan bakau yang habis ditebang.
 ? simpul | What can be inferred about cutting down mangroves?
-@ 3, 4, 5
+@ 3,4,5
 = It may leave villages in more danger from storms.
 - It increases the number of young fish.
 - It is no longer done in any country.
@@ -877,7 +901,7 @@ const READING = (() => {
 ~ innovation = hal baru
 ~ intense = kuat (warna)
 ? ide | What is the passage mainly about?
-@ 4
+@ 3,4,5
 = How a simple object influenced painting
 - The childhood of John Rand
 - Why oil paint is better than other paint
@@ -904,10 +928,10 @@ const READING = (() => {
 - trained
 - unable
 ! "Were obliged to prepare their own colors" berarti harus menyiapkan warnanya sendiri.
-? rujuk | The word "There" in the phrase "There they could paint" refers to
-@ 5, 6
+? rujuk | The word "There" in the phrase "There they could paint" in the passage refers to
+@ 5,6
 = rivers, fields, and train stations
-- museums in the United States
+- the first exhibitions
 - the artists' rooms at home
 - small bags and metal tubes
 ! "There" menunjuk tempat yang baru disebut di kalimat sebelumnya.
@@ -945,7 +969,7 @@ const READING = (() => {
 - The number of telescopes in the world
 ! Pluto-nya tetap sama. Yang berubah definisinya: "a clearer definition of the word 'planet'".
 ? rinci | Why is Pluto not called a planet today?
-@ 3, 4
+@ 3,4
 = There are many other objects in its area.
 - It does not travel around the Sun.
 - It is not round like the other planets.
@@ -999,7 +1023,7 @@ const READING = (() => {
 @ 2
 = Death rates were different in two parts of the hospital.
 - Midwives refused to work with doctors.
-- Some mothers had fever before they came to Vienna.
+- Some mothers had fever before they arrived.
 - Doctors did not know how to examine patients.
 ! Bagian dokter banyak kematian, bagian bidan jauh lebih sedikit. Perbedaan itulah misterinya.
 ? hubung | What did Semmelweis believe caused the deaths?
@@ -1024,7 +1048,7 @@ const READING = (() => {
 - He was not a real doctor.
 ! "He could not explain why washing worked." Penurunan kematiannya nyata, jadi "It did not reduce the number of deaths" salah.
 ? simpul | What can be inferred about the midwives?
-@ 2, 3
+@ 2,3
 = They did not usually examine dead bodies.
 - They had better medicine than the doctors.
 - They already used a chlorine solution.
@@ -1055,7 +1079,7 @@ const READING = (() => {
 ~ consistent = tetap, konsisten
 ~ emerged = muncul
 ? ide | What does the passage mainly discuss?
-@ 1, 5
+@ 1,4,5
 = How simple languages can develop into complete ones
 - Why children learn languages more slowly than adults
 - The history of newspapers in Papua New Guinea
@@ -1066,7 +1090,7 @@ const READING = (() => {
 = No one speaks it as a first language.
 - It has more words than a creole.
 - It is mainly used by children.
-- It is the only language that traders can speak.
+- It is the only language traders can speak.
 ! "It is nobody's first language." Kosakatanya justru sedikit.
 ? kata | The word "restricted" in the passage is closest in meaning to
 @ 2
@@ -1087,7 +1111,7 @@ const READING = (() => {
 = To show that Tok Pisin is used for serious purposes
 - To explain why Tok Pisin is hard to learn
 - To compare Tok Pisin with English and German
-- To suggest that pidgins should be taught in school
+- To suggest that schools should teach pidgins
 ! Bahasa yang dulu hanya untuk keperluan terbatas kini dipakai di lembaga resmi. Contoh itu membuktikan kelengkapannya.
 `);
   set(`
@@ -1098,7 +1122,7 @@ const READING = (() => {
 + Gas from the volcano ascended high into the atmosphere, spread around the world, and obstructed part of the Sun's light.|Gas dari gunung itu naik tinggi ke udara, menyebar ke seluruh dunia, dan menghalangi sebagian cahaya Matahari.
 + In 1816, snow fell in June in the northeastern United States, and crops failed across much of Europe.|Tahun 1816, salju turun pada bulan Juni di timur laut Amerika Serikat, dan panen gagal di sebagian besar Eropa.
 > People at the time did not know the cause, and only in the twentieth century did scientists connect the cold summer with a volcano on the other side of the world.|Orang pada masa itu tidak tahu penyebabnya, dan baru pada abad kedua puluh para ilmuwan menghubungkan musim panas yang dingin itu dengan gunung api di sisi lain dunia.
-> The abnormal weather left its mark in unexpected places: in New England, many farmers abandoned their land after the cold summer and migrated west to Ohio and Indiana.|Cuaca yang tidak wajar itu meninggalkan jejak di tempat tak terduga: di New England banyak petani meninggalkan tanahnya setelah musim panas yang dingin itu dan pindah ke barat, ke Ohio dan Indiana.
+> The abnormal weather left its mark in unexpected places, for in New England many farmers abandoned their land after the cold summer and migrated west to Ohio and Indiana.|Cuaca yang tidak wajar itu meninggalkan jejak di tempat tak terduga, sebab di New England banyak petani meninggalkan tanahnya setelah musim panas yang dingin itu dan pindah ke barat, ke Ohio dan Indiana.
 + At a lake in Switzerland, a group of young English writers, confined to the house by the rain, passed the time with ghost stories, and one of them, Mary Shelley, who was only eighteen, began to write Frankenstein.|Di tepi danau di Swiss, sekelompok penulis muda Inggris yang terkurung di rumah karena hujan mengisi waktu dengan cerita hantu, dan salah satunya, Mary Shelley, yang baru berusia delapan belas tahun, mulai menulis Frankenstein.
 + In Germany, food for horses became so expensive that an inventor may have been prompted to construct a machine with two wheels, which a person pushed with the feet and which was an ancestor of the bicycle.|Di Jerman pakan kuda menjadi begitu mahal sehingga seorang penemu mungkin terdorong membuat mesin beroda dua, yang didorong orang dengan kakinya dan yang menjadi nenek moyang sepeda.
 ~ erupt = meletus
@@ -1112,7 +1136,7 @@ const READING = (() => {
 ~ abandoned = meninggalkan
 ~ confined = terkurung
 ? ide | What is the main idea of the passage?
-@ 3
+@ 3,4,5
 = One eruption affected weather around the world.
 - Snow is common in the United States in June.
 - Volcanoes are easier to predict than before.
@@ -1154,10 +1178,10 @@ const READING = (() => {
 > In an influential study from 2006, one group of students read a text four times, while another group read it once and then attempted three times to write down what they remembered.|Dalam sebuah penelitian terkenal tahun 2006, satu kelompok mahasiswa membaca teks empat kali, sedangkan kelompok lain membacanya sekali lalu tiga kali mencoba menuliskan yang mereka ingat.
 + Five minutes later, the first group performed marginally better; after one week, however, the second group remembered considerably more.|Lima menit kemudian kelompok pertama sedikit lebih baik; namun setelah satu minggu, kelompok kedua mengingat jauh lebih banyak.
 > The effort of retrieving information from memory appears to reinforce that memory, and therefore a short quiz is not only a means of measuring learning but also a means of learning.|Usaha mengambil informasi dari ingatan tampaknya memperkuat ingatan itu, dan karena itu kuis pendek bukan hanya cara mengukur belajar melainkan juga cara belajar.
-> The distribution of the work is important as well: students who study for one hour on three different days generally remember more than those who study for three hours on one day.|Pembagian waktu belajarnya juga penting: pelajar yang belajar satu jam pada tiga hari berbeda umumnya mengingat lebih banyak daripada yang belajar tiga jam dalam satu hari.
+> The distribution of the work is important as well, for students who study for one hour on three different days generally remember more than those who study for three hours on one day.|Pembagian waktu belajarnya juga penting, sebab pelajar yang belajar satu jam pada tiga hari berbeda umumnya mengingat lebih banyak daripada yang belajar tiga jam dalam satu hari.
 + Between the sessions they forget a little, and the work of recovering the information makes it last.|Di antara sesinya mereka lupa sedikit, dan usaha menemukan kembali informasinya membuatnya bertahan.
 + Such methods feel slow and uncomfortable, and for this reason many learners distrust them.|Cara seperti ini terasa lambat dan tidak nyaman, dan karena itu banyak pelajar tidak mempercayainya.
-+ A simple procedure is sufficient: close the book, write down three important points, and look only afterward to see what was missing.|Rencana sederhana sudah cukup: tutup bukunya, tulis tiga hal penting, dan baru sesudahnya lihat apa yang terlewat.
++ A simple procedure is sufficient, namely to close the book, write down three important points, and look only afterward to see what was missing.|Langkah sederhana sudah cukup, yaitu menutup buku, menulis tiga hal penting, dan baru sesudahnya melihat apa yang terlewat.
 ~ familiar = akrab, dikenal
 ~ recognize = mengenali
 ~ effort = usaha
@@ -1171,11 +1195,11 @@ const READING = (() => {
 ~ distribution = pembagian
 ~ sufficient = cukup
 ? ide | What is the main point of the passage?
-@ 5
+@ 4,5
 = Trying to recall information improves learning.
 - Students should read each text exactly four times.
 - Tests make students too nervous to learn.
-- Taking good notes is the most important skill for a student.
+- Taking good notes is the most important skill.
 ! Paragraf terakhir merangkumnya: mengeluarkan informasi dari ingatan membuat ingatan lebih kuat.
 ? hubung | Why does rereading feel effective?
 @ 1
@@ -1189,7 +1213,7 @@ const READING = (() => {
 = The group that had tested itself did better.
 - The group that had read four times did better.
 - Both groups remembered the same amount.
-- Neither group could remember anything about the text.
+- Neither group could remember anything at all.
 ! Kelompok kedua membaca sekali lalu menguji diri. Awas, hasil lima menit dan seminggu berlawanan.
 ? kata | The word "marginally" in the passage is closest in meaning to
 @ 4
@@ -1214,7 +1238,7 @@ const READING = (() => {
 + The results indicated that some individuals covered more than seventy thousand kilometers in a year.|Hasilnya menunjukkan bahwa sebagian burung menempuh lebih dari tujuh puluh ribu kilometer dalam setahun.
 > Surprisingly, the terns did not select the shortest route but followed an enormous S-shaped path across the Atlantic, which allowed them to use strong winds and save energy.|Anehnya, dara laut tidak memilih rute terpendek melainkan mengikuti jalur besar berbentuk huruf S melintasi Atlantik, yang memungkinkan mereka memanfaatkan angin kencang dan menghemat tenaga.
 + Because the birds spend summer at both ends of the planet, they probably experience more daylight than any other creature.|Karena melewati musim panas di kedua ujung planet, burung ini mungkin melihat siang lebih banyak daripada makhluk lain mana pun.
-> The journey is repeated every year of a long life: some terns have been found alive thirty years after they were marked as chicks, and in that time such a bird may have flown the equivalent of three trips to the Moon and back.|Perjalanan ini diulang setiap tahun sepanjang hidup yang panjang: beberapa dara laut ditemukan masih hidup tiga puluh tahun setelah ditandai saat masih anak, dan dalam waktu itu seekor burung mungkin sudah terbang setara tiga kali pergi pulang ke Bulan.
+> The journey is repeated every year of a long life, for some terns have been found alive thirty years after they were marked as chicks, and in that time such a bird may have flown the equivalent of three trips to the Moon and back.|Perjalanan ini diulang setiap tahun sepanjang hidup yang panjang, sebab beberapa dara laut ditemukan masih hidup tiga puluh tahun setelah ditandai saat masih anak, dan dalam waktu itu seekor burung mungkin sudah terbang setara tiga kali pergi pulang ke Bulan.
 + The young birds learn the way rapidly, for one chick that was marked in the north of England reached Australia only about three months after its first flight.|Burung mudanya cepat menghafal jalan, sebab seekor anak burung yang ditandai di Inggris utara sampai di Australia hanya sekitar tiga bulan setelah terbang pertama kali.
 + At their nests the small birds are remarkably courageous, and they dive at foxes, polar bears, and people who approach too closely.|Di sarangnya burung kecil ini luar biasa berani, dan mereka menukik ke arah rubah, beruang kutub, dan orang yang mendekat terlalu dekat.
 ~ migration = perpindahan musiman
@@ -1230,14 +1254,14 @@ const READING = (() => {
 ~ equivalent = setara
 ~ courageous = berani
 ? ide | What does the passage mainly discuss?
-@ 1, 3
+@ 1,2,5
 = The remarkable yearly trip of a small bird
 - The dangers that birds face over the Atlantic
 - How to attach devices to wild animals safely
 - Why Antarctica is a good place for raising young birds
 ! Kalimat pertama memperkenalkan migrasinya, dan paragraf lain menjelaskan jarak serta rutenya.
 ? rinci | How did researchers learn the real distance?
-@ 3, 4
+@ 3,4
 = By putting small devices on the birds
 - By following the birds in airplanes
 - By counting the birds in Antarctica
@@ -1261,7 +1285,7 @@ const READING = (() => {
 @ 6
 = They are always near the poles during the long summer days.
 - They fly above the clouds.
-- They sleep only while flying at night.
+- They stay awake during the whole of their long flight.
 - They cross the Atlantic faster than other birds do.
 ! Musim panas di dekat kutub siangnya sangat panjang. Burung ini mengalaminya dua kali setahun.
 `);
@@ -1274,9 +1298,9 @@ const READING = (() => {
 + Meanwhile, cities have fewer trees, which normally cool the air by releasing water from their leaves.|Sementara itu, kota punya lebih sedikit pohon, yang biasanya mendinginkan udara dengan melepaskan air dari daunnya.
 > The problem is serious, since extreme heat can be fatal for elderly people; some solutions, however, are fairly simple.|Masalahnya serius, sebab panas yang ekstrem bisa mematikan bagi orang lanjut usia; namun beberapa jalan keluarnya cukup sederhana.
 + Cities can plant additional trees, paint roofs white so that they reflect sunlight, and preserve open spaces for wind to pass through.|Kota bisa menanam lebih banyak pohon, mengecat atap putih supaya memantulkan sinar matahari, dan menyisakan ruang terbuka agar angin bisa lewat.
-+ The Colombian city of Medellin provides an example: beginning in 2016, it planted thousands of trees and other vegetation along its principal roads and rivers, and unemployed people were trained as gardeners.|Kota Medellin di Kolombia memberi contoh: mulai 2016 kota itu menanam ribuan pohon dan tumbuhan lain di sepanjang jalan dan sungai utamanya, dan orang yang menganggur dilatih menjadi tukang kebun.
++ The Colombian city of Medellin provides an example. Beginning in 2016, it planted thousands of trees and other vegetation along its principal roads and rivers, and unemployed people were trained as gardeners.|Kota Medellin di Kolombia memberi contoh. Mulai 2016 kota itu menanam ribuan pohon dan tumbuhan lain di sepanjang jalan dan sungai utamanya, dan orang yang menganggur dilatih menjadi tukang kebun.
 + Within a few years the air along these green corridors became approximately two degrees cooler.|Dalam beberapa tahun udara di sepanjang jalur hijau ini menjadi sekitar dua derajat lebih sejuk.
-+ A city can also provide immediate assistance: in some places libraries and schools remain open as cool rooms on the hottest days, and residents are asked to visit neighbors who live alone.|Sebuah kota juga bisa membantu saat itu juga: di beberapa tempat perpustakaan dan sekolah tetap buka sebagai ruang sejuk pada hari terpanas, dan tetangga diminta menengok orang yang tinggal sendirian.
++ A city can also provide immediate assistance, for in some places libraries and schools remain open as cool rooms on the hottest days, and residents are asked to visit neighbors who live alone.|Sebuah kota juga bisa membantu saat itu juga, sebab di beberapa tempat perpustakaan dan sekolah tetap buka sebagai ruang sejuk pada hari terpanas, dan warga diminta menengok tetangga yang tinggal sendirian.
 ~ absorb = menyerap
 ~ release = melepaskan
 ~ trap = menjebak
@@ -1294,10 +1318,10 @@ const READING = (() => {
 = A temperature difference between cities and nearby areas
 - A warm island near a large city
 - A period of hot weather that lasts several days
-- An increase in the use of air conditioners
+- An increase in the number of air conditioners in use
 ! Definisinya ada di kalimat 1, lalu diberi nama di kalimat 2.
 ? kecuali | Which of the following is NOT given as a cause of heat in cities?
-@ 3, 4, 5
+@ 3,4,5
 = White roofs
 - Dark materials
 - Tall buildings
@@ -1318,11 +1342,11 @@ const READING = (() => {
 - They stop warm wind from entering the city.
 ! "Which normally cool the air by releasing water from their leaves." Pohon melepaskan air dari daunnya, dan itu mendinginkan udara.
 ? tujuan | What is the purpose of the last paragraph?
-@ 6, 7
+@ 6,7
 = To explain the importance of the problem and possible answers
 - To argue that cities should stop growing
 - To describe how the effect was first discovered
-- To show that nothing can be done about heat in large cities
+- To show that nothing can be done about the heat
 ! Paragraf terakhir menyebut bahayanya (serius) lalu solusinya. "Nothing can be done" bertentangan dengan "fairly simple".
 `);
   set(`
@@ -1332,7 +1356,7 @@ const READING = (() => {
 > All living things absorb carbon, and a minute proportion of it is a radioactive form called carbon-14.|Semua makhluk hidup menyerap karbon, dan sebagian sangat kecil darinya adalah bentuk radioaktif bernama karbon-14.
 + When a plant or an animal dies, it ceases to absorb carbon, and the carbon-14 already inside it slowly disappears.|Saat tumbuhan atau hewan mati, ia berhenti menyerap karbon, dan karbon-14 yang sudah ada di dalamnya perlahan menghilang.
 + After about 5,700 years, only half of the original amount remains, and by measuring what is left, scientists can calculate when the plant or animal died.|Setelah sekitar 5.700 tahun hanya separuh jumlah semula yang tersisa, dan dengan mengukur sisanya, para ilmuwan bisa menghitung kapan tumbuhan atau hewan itu mati.
-> The method has limitations: it cannot date stone or metal, which were never alive, and it is unreliable for objects older than approximately fifty thousand years, because almost no carbon-14 is left in them.|Cara ini punya keterbatasan: ia tidak bisa menentukan umur batu atau logam, yang tidak pernah hidup, dan tidak bisa diandalkan untuk benda yang lebih tua dari sekitar lima puluh ribu tahun, karena hampir tidak ada karbon-14 yang tersisa di dalamnya.
+> The method has limitations, for it cannot date stone or metal, which were never alive, and it is unreliable for objects older than approximately fifty thousand years, because almost no carbon-14 is left in them.|Cara ini punya keterbatasan, sebab ia tidak bisa menentukan umur batu atau logam, yang tidak pernah hidup, dan tidak bisa diandalkan untuk benda yang lebih tua dari sekitar lima puluh ribu tahun, karena hampir tidak ada karbon-14 yang tersisa di dalamnya.
 + Nevertheless, it revolutionized archaeology.|Meski begitu, metode ini mengubah arkeologi.
 > When two hikers discovered a body in the ice of the Alps in 1991, the police assumed that a climber had died there a few years earlier, but carbon-14 demonstrated that the man had lived more than five thousand years ago.|Ketika dua pendaki menemukan jasad di es Pegunungan Alpen pada 1991, polisi mengira seorang pendaki meninggal di sana beberapa tahun sebelumnya, tetapi karbon-14 membuktikan bahwa orang itu hidup lebih dari lima ribu tahun lalu.
 + To make such dates more precise, scientists compare them with the rings of very old trees, since each ring preserves the carbon of one particular year and the amount of carbon-14 in the air has not always been constant.|Supaya umur seperti itu lebih tepat, para ilmuwan membandingkannya dengan lingkaran pohon yang sangat tua, sebab setiap lingkaran menyimpan karbon dari satu tahun tertentu dan jumlah karbon-14 di udara tidak selalu tetap.
@@ -1350,11 +1374,11 @@ const READING = (() => {
 ~ precise = tepat
 ~ fragment = pecahan kecil
 ? ide | What is the passage mainly about?
-@ 1, 2
+@ 1,2,5
 = A way to find the age of ancient objects
 - The life and work of Willard Libby
 - Why some animals live longer than others
-- How carbon is used to make modern metal tools
+- How carbon is used to make metal tools
 ! Kalimat pertama berbentuk pertanyaan, dan seluruh bacaan menjawabnya.
 ? rinci | What happens to carbon-14 after a living thing dies?
 @ 4
@@ -1371,8 +1395,8 @@ const READING = (() => {
 - 50,000 years
 ! Setelah sekitar 5.700 tahun tersisa setengahnya. Jadi kayu yang tinggal setengah berumur sekitar 5.700 tahun.
 ? hubung | Why can't the method be used on metal?
-@ 6
-= Metal was never alive.
+@ 3,6
+= Metal never took in carbon.
 - Metal is too heavy to measure.
 - Metal contains too much carbon-14.
 - Metal is always older than fifty thousand years.
@@ -1392,7 +1416,7 @@ const READING = (() => {
 + Otters eat sea urchins, small round animals covered with spines, and urchins eat kelp.|Berang-berang memakan bulu babi, hewan bulat kecil berduri, dan bulu babi memakan kelp.
 + In the absence of otters, the urchins multiplied and consumed entire forests, leaving the ocean floor bare, and the fish that depended on the kelp disappeared as well.|Tanpa berang-berang, landak laut berkembang biak dan melahap seluruh hutan itu, sehingga dasar laut menjadi gundul, dan ikan yang bergantung pada kelp ikut lenyap.
 > When laws finally protected the otters and their numbers grew, the kelp returned.|Ketika hukum akhirnya melindungi berang-berang dan jumlahnya bertambah, kelp kembali tumbuh.
-+ Ecologists call an animal like the otter a keystone species: one whose influence is far greater than its numbers would suggest.|Ahli ekologi menyebut hewan seperti berang-berang spesies kunci: spesies yang pengaruhnya jauh lebih besar daripada jumlahnya.
++ Ecologists call an animal like the otter a keystone species, which means one whose influence is far greater than its numbers would suggest.|Ahli ekologi menyebut hewan seperti berang-berang spesies kunci, artinya spesies yang pengaruhnya jauh lebih besar daripada yang diduga dari jumlahnya.
 > The return of the otters began with a surprise, for in 1911, when hunting was prohibited, perhaps two thousand were left in the entire Pacific, and people believed that none had survived in California.|Kembalinya berang-berang diawali kejutan, sebab pada 1911, ketika perburuan dilarang, mungkin tinggal dua ribu ekor di seluruh Pasifik, dan orang yakin tidak ada yang selamat di California.
 + Then, in 1938, a man who was testing a telescope at his residence near Monterey observed a group of them floating in the kelp.|Lalu pada tahun 1938 seorang lelaki yang sedang mencoba teleskop di rumahnya di dekat Monterey melihat sekawanan berang-berang mengapung di antara kelp.
 + All the otters of that coast today are descended from this small group.|Semua berang-berang di pantai itu sekarang berasal dari kawanan kecil ini.
@@ -1409,7 +1433,7 @@ const READING = (() => {
 ~ prohibited = dilarang
 ~ descended = berketurunan
 ? ide | What is the main idea of the passage?
-@ 6
+@ 4,5,6
 = One species can control the health of a whole ecosystem.
 - Hunting sea otters was an important business.
 - Kelp grows faster than any other plant in the ocean.
@@ -1430,18 +1454,18 @@ const READING = (() => {
 - improved
 ! "When hunting was prohibited" berarti ketika perburuan dilarang.
 ? hubung | Why did the kelp return?
-@ 5
+@ 3,5
 = More otters ate the urchins again.
 - People planted new kelp by hand.
 - The fish moved to another region.
-- The ocean became warmer after the hunting ended.
+- The ocean became warmer after the hunting.
 ! Berang-berang dilindungi dan bertambah, lalu memakan bulu babi, sehingga kelp bisa tumbuh.
 ? simpul | According to the definition in the passage, which animal would be a keystone species?
 @ 6
 = A small group of animals that many others depend on
 - The largest animal in an ocean
 - The most common fish in a river
-- An animal that is hunted for its fur or its meat
+- An animal that people hunt for its fur or its meat
 ! Kuncinya: pengaruhnya jauh lebih besar daripada jumlahnya. Ukuran atau banyaknya bukan syarat.
 `);
   set(`
@@ -1453,10 +1477,10 @@ const READING = (() => {
 + For women, the change was particularly profound, since a woman with a bicycle could travel alone, without asking a husband or a brother to drive a carriage.|Bagi perempuan perubahannya terutama besar, sebab perempuan yang punya sepeda bisa bepergian sendiri, tanpa meminta suami atau saudara laki-lakinya mengemudikan kereta kuda.
 + Because long, heavy skirts were dangerous near a turning wheel, many women also adopted more practical clothing.|Karena rok panjang yang berat berbahaya di dekat roda yang berputar, banyak perempuan juga mulai memakai pakaian yang lebih praktis.
 > In 1896, the American activist Susan B. Anthony declared that the bicycle had done more to emancipate women than anything else in the world.|Pada 1896, aktivis Amerika Susan B. Anthony berkata bahwa sepeda telah berbuat lebih banyak untuk membebaskan perempuan daripada hal lain di dunia.
-> The new riders also transformed the roads: American cyclists had a national club, and in the 1890s it demanded smooth streets, long before there were many cars to use them.|Para pengendara baru ini juga mengubah jalan: pesepeda Amerika punya perkumpulan nasional, dan pada 1890-an perkumpulan itu menuntut jalan yang mulus, jauh sebelum ada banyak mobil yang memakainya.
+> The new riders also transformed the roads, for American cyclists had a national club, and in the 1890s it demanded smooth streets, long before there were many cars to use them.|Para pengendara baru ini juga mengubah jalan, sebab pesepeda Amerika punya perkumpulan nasional, dan pada 1890-an perkumpulan itu menuntut jalan yang mulus, jauh sebelum ada banyak mobil yang memakainya.
 + The Wright brothers financed their first experiments in flight with the income from their bicycle shop in Ohio.|Wright bersaudara membiayai percobaan terbang pertamanya dengan uang dari toko sepedanya di Ohio.
 + Some doctors warned that cycling would give women an exhausted and unattractive "bicycle face," but the riders only laughed.|Beberapa dokter memperingatkan bahwa bersepeda akan memberi perempuan "wajah sepeda" yang lelah dan jelek, tetapi para pengendaranya hanya tertawa.
-+ In some countries, the machine still possesses this power: where a school is far away, a girl who is given a bicycle is more likely to continue her education.|Di beberapa negara mesin ini masih punya kekuatan itu: di tempat yang sekolahnya jauh, anak perempuan yang diberi sepeda lebih mungkin terus bersekolah.
++ In some countries the machine still possesses this power, for where a school is far away, a girl who is given a bicycle is more likely to continue her education.|Di beberapa negara mesin ini masih punya kekuatan itu, sebab di tempat yang sekolahnya jauh, anak perempuan yang diberi sepeda lebih mungkin terus bersekolah.
 ~ equal = sama
 ~ injury = cedera
 ~ carriage = kereta kuda
@@ -1469,7 +1493,7 @@ const READING = (() => {
 ~ emancipate = membebaskan
 ~ financed = membiayai
 ? ide | What does the passage mainly discuss?
-@ 3
+@ 3,5,8
 = How a machine changed society
 - Why early bicycles were dangerous
 - The life of Susan B. Anthony
@@ -1494,7 +1518,7 @@ const READING = (() => {
 = Long skirts were unsafe on a bicycle.
 - Heavy cloth became too expensive.
 - Factories required a new uniform.
-- Women wanted to look like American activists.
+- Women wanted to look like famous activists.
 ! "Because long, heavy skirts were dangerous near a turning wheel." Rok panjang berbahaya di dekat roda yang berputar, jadi modelnya berubah.
 ? tujuan | Why does the author include the words of Susan B. Anthony?
 @ 7
@@ -1510,7 +1534,7 @@ const READING = (() => {
 + Among the attractions was a small Javanese village, where musicians performed gamelan, an orchestra consisting mostly of bronze gongs and metal bars.|Salah satu daya tariknya adalah kampung Jawa kecil, tempat para musisi memainkan gamelan, orkes yang sebagian besar terdiri atas gong perunggu dan bilah logam.
 > One of the visitors was Claude Debussy, a French composer in his twenties, who returned again and again to listen.|Salah satu pengunjungnya adalah Claude Debussy, komponis Prancis berusia dua puluhan, yang datang berkali-kali untuk mendengarkan.
 + European music of the period was constructed on chords that progress toward a clear conclusion.|Musik Eropa saat itu dibangun di atas akor yang bergerak menuju akhir yang jelas.
-+ Gamelan was different: multiple layers of melody moved at different speeds and seemed to float in a circle.|Gamelan berbeda: banyak lapisan melodi bergerak dengan kecepatan berlainan dan seakan melayang berputar.
++ Gamelan was different, since multiple layers of melody moved at different speeds and seemed to float in a circle.|Gamelan berbeda, sebab banyak lapisan melodi bergerak dengan kecepatan berlainan dan seakan melayang berputar.
 > Debussy never copied gamelan directly; nevertheless, many listeners hear its influence in piano pieces such as "Pagodes," composed in 1903.|Debussy tidak pernah meniru gamelan mentah-mentah; meskipun begitu, banyak pendengar menangkap pengaruhnya dalam karya piano seperti "Pagodes", yang digubah pada 1903.
 + In a letter, he once reminded a friend that Javanese music could express every nuance of meaning.|Dalam sepucuk surat, dia pernah mengingatkan seorang teman bahwa musik Jawa mampu mengungkapkan setiap nuansa makna.
 > The sound was difficult to transfer to the piano, an instrument with fixed notes, but Debussy discovered his own methods.|Bunyinya sulit dipindahkan ke piano, alat musik yang nadanya tetap, tetapi Debussy menemukan caranya sendiri.
@@ -1530,18 +1554,18 @@ const READING = (() => {
 ~ transfer = memindahkan
 ~ resembled = menyerupai
 ? ide | What is the passage mainly about?
-@ 3, 6
+@ 3,6,9
 = How Javanese music influenced a French composer
 - How the Eiffel Tower was built for a world fair
 - The differences between bronze and other metals
-- Why gamelan became more popular than piano music in Paris
+- Why gamelan became more popular than the piano
 ! Menara Eiffel hanya latar. Tokoh dan pengaruh gamelan pada musiknya adalah intinya.
 ? rinci | According to the passage, how was gamelan different from European music?
-@ 4, 5
+@ 4,5
 = Its melodies seemed to move in a circle.
 - It was played much more loudly.
 - It always moved toward a clear ending.
-- It was performed by only one musician at a time.
+- It was performed by one musician at a time.
 ! Musik Eropa menuju akhir yang jelas, sedangkan gamelan "seemed to float in a circle". "Moved toward a clear ending" adalah ciri musik Eropa.
 ? simpul | What can be inferred from the fact that Debussy "returned again and again"?
 @ 3
@@ -1557,7 +1581,7 @@ const READING = (() => {
 - common rule
 - sudden change
 ! "Every nuance of meaning" berarti setiap perbedaan makna yang halus.
-? rujuk | The word "its" in "hear its influence" refers to
+? rujuk | The word "its" in the phrase "hear its influence" in the passage refers to
 @ 6
 = gamelan's
 - the piano's
@@ -1571,10 +1595,10 @@ const READING = (() => {
 > A coral may look like a plant or a rock, yet it is a colony of tiny animals.|Karang mungkin tampak seperti tumbuhan atau batu, padahal merupakan koloni hewan sangat kecil.
 + Inside their bodies live even smaller algae; these use sunlight to produce food, and they share most of it with the coral.|Di dalam tubuh mereka hidup alga yang lebih kecil lagi; alga ini memakai sinar matahari untuk membuat makanan, dan membagikan sebagian besarnya kepada karang.
 + They also give the coral its brilliant colors.|Alga juga memberi karang warna cerahnya.
-> When the water becomes only one or two degrees warmer than usual for several weeks, this partnership ceases to function: the coral expels the algae and turns white, a process known as bleaching.|Ketika air menjadi satu atau dua derajat saja lebih hangat daripada biasanya selama beberapa minggu, kerja sama ini berhenti: karang mengusir alganya dan menjadi putih, proses yang disebut pemutihan.
+> When the water becomes only one or two degrees warmer than usual for several weeks, this partnership ceases to function, and the coral expels the algae and turns white, a process known as bleaching.|Ketika air menjadi satu atau dua derajat saja lebih hangat daripada biasanya selama beberapa minggu, kerja sama ini berhenti, dan karang mengusir alganya lalu menjadi putih, proses yang disebut pemutihan.
 + A bleached coral is not dead, but it is starving; if the water cools in time, the algae can return, and if not, the coral dies.|Karang yang memutih belum mati, tetapi ia kelaparan; kalau air mendingin tepat waktu, alganya bisa kembali, dan kalau tidak, karangnya mati.
 > Because oceans are warming, bleaching now occurs far more frequently than it did forty years ago.|Karena lautan menghangat, pemutihan kini terjadi jauh lebih sering daripada empat puluh tahun lalu.
-> Scientists are seeking remedies: some corals can tolerate warm water better than others, and their young are raised in tanks and subsequently transplanted to damaged reefs.|Para ilmuwan mencari jalan keluar: sebagian karang lebih tahan air hangat daripada yang lain, dan anaknya dibesarkan di akuarium lalu dipindahkan ke terumbu yang rusak.
+> Scientists are seeking remedies. Some corals can tolerate warm water better than others, and their young are raised in tanks and subsequently transplanted to damaged reefs.|Para ilmuwan mencari jalan keluar. Sebagian karang lebih tahan air hangat daripada yang lain, dan anaknya dibesarkan di akuarium lalu dipindahkan ke terumbu yang rusak.
 + Near the Indonesian island of Sulawesi, workers have installed thousands of small steel frames on the sea floor and attached fragments of living coral to them.|Di dekat pulau Sulawesi di Indonesia, para pekerja menaruh ribuan rangka baja kecil di dasar laut dan memasang potongan karang hidup di atasnya.
 + After four years, these reefs were growing as rapidly as healthy ones nearby, but such work is slow and expensive, and most experts agree that it cannot preserve the reefs if the water continues to become warmer.|Setelah empat tahun terumbu ini tumbuh secepat terumbu sehat di dekatnya, tetapi pekerjaan seperti ini lambat dan mahal, dan kebanyakan ahli sepakat bahwa cara ini tidak bisa menyelamatkan terumbu kalau airnya terus menghangat.
 ~ species = spesies
@@ -1594,7 +1618,7 @@ const READING = (() => {
 = A group of very small animals
 - A plant that needs sunlight
 - A kind of colorful rock
-- A home built by fish and algae together
+- A home that fish and algae have built together
 ! "It is a colony of tiny animals." Tumbuhan dan batu hanya "look like", yaitu penampilannya.
 ? hubung | How do the algae help the coral?
 @ 3
@@ -1603,7 +1627,7 @@ const READING = (() => {
 - They protect it from hungry fish.
 - They clean the sand from its surface every day.
 ! "Produce food, and they share most of it with the coral." Alga membuat makanan dan membagikan sebagian besarnya ke karang.
-? kata | The phrase "expels" in the passage is closest in meaning to
+? kata | The word "expels" in the passage is closest in meaning to
 @ 5
 = forces out
 - feeds
@@ -1622,7 +1646,7 @@ const READING = (() => {
 = Many sea animals would lose a place they need.
 - The ocean floor would become much warmer.
 - Sunlight could no longer enter the ocean.
-- Algae would become more expensive for people to buy.
+- Algae would cover the beaches of many islands.
 ! Seperempat spesies laut bergantung pada karang. Kalau karangnya hilang, mereka ikut terancam.
 `);
   set(`
@@ -1650,7 +1674,7 @@ const READING = (() => {
 ~ generates = menghasilkan
 ~ affection = rasa sayang
 ? ide | What is the main purpose of the passage?
-@ 5
+@ 5,6
 = To compare a famous story with what historians found
 - To explain how to grow colorful tulips
 - To warn readers not to buy flowers in winter
@@ -1678,7 +1702,7 @@ const READING = (() => {
 - The government had bought most of the bulbs.
 ! "A fairly small number of wealthy people", dan hanya sedikit yang kehilangan segalanya.
 ? simpul | What does the author suggest about the old version of the story?
-@ 5, 7
+@ 5,7
 = It is exaggerated but still popular.
 - It was written by the tulip traders.
 - It is supported by new evidence.
@@ -1690,11 +1714,11 @@ const READING = (() => {
 > On a frozen Norwegian island approximately 1,300 kilometers from the North Pole, a concrete door leads into a mountain, and behind it lies the Svalbard Global Seed Vault, which opened in 2008.|Di sebuah pulau beku milik Norwegia sekitar 1.300 kilometer dari Kutub Utara, sebuah pintu beton menuju ke dalam gunung, dan di baliknya terdapat Gudang Benih Global Svalbard, yang dibuka pada 2008.
 + Its purpose is to protect the seeds of the world's food plants.|Tujuannya melindungi benih tanaman pangan dunia.
 > Almost every country maintains its own collection of seeds, but since such collections can be destroyed by war, flood, or simple lack of money, Svalbard preserves copies.|Hampir setiap negara punya koleksi benih sendiri, tetapi karena koleksi seperti itu bisa musnah akibat perang, banjir, atau sekadar kekurangan uang, Svalbard menyimpan salinannya.
-+ The location was selected with care: the ground stays frozen all year, so the seeds would remain cold for a long time even if the electricity failed.|Lokasinya dipilih dengan cermat: tanahnya beku sepanjang tahun, jadi benih akan tetap dingin untuk waktu lama meskipun listriknya mati.
++ The location was selected with care, for the ground stays frozen all year, so the seeds would remain cold for a long time even if the electricity failed.|Lokasinya dipilih dengan cermat, sebab tanahnya beku sepanjang tahun, jadi benih akan tetap dingin untuk waktu lama meskipun listriknya mati.
 > The vault proved its value sooner than expected.|Gudang ini membuktikan nilainya lebih cepat dari perkiraan.
 + In 2015, scientists who had been compelled by war to abandon their center in Syria requested some of their seeds back.|Tahun 2015, para ilmuwan yang terpaksa meninggalkan pusat penelitiannya di Suriah karena perang meminta kembali sebagian benihnya.
 + They planted them in Lebanon and Morocco, and subsequently returned fresh copies to the ice.|Mereka menanamnya di Lebanon dan Maroko, lalu mengembalikan salinan baru ke dalam es.
-> The idea of guarding seeds is not new: in the 1920s and 1930s, the Russian scientist Nikolai Vavilov gathered seeds on five continents and established a great seed bank in Leningrad.|Gagasan menjaga benih bukan hal baru: pada 1920-an dan 1930-an ilmuwan Rusia Nikolai Vavilov mengumpulkan benih di lima benua dan mendirikan bank benih besar di Leningrad.
+> The idea of guarding seeds is not new, for in the 1920s and 1930s the Russian scientist Nikolai Vavilov gathered seeds on five continents and established a great seed bank in Leningrad.|Gagasan menjaga benih bukan hal baru, sebab pada 1920-an dan 1930-an ilmuwan Rusia Nikolai Vavilov mengumpulkan benih di lima benua dan mendirikan bank benih besar di Leningrad.
 + During the Second World War the city was surrounded for almost nine hundred days, and hundreds of thousands of people starved.|Selama Perang Dunia Kedua kota itu dikepung hampir sembilan ratus hari, dan ratusan ribu orang kelaparan.
 + The employees of the bank sat among tons of rice, corn, and wheat, and several died of hunger, but they did not consume the collection.|Para pekerja bank itu duduk di antara berton-ton padi, jagung, dan gandum, dan beberapa mati kelaparan, tetapi mereka tidak memakan koleksinya.
 + A forgotten variety of rice may possess the quality that farmers will need when a new disease appears.|Jenis padi yang terlupakan mungkin menyimpan sifat yang dibutuhkan petani saat penyakit baru muncul.
@@ -1711,7 +1735,7 @@ const READING = (() => {
 ~ subsequently = kemudian
 ~ consume = memakan
 ? ide | What does the passage mainly describe?
-@ 2
+@ 2,3
 = A place that keeps food plants safe for the future
 - A farm that grows plants near the North Pole
 - A war that destroyed the food of many countries
@@ -1722,9 +1746,9 @@ const READING = (() => {
 = It would keep the seeds cold without electricity.
 - It makes the seeds grow faster.
 - It stops people from visiting the island.
-- It makes the mountain easier to dig into.
+- It makes the mountain easier for workers to dig into.
 ! "The seeds would remain cold for a long time even if the electricity failed." Walaupun listrik mati, benihnya tetap dingin lama karena tanahnya beku.
-? kata | The phrase "compelled" in the passage is closest in meaning to
+? kata | The word "compelled" in the passage is closest in meaning to
 @ 6
 = forced
 - invited
@@ -1732,14 +1756,14 @@ const READING = (() => {
 - advised
 ! "Compelled by war to abandon their center" berarti dipaksa perang untuk meninggalkan pusatnya.
 ? tujuan | Why does the author mention Syria?
-@ 5, 6
+@ 5,6
 = To give an example of the vault being useful
 - To show where most seeds come from
 - To explain why the vault was built in 2008
 - To describe the best place for growing food plants
 ! Kalimat sebelumnya: "proved its value sooner than expected". Cerita Suriah adalah buktinya.
-? rujuk | The word "them" in "They planted them" refers to
-@ 6, 7
+? rujuk | The word "them" in the phrase "They planted them" in the passage refers to
+@ 6,7
 = the seeds
 - the scientists
 - the countries
@@ -1758,7 +1782,7 @@ const READING = (() => {
 > How do they accomplish this?|Bagaimana mereka melakukannya?
 + As it dries, the animal fills its cells with substances that hold everything in place, almost like glass, and in addition, it has a protein that surrounds its DNA and protects it from radiation.|Ketika mengering, hewan ini mengisi selnya dengan zat yang menahan semuanya di tempatnya, hampir seperti kaca, dan selain itu ia punya protein yang membungkus DNA-nya dan melindunginya dari radiasi.
 + When Japanese scientists introduced this protein into human cells in a laboratory, the cells suffered considerably less damage from X-rays.|Saat ilmuwan Jepang memasukkan protein ini ke sel manusia di laboratorium, sel itu jelas lebih sedikit rusak oleh sinar X.
-+ A tardigrade is not impossible to kill, however: while it is wet and active, hot water is dangerous to it, and most species survive for only a few months.|Namun tardigrada bukan mustahil dibunuh: ketika basah dan aktif, air panas berbahaya baginya, dan kebanyakan jenis hanya hidup beberapa bulan.
++ A tardigrade is not impossible to kill, however. While it is wet and active, hot water is dangerous to it, and most species survive for only a few months.|Namun tardigrada bukan mustahil dibunuh. Ketika basah dan aktif, air panas berbahaya baginya, dan kebanyakan jenis hanya hidup beberapa bulan.
 + Its strength lies in its ability to stop and wait.|Kekuatannya terletak pada kemampuannya berhenti dan menunggu.
 ~ moss = lumut
 ~ survive = bertahan hidup
@@ -1772,7 +1796,7 @@ const READING = (() => {
 ~ eventually = akhirnya
 ~ accomplish = melakukan
 ? ide | What is the passage mainly about?
-@ 2
+@ 2,5,6
 = An animal that can survive extreme conditions
 - The history of animals in space
 - How small animals find food in ocean mud
@@ -1786,7 +1810,7 @@ const READING = (() => {
 - It drinks as much water as it can.
 ! "Pulls in its legs, loses almost all of its water, and becomes a tiny dry ball." Hewan ini kehilangan hampir semua airnya lalu mengerut menjadi bola kecil.
 ? rujuk | The phrase "this state" in the passage refers to
-@ 3, 4
+@ 3,4
 = being a dry ball
 - living in wet places
 - being in space
@@ -1808,7 +1832,7 @@ const READING = (() => {
 ! Tardigrada bertahan dalam keadaan kering tanpa pendingin. Kalau caranya ditiru, vaksin mungkin bisa disimpan kering juga.
 `);
 
-  return { parts, tests, parse, part, set };
+  return { parts, tests, parse, part, set, notes, more };
 })();
 
 if (typeof module !== "undefined") module.exports = READING;
